@@ -338,3 +338,5 @@ zgodnie ze zdjęciem 12. Sprawdzić: `index.html#1979`.
 Świętojańskiej (baszta w modelu stoi przy kościele św. Piotra i Pawła). Znak wielkiej wody: ul. Konopnickiej przy
 bazylice. Pierzeja ze zdjęcia 15: Rynek. Cerkiew: 52°42'27,6"N 21°05'03,7"E = 52.707667, 21.084361 (w przekazanej
 liście dziesiętnie było błędne 52.713222); model ma ją w tym miejscu. Zdjęcia 2, 4, 8, 11, 16-19, 21: bez lokalizacji.
+
+**Włączenie do `main` (30.12.2026).** Na polecenie właściciela: nowe sterowanie i Dom Rzemiosła.
