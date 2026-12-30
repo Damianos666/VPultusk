@@ -209,10 +209,10 @@ Przy zmianie skali sprawdzić dotychczasowe oceny ręcznie. Dawna kategoria C ob
 
 | Etap | Zakres | Stan |
 |---|---|---|
-| 1 | Cerkiew (1914), stare zdjęcia „Wtedy / Dziś” | zrobione na gałęzi, czeka na przegląd |
-| 2 | Osada XIII w.: układ z artykułu, „Co jest pewne?” | pierwsza wersja na gałęzi |
-| 3 | Szybkie ładowanie, pamięć przeglądarki, opowieść przy ładowaniu | zrobione na gałęzi |
-| 4 | Przegląd na telefonie, decyzja o prawach do zdjęć, włączenie do `main` | czeka na właściciela |
+| 1 | Cerkiew (1914), stare zdjęcia „Wtedy / Dziś” | na stronie, czeka na przegląd |
+| 2 | Osada XIII w.: układ z artykułu, „Co jest pewne?” | pierwsza wersja na stronie |
+| 3 | Szybkie ładowanie, pamięć przeglądarki, opowieść przy ładowaniu | na stronie |
+| 4 | Przegląd na telefonie, decyzja o prawach do zdjęć, włączenie do `main` | włączone do `main`; zostaje przegląd na telefonie i prawa do zdjęć |
 | 5 | Osada do oceny muzealnej: faza, datowanie, wymiary chat z sieniami, trzy ujęcia i spacer | potrzebne materiały z muzeum |
 | 6 | Meteoryt 30.01.1868: zimowy wieczór sprzed pożaru, bolid, mapa spadku | potrzebne relacje i mapa znalezisk |
 | 7 | Powódź 1979: porównania zdjęć z modelem | zdjęcia zebrane na Dysku |
@@ -241,4 +241,7 @@ ma dokładność kilku metrów. Pozostałe z 17 warstw wymagają książki Słyk
 zapisuje pliki w przeglądarce. Sprawdzone w teście: ponowne wejście bez sieci działa. Nie sprawdzone na prawdziwym telefonie.
 
 **Nie zrobione.** Scena meteorytu i powódź 1979.
+
+**Włączenie do `main`.** 30.12.2026, na zgodę właściciela: cerkiew, stare zdjęcia, osada i nowe ładowanie.
+Zdjęcia o nieustalonych prawach i pocztówka z muzeum zostały w repozytorium.
 
