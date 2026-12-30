@@ -497,3 +497,6 @@ Granica z dzisiejszej pętli alejek, ogrodzenie ze słupkami, bramy, ławki i dr
 - Założenia: początek w 1939 r. (nie wiem, od kiedy istniał), rozstawienie drzew, ławek i bram umowne.
 - Zdjęć ogródka nie dodałem do albumu: to prywatne zdjęcia z rozpoznawalnymi dziećmi.
 - [ ] Właściciel: co stało w środku (piaskownice, huśtawki, budynek)?
+
+**Włączenie do `main` (30.12.2026, dziesiąte).** Na zgodę właściciela: Ogródek Jordanowski.
+Dopisek „tylko na gałęzi” przy ogródku jest już nieaktualny.
