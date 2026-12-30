@@ -267,3 +267,7 @@ o 0,8–2 m w mieście, ok. 1,6 m na Starym Mieście i ok. 2 m przy kolegiacie, 
 Rozbieżności: przy dzwonnicy model ma tylko ok. 0,5 m; przy ratuszu ma ok. 2 m i zakrywa parter, a na zdjęciu
 z amfibiami okna parteru są całe nad wodą. Daty zdjęć są nieznane, więc mogły powstać przy innym stanie wody.
 Poziomu w modelu nie zmieniono. Do sprawdzenia: tablica z poziomem wody na budynku (zdjęcie z miarką).
+
+**Poprawka po weryfikacji (30.12.2026).** Lustro wody zostało płaskie i bez zmian. W 1979 r. ratusz posadowiono
+o 1,7 m wyżej (parter nad wodą, jak na zdjęciu z amfibiami), a kolegiatę z dzwonnicą o 1,5 m niżej (ok. 2 m wody).
+To korekta dopasowana do zdjęć i relacji, nie pomiar. Kamery trzech zdjęć przeliczono. Sprawdzić: `index.html#1979`.

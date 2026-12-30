@@ -38,7 +38,7 @@ export const EPOKI = [
   { rok: 1945, mono: 'Zima 1945. Miasto leży w gruzach…', tytul: 'Ruiny', niebo: 'zima', snieg: .5, zima: 1, drewno: .08, ruiny: .85, dym: 1, zrodla: ['wiki', 'zamek', 'ratusz'],
     tekst: 'Po walkach o przyczółki na Narwi miasto jest zniszczone w około 85%. Zamek spłonął, kaplica św. Marii Magdaleny nie istnieje, remiza i wieża są uszkodzone.',
     foto: ['Zdjęcia z lat 1939–1945', FP + '?zakres=5&zdjeciaOd=1939&zdjeciaDo=1945'] },
-  { rok: 1979, mono: 'Wiosna 1979. Narew wychodzi z brzegów…', tytul: 'Wielka woda', niebo: 'zima', szary: .55, zima: 1, powodz: 1.7, zrodla: ['wiki', 'powodz', 'zamek'],
+  { rok: 1979, mono: 'Wiosna 1979. Narew wychodzi z brzegów…', tytul: 'Wielka woda', niebo: 'zima', szary: .55, zima: 1, powodz: 1.7, korekta: { ratusz: 1.7, kolegiata: -1.5, dzwonnica: -1.5 }, zrodla: ['wiki', 'powodz', 'zamek'],
     tekst: '5 kwietnia po południu pękł wał na Narwi. Zalało ponad 200 hektarów i przeszło 600 domów, a na rynku stało od 1,6 do 2 m wody. Zamek jest w trakcie odbudowy (1976–1989).',
     foto: ['Zdjęcia z lat 1970–1989', FP + '?zakres=8&zdjeciaOd=1970&zdjeciaDo=1989'] },
   { rok: 2026, mono: 'Wracamy do dzisiaj…', tytul: 'Dziś', niebo: 'lato', zrodla: ['wiki'],
