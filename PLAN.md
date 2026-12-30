@@ -463,3 +463,9 @@ wzięte z dzisiejszego układu (dane 2026), nie z pomiaru zdjęć z lat 90.; śr
 - Jak sprawdzić: `index.html#1995`, popatrzeć na Rynek z bliska.
 - Sprawdzone na zrzutach z przeglądarki, bez błędów na stronie.
 - [ ] Ten sam chodnik w 1979 r.? (pocztówka KAW z lat 1977–1980 wygląda, jakby już był).
+
+**Chodnik także w 1979 r. (30.12.2026).** Na polecenie właściciela ten sam chodnik co w latach 90.; sprawdzony na zrzucie
+przy obniżonym suwaku wody, bez błędów.
+
+**Włączenie do `main` (30.12.2026, ósme).** Na zgodę właściciela: chodnik przy Rynku w 1979 r. i w latach 90.
+Dopisek „tylko na gałęzi” powyżej jest już nieaktualny.
