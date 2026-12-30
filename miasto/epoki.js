@@ -1,0 +1,51 @@
+// Treść historyczna. Każdy fakt ma źródło; to, czego źródła nie mówią, jest opisane jako schemat.
+const FP = 'https://fotopolska.eu/zdjecia/m25626,Pultusk.html';
+export const ZRODLA = {
+  wiki: ['Wikipedia: Pułtusk', 'https://pl.wikipedia.org/wiki/Pu%C5%82tusk'],
+  zamek: ['Architektura średniowiecza: zamek', 'https://medievalheritage.eu/pl/strona-glowna/zabytki/polska/pultusk-zamek/'],
+  ratusz: ['Architektura średniowiecza: ratusz', 'https://medievalheritage.eu/pl/strona-glowna/zabytki/polska/pultusk-ratusz/'],
+  powodz: ['Wielka woda 1979 w Pułtusku', 'https://wdi24.pl/artykul/wielka-woda-1979-w-pultusku-n1422544'],
+};
+export const EPOKI = [
+  { rok: 1657, tytul: 'Potop szwedzki', niebo: 'lato', drewno: .72, zrodla: ['wiki', 'zamek', 'ratusz'],
+    tekst: 'Miasto otaczają mury z lat 1508–1533. O zamek walczą wojska Czarnieckiego i Szwedzi. Z tego roku pochodzi widok miasta rysowany przez Erika Dahlbergha.',
+    foto: ['Panorama Dahlbergha', 'https://medievalheritage.eu/pl/strona-glowna/zabytki/polska/pultusk-zamek/'] },
+  { rok: 1806, tytul: 'Napoleon w Pułtusku', niebo: 'zima', snieg: .55, zima: 1, drewno: .45, zrodla: ['wiki', 'zamek'],
+    tekst: '26 grudnia pod miastem starły się wojska Napoleona i Rosji. Zamek służył za lazaret, a cesarz mieszkał w kamienicy przy dzisiejszym Rynku 29. Nazwa Pułtusk trafiła na Łuk Triumfalny w Paryżu.',
+    foto: ['Plan miasta z 1806 roku', 'https://fotopolska.eu/1912549,pultusk-mapy-i-plany,zdjecie.html'] },
+  { rok: 1875, tytul: 'Po wielkim pożarze', niebo: 'pozar', drewno: .3, ruiny: .66, ogien: 1, zrodla: ['wiki'],
+    tekst: 'Ogień strawił większość miasta. W kościele św. Piotra i Pawła zawaliło się sklepienie. Pożar opisał w prasie Henryk Sienkiewicz, a potem wykorzystał ten obraz w „Quo vadis”.',
+    foto: ['Najstarsze mapy i plany', 'https://fotopolska.eu/Pultusk-Mapy-i'] },
+  { rok: 1939, tytul: 'Ostatnie lato pokoju', niebo: 'lato', drewno: .1, zrodla: ['wiki', 'ratusz'],
+    tekst: 'Garnizon 13 Pułku Piechoty, 17 tysięcy mieszkańców. Przy wieży, w miejscu rozebranego ratusza, stoi neogotycka remiza strażacka z początku XX wieku.',
+    foto: ['Zdjęcia z lat 1918–1938', FP + '?zakres=4&zdjeciaOd=1918&zdjeciaDo=1938'] },
+  { rok: 1945, tytul: 'Ruiny', niebo: 'zima', snieg: .5, zima: 1, drewno: .08, ruiny: .85, dym: 1, zrodla: ['wiki', 'zamek', 'ratusz'],
+    tekst: 'Po walkach o przyczółki na Narwi miasto jest zniszczone w około 85%. Zamek spłonął, kaplica św. Marii Magdaleny nie istnieje, remiza i wieża są uszkodzone.',
+    foto: ['Zdjęcia z lat 1939–1945', FP + '?zakres=5&zdjeciaOd=1939&zdjeciaDo=1945'] },
+  { rok: 1979, tytul: 'Wielka woda', niebo: 'zima', szary: .55, zima: 1, powodz: 1.7, zrodla: ['wiki', 'powodz', 'zamek'],
+    tekst: '5 kwietnia po południu pękł wał na Narwi. Zalało ponad 200 hektarów i przeszło 600 domów, a na rynku stało od 1,6 do 2 m wody. Zamek jest w trakcie odbudowy (1976–1989).',
+    foto: ['Zdjęcia z lat 1970–1989', FP + '?zakres=8&zdjeciaOd=1970&zdjeciaDo=1989'] },
+  { rok: 2026, tytul: 'Dziś', niebo: 'lato', zrodla: ['wiki'],
+    tekst: 'Brukowany rynek ma blisko 400 m długości, a wzdłuż pierzei biegną chodniki. W zamku działa Dom Polonii, w wieży ratuszowej Muzeum Regionalne. Obrysy budynków pochodzą z OpenStreetMap, a elewacje ratusza i 113 innych domów, nawierzchnie, latarnie i drzewa odtworzono ze zdjęć Mapillary z lat 2020–2025 (autorzy: kietlak, Apirnus, grzegorzgj, CC BY-SA 4.0).',
+    foto: ['Rynek na zdjęciach', 'https://fotopolska.eu/Pultusk/u77687,Rynek.html'] },
+];
+// [mapa x, mapa y, wysokość etykiety]
+export const MIEJSCA = {
+  wieza: { n: 'Wieża ratuszowa', p: [-1, 69, 38], kam: [48, 8, 1.0],
+    t: 'Dolna, czworoboczna część (7,9 × 6,6 m) powstała w XV wieku. Na przełomie XV i XVI wieku dobudowano ośmioboczne piętra i wieża przekroczyła 30 m.',
+    r: { 1657: 'Obok stoi renesansowy ratusz.', 1806: 'Wieża jest po pożarze z 1782 roku. Obok stoi ratusz odbudowany w 1728.', 1875: 'Obok stoi stary, coraz bardziej zaniedbany ratusz.', 1939: 'Stary ratusz rozebrano po 1902 roku i postawiono neogotycką remizę. Jej wygląd i dach wieży odtworzono z pocztówek z lat 1915–1936.', 1945: 'Wieża jest uszkodzona, remizę po wojnie rozebrano.', 1979: 'Od 1964 roku mieści się tu Muzeum Regionalne.', 2026: 'Siedziba Muzeum Regionalnego.' } },
+  kolegiata: { n: 'Kolegiata', p: [-203, 272, 38], kam: [92, 30, 2.05],
+    t: 'Wzniesiona w połowie XV wieku, przebudowana w duchu renesansu. Sklepienie kolebkowe wykonano w latach 1554–1561. Od 1975 bazylika mniejsza.',
+    r: { 1939: 'Kształt dzwonnicy odtworzono ze zdjęcia sprzed 1932 roku.', 1945: 'Na powojennym zdjęciu górne piętro dzwonnicy stoi w rusztowaniach, dlatego w modelu jest zniszczone. Uszkodzeń kościoła nie udało się potwierdzić.' } },
+  zamek: { n: 'Zamek biskupów płockich', p: [220, -135, 30], kam: [120, 62, 2.6],
+    t: 'Siedziba biskupów płockich od średniowiecza, na wzgórzu dawnego grodu.',
+    r: { 1657: 'Poważnie zniszczony podczas walk Czarnieckiego ze Szwedami. Wygląd wieży jest hipotezą.', 1806: 'Klasycystyczna rezydencja zamieniona w lazaret wojskowy.', 1875: 'Od 1866 roku w rękach rosyjskich: żandarmeria i szpital.', 1939: 'Siedziba władz powiatowych.', 1945: 'Spłonął podczas zimowych walk.', 1979: 'Trwa odbudowa z lat 1976–1989. Wieży jeszcze nie ma.', 2026: 'Dom Polonii. Wieża jest całkowicie współczesna.' } },
+  kaplica: { n: 'Kaplica św. Marii Magdaleny', p: [139, -72, 18], kam: [36, 9, 2.4],
+    t: 'Pierwotnie kościół parafialny, murowany budynek konsekrowano w 1538 roku.',
+    r: { 1945: 'Całkowicie zniszczona w 1944 roku.', 1979: 'Zrekonstruowana w latach 1946–1951.', 2026: 'Zrekonstruowana w latach 1946–1951.' } },
+  piotr: { n: 'Kościół św. Piotra i Pawła', p: [-235, 108, 32], kam: [75, 24, .75],
+    t: 'Barokowy kościół pojezuicki, konsekrowany w 1718 roku.',
+    r: { 1657: 'Trwa budowa po pożarze, rozpoczęta w 1646 roku.', 1875: 'Spłonęło wyposażenie, zawaliło się sklepienie. Odbudowa trwała do 1880 roku.', 1945: 'Poważnie uszkodzony w 1944 roku.', 1979: 'Odbudowany po wojnie bez wież.', 2026: 'Wież nie odbudowano po 1945 roku.' } },
+  jozef: { n: 'Kościół św. Józefa', p: [-303, -210, 22], kam: [65, 20, .8],
+    t: 'Poreformacki kościół z XVII wieku. W dawnym klasztorze w czasie zaborów było więzienie.', r: {} },
+};

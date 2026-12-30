@@ -1,0 +1,436 @@
+import * as T from './vendor/three.min.js';
+import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
+import { Zbior, OKNO, h01, zabytki, mury, prost, nkat } from './bryly.js';
+
+const $ = i => document.getElementById(i), U = f => new URL(f, import.meta.url).href;
+const DOTYK = matchMedia('(pointer:coarse)').matches, PAR = new URLSearchParams(location.search);
+const RUCH = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---------- renderer ----------
+let gl;
+try { gl = new T.WebGLRenderer({ canvas: $('scena'), antialias: true, powerPreference: 'high-performance' }); }
+catch { $('postep').textContent = 'Ta przeglądarka nie obsługuje grafiki 3D (WebGL 2).'; throw new Error('brak WebGL'); }
+let dpr = Math.min(devicePixelRatio, 2); gl.setPixelRatio(dpr);
+gl.toneMapping = T.NeutralToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap;
+const scena = new T.Scene(), kam = new T.PerspectiveCamera(50, 1, .3, 9000);
+const slonce = new T.DirectionalLight(0xffffff, 3); slonce.castShadow = true; const odbite = new T.HemisphereLight(0xf3efe6, 0xcdbb9f, 0);
+slonce.shadow.mapSize.setScalar(DOTYK ? 2048 : 4096); slonce.shadow.bias = -.0004; slonce.shadow.normalBias = .35; scena.add(slonce, slonce.target);
+
+// ---------- wczytywanie ----------
+const tl = new T.TextureLoader(); let gotowe = 0, razem = 0;
+const krok = p => { razem++; return p.then(v => { gotowe++; $('postep').textContent = `Wczytuję miasto… ${Math.round(gotowe / razem * 100)}%`; return v; }); };
+const tex = (n, srgb = true, rep = true) => krok(tl.loadAsync(U(n)).then(t => { if (srgb) t.colorSpace = T.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = DOTYK ? 4 : 8; return t; }));
+const d = n => tex(`tex/${n}_d.jpg`), nn = n => tex(`tex/${n}_n.jpg`, false);
+let dane, teren, X, elew, zdjecia, jezdnia;
+try {
+  [dane, teren, X, elew, zdjecia, jezdnia] = await Promise.all([
+    krok(fetch(U('data/city.json')).then(r => r.json())), krok(fetch(U('data/terrain.bin')).then(r => r.arrayBuffer()).then(b => new Int16Array(b))),
+    (async () => { const k = { plaster: 2, brick: 2, wood: 2, roof: 2, shingle: 1, cobble: 2, grass: 2, grass2: 1, asphalt: 2, dirt: 2, snow: 2, rubble: 1 }, o = {};
+      await Promise.all(Object.entries(k).flatMap(([n, c]) => [d(n).then(t => o[n] = t), ...(c > 1 ? [nn(n).then(t => o[n + 'N'] = t)] : [])])); return o; })(),
+    krok(fetch(U('data/elewacje.json')).then(r => r.json())), krok(fetch(U('data/zdjecia.json')).then(r => r.json())), krok(fetch(U('data/jezdnia.json')).then(r => r.json())),
+  ]);
+} catch (e) { $('postep').textContent = 'Nie udało się wczytać modelu. Sprawdź połączenie i odśwież stronę.'; throw e; }
+const { x0, y0, step, nx, ny } = dane;
+/** wysokość terenu nad lustrem Narwi */
+const H = (x, y) => { const u = Math.min(nx - 1.001, Math.max(0, (x - x0) / step)), v = Math.min(ny - 1.001, Math.max(0, (y - y0) / step)), i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * nx + i; return ((teren[k] * (1 - a) + teren[k + 1] * a) * (1 - b) + (teren[k + nx] * (1 - a) + teren[k + nx + 1] * a) * b) / 100; };
+const X1 = x0 + (nx - 1) * step, Y1 = y0 + (ny - 1) * step;
+
+// ---------- niebo ----------
+const pm = new T.PMREMGenerator(gl), NIEBA = {
+  lato: { u: .594, el: 48, az: .185, sl: 4.6, kol: 0xffecd0, mgla: 0xb9cfe4, g: .00055, exp: .96, env: .8, jas: 1.45 },
+  zima: { u: .582, el: 24, az: .2, sl: 1.1, kol: 0xf2f0ff, mgla: 0xa9aeb5, g: .0012, exp: .8, env: .95, jas: 1.12 },
+  pozar: { u: .641, el: 11, az: .36, sl: 2.6, kol: 0xffb070, mgla: 0x8f7f78, g: .0014, exp: .85, env: .7 } }, nieba = {};
+const kopula = new T.Mesh(new T.SphereGeometry(8000, 48, 32), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, depthTest: false, uniforms: { t: { value: null }, du: { value: 0 }, jas: { value: 1 }, mg: { value: new T.Color() } },
+  vertexShader: 'varying vec3 v;void main(){v=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
+  fragmentShader: `varying vec3 v;uniform sampler2D t;uniform float du,jas;uniform vec3 mg;void main(){vec3 d=normalize(v);vec2 q=vec2(fract(atan(d.z,d.x)/6.2831853+.5+du),.5+asin(clamp(max(d.y,.012),-1.,1.))/3.14159265);
+    vec3 c=texture2D(t,q).rgb*jas;c=mix(c,c*vec3(.72,1.1,1.1),clamp((c.b-c.r)/max(c.b,.01)*1.5,0.,1.));gl_FragColor=vec4(mix(mg,c,smoothstep(-.005,.13,d.y)),1.);gl_FragColor=linearToOutputTexel(gl_FragColor);}` }));
+kopula.frustumCulled = false; kopula.renderOrder = -10; scena.add(kopula);
+async function niebo(n) {
+  const o = NIEBA[n];
+  if (!nieba[n]) { const [b, h] = await Promise.all([tl.loadAsync(U(`sky/${n}.jpg`)), new T.HDRLoader().loadAsync(U(`sky/${n}.hdr`))]); b.colorSpace = T.SRGBColorSpace; b.wrapS = T.RepeatWrapping; b.generateMipmaps = false; b.minFilter = T.LinearFilter; h.mapping = T.EquirectangularReflectionMapping;
+    // obrót panoramy tak, żeby jej słońce wypadło w kierunku o.az
+    const { data: D, width: w, height: hh } = h.image, k = D.length / w / hh, sh = Math.round(((o.az + .5 - o.u) % 1 + 1) % 1 * w) * k; for (let y = 0; y < hh; y++) { const wi = D.slice(y * w * k, (y + 1) * w * k); D.set(wi.subarray(0, w * k - sh), y * w * k + sh); D.set(wi.subarray(w * k - sh), y * w * k); } h.needsUpdate = true;
+    nieba[n] = { b, e: pm.fromEquirectangular(h).texture }; h.dispose(); }
+  const s = nieba[n]; odbite.intensity = n === 'lato' ? .9 : 0; scena.add(odbite); scena.environment = s.e; scena.environmentIntensity = o.env; kopula.material.uniforms.t.value = s.b; kopula.material.uniforms.du.value = o.u - .5 - o.az; kopula.material.uniforms.mg.value.set(o.mgla); kopula.material.uniforms.jas.value = o.jas || 1;
+  const az = o.az * Math.PI * 2, el = o.el * Math.PI / 180; slonce.userData.k = new T.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el));
+  slonce.intensity = o.sl; slonce.color.set(o.kol); scena.fog = new T.FogExp2(o.mgla, o.g); gl.toneMappingExposure = o.exp;
+}
+
+// ---------- atlas okien ----------
+const S = 256, atl = document.createElement('canvas'); atl.width = S * 4; atl.height = S * 2;
+{ const c = atl.getContext('2d'), R = (x, y, w, h, k) => { c.fillStyle = k; c.fillRect(x, y, w, h); }, at = (i, f) => { c.save(); c.translate(i % 4 * S, (i >> 2) * S); f(); c.restore(); };
+  const szyba = (x, y, w, h) => { const g = c.createLinearGradient(x, y, x + w * .4, y + h); g.addColorStop(0, '#0e1418'); g.addColorStop(.5, '#1b242a'); g.addColorStop(1, '#0a0e11'); c.fillStyle = g; c.fillRect(x, y, w, h); };
+  const rama = (x, y, w, h, kx, ky, k, gr = 5) => { szyba(x, y, w, h); c.fillStyle = k; for (let i = 0; i <= kx; i++) c.fillRect(x + i * (w - gr) / kx, y, gr, h); for (let i = 0; i <= ky; i++) c.fillRect(x, y + i * (h - gr) / ky, w, gr); R(x, y, w, 5, 'rgba(0,0,0,.45)'); R(x, y, 4, h, 'rgba(0,0,0,.3)'); };
+  at(0, () => { R(66, 54, 124, 162, '#ddd8cc'); R(60, 46, 136, 11, '#e9e4d8'); R(60, 57, 136, 4, 'rgba(0,0,0,.35)'); rama(80, 68, 96, 134, 2, 3, '#e6e2d8'); R(58, 208, 140, 10, '#d3cdbf'); R(58, 218, 140, 5, 'rgba(0,0,0,.4)'); });
+  at(1, () => { R(66, 46, 124, 210, '#d8d2c4'); R(78, 60, 100, 196, '#4a3222'); for (const x of [84, 131]) for (const [y, h] of [[96, 60], [166, 80]]) { R(x, y, 41, h, '#3a2618'); R(x + 5, y + 5, 31, h - 10, '#553a27'); } R(126, 90, 4, 166, '#24170e'); szyba(82, 64, 92, 24); R(122, 160, 4, 14, '#b69a55'); });
+  at(2, () => { rama(56, 72, 144, 118, 2, 1, '#eceeec', 8); R(52, 190, 152, 8, '#c9ccc9'); R(52, 198, 152, 4, 'rgba(0,0,0,.35)'); });
+  at(3, () => { R(22, 40, 212, 216, '#5b4a3a'); R(30, 72, 130, 150, '#0f1518'); rama(30, 72, 130, 150, 2, 1, '#6d5a47', 6); R(172, 66, 54, 190, '#3b2a1e'); szyba(180, 76, 38, 110); R(26, 44, 204, 20, '#6f5b46'); });
+  at(4, () => { const luk = (x, y, w, h, k) => { c.fillStyle = k; c.beginPath(); c.moveTo(x, y + h); c.lineTo(x, y + w / 2); c.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); c.lineTo(x + w, y + h); c.fill(); }; luk(82, 40, 92, 184, 'rgba(225,218,204,.95)'); luk(92, 50, 72, 170, '#10171b'); c.fillStyle = '#39444a'; for (const x of [108, 126, 144]) c.fillRect(x, 58, 3, 162); for (let y = 80; y < 220; y += 20) c.fillRect(92, y, 72, 2); R(76, 220, 104, 8, '#cfc8b8'); });
+  at(5, () => { rama(88, 84, 80, 84, 2, 2, '#cbbfa8', 6); for (const x of [46, 172]) { R(x, 80, 40, 92, '#4f5f4c'); for (let y = 86; y < 168; y += 9) R(x + 4, y, 32, 3, '#3b4938'); } R(82, 168, 92, 7, '#8c7a5e'); });
+  at(6, () => { R(108, 92, 40, 78, '#7d6a58'); R(114, 98, 28, 72, '#0a0c0d'); });
+  at(7, () => { c.fillStyle = '#efe9dc'; c.beginPath(); c.moveTo(56, 46); c.lineTo(128, 18); c.lineTo(200, 46); c.fill(); R(56, 44, 144, 7, '#d8d1c2'); R(56, 51, 144, 3, 'rgba(0,0,0,.35)'); R(70, 58, 116, 160, '#efe9dc'); rama(82, 66, 92, 142, 2, 3, '#f1eee6'); R(64, 214, 128, 9, '#e0d9ca'); R(64, 223, 128, 4, 'rgba(0,0,0,.4)'); });
+}
+const oknaT = new T.CanvasTexture(atl); oknaT.colorSpace = T.SRGBColorSpace; oknaT.anisotropy = 8;
+
+// ---------- materiały budynków ----------
+const wsp = { uOk: { value: oknaT }, uPewne: { value: 0 }, uWzrost: { value: 1 }, uSnieg: { value: 0 }, uSzary: { value: 0 }, uWoda: { value: -99 }, uT: { value: 0 }, uOdb: { value: 0 } };
+function material(map, nmap, skala, jasn, op = {}) {
+  const m = new T.MeshStandardMaterial({ map, normalMap: nmap || null, roughness: op.r ?? .92, metalness: op.me ?? 0, vertexColors: true, side: op.ds ? T.DoubleSide : T.FrontSide, normalScale: new T.Vector2(op.ns ?? 1, op.ns ?? 1) });
+  if (op.zar) { m.emissive = new T.Color(0xff5a14); m.emissiveMap = map; m.emissiveIntensity = 0; }
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, wsp);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aw;attribute float ak;varying vec4 vW;varying float vK;varying vec2 vM;varying float vY;varying float vUp;uniform float uWzrost;')
+      .replace('#include <uv_vertex>', `#include <uv_vertex>\nvW=aw;vK=ak;vM=uv;vY=position.y;vUp=normal.y;\n#ifdef USE_MAP\nvMapUv=uv/${skala.toFixed(2)};\n#endif\n#ifdef USE_NORMALMAP\nvNormalMapUv=uv/${skala.toFixed(2)};\n#endif\n#ifdef USE_EMISSIVEMAP\nvEmissiveMapUv=uv/${(skala * 2.7).toFixed(2)};\n#endif`)
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y-=(1.-uWzrost)*(14.+abs(sin(position.x*.013+position.z*.017))*14.);');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vW;varying float vK;varying vec2 vM;varying float vY;varying float vUp;uniform sampler2D uOk;uniform float uPewne,uSnieg,uSzary,uWoda,uOdb;float gSz=0.;')
+      .replace('#include <map_fragment>', `vec4 tx=texture2D(map,vMapUv);${op.foto ? 'diffuseColor.rgb*=tx.rgb*' + jasn.toFixed(2) + ';vec3 pl=vec3(.5);' : `vec3 pl=texture2D(map,vMapUv*.17).rgb;
+        diffuseColor.rgb*=tx.rgb*${jasn.toFixed(2)}*mix(.82,1.18,dot(pl,vec3(.33))*${jasn.toFixed(2)});`}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        ${op.sciana ? `{ float br=smoothstep(0.,1.5,vM.y+tx.r*.5);diffuseColor.rgb*=mix(.66,1.,br); }` : ''}
+        if(vW.z>-.5){ bool ru=vW.z>9.5; float ty=floor((ru?vW.z-10.:vW.z)+.5); vec2 ce=floor(vW.xy),f=fract(vW.xy);
+          if(vW.w>-.5&&abs(ce.x-vW.w)<.5&&ce.y<.5&&vW.y>=0.)ty=1.;
+          if(vW.y>=0.){ vec2 q=vec2((mod(ty,4.)+f.x)/4.,(1.-floor(ty/4.)+f.y)/2.); vec2 dx=dFdx(vW.xy)*vec2(.25,.5),dy=dFdy(vW.xy)*vec2(.25,.5);
+          vec4 o=textureGrad(uOk,q,dx,dy); float lum=dot(o.rgb/max(o.a,.01),vec3(.33)); gSz=o.a*smoothstep(.09,.03,lum);
+          if(ru){ vec2 fo=abs(f-vec2(.5,.47)); if(fo.x<.17&&fo.y<.26)discard; float sad=smoothstep(.55,1.,f.y)*(1.-abs(f.x-.5)*1.6); diffuseColor.rgb*=1.-.72*max(0.,sad); gSz=0.; }
+          else diffuseColor.rgb=mix(diffuseColor.rgb,o.rgb/max(o.a,.01),o.a); } }
+        { float g=dot(diffuseColor.rgb,vec3(.3,.6,.1)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(g)*vec3(1.,.98,.94),uSzary*(1.-gSz)); }
+        { float s=uSnieg*smoothstep(.25,.7,vUp+(tx.g-.4)*.5)*smoothstep(.0,.5,uSnieg*1.6-tx.r*.4); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.89,.93),s*.93); }
+        if(vY<uWoda+.5)diffuseColor.rgb*=.55;
+        if(uPewne>0.){ vec3 k=vK>.75?vec3(.05,.42,.2):vK>.25?vec3(.7,.38,.06):vec3(.5,.52,.51); diffuseColor.rgb=mix(diffuseColor.rgb,k,uPewne*.82); }`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>${op.foto ? '\ntotalEmissiveRadiance+=diffuseColor.rgb*.3*(1.-uPewne);' : op.sciana ? '\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.95,.85)*uOdb*(1.-gSz);' : ''}`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.07,gSz);')
+      .replace('#include <normal_fragment_maps>', 'vec3 nGl=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(normal,nGl,gSz));'); };
+  m.customProgramCacheKey = () => `b${skala}|${jasn}|${op.sciana}|${op.zar}|${op.foto}`;
+  return m;
+}
+const MAT = {
+  tynk: material(X.plaster, X.plasterN, 3.2, 1.75, { sciana: 1, ds: 1, ns: .7 }), cegla: material(X.brick, X.brickN, 1.9, 1.85, { sciana: 1, ds: 1 }), drewno: material(X.wood, X.woodN, 2.2, 1.7, { sciana: 1, ds: 1 }),
+  dach: material(X.roof, X.roofN, 2.9, 1.25, { r: .85 }), gont: material(X.shingle, null, 2.6, 1.0), blacha: material(X.plaster, null, 2, 1.7, { r: .55, me: .25, ds: 1 }), papa: material(X.asphalt, X.asphaltN, 4, 1.7), plotno: material(X.plaster, X.plasterN, 1.4, 1.6, { ds: 1 }), gruz: material(X.rubble, null, 2.4, 1.0, { zar: 1, r: 1 }),
+};
+// elewacje 2026 wycięte ze zdjęć Mapillary; atlas wczytuje się dopiero przy wejściu do dzisiejszego miasta
+let fasady = null, ulica = { lat: [], slup: [], law: [], kosz: [], drz: [], auta: [], slupki: [], kw: [], kn: [] };
+async function wczytajFasady() {
+  if (fasady) return; const [f, ul] = await Promise.all(['fasady', 'ulica'].map(n => fetch(U(`data/${n}.json`)).then(r => r.json()))); ulica = ul;
+  await Promise.all(f.s.map((_, i) => tl.loadAsync(U(`tex/fasady${i}${DOTYK ? 'm' : ''}.jpg`)).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = DOTYK ? 4 : 8; MAT['fot' + i] = material(t, null, 1, .95, { foto: 1, r: .85 }); })));
+  for (const [i, o] of Object.entries(f.b)) BRYLY[i].ft = o; fasady = f;
+}
+const cienM = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide });
+
+// ---------- grunt ----------
+const SK = DOTYK ? 1.25 : 2, mask = document.createElement('canvas'), cien = document.createElement('canvas');
+mask.width = (X1 - x0) * SK; mask.height = (Y1 - y0) * SK; cien.width = (X1 - x0) / 1.5; cien.height = (Y1 - y0) / 1.5;
+const maskT = new T.CanvasTexture(mask), cienT = new T.CanvasTexture(cien); maskT.anisotropy = 8;
+const linia = (c, p) => { c.beginPath(); for (let i = 0; i < p.length; i += 2) c[i ? 'lineTo' : 'moveTo'](p[i] / 10 - x0, Y1 - p[i + 1] / 10); };
+function maluj(e, bud) {
+  const c = mask.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#000'; c.fillRect(0, 0, mask.width, mask.height); c.setTransform(SK, 0, 0, SK, 0, 0); c.lineJoin = c.lineCap = 'round';
+  c.strokeStyle = c.fillStyle = '#00f'; for (const b of bud) if (b.z === 'i' || b.z === 's' && e.rok < 1950) { linia(c, b.p); c.closePath(); c.lineWidth = b.z === 'i' ? (e.rok > 2000 ? 13 : 9) : 5; c.stroke(); c.fill(); }
+  const dzis = e.rok > 2000 && ulica.jez;
+  if (e.rok > 2000) for (const r of dane.roads) if (r.s === 'c' && r.w >= 4) { c.lineWidth = r.w + 8; linia(c, r.p); c.stroke(); }
+  for (const pas of [0, 1]) for (const r of dane.roads) { if (e.rok < 1950 && (!r.o || !r.n && !r.b && r.w < 3.5)) continue; if (e.rok < 1990 && r.n === 'Aleksandra Gajkowicza') continue; if (dzis && r.s === 'c' && r.w >= 5) continue; const w = pas ? r.w : dzis ? r.w + 5 : r.w + 2.4;
+    if (!pas && (r.w < 4 || e.rok < 1950 || e.rok > 2000 && r.s === 'c')) continue; let s = r.s; if (e.rok > 2000 && s === 'a' && r.w < 3.5) s = 'p'; if (e.rok < 1950) s = s === 'c' && e.rok > 1700 ? 'c' : 'p'; c.strokeStyle = !pas ? (dzis ? '#00f' : '#f00') : s === 'c' ? '#f00' : s === 'a' ? '#0f0' : '#00f'; c.lineWidth = w; linia(c, r.p); c.stroke(); }
+  linia(c, dane.square); c.closePath(); c.fillStyle = c.strokeStyle = dzis ? '#00f' : '#f00'; c.lineWidth = dzis ? 5 : 16; c.stroke(); c.fill();
+  if (dzis) for (const [k, L] of [['#ff0', ulica.plac], ['#f00', ulica.jez]]) { c.fillStyle = k; c.beginPath(); for (const q of L) for (const r of q) { for (let i = 0; i < r.length; i += 2) c[i ? 'lineTo' : 'moveTo'](r[i] - x0, Y1 - r[i + 1]); c.closePath(); } c.fill('evenodd'); } // chodnik pod pierzejami, kocie łby na środku, jezdnie z kostki
+  maskT.needsUpdate = true;
+  const a = cien.getContext('2d'); a.setTransform(1, 0, 0, 1, 0, 0); a.fillStyle = '#fff'; a.fillRect(0, 0, cien.width, cien.height); a.setTransform(1 / 1.5, 0, 0, 1 / 1.5, 0, 0); a.shadowColor = 'rgba(0,0,0,.75)'; a.shadowBlur = 5; a.fillStyle = '#333'; for (const b of bud) { linia(a, b.p); a.closePath(); a.fill(); } cienT.needsUpdate = true;
+}
+{ // siatka terenu z rozciągniętym brzegiem
+  const P = [], I = [], N = nx + 2, M = ny + 2, far = 5200;
+  for (let j = -1; j <= ny; j++) for (let i = -1; i <= nx; i++) { const a = Math.min(nx - 1, Math.max(0, i)), b = Math.min(ny - 1, Math.max(0, j)); let x = x0 + a * step, y = y0 + b * step; const h = teren[b * nx + a] / 100; if (i < 0) x -= far; if (i >= nx) x += far; if (j < 0) y -= far; if (j >= ny) y += far; P.push(x, h, -y); }
+  for (let j = 0; j < M - 1; j++) for (let i = 0; i < N - 1; i++) { const k = j * N + i; I.push(k, k + 1, k + N + 1, k, k + N + 1, k + N); }
+  const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setIndex(I); q.computeVertexNormals();
+  const m = new T.MeshStandardMaterial({ roughness: .97 }); const gu = { tG: { value: X.grass }, tG2: { value: X.grass2 }, tGn: { value: X.grassN }, tC: { value: X.cobble }, tCn: { value: X.cobbleN }, tA: { value: X.asphalt }, tD: { value: X.dirt }, tDn: { value: X.dirtN }, tS: { value: X.snow }, tM: { value: maskT }, tO: { value: cienT }, uDzis: { value: 0 }, uB: { value: new T.Vector4(x0, Y1, X1 - x0, Y1 - y0) }, uZima: { value: 0 } }; m.userData = gu;
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, gu, wsp);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;varying vec3 vNw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position;vNw=normal;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+      varying vec3 vP;varying vec3 vNw;uniform sampler2D tG,tG2,tGn,tC,tCn,tA,tD,tDn,tS,tM,tO;uniform vec4 uB;uniform float uSnieg,uPewne,uWoda,uZima,uDzis;vec3 gN=vec3(0.);float gR=.97;vec2 los(vec2 c){return fract(sin(vec2(dot(c,vec2(127.1,311.7)),dot(c,vec2(269.5,183.3))))*43758.5453);}`)
+      .replace('#include <map_fragment>', `{ vec2 p=vP.xz; vec2 mu=vec2((p.x-uB.x)/uB.z,1.-(p.y+uB.y)/uB.w); vec3 M=vec3(0.);float ao=1.; if(mu.x>0.&&mu.x<1.&&mu.y>0.&&mu.y<1.){M=texture2D(tM,mu).rgb;ao=texture2D(tO,mu).r;}
+        float mac=clamp(((texture2D(tG2,p/310.,1.5).g*.6+texture2D(tG2,p/83.,1.5).g*.4)-.122)*7.+.5,0.,1.);
+        vec3 g=mix(texture2D(tG,p/3.1).rgb,texture2D(tG,p.yx/13.7).rgb,.45); float gl=dot(g,vec3(.33)); vec3 lato=mix(vec3(gl)*vec3(.52,.66,.24),g*vec3(.55,.8,.3),.35)*mix(.5,1.05,mac); vec3 zim=g*vec3(1.05,.93,.72)*mix(.65,1.1,mac); g=mix(lato,zim,uZima);
+        vec3 dr=texture2D(tD,p/4.3).rgb; g=mix(g,dr*1.1,smoothstep(.62,1.,mac+gl*.6)*.3);
+        vec2 pc=p/mix(2.6,1.55,uDzis); vec3 co=texture2D(tC,pc).rgb; co=mix(vec3(dot(co,vec3(.33))),co,.5)*vec3(.74,.72,.70)*mix(.74,1.12,clamp((texture2D(tG2,p/41.,1.5).r-.172)*6.+.5,0.,1.)); vec3 as=texture2D(tA,p/5.).rgb*1.15; if(uDzis>.5){ co=mix(vec3(.27,.275,.275),co,.6)*vec3(.8,.83,.87); vec2 pp=mat2(.77,.64,-.64,.77)*p/vec2(.23,.15); pp.x+=.5*mod(floor(pp.y),2.); vec2 fp=abs(fract(pp)-.5),fw=fwidth(pp); float sp=max(smoothstep(.47-fw.x,.5,fp.x),smoothstep(.46-fw.y,.5,fp.y))*clamp(1.-max(fw.x,fw.y)*1.6,0.,1.); float od=fract(sin(dot(floor(pp),vec2(12.9,78.2)))*43758.5); vec3 a2=texture2D(tA,p/2.1).rgb; as=vec3(.118,.122,.128)*(1.+(dot(a2,vec3(.33))/.16-1.)*.28+(dot(as,vec3(.33))/.184-1.)*.22)*(.9+.2*clamp((texture2D(tG2,p/33.,1.5).r-.172)*6.+.5,0.,1.)); dr=(vec3(.235,.243,.25)*mix(.93,1.06,od*clamp(1.-max(fw.x,fw.y),0.,1.))+(as-.12)*.45)*(1.-.4*sp); }
+        float n1=gl-.3; float wd=uDzis>.5?smoothstep(.42,.58,M.b+M.r+M.g)*1.17:smoothstep(.3,.75,M.b+n1*.9),wa=smoothstep(.4,.6,M.g+n1*.15)*(1.-uDzis*M.r),wc=smoothstep(.38,.62,M.r+(co.g-.4)*.5);
+        vec3 k=mix(g,dr*1.05,wd*.85);k=mix(k,as,wa);k=mix(k,co*.92,wc);
+        float wk=uDzis*wc*smoothstep(.4,.6,M.g); vec2 kn=vec2(0.); if(wk>.01){ vec2 q=mat2(.92,.39,-.39,.92)*p/.19,c0=floor(q),fq=q-c0,nr=vec2(0.),id=vec2(0.); float f1=9.,f2=9.; for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){ vec2 o=vec2(float(i),float(j)),r=o+.5+(los(c0+o)-.5)*.62-fq; float d=dot(r,r); if(d<f1){f2=f1;f1=d;nr=r;id=c0+o;}else if(d<f2)f2=d; }
+          float fw=max(length(dFdx(q)),length(dFdy(q))),osb=clamp(1.7-fw*1.3,0.,1.); vec2 h=los(id+7.); vec3 ks=mix(mix(vec3(.235,.225,.22),vec3(.27,.185,.16),smoothstep(.45,.75,h.x)),vec3(.3,.255,.2),smoothstep(.72,.9,h.y))*(.72+.5*los(id+3.).x); ks*=.72+(as.g-.16)*1.2; float sp=smoothstep(.05,.2,sqrt(f2)-sqrt(f1)); ks=mix(vec3(.105,.093,.075),ks,sp); vec3 sr=vec3(.15,.136,.124)*mix(.85,1.15,mac)*mix(.72,1.3,clamp((texture2D(tG2,p/3.3,.5).g-.122)*4.+.5,0.,1.));
+          k=mix(k,mix(sr,ks,osb),wk); kn=vec2(-nr.x,nr.y)*osb*1.1*mat2(.92,.39,-.39,.92); }
+        float wet=smoothstep(1.5,.2,vP.y);k=mix(k,dr*.55,wet);
+        gN=mix(texture2D(tGn,p/3.1).xyz,texture2D(tDn,p/4.3).xyz,wd)*2.-1.;gN=mix(gN,vec3(0.,0.,1.),wa);gN=mix(gN,vec3(0.,0.,1.),uDzis*wd*.85);gN=mix(gN,texture2D(tCn,pc).xyz*2.-1.,wc);gN=mix(gN,vec3(kn,1.),wk);
+        if(uSnieg>0.){ float nz=clamp(((texture2D(tG2,p/57.,2.).g*.55+texture2D(tG2,p.yx/19.,2.).g*.45)-.122)*8.+.5,0.,1.); float tw=max(wc,wa); float s=smoothstep(mix(-.1,.25,tw),mix(.45,.8,tw),nz+uSnieg-.5+(.28-co.g)*tw*1.1-(gl-.12)*(1.-tw)*1.2)*(1.-wet)*mix(1.,.9,tw); vec3 sc=texture2D(tS,p/6.).rgb*1.75; k=mix(k,sc,s); gN=mix(gN,vec3(0.,0.,1.),s*.7); }
+        k*=mix(.42,1.,ao); if(uPewne>0.)k=mix(k,vec3(dot(k,vec3(.33))),uPewne*.7);
+        gR=mix(.98,.8,wc); diffuseColor.rgb*=k; }`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gR;')
+      .replace('#include <normal_fragment_maps>', '{ vec3 nw=normalize(vNw+vec3(gN.x,0.,-gN.y)*.75); normal=normalize((viewMatrix*vec4(nw,0.)).xyz); }'); };
+  const t = new T.Mesh(q, m); t.receiveShadow = true; scena.add(t); scena.userData.grunt = gu;
+}
+
+// ---------- woda ----------
+const fala = (() => { const n = 256, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(n, n), f = []; for (let i = 0; i < 26; i++) { const k = 1 + (h01(i, 1) * 13 | 0), l = 1 + (h01(i, 2) * 13 | 0) * (h01(i, 3) > .5 ? 1 : -1); f.push([k, l, h01(i, 4) * 7, 1 / Math.hypot(k, l) ** .8]); }
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let a = 0, b = 0; for (const [k, l, p, w] of f) { const s = Math.cos((k * i + l * j) / n * 6.28318 + p) * w; a += s * k; b += s * l; } const o = (j * n + i) * 4; im.data[o] = 128 + a * 5; im.data[o + 1] = 128 + b * 5; im.data[o + 2] = 255; im.data[o + 3] = 255; } x.putImageData(im, 0, 0); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; })();
+const wodaM = new T.MeshStandardMaterial({ color: 0x24332f, roughness: .09, metalness: 0, normalMap: fala, normalScale: new T.Vector2(.22, .22), envMapIntensity: 1.5, transparent: true, opacity: .93 });
+wodaM.onBeforeCompile = s => { s.uniforms.uT = wsp.uT; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=(modelMatrix*vec4(position,1.)).xyz;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;uniform float uT;').replace('#include <normal_fragment_maps>', `{ vec2 p=vP.xz; float dd=length(cameraPosition-vP); vec3 a=texture2D(normalMap,p/19.+vec2(uT*.012,uT*.008)).xyz*2.-1.,b=texture2D(normalMap,p.yx/53.+vec2(-uT*.006,uT*.007)).xyz*2.-1.; vec2 n=(a.xy+b.xy)*normalScale.x/(1.+dd*.0016); normal=normalize((viewMatrix*vec4(normalize(vec3(n.x,1.,n.y)),0.)).xyz); }`); };
+const woda = new T.Mesh(new T.PlaneGeometry(13000, 13000).rotateX(-Math.PI / 2), wodaM); woda.receiveShadow = true; scena.add(woda);
+
+// ---------- drzewa ----------
+const lisc = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); for (let i = 0; i < 520; i++) { const a = h01(i, 1) * 6.283, r = Math.sqrt(h01(i, 2)) * 112, px = 128 + Math.cos(a) * r, py = 128 + Math.sin(a) * r, l = 26 + h01(i, 3) * 24; x.save(); x.translate(px, py); x.rotate(h01(i, 4) * 6.283); x.fillStyle = `hsl(${78 + h01(i, 5) * 26},${34 + h01(i, 6) * 18}%,${l}%)`; x.beginPath(); x.ellipse(0, 0, 11, 5.5, 0, 0, 6.283); x.fill(); x.fillStyle = 'rgba(0,0,0,.13)'; x.fillRect(-10, -.5, 20, 1.2); x.restore(); } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
+const lisM = new T.MeshStandardMaterial({ map: lisc, alphaTest: .42, side: T.DoubleSide, roughness: .8 }), koraM = new T.MeshStandardMaterial({ map: X.wood, color: 0x9a8c7c, roughness: 1 });
+lisM.onBeforeCompile = s => { s.uniforms.uT = wsp.uT; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat ph=instanceMatrix[3].x*.3+position.y;transformed.x+=sin(uT*1.1+ph)*.045*position.y*.25;'); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);'); };
+const drzewa = { l: new T.Group(), z: new T.Group() };
+{ const K = 3, pol = Array.from({ length: K }, () => []); dane.trees.forEach((t, i) => pol[i % K].push(t));
+  const galaz = (P, I, a, b, r0, r1) => { const D = new T.Vector3().subVectors(b, a).normalize(), s = new T.Vector3(D.y, -D.x + .1, D.z * .3).cross(D).normalize(), q = new T.Vector3().crossVectors(D, s), o = P.length / 3; for (const [c, r] of [[a, r0], [b, r1]]) for (let k = 0; k < 4; k++) { const w = k * Math.PI / 2; P.push(c.x + (s.x * Math.cos(w) + q.x * Math.sin(w)) * r, c.y + (s.y * Math.cos(w) + q.y * Math.sin(w)) * r, c.z + (s.z * Math.cos(w) + q.z * Math.sin(w)) * r); } for (let k = 0; k < 4; k++) { const n = (k + 1) % 4; I.push(o + k, o + n, o + 4 + n, o + k, o + 4 + n, o + 4 + k); } };
+  pol.forEach((lista, w) => { const P = [], I = [], I2 = [], kon = []; let z = w * 100;
+    const ros = (a, dir, len, r, g) => { const b = a.clone().addScaledVector(dir, len); const od = I.length; galaz(P, I, a, b, r, r * .66); if (g >= 2) I2.push(...I.slice(od)); if (g === 0) { kon.push(b); return; } const n = g > 3 ? 4 : 3 - (g < 2 ? 1 : 0); for (let i = 0; i < n; i++) { z++; const an = i / n * 6.283 + h01(z, 1) * 1.6, roz = .42 + h01(z, 2) * .4; const D = new T.Vector3(Math.cos(an) * roz, .85, Math.sin(an) * roz).multiplyScalar(.6).add(dir.clone().multiplyScalar(.62)).normalize(); ros(b, D, len * (.62 + h01(z, 3) * .22), r * .62, g - 1); } };
+    ros(new T.Vector3(0, -.4, 0), new T.Vector3(.03, 1, .02).normalize(), 3.4, .24, 4);
+    const kora = new T.BufferGeometry(); kora.setAttribute('position', new T.Float32BufferAttribute(P, 3)); kora.setAttribute('uv', new T.Float32BufferAttribute(P.flatMap((_, i) => i % 3 ? [] : [P[i] + P[i + 2], P[i + 1] * .4]), 2)); kora.setIndex(I); kora.computeVertexNormals(); const koraL = kora.clone(); koraL.setIndex(I2); // latem gałązki i tak zasłaniają liście
+    const Q = [], N = [], V = [], J = [], sr = new T.Vector3(); kon.forEach(k => sr.add(k)); sr.divideScalar(kon.length);
+    kon.forEach((k, i) => { for (let c = 0; c < 2; c++) { const s = 1.5 + h01(i, c + w) * .8, e = new T.Euler(h01(i, c + 5) * 3, h01(i, c + 7) * 6, h01(i, c + 9) * 3), o = Q.length / 3; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const v = new T.Vector3(a * s, b * s, 0).applyEuler(e).add(k); v.y -= .1; Q.push(v.x, v.y, v.z); const n = v.clone().sub(sr); n.y += .9; n.normalize(); N.push(n.x, n.y, n.z); V.push((a + 1) / 2, (b + 1) / 2); } J.push(o, o + 1, o + 2, o, o + 2, o + 3); } });
+    const li = new T.BufferGeometry(); li.setAttribute('position', new T.Float32BufferAttribute(Q, 3)); li.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); li.setAttribute('uv', new T.Float32BufferAttribute(V, 2)); li.setIndex(J);
+    // kafle, żeby działało odrzucanie poza kadrem
+    const kaf = {}; lista.forEach(t => (kaf[`${Math.floor(t[0] / 260)},${Math.floor(t[1] / 260)}`] ||= []).push(t));
+    const mlode = ([x, y]) => h01(x, y + 3) > .5 || Math.hypot(x - 175, y + 105) < 95; // przed wojną drzew było mniej, a zamek widać z dzwonnicy
+    for (const L of Object.values(kaf)) { L.sort((a, b) => mlode(a) - mlode(b)); const ile = L.filter(t => !mlode(t)).length; const mk = (geo, mat) => { const m = new T.InstancedMesh(geo, mat, L.length), M = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color(); L.forEach(([x, y, s], i) => { q.setFromAxisAngle(new T.Vector3(0, 1, 0), h01(x, y) * 6.283); M.compose(new T.Vector3(x, H(x, y), -y), q, new T.Vector3(s, s * (1 + h01(y, x) * .3), s)); m.setMatrixAt(i, M); if (mat === lisM) m.setColorAt(i, c.setHSL(.17 + h01(x, 3) * .07, .2, .42 + h01(y, 4) * .2)); }); m.castShadow = true; m.receiveShadow = true; m.computeBoundingSphere(); m.userData.ile = [ile, L.length]; return m; }; drzewa.z.add(mk(kora, koraM)); drzewa.l.add(mk(koraL, koraM), mk(li, lisM)); } });
+  scena.add(drzewa.l, drzewa.z); }
+
+// punkty, w których na pewno jest jezdnia (x, y, kierunek): bez drzew i latarni
+const naJezdni = (x, y) => jezdnia.some(([a, b, u, v]) => { const dx = x - a, dy = y - b, p = dx * u + dy * v; return p > -4 && p < 16 && Math.abs(dx * v - dy * u) < 2.6; });
+// drzewa wzdłuż pierzei rynku: dziś kuliste klony, przed wojną gęste szpalery (pocztówki z lat 1915-1936)
+function szpaler(stare) {
+  const [kora, li] = [drzewa.l.children[0].geometry, drzewa.l.children[1].geometry], L = [], Q = dane.square; let pole = 0; for (let i = 0; i < Q.length; i += 2) { const j = (i + 2) % Q.length; pole += Q[i] * Q[j + 1] - Q[j] * Q[i + 1]; } const zn = pole > 0 ? 1 : -1;
+  for (let i = 0; i < Q.length; i += 2) { const j = (i + 2) % Q.length, a = [Q[i] / 10, Q[i + 1] / 10], b = [Q[j] / 10, Q[j + 1] / 10], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 100 || !stare && ulica.jez) continue; const u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; for (let t = 7; t < l - 5; t += stare ? 7.5 : 12) if (h01(t, i) > (stare ? .12 : .22)) for (const o of [4.2, 2.6, 1.4]) { const x = a[0] + u[0] * t - u[1] * o * zn, y = a[1] + u[1] * t + u[0] * o * zn; if (stare || !naJezdni(x, y)) { L.push([x, y]); break; } } }
+  if (stare) L.push([-24, 90], [-20, 97], [-15, 101], [-9, 103], [-29, 84], [-3, 98], [-151, 247], [-159, 250], [-165, 254], [-171, 250], [-178, 246], [-185, 243], [-140, 268], [-137, 274]); // zieleniec przy remizie i cmentarz kolegiacki
+  const g = new T.Group(), M = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color(); li.computeBoundingBox(); const B = li.boundingBox, hh = B.max.y - B.min.y;
+  const [sr, wy, od] = stare ? [3.9, 3.9, 1.5] : [4.1, 2.5, 2.3], li2 = li.clone().translate(0, -B.min.y, 0).scale(sr / (B.max.x - B.min.x), wy / hh, sr / (B.max.z - B.min.z)).translate(0, od, 0), pien = new T.CylinderGeometry(.07, .1, 3, 7).translate(0, 1.5, 0);
+  if (L.length) for (const [geo, mat] of [[pien, koraM], [li2, lisM]]) { const m = new T.InstancedMesh(geo, mat, L.length); L.forEach(([x, y], i) => { q.setFromAxisAngle(new T.Vector3(0, 1, 0), i * 1.7); const s = stare ? .8 + h01(i, 2) * .5 : .88 + h01(i, 2) * .25; M.compose(new T.Vector3(x, H(x, y), -y), q, new T.Vector3(s, stare ? s * 1.2 : s, s)); m.setMatrixAt(i, M); m.setColorAt(i, mat === lisM ? c.setHSL(.2, .22, (stare ? .34 : .22) + h01(i, 3) * .1) : c.set(0xffffff)); }); m.castShadow = m.receiveShadow = true; g.add(m); }
+  if (!stare && ulica.drz.length) { // drzewa przyuliczne: miejsca i wysokości z chmury punktów Mapillary
+    const [ko, ls] = [drzewa.l.children[0].geometry, li], W = ulica.drz.filter(d => d[2] >= 6.8), N = ulica.drz.filter(d => d[2] < 6.8 && !L.some(l => Math.hypot(l[0] - d[0], l[1] - d[1]) < 4));
+    const sad = (geo, mat, Z, sk, dy = 0) => { const m = new T.InstancedMesh(geo, mat, Z.length); Z.forEach(([x, y, h], i) => { const [a, b] = sk(h, i); q.setFromAxisAngle(new T.Vector3(0, 1, 0), i * 2.3); M.compose(new T.Vector3(x, H(x, y) - dy * h, -y), q, new T.Vector3(a, b, a)); m.setMatrixAt(i, M); m.setColorAt(i, mat === lisM ? c.setHSL(.2 + h01(i, 3) * .05, .2, .2 + h01(i, 4) * .12) : c.set(0xffffff)); }); m.castShadow = m.receiveShadow = true; g.add(m); };
+    const du = h => [h / B.max.y * .92, h / B.max.y], ma = h => [Math.min(1.1, h / 5.2), h / 4.9]; if (W.length) { sad(ko, koraM, W, du); sad(ls, lisM, W, h => [h / B.max.y * 1.12, h / B.max.y]); if (!DOTYK) sad(ls, lisM, W, h => [h / B.max.y * 1.2, h / B.max.y * .92], .13); } if (N.length) { sad(pien, koraM, N, ma); sad(li2, lisM, N, ma); } }
+  return g; }
+
+// ---------- dym ----------
+const dymT = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); for (let i = 0; i < 46; i++) { const a = h01(i, 1) * 6.28, r = h01(i, 2) * 34, g = x.createRadialGradient(64 + Math.cos(a) * r, 64 + Math.sin(a) * r, 0, 64 + Math.cos(a) * r, 64 + Math.sin(a) * r, 26); g.addColorStop(0, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); } return new T.CanvasTexture(c); })();
+const dym = new T.Group(); for (let i = 0; i < 84; i++) { const s = new T.Sprite(new T.SpriteMaterial({ map: dymT, transparent: true, depthWrite: false, color: 0x4a4542, opacity: 0 })); s.userData = { k: i % 14, f: (i / 14 | 0) / 6 }; dym.add(s); } scena.add(dym);
+const KOMINY = [[40, 95], [-60, 130], [110, 55], [-150, 40], [75, -40], [-120, 175], [150, 20], [-30, -70], [-190, -20], [20, 160], [90, 120], [-230, 90], [-90, 60], [200, -140]];
+
+// ---------- miasto w danej epoce ----------
+const BRYLY = dane.buildings, LM = {}; BRYLY.forEach(b => { b.x = 0; b.yy = 0; const n = b.p.length / 2; for (let i = 0; i < n; i++) { b.x += b.p[2 * i] / 10 / n; b.yy += b.p[2 * i + 1] / 10 / n; } if (b.m) LM[b.m] = b; });
+// elewacje odczytane ze zdjęć: piętra, kolory, lukarny
+const lin = h => { const c = new T.Color('#' + h); const sz = (c.r + c.g + c.b) / 3; return [c.r, c.g, c.b].map(v => Math.min(1.35, (v * .8 + sz * .2) * 1.55)); }, DACH_FOTO = { r: [.72, .7, .7], b: [.4, .5, .56], s: [.34, .5, .68] };
+for (const e of elew) { let m = null, d = 2.5; for (const b of BRYLY) { const q = Math.hypot(b.x - e.x, b.yy - e.y); if (q < d && b.k !== 'lm') { d = q; m = b; } } if (m) m.fo = e; }
+const wiata = b => !b.m && b.p.length === 8 && b.l === 1 && b.x > -115 && b.x < -35 && b.yy > 110 && b.yy < 215 && b.yy > 60 - b.x * 1.05 && Math.abs(b.x * .77 + b.yy * .64 - 48) < 22;
+const doDrogi = (() => { const s = dane.roads.filter(r => r.o).map(r => r.p); return (x, y) => { let m = 99; for (const p of s) for (let i = 0; i + 3 < p.length; i += 2) { const ax = p[i] / 10, ay = p[i + 1] / 10, dx = p[i + 2] / 10 - ax, dy = p[i + 3] / 10 - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); m = Math.min(m, Math.hypot(x - ax - dx * t, y - ay - dy * t)); } return m; }; })();
+const wys2 = L => L.map(c => c.map(v => v ** 1.9)); const PAL = { stare: [[.93, .86, .7], [.96, .94, .88], [.86, .76, .6], [.9, .78, .66], [.82, .82, .76], [.95, .88, .62], [.84, .72, .62]], dzis: [[.98, .88, .6], [.97, .95, .9], [.95, .8, .62], [.86, .9, .8], [.98, .93, .78], [.92, .74, .62], [.84, .88, .92], [.98, .86, .74]], blok: [[.93, .92, .88], [.95, .88, .72], [.86, .9, .9], [.95, .84, .76]] };
+PAL.stare = wys2(PAL.stare); PAL.dzis = wys2(PAL.dzis); PAL.blok = wys2(PAL.blok);
+const DACHY = [[.62, .7, .74], [.48, .56, .62], [.7, .74, .74], [.42, .44, .48], [.56, .6, .62]];
+// ---------- samochody (2026) ----------
+const autoG = (() => {
+  const A = 34, B = 22, P = [], C = [], I = [], kl = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const dach = x => .74 + .2 * kl(x, 2.16, 1.75) + .08 * kl(x, 1.7, .9) + .46 * kl(x, 1.02, .2) * kl(x, -2.12, -1.35) - .1 * kl(x, -1.9, -2.16), pas = x => .93 + .06 * kl(x, .8, -1.4) - .2 * kl(x, 1.4, 2.16);
+  for (let i = 0; i <= A; i++) { const x = -2.16 + 4.32 * i / A, top = dach(x), pb = Math.min(top - .02, pas(x)), W = .9 * (1 - .3 * kl(Math.abs(x), 1.5, 2.3) ** 1.6), dol = .2 + .16 * kl(Math.abs(x), 1.8, 2.16);
+    for (let j = 0; j <= B; j++) { const t = j / B * 2 - 1, a = Math.abs(t), zn = Math.sign(t); let y, z; if (a > .62) { const q = (1 - a) / .38; z = dol + (pb - dol) * q; y = W * (.95 + .05 * Math.sin(q * 3.14)); } else if (a > .3) { const q = (.62 - a) / .32; z = pb + (top - .05 - pb) * q; y = W * (.95 - .24 * q * Math.min(1, (top - pb) / .4)); } else { const q = a / .3; z = top - .05 * q * q; y = W * (.95 - .24 * Math.min(1, (top - pb) / .4)) * q; }
+      P.push(x, z, y * zn); const bok = a > .33 && a < .6 && x > -1.75 && x < .72 && Math.abs(x + .42) > .07 && top - pb > .22, sz = a <= .28 && (x > .28 && x < .98 || x > -2 && x < -1.5), lam = x > 2.02 && a > .5 && a < .74, tyl = x < -2.02 && a > .5 && a < .72, listwa = a > .9; const c = bok || sz ? [.03, .035, .04] : lam ? [1.6, 1.6, 1.5] : tyl ? [.5, .02, .02] : listwa ? [.06, .06, .06] : [1, 1, 1]; C.push(...c); } }
+  const M = B + 1; for (let i = 0; i < A; i++) for (let j = 0; j < B; j++) { const k = i * M + j; I.push(k, k + 1, k + M + 1, k, k + M + 1, k + M); }
+  for (const e of [0, A]) { const o = P.length / 3; for (let j = 0; j <= B; j++) { P.push(...P.slice((e * M + j) * 3, (e * M + j) * 3 + 3)); const yy = P[P.length - 2]; C.push(...(yy > .5 ? [.95, .95, .95] : yy > .36 ? [.12, .12, .12] : [.05, .05, .05])); } for (let j = 1; j < B; j++) e ? I.push(o, o + j, o + j + 1) : I.push(o, o + j + 1, o + j); }
+  for (const x of [-1.32, 1.36]) for (const s of [-1, 1]) { const N = 14, kr = (r, z, c) => { const o = P.length / 3; for (let q = 0; q < N; q++) { const t = q / N * 6.2832; P.push(x + Math.cos(t) * r, .33 + Math.sin(t) * r, z * s); C.push(...c); } return o; }, a = kr(.33, .7, [.02, .02, .02]), b = kr(.33, .92, [.02, .02, .02]), c = kr(.31, .925, [.03, .03, .03]), d = kr(.21, .925, [.03, .03, .03]), f = kr(.2, .915, [.42, .42, .44]), g = kr(.01, .9, [.25, .25, .26]);
+    for (const [u, v] of [[a, b], [b, c], [c, d], [d, f], [f, g]]) for (let q = 0; q < N; q++) { const n = (q + 1) % N, T2 = [u + q, v + n, u + n, u + q, v + q, v + n]; I.push(...(s > 0 ? [T2[0], T2[2], T2[1], T2[3], T2[5], T2[4]] : T2)); } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g; })();
+const autoM = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .34, metalness: .15, clearcoat: 1, clearcoatRoughness: .06, side: T.DoubleSide });
+const LAKIER = [0xb9bcc0, 0x16181b, 0xd9d9d6, 0x5b6066, 0x7e1512, 0x1d3557, 0x33383d, 0x6b6f5e];
+function auta3d(L) { const m = new T.InstancedMesh(autoG, autoM, L.length), M = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color(); L.forEach(([x, y, a, k, s], i) => { q.setFromAxisAngle(new T.Vector3(0, 1, 0), a); M.compose(new T.Vector3(x, H(x, y) + .02, -y), q, new T.Vector3(s, s * 1.02, s)); m.setMatrixAt(i, M); m.setColorAt(i, c.set(LAKIER[k])); }); m.castShadow = m.receiveShadow = true; return m; }
+// ---------- to, co stoi na rynku ----------
+// krawężniki 2026: wysokie między jezdnią a chodnikiem (z ciemnym pasem kostki), zatopione wokół kocich łbów
+// linie osiowe i przejścia dla pieszych: pozycje z obiektów rozpoznanych przez Mapillary, rysunek umowny
+function oznakowanie() {
+  const P = [], N = [], C = [], I = [], pas = (x, y, a, d, s) => { // pasek o długości d wzdłuż kąta a
+    if (DOTYK && Math.hypot(x + 30, y - 90) > 450) return; const c = Math.cos(a), t = Math.sin(a), o = P.length / 3, n = Math.max(1, Math.ceil(d / 1.4)), k = .32 + h01(x * 3.1, y) * .14;
+    for (let i = 0; i <= n; i++) for (const f of [-1, 1]) { const u = (i / n - .5) * d, w = f * s / 2, X = x + c * u - t * w, Y = y + t * u + c * w; P.push(X, H(X, Y) + .03, -Y); N.push(0, 1, 0); C.push(k, k, k * .97); }
+    for (let i = 0; i < n; i++) { const q = o + i * 2; I.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); } };
+  const L = ulica.pas || []; for (let i = 0; i < L.length; i += 5) { const [a, b, c, d, p] = L.slice(i, i + 5), k = Math.atan2(d - b, c - a), l = Math.hypot(c - a, d - b), x = (a + c) / 2, y = (b + d) / 2; if (p) for (const s of [-.13, .13]) pas(x - Math.sin(k) * s, y + Math.cos(k) * s, k, l + .05, .12); else pas(x, y, k, l, .13); }
+  for (const [x, y, a, w] of ulica.zeb || []) for (let s = -w / 2 + .5; s < w / 2 - .2; s += 1) pas(x - Math.sin(a) * s, y + Math.cos(a) * s, a, 4, .5);
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I);
+  const m = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .9, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); m.receiveShadow = true; return m;
+}
+function krawezniki() {
+  const P = [], N = [], C = [], I = [], GR = [.24, .24, .235], OP = [.12, .124, .128], PR = { w: [[0, -.3, GR], [0, .1, GR], [.025, .125, GR], [.2, .125, GR], [.2, .125, OP], [.62, .03, OP], [.62, -.1, OP]], n: [[-.15, -.1, GR], [-.15, .03, GR], [.15, .03, GR], [.15, -.1, GR]] };
+  for (const [L, pr] of [[ulica.kw, PR.w], [ulica.kn, PR.n]]) for (const [zn, ...q] of L) {
+    if (DOTYK && Math.hypot(q[0] + 30, q[1] - 90) > 330) continue;
+    const pk = []; for (let i = 0; i + 3 < q.length; i += 2) { const d = Math.hypot(q[i + 2] - q[i], q[i + 3] - q[i + 1]), n = Math.max(1, Math.ceil(d / (DOTYK ? 3 : 1.6))); for (let k = 0; k < n; k++) pk.push([q[i] + (q[i + 2] - q[i]) * k / n, q[i + 1] + (q[i + 3] - q[i + 1]) * k / n]); } pk.push(q.slice(-2));
+    const nn = pk.map((p, i) => { const a = pk[Math.max(0, i - 1)], b = pk[Math.min(pk.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l * (zn || 1), (b[0] - a[0]) / l * (zn || 1)]; });
+    for (let j = 0; j + 1 < pr.length; j++) { const [o0, h0, k0] = pr[j], [o1, h1, k1] = pr[j + 1]; if (k0 !== k1) continue; const w = o1 - o0, v = h1 - h0, l = Math.hypot(w, v), o = P.length / 3;
+      pk.forEach(([x, y], i) => { const [a, b] = nn[i], z = H(x, y), s = .9 + h01(i, q[0]) * .2; for (const [oo, hh] of [[o0, h0], [o1, h1]]) { P.push(x + a * oo, z + hh, -(y + b * oo)); N.push(-v / l * a, w / l, v / l * b); C.push(k0[0] * s, k0[1] * s, k0[2] * s); } });
+      for (let i = 0; i + 1 < pk.length; i++) { const k = o + i * 2; I.push(k, k + 1, k + 3, k, k + 3, k + 2); } } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I);
+  const m = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .95, side: T.DoubleSide })); m.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection=1.;vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;'); }; m.receiveShadow = true; return m;
+}
+function rekwizyty(g, e, wid) {
+  const R = e.rok; g.cert = 0; if (e.ruiny || e.powodz) return;
+  const Q = []; for (let i = 0; i < dane.square.length; i += 2) Q.push([dane.square[i] / 10, dane.square[i + 1] / 10]); const pole = Q.reduce((c, p, i) => { const q = Q[(i + 1) % Q.length]; return c + p[0] * q[1] - q[0] * p[1]; }, 0), zn = pole > 0 ? 1 : -1;
+  const kraw = Q.map((a, i) => { const b = Q[(i + 1) % Q.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; return { L, o: Math.atan2(u[1], u[0]), na: (t, d) => [a[0] + u[0] * t - u[1] * d * zn, a[1] + u[1] * t + u[0] * d * zn] }; }).filter(k => k.L > 100);
+  const zajete = (x, y, m) => wid.some(b => Math.abs(b.x - x) < 40 && Math.abs(b.yy - y) < 40 && (() => { let w = false; const p = b.p; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) { const ax = p[i] / 10, ay = p[i + 1] / 10, bx = p[j] / 10, by = p[j + 1] / 10; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) w = !w; const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(x - ax - dx * t, y - ay - dy * t) < m) return true; } return w; })());
+  const latarnia = (x, y) => { if (R > 2000 && naJezdni(x, y)) return; const z = H(x, y) - .1, K = [.12, .13, .13]; g.profil('blacha', nkat(x, y, .16, 6), [[1.3, z], [1.1, z + .7], [.45, z + .9], [.35, z + 3.6]], K); g.profil('blacha', nkat(x, y, .2, 6), [[.6, z + 3.6], [1.3, z + 4.1]], [.9, .86, .72]); g.profil('blacha', nkat(x, y, .28, 6), [[1.1, z + 4.1], [0, z + 4.5]], K); };
+  const kram = (x, y, a, i) => { const z = H(x, y), r = prost(x, y, 3, 2, a), k = [[.72, .3, .22], [.8, .74, .6], [.45, .5, .38], [.78, .62, .36]][i % 4]; for (const q of r) g.mur('drewno', prost(q[0], q[1], .1, .1, a), z - .1, z + 2.1, { kol: [.8, .7, .6] }); g.mur('drewno', prost(x, y, 2.7, 1.1, a), z, z + .85, { kol: [.8, .7, .6] }); g.plaski('drewno', prost(x, y, 2.9, 1.3, a), z + .87, [.9, .8, .7]); g.dwuspad('plotno', null, r, z + 2.05, .65, k, k, .3); for (let q = 0; q < 5; q++) { const t = prost(x, y, 2.4, .7, a)[q % 4], c = nkat(t[0] * .8 + x * .2, t[1] * .8 + y * .2, .22, 7); g.profil('plotno', c, [[1, z + .87], [1.1, z + 1.05], [0, z + 1.2]], [[.7, .35, .15], [.45, .55, .2], [.75, .62, .3]][q % 3]); } };
+  // dzisiejsze wyposażenie ulic w miejscach odczytanych z Mapillary
+  const podwojna = (x, y, a) => { const z = H(x, y) - .1, K = [.07, .075, .075], u = [Math.cos(a), Math.sin(a)]; g.profil('blacha', nkat(x, y, .2, 8), [[1.25, z], [1.2, z + .35], [.8, z + .45], [.95, z + .75], [.55, z + 1.15], [.38, z + 1.3], [.3, z + 3.9], [.5, z + 3.95], [.2, z + 4.1], [.14, z + 4.35], [0, z + 4.5]], K);
+    for (const s of [-1, 1]) { for (let i = 0; i < 4; i++) { const p = i / 4, q = (i + 1) / 4, h = v => z + 3.7 + Math.sin(v * 3.14) * -.12 + v * .28, m = (p + q) / 2 * .62 * s; g.mur('blacha', prost(x + u[0] * m, y + u[1] * m, .17, .045, a), h((p + q) / 2) - .025, h((p + q) / 2) + .03, { kol: K }); } const lx = x + u[0] * .62 * s, ly = y + u[1] * .62 * s; g.profil('blacha', nkat(lx, ly, .2, 6), [[.35, z + 3.92], [.55, z + 4]], K); g.profil('blacha', nkat(lx, ly, .2, 6), [[.55, z + 4], [1, z + 4.45]], [.95, .92, .8]); g.profil('blacha', nkat(lx, ly, .2, 6), [[1.18, z + 4.45], [.5, z + 4.62], [.2, z + 4.68], [0, z + 4.8]], K); } };
+  if (R > 2000) {
+    const c0 = g.cert; g.cert = 1; const SZ = [.5, .52, .53], CZ = [.07, .075, .075];
+    for (const [x, y, a, s] of ulica.lat) { if (s) { podwojna(x, y, a); continue; } const z = H(x, y) - .1, u = [Math.cos(a), Math.sin(a)]; g.profil('blacha', nkat(x, y, .1, 6), [[1, z], [.55, z + 8]], SZ); g.mur('blacha', prost(x + u[0] * .7, y + u[1] * .7, 1.5, .07, a), z + 7.95, z + 8.02, { kol: SZ }); g.mur('blacha', prost(x + u[0] * 1.6, y + u[1] * 1.6, .7, .28, a), z + 7.93, z + 8.05, { kol: [.3, .31, .32] }); }
+    for (const [x, y] of ulica.slup) { const z = H(x, y) - .1; g.profil('tynk', nkat(x, y, .17, 5), [[1, z], [.65, z + 8.6]], [.6, .59, .56]); g.mur('blacha', prost(x, y, 1.3, .08, h01(x, y) * 3), z + 8.1, z + 8.2, { kol: SZ }); }
+    for (const [x, y, a] of ulica.law) { const z = H(x, y), D = [.62, .36, .2]; for (const s of [-.7, .7]) g.mur('blacha', prost(x + Math.cos(a) * s, y + Math.sin(a) * s, .06, .45, a), z - .1, z + .42, { kol: CZ }); g.mur('drewno', prost(x, y, 1.8, .45, a), z + .42, z + .48, { kol: D }); g.plaski('drewno', prost(x, y, 1.8, .45, a), z + .48, D); g.mur('drewno', prost(x - Math.sin(a) * .24, y + Math.cos(a) * .24, 1.8, .05, a), z + .55, z + .88, { kol: D }); }
+    for (const [x, y] of ulica.kosz) { const z = H(x, y); g.profil('blacha', nkat(x, y, .22, 8), [[.9, z - .1], [1, z + .8], [.6, z + .9], [0, z + .92]], CZ); }
+    for (const [x, y] of ulica.slupki) { const z = H(x, y); g.profil('blacha', nkat(x, y, .055, 6), [[1.5, z - .1], [1, z + .15], [1, z + .84], [1.35, z + .86], [1.35, z + .92], [.5, z + .95], [0, z + .96]], CZ); }
+    g.cert = c0;
+  }
+  const auta = [];
+  if (R > 2000) for (const [x, y, a] of ulica.auta) auta.push([x, y, a, (h01(x, y) * 8) | 0, .94 + h01(y, x) * .12]);
+  if (!(R > 2000 && ulica.jez)) kraw.forEach((k, n) => {
+    if (R > 1880) for (let t = 12; t < k.L - 5; t += 24) { const [x, y] = k.na(t, 5); if (zajete(x, y, 1.2) || ulica.lat.some(l => R > 2000 && Math.hypot(l[0] - x, l[1] - y) < 17)) continue; if (R > 2000) { if (!naJezdni(x, y)) podwojna(x, y, k.o + Math.PI / 2); } else latarnia(x, y); }
+    if (R > 2000) for (let t = 8, i = 0; t < k.L - 8; t += 2.75, i++) { if (h01(i, n + 3) < .42 || i % 9 === 0) continue; const [x, y] = k.na(t, 9.5); if (!zajete(x, y, 2.6)) auta.push([x, y, k.o + Math.PI / 2 + (h01(i, n) < .6 ? Math.PI : 0) + (h01(i, n + 2) - .5) * .07, (h01(i, n + 5) * 8) | 0, .94 + h01(i, n + 6) * .12]); }
+  });
+  if (R < 1950 && !e.zima) { const k = kraw.reduce((a, b) => a.L > b.L ? a : b); for (let t = 60, i = 0; t < 330; t += 5.4, i++) for (const d of [17, 23, 29]) { if (h01(i, d) < .55) continue; const [x, y] = k.na(t, d); if (!zajete(x, y, 4)) kram(x, y, k.o + (h01(i, d + 1) - .5) * .2, i + d); } }
+  return auta;
+}
+const naRynku = (x, y) => { const Q = dane.square; let w = false; for (let i = 0, j = Q.length - 2; i < Q.length; j = i, i += 2) { const ax = Q[i] / 10, ay = Q[i + 1] / 10, bx = Q[j] / 10, by = Q[j + 1] / 10; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) w = !w; } return w; };
+const pamiec = {}; let bieg = null;
+// ściana ze zdjęcia: q = [bok, strona atlasu, x, y, szer, wys]; poniżej gruntu ciągnie się ostatni rząd pikseli
+function scianaFoto(g, a, b, z0, z1, q) {
+  const [W, V] = fasady.s[q[1]], u0 = q[2] / W, u1 = (q[2] + q[4]) / W, v1 = 1 - q[3] / V, v0 = 1 - (q[3] + q[5]) / V, zg = H((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), c = g.cert; g.cert = q[6] ? .5 : 1;
+  const P = (h0, h1, a0, a1) => g.poly('fot' + q[1], [[a[0], h0, -a[1]], [b[0], h0, -b[1]], [b[0], h1, -b[1]], [a[0], h1, -a[1]]], [[u0, a0], [u1, a0], [u1, a1], [u0, a1]], null, [1, 1, 1]);
+  if (zg > z0 + .05) P(z0, zg, v0, v0 + .5 / V); P(zg, z1, v0, v1); g.cert = c;
+}
+function buduj(e) {
+  const g = new Zbior(), R = e.rok, wid = [];
+  for (const b of BRYLY) {
+    if (b.m) { if (!(b.m === 'jozef' && R < 1700)) wid.push(b); continue; }
+    if (b.y > R) continue; const s = b.s;
+    if (R < 1950 && b.z === 'i' && s > (R < 1700 ? .8 : R < 1850 ? .9 : .97)) continue; if (R < 1700 && b.z !== 'i') continue;
+    if (b.y < 1900 && b.x > -36 && b.x < 6 && b.yy > 60 && b.yy < 100) continue; // plac przy ratuszu
+    if (R < 2000 && b.l === 1 && naRynku(b.x, b.yy)) continue; // dzisiejsze kioski i wiaty; stare zdjęcia pokazują pusty rynek
+    if (b.n === 'Informacja Turytstyczna w Pułtusku' && R < 1950) continue;
+    wid.push(b);
+    const r = []; for (let i = 0; i < b.p.length; i += 2) r.push([b.p[i] / 10, b.p[i + 1] / 10]);
+    let mn = 1e9, sr = 0; for (const p of r) { const h = H(p[0], p[1]); mn = Math.min(mn, h); sr += h / r.length; } const z = mn - .4;
+    const stary = b.k === 'old', w2 = h01(s * 97, 5), dr = stary && s * 1.0 < 2 && w2 < (e.drewno || 0) * (b.z === 's' ? 1.25 : 1), nowoczesny = R >= 1950;
+    const fo = b.fo; let lv = fo ? fo.l : b.l; if (stary && R < 1700) lv = Math.min(lv, w2 < .85 ? 1 : 2); if (dr) lv = Math.min(lv, 1 + (w2 < .06)); if (stary && b.z === 's' && R < 1950) lv = 1;
+    if (R > 1880 && R < 1950 && Math.hypot(b.x + 210, b.yy + 48) < 5) lv = 3; // narożna kamienica przy moście Świętojańskim, pocztówka sprzed I wojny
+    const ft_ = R > 2000 ? b.ft : null, ph = ft_ ? (ft_.h - .5) / Math.max(1, Math.round(ft_.h / 3.6)) : b.k === 'block' ? 2.8 : b.k === 'hall' ? 4.6 : stary ? 3.25 : 2.9, hh = ft_ ? sr + ft_.h : sr + .35 + lv * ph + (stary && lv > 1 ? .5 : 0);
+    const zF = fo && R > 2000; const pal = b.k === 'block' ? PAL.blok : R > 2000 ? PAL.dzis : PAL.stare, kol = ft_ ? lin(ft_.k).map(v => Math.min(1.4, v * 1.2 + .06)) : zF ? lin(fo.g) : dr ? (w2 < .15 ? [.7, .62, .55] : [.95, .85, .75]) : pal[(h01(s * 53, 9) * pal.length) | 0];
+    const mat = dr ? 'drewno' : (stary && !zF && !ft_ && h01(s * 31, 2) < (R < 1700 ? .3 : .1)) ? 'cegla' : 'tynk', L = Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]);
+    const typ = b.k === 'block' || b.k === 'hall' || b.k === 'mod' || b.k === 'house' ? OKNO.nowe : dr ? (w2 < .3 ? OKNO.male : OKNO.stare) : s > .8 && lv > 1 && R > 1780 && !zF ? OKNO.palac : OKNO.stare;
+    g.cert = zF ? 1 : R >= 2000 ? .5 : 0; const od = sr + .15, sciany = { typ, kom: typ === OKNO.nowe ? 3.4 : 2.5, pietro: ph, kol: mat === 'cegla' ? [1.02, .98, .95] : kol, od, kolP: zF && fo.p && !ft_ ? lin(fo.p) : null };
+    if (wiata(b)) { if (R > 2000) { const D = [.5, .36, .25]; for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 0]]) for (const t of [.06, .5, .94]) { const x = r[i][0] + (r[j][0] - r[i][0]) * t, y = r[i][1] + (r[j][1] - r[i][1]) * t; if (t !== .5 || Math.hypot(r[j][0] - r[i][0], r[j][1] - r[i][1]) > 5) g.mur('drewno', prost(x, y, .2, .2, 0), z, sr + 2.7, { kol: D }); } g.mur('drewno', r, sr + 2.55, sr + 2.8, { kol: D }); const dl = Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]) > Math.hypot(r[2][0] - r[1][0], r[2][1] - r[1][1]) ? r : [r[1], r[2], r[3], r[0]]; g.dwuspad('gont', 'drewno', dl, sr + 2.75, 1.1, [.34, .3, .28], D, .6); } continue; }
+    // ruiny: udział procentowy według źródeł, wybór konkretnych domów jest umowny
+    if (e.ruiny && stary && h01(s * 211, R) < e.ruiny * (b.z === 'i' ? 1 : .8)) { const sad = e.ogien ? .5 : .72;
+      if (dr && e.ogien) g.ruina('drewno', r, z, od + 1.6, { ziarno: s * 90, min: .05, typ: -1, kol: [.16, .14, .13], gruz: [.35, .3, .28], kopiec: .9 });
+      else g.ruina(mat, r, z, hh, { ziarno: s * 90, min: .12, typ, pietro: ph, kom: sciany.kom, kol: kol.map(k => k * sad), gruz: e.ogien ? [.42, .36, .33] : [.8, .72, .66], od }); continue; }
+    if (b.k === 'hall' && R > 1990 && !ft_) { g.mur(mat, r, z, hh, { ...sciany, typ: -1, kol: h01(s, 8) < .5 ? [.82, .85, .87] : kol }); g.sciana(mat, r[0], r[1], z, z + .01, {}); }
+    else r.forEach((a, i) => { const ff = ft_ && ft_.s.find(q => q[0] === i); if (ff) { scianaFoto(g, a, r[(i + 1) % r.length], z, hh, ff); return; } g.sciana(mat, a, r[(i + 1) % r.length], z, hh, { ...sciany, drzwi: i === 0 || i === 2 ? Math.floor(h01(s * 77, i) * Math.max(1, Math.round(L / sciany.kom))) : -1, parter: b.z === 'i' && stary && lv > 1 && !dr && R > 1850 && h01(s * 19, i) < (zF ? .22 : .45) ? OKNO.sklep : typ }); });
+    if (stary && !dr && !ft_ && b.v && r.length === 4) { const q = k => { const cx = (r[0][0] + r[2][0]) / 2, cy = (r[0][1] + r[2][1]) / 2; return r.map(([x, y]) => { const l = Math.hypot(x - cx, y - cy); return [cx + (x - cx) * (1 + k / l), cy + (y - cy) * (1 + k / l)]; }); }, B = kol.map(v => Math.min(1, v * .5 + .5)), A = q(.12), C = q(.26); g.mur('tynk', A, hh - .55, hh - .28, { kol: B, od: hh - 9 }); g.mur('tynk', C, hh - .28, hh - .02, { kol: B, od: hh - 9 }); r.forEach((_, i) => { const j = (i + 1) % 4, P = (z, k, h) => [z[k][0], h, -z[k][1]]; g.poly('tynk', [P(C, j, hh - .28), P(C, i, hh - .28), P(A, i, hh - .28), P(A, j, hh - .28)], null, null, B); g.poly('tynk', [P(A, j, hh - .55), P(A, i, hh - .55), P(r, i, hh - .55), P(r, j, hh - .55)], null, null, B); }); if (lv > 1) { const D = q(.07); g.mur('tynk', D, od + ph - .08, od + ph + .12, { kol: B, od: hh - 9 }); } }
+    const pw = R > 1880 && R < 1950 && !dr, bl = pw && h01(s * 41, 6) < .45, dm = dr ? 'gont' : bl ? 'blacha' : 'dach', dk = pw ? (bl ? [[.25, .25, .245], [.18, .185, .19], [.24, .2, .17]][(s * 7 | 0) % 3] : [[.27, .32, .36], [.21, .26, .3], [.33, .37, .39]][(s * 5 | 0) % 3]) : zF ? DACH_FOTO[fo.d] : dr ? [.52, .5, .48] : R < 2000 && b.k === 'house' && s > .5 ? [.6, .58, .56] : DACHY[((s * 5) | 0) % 5];
+    // kamienice przy rynku mają kalenicę równoległą do ulicy
+    if (zF && b.g && r.length === 4) { const [ax, ay, bx, by] = fo.e, mx = (ax + bx) / 2, my = (ay + by) / 2; let k = 0, m = 1e9; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, q = Math.hypot((r[i][0] + r[j][0]) / 2 - mx, (r[i][1] + r[j][1]) / 2 - my); if (q < m) { m = q; k = i; } }
+      const o = [0, 1, 2, 3].map(i => r[(i + k) % 4]), gl = Math.hypot(o[2][0] - o[1][0], o[2][1] - o[1][1]), wy = Math.min(5.2, gl * .42), sp = wy / (gl / 2); g.dwuspad(dm, mat, o, hh, wy, dk, sciany.kol, .35); for (let i = 0; i < fo.u; i++) g.lukarna(o[0], o[1], (i + 1) / (fo.u + 1), hh, sp, kol, dk);
+      for (const t of [.12, .86]) { if (t > .5 && L < 12) continue; const M = (i, j, q) => [o[i][0] + (o[j][0] - o[i][0]) * q, o[i][1] + (o[j][1] - o[i][1]) * q], A = M(0, 3, .58), B2 = M(1, 2, .58), x = A[0] + (B2[0] - A[0]) * t, y = A[1] + (B2[1] - A[1]) * t, q = prost(x, y, 1.5, .6, Math.atan2(o[1][1] - o[0][1], o[1][0] - o[0][0])); g.mur('tynk', q, hh + wy * .5, hh + wy + .8, { od: hh, kol: [.9, .88, .84] }); g.plaski('papa', q, hh + wy + .8, [.3, .3, .3]); }
+      continue; }
+    if (zF && fo.u && b.v) { const [ax, ay, bx, by] = fo.e, W2 = b.g ? Math.min(Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]), Math.hypot(r[2][0] - r[1][0], r[2][1] - r[1][1])) / 2 : 0, sp = Math.max(.6, Math.min(1.1, b.g ? b.g / 10 / W2 : .85)); for (let i = 0; i < fo.u; i++) g.lukarna([ax, ay], [bx, by], (i + 1) / (fo.u + 1), hh, sp, kol, dk); }
+    if (b.v) { g.dachF(dm, b.v, b.f, hh, dk, R < 1700 ? 1.25 : b.k === 'house' ? .85 : 1); if (b.g) { const G = b.g / 10 * (R < 1700 ? 1.25 : b.k === 'house' ? .85 : 1); for (const [i, j] of [[1, 2], [3, 0]]) { const a = r[i], c = r[j], w = Math.hypot(a[0] - c[0], a[1] - c[1]), m = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2]; g.poly(mat, [[a[0], hh, -a[1]], [c[0], hh, -c[1]], [m[0], hh + G, -m[1]]], [[0, 9], [w, 9], [w / 2, 9 + G]], null, sciany.kol); }
+        // kominy
+        if (b.k !== 'mod' && L > 5) { const t = .3 + s * .4, x = (r[0][0] + r[3][0]) / 2 * (1 - t) + (r[1][0] + r[2][0]) / 2 * t, y = (r[0][1] + r[3][1]) / 2 * (1 - t) + (r[1][1] + r[2][1]) / 2 * t, q = prost(x + .35, y + .3, .95, .7, Math.atan2(r[1][1] - r[0][1], r[1][0] - r[0][0])); g.mur('cegla', q, hh + G * .5, hh + G + .9, { od: hh }); g.plaski('papa', q, hh + G + .9, [.25, .25, .25]); }
+      } if (stary && !dr && !b.g) g.cert = g.cert; if (b.c) g.plaski(dm, b.c.map(i => [b.v[i * 3] / 10, b.v[i * 3 + 1] / 10]), hh + b.v[b.c[0] * 3 + 2] / 10 * (b.k === 'house' ? .85 : 1), dk); }
+    else { g.mur(mat, r, hh, hh + .55, { kol, od: hh - 9 }); g.plaski('papa', r, hh + .1, [.75, .76, .78]); }
+  }
+  g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = rekwizyty(g, e, wid); zabytki(g, e, LM, H); if (R < 1850) mury(g, dane.island, H, doDrogi, R < 1700 ? 1 : .7);
+  // mosty
+  for (const r of dane.roads) if (r.b && (r.o || R >= 1950) && !(r.n === 'Aleksandra Gajkowicza' && R < 2015) && !(R < 1950 && r.n !== 'Most Świętojański' && Math.hypot(r.p[0] / 10 + 240, r.p[1] / 10 + 53) < 26)) { // kładki po bokach mostu są dzisiejsze
+    const p = r.p, n = p.length, dl = Math.hypot(p[n - 2] - p[0], p[n - 1] - p[1]) / 10, A = [p[0] / 10, p[1] / 10], B = [p[n - 2] / 10, p[n - 1] / 10], ha = Math.max(H(...A), 1.6) + .12, hb = Math.max(H(...B), 1.6) + .12, u = [(B[0] - A[0]) / dl, (B[1] - A[1]) / dl], N = Math.max(3, dl / 8 | 0), w = r.w / 2 + .5, dw = R < 1850; g.cert = R > 2000 ? .5 : 0;
+    const P = (t, s, dh) => { const h = ha + (hb - ha) * t + Math.sin(t * Math.PI) * Math.min(1.6, dl * .03) + dh; return [A[0] + (B[0] - A[0]) * t - u[1] * s, h, -(A[1] + (B[1] - A[1]) * t + u[0] * s)]; }, k = dw ? [.8, .7, .6] : [.9, .9, .88], mt = dw ? 'drewno' : 'papa', ms = dw ? 'drewno' : 'tynk';
+    if (r.n === 'Most Świętojański' && !dw && R < 1950) { // jeden murowany łuk między przyczółkami, jak na pocztówce
+      const M = 24, luk = t => t < .27 || t > .73 ? -2 : .3 + Math.sqrt(1 - ((t - .5) / .23) ** 2) * (Math.min(ha, hb) - .3 - .75 + .6), kam2 = [.86, .82, .74];
+      for (let i = 0; i < M; i++) { const a = i / M, b = (i + 1) / M, la = luk(a), lb = luk(b), Z = (t, s, h) => { const p = P(t, s, 0); return [p[0], h, p[2]]; }; g.poly('papa', [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, [.9, .9, .88]); g.poly('tynk', [Z(a, -w, la), Z(b, -w, lb), P(b, -w, .15), P(a, -w, .15)], null, null, kam2); g.poly('tynk', [Z(b, w, lb), Z(a, w, la), P(a, w, .15), P(b, w, .15)], null, null, kam2); g.poly('tynk', [Z(a, w, la), Z(b, w, lb), Z(b, -w, lb), Z(a, -w, la)], null, null, [.6, .57, .52]);
+        for (const s of [-w + .1, w - .1]) { const c = P(a, s, 0), e = P(b, s, 0); if (i % 2 === 0) g.mur('blacha', prost(c[0], -c[2], .07, .07), c[1], c[1] + 1.05, { kol: [.2, .21, .21] }); for (const q of [.55, 1]) for (const f of [1, -1]) { const v = [[c[0], c[1] + q, c[2]], [e[0], e[1] + q, e[2]], [e[0], e[1] + q + .06, e[2]], [c[0], c[1] + q + .06, c[2]]]; g.poly('blacha', f > 0 ? v : v.reverse(), null, null, [.2, .21, .21]); } } }
+      continue; }
+    for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
+  const gr = g.siatki(MAT); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939) gr.add(szpaler(R === 1939)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { gr, wid };
+}
+
+// ---------- stan i zmiana roku ----------
+let epoka, tryb = 'lot', ladow = 0; const st = { yaw: 0, pit: 0, x: 0, y: 0, h: 0 };
+const kontr = new T.OrbitControls(kam, gl.domElement); Object.assign(kontr, { enableDamping: true, dampingFactor: .07, maxPolarAngle: 1.49, minDistance: 12, maxDistance: 1100, zoomToCursor: false, rotateSpeed: .6 });
+const cel = (x, y, h = 0) => new T.Vector3(x, H(x, y) + h, -y);
+let przelot = null;
+function lec(poz, na, ms = 1800) { if (!RUCH || ms === 0) { kam.position.copy(poz); kontr.target.copy(na); przelot = null; kontr.update(); return; } przelot = { a: kam.position.clone(), b: poz, c: kontr.target.clone(), d: na, t: 0, ms }; }
+const wys = () => kam.aspect < 1 ? 1.35 : 1;
+const widokOg = ms => { const t = cel(0, 60, 4), k = wys(); lec(new T.Vector3(175 * k, 130 * k + 6, 205 * k), t, ms); };
+async function ustaw(rok, szybko) {
+  const e = EPOKI.find(q => q.rok === rok) || EPOKI.at(-1), nr = ++ladow; if (epoka === e) return;
+  document.querySelectorAll('#os button').forEach(b => { const o = +b.dataset.r === e.rok; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
+  if (!szybko && RUCH) { $('zaslona').style.opacity = 1; await new Promise(r => setTimeout(r, 290)); } if (nr !== ladow) return;
+  try { await niebo(e.niebo); } catch { /* bez nieba też działa */ } if (nr !== ladow) return;
+  if (e.rok > 2000) { try { await wczytajFasady(); } catch { /* bez zdjęć zostają elewacje rysowane */ } if (nr !== ladow) return; }
+  const p = pamiec[e.rok] ||= buduj(e); if (bieg) scena.remove(bieg.gr); bieg = p; scena.add(p.gr); epoka = e;
+  maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
+  woda.position.y = e.powodz ? dane.rynek + e.powodz : 0; wsp.uWoda.value = e.powodz ? woda.position.y : -99; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
+  MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
+  siatkaKol = null; $('rok').textContent = e.rok; $('tytul').textContent = e.tytul; $('opisH').textContent = e.tytul; $('opisT').textContent = e.tekst; $('opisR').textContent = ''; linki(e, e.zrodla); history.replaceState(null, '', '#' + e.rok); document.title = `Pułtusk ${e.rok}: ${e.tytul}`;
+  gl.shadowMap.needsUpdate = true; wsp.uWzrost.value = szybko || !RUCH ? 1 : 0; $('zaslona').style.opacity = 0; $('tFoto').hidden = !zdjecia.some(z => z.rok === e.rok); if (foto) { $('fotoI').style.opacity = $('fotoS').value = e.rok === foto.rok ? 1 : 0; $('fotoL').textContent = 'Model ' + e.rok; } if (tryb === 'spacer') st.h = podloga(st.x, st.y);
+}
+function maLiscie() { cienOk = 0; }
+function linki(e, zr) { $('linki').replaceChildren(...[e.foto, ...zr.map(z => ZRODLA[z])].map(([n, u]) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n; return a; })); }
+function miejsce(k) { const m = MIEJSCA[k], [x, y, h] = m.p, [r, w, a] = m.kam; $('opisH').textContent = m.n; $('opisT').textContent = m.t; $('opisR').textContent = m.r[epoka.rok] ? `${epoka.rok}: ${m.r[epoka.rok]}` : ''; linki(epoka, k === 'wieza' ? ['ratusz'] : k === 'zamek' ? ['zamek'] : ['wiki']); $('opis').classList.remove('zwin');
+  const s = kam.aspect < 1 ? 1.45 : 1; lec(new T.Vector3(x + Math.cos(a) * r * s, H(x, y) + w * s + 4, -y + Math.sin(a) * r * s), cel(x, y, h * .38)); }
+
+// ---------- spacer ----------
+let siatkaKol = null; const KL = {};
+const kolizja = (x, y) => { if (!siatkaKol) { siatkaKol = new Map(); for (const b of bieg.wid) { let a = 1e9, c = 1e9, d2 = -1e9, f = -1e9; for (let i = 0; i < b.p.length; i += 2) { a = Math.min(a, b.p[i]); d2 = Math.max(d2, b.p[i]); c = Math.min(c, b.p[i + 1]); f = Math.max(f, b.p[i + 1]); } for (let i = Math.floor(a / 200 - .1); i <= d2 / 200 + .1; i++) for (let j = Math.floor(c / 200 - .1); j <= f / 200 + .1; j++) { const k = i + ',' + j; siatkaKol.has(k) || siatkaKol.set(k, []); siatkaKol.get(k).push(b.p); } } }
+  const X = x * 10, Y = y * 10, m = 5; for (const p of siatkaKol.get(Math.floor(X / 200) + ',' + Math.floor(Y / 200)) || []) { let w = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) { const ax = p[i], ay = p[i + 1], bx = p[j], by = p[j + 1]; if ((ay > Y) !== (by > Y) && X < (bx - ax) * (Y - ay) / (by - ay) + ax) w = !w; const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((X - ax) * dx + (Y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(X - ax - dx * t, Y - ay - dy * t) < m) return true; } if (w) return true; } return false; };
+const podloga = (x, y) => Math.max(H(x, y), epoka?.powodz ? woda.position.y - .55 : -9) + 1.72;
+const naMoscie = (x, y) => dane.roads.some(r => { if (!r.b) return false; for (let i = 0; i + 3 < r.p.length; i += 2) { const ax = r.p[i] / 10, ay = r.p[i + 1] / 10, dx = r.p[i + 2] / 10 - ax, dy = r.p[i + 3] / 10 - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(x - ax - dx * t, y - ay - dy * t) < r.w / 2 + 1) return true; } return false; });
+function przelacz(t) { tryb = t; const s = t === 'spacer'; document.body.classList.toggle('sp', s); $('tLot').classList.toggle('on', !s); $('tSpacer').classList.toggle('on', s); kontr.enabled = !s; $('galka').hidden = !(s && DOTYK); $('etykiety').hidden = s; $('opis').classList.toggle('zwin', s); przelot = null; kam.fov = s ? 66 : 50; kam.near = s ? .15 : 1; rozm(); maLiscie();
+  if (s) { Object.assign(st, { x: 44, y: 17, yaw: .62, pit: .1 }); st.h = podloga(st.x, st.y); const p = $('pomoc'); p.textContent = epoka.powodz ? 'Woda sięga tu ponad pas. Patrzysz jak z łodzi.' : DOTYK ? 'Gałką idziesz, palcem po ekranie się rozglądasz.' : 'Chodzisz klawiszami WASD, rozglądasz się myszą.'; p.hidden = false; setTimeout(() => p.hidden = true, 3800); } else widokOg(0); }
+const rusz = { x: 0, y: 0 }; { const g = $('galka'), b = g.firstElementChild; let id = null; const m = e => { const r = g.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } rusz.x = x; rusz.y = y; b.style.transform = `translate(${x * 34}px,${y * 34}px)`; }, k = () => { id = null; rusz.x = rusz.y = 0; b.style.transform = ''; };
+  g.addEventListener('pointerdown', e => { id = e.pointerId; g.setPointerCapture(id); m(e); }); g.addEventListener('pointermove', e => e.pointerId === id && m(e)); g.addEventListener('pointerup', k); g.addEventListener('pointercancel', k); }
+{ let id = null, px, py; const c = gl.domElement; c.addEventListener('pointerdown', e => { if (tryb === 'spacer' && id === null) { id = e.pointerId; px = e.clientX; py = e.clientY; } przelot = null; }); addEventListener('pointermove', e => { if (e.pointerId !== id || tryb !== 'spacer') return; st.yaw += (e.clientX - px) * .0042; st.pit = Math.max(-1.2, Math.min(1.35, st.pit + (e.clientY - py) * .0036)); px = e.clientX; py = e.clientY; }); const k = e => { if (e.pointerId === id) id = null; }; addEventListener('pointerup', k); addEventListener('pointercancel', k); }
+addEventListener('keydown', e => { KL[e.code] = 1; if (tryb === 'spacer' && e.code.startsWith('Arrow')) e.preventDefault(); }); addEventListener('keyup', e => delete KL[e.code]); addEventListener('blur', () => { for (const k in KL) delete KL[k]; });
+function idz(dt) { let f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x; const l = Math.hypot(f, b); if (l > 1) { f /= l; b /= l; } const v = (KL.ShiftLeft ? 9 : 4.6) * dt, s = Math.sin(st.yaw), c = Math.cos(st.yaw), dx = (-s * f + c * b) * v, dy = (c * f + s * b) * v;
+  const wolne = (x, y) => x > x0 + 20 && x < X1 - 20 && y > y0 + 20 && y < Y1 - 20 && !kolizja(x, y) && (epoka.powodz || H(x, y) > .35 || naMoscie(x, y)); if (l > .02) { if (wolne(st.x + dx, st.y + dy)) { st.x += dx; st.y += dy; } else if (wolne(st.x + dx, st.y)) st.x += dx; else if (wolne(st.x, st.y + dy)) st.y += dy; }
+  let z = podloga(st.x, st.y); if (H(st.x, st.y) < 2.2 && naMoscie(st.x, st.y)) z = Math.max(z, 1.9 + 1.72); st.h += (z - st.h) * Math.min(1, dt * 9); st.krok = (st.krok || 0) + l * dt * 7.5; kam.position.set(st.x, st.h + (RUCH ? Math.sin(st.krok) * .022 : 0), -st.y); const cp = Math.cos(st.pit); kam.lookAt(st.x - Math.sin(st.yaw) * cp, st.h + Math.sin(st.pit), -(st.y + Math.cos(st.yaw) * cp)); }
+
+// ---------- stare zdjęcia w tym samym kadrze co model ----------
+let foto = null; const pinT = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#f1f4f2'; x.beginPath(); x.arc(48, 48, 40, 0, 7); x.fill(); x.fillStyle = '#14201f'; x.beginPath(); x.roundRect(23, 35, 50, 32, 6); x.fill(); x.fillRect(38, 28, 20, 9); x.fillStyle = '#f1f4f2'; x.beginPath(); x.arc(48, 51, 11, 0, 7); x.fill(); x.fillStyle = '#e0653f'; x.beginPath(); x.arc(48, 51, 7, 0, 7); x.fill(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
+const piny = new T.Group(); zdjecia.forEach((z, i) => { const s = new T.Sprite(new T.SpriteMaterial({ map: pinT, sizeAttenuation: false, depthTest: true, toneMapped: false, fog: false })); s.position.set(z.x, z.h + 1, -z.y); s.scale.setScalar(.036); s.userData.i = i; piny.add(s); }); piny.renderOrder = 5; scena.add(piny);
+function kadr() { const w = innerWidth, h = innerHeight, z = foto, W = Math.max(w, Math.min(w * 1.5, h * .6 / z.r / z.c)), Hh = W * z.r, vis = Hh * z.c, dol = w < 700 ? 215 : 150, gora = w < 700 ? 118 : 0, ox = (w - W) / 2, oy = Math.round(w < 700 ? gora + Math.max(0, h - gora - dol - vis) / 2 : Math.min(0, (h - dol - vis) / 2)), im = $('fotoI');
+  Object.assign(im.style, { left: ox + 'px', top: oy + 'px', width: W + 'px', height: vis + 'px' }); kam.fov = 2 * Math.atan(z.r / 2 / z.f) * 180 / Math.PI; kam.aspect = 1 / z.r; kam.setViewOffset(W, Hh, -ox, -oy, w, h); }
+function otworz(i) { const z = zdjecia[i]; foto = { ...z, nr: i }; przelot = null; kontr.enabled = false; document.body.classList.add('fo'); $('foto').hidden = false; const im = $('fotoI'); im.src = U(`foto/${z.i}.jpg`); im.alt = z.t; im.style.opacity = $('fotoS').value = epoka.rok === z.rok ? 1 : 0; $('fotoL').textContent = 'Model ' + epoka.rok; $('fotoR').textContent = z.d; $('fotoP').innerHTML = ''; const a = document.createElement('a'); a.href = z.o; a.target = '_blank'; a.rel = 'noopener'; a.textContent = `${z.t}, ${z.d}`; $('fotoP').append(a, `. ${z.a}, domena publiczna, przycięte`);
+  st.x = z.x; st.y = z.y; kam.near = .15; kam.position.set(z.x, z.h, -z.y); kam.quaternion.fromArray(z.q); const v = new T.Vector3(0, 0, -1).applyQuaternion(kam.quaternion); st.yaw = Math.atan2(-v.x, -v.z); st.pit = 0; piny.visible = false; rozm(); cienOk = 0; }
+function zamknijFoto() { if (!foto) return; const wysoko = foto.h - H(foto.x, foto.y) > 5; foto = null; document.body.classList.remove('fo'); $('foto').hidden = true; const { x, y, yaw } = st; piny.visible = true; if (wysoko) { przelacz('lot'); return; } przelacz('spacer'); Object.assign(st, { x, y, yaw, pit: .05 }); st.h = podloga(x, y); }
+$('fotoS').oninput = e => $('fotoI').style.opacity = e.target.value; $('fotoX').onclick = zamknijFoto;
+const obok = k => { const n = zdjecia.length; otworz((foto.nr + k + n) % n); }; $('fotoD').onclick = () => obok(1); $('fotoW').onclick = () => obok(-1);
+{ let a = null; const ray = new T.Raycaster(); gl.domElement.addEventListener('pointerdown', e => a = [e.clientX, e.clientY, performance.now()]); gl.domElement.addEventListener('pointerup', e => { if (!a || foto || Math.hypot(e.clientX - a[0], e.clientY - a[1]) > 8 || performance.now() - a[2] > 500) return; let n = -1, m = 30; const v = new T.Vector3(); piny.children.forEach(s => { if (!s.visible) return; v.copy(s.position).project(kam); if (v.z > 1) return; const q = Math.hypot((v.x + 1) / 2 * innerWidth - e.clientX, (1 - v.y) / 2 * innerHeight - e.clientY); if (q < m) { m = q; n = s.userData.i; } }); if (n >= 0) otworz(n); }); }
+$('tFoto').onclick = () => { let n = 0, m = 1e9; const x = tryb === 'spacer' ? st.x : kontr.target.x, y = tryb === 'spacer' ? st.y : -kontr.target.z; zdjecia.forEach((z, i) => { const q = Math.hypot(z.x - x, z.y - y); if (z.rok === epoka.rok && q < m) { m = q; n = i; } }); otworz(n); };
+
+// ---------- interfejs ----------
+$('os').append(...EPOKI.map(e => { const b = document.createElement('button'); b.textContent = e.rok; b.dataset.r = e.rok; b.setAttribute('aria-label', `${e.rok}: ${e.tytul}`); b.onclick = () => ustaw(e.rok); return b; }));
+const etyk = Object.entries(MIEJSCA).map(([k, m]) => { const b = document.createElement('button'); b.className = 'et'; b.textContent = m.n; b.onclick = () => miejsce(k); $('etykiety').append(b); return { b, k, v: new T.Vector3(m.p[0], H(m.p[0], m.p[1]) + m.p[2], -m.p[1]) }; });
+$('tLot').onclick = () => tryb === 'lot' ? widokOg() : przelacz('lot'); $('tSpacer').onclick = () => tryb !== 'spacer' && przelacz('spacer'); $('opisX').onclick = () => $('opis').classList.toggle('zwin');
+$('tPewne').onclick = () => { const o = !wsp.uPewne.value; wsp.uPewne.value = +o; $('tPewne').classList.toggle('on', o); $('tPewne').setAttribute('aria-pressed', o); $('legenda').hidden = !o; };
+const rozm = () => { const w = innerWidth, h = innerHeight; gl.setSize(w, h, false); if (foto) { kadr(); kam.updateProjectionMatrix(); return; } kam.aspect = w / h; if (w < h && tryb === 'lot') kam.setViewOffset(w, h, 0, h * .13, w, h); else kam.clearViewOffset(); kam.updateProjectionMatrix(); }; addEventListener('resize', rozm); rozm();
+
+// ---------- pętla ----------
+let cienOk = 0, pop = performance.now(), kl = 0, suma = 0; const sc = new T.Vector3(1e9, 0, 0), vv = new T.Vector3(); let zas = 0;
+gl.shadowMap.autoUpdate = false;
+function cienie() { const naz = tryb === 'spacer' || foto ? new T.Vector3(st.x - Math.sin(st.yaw) * 60, 6, -(st.y + Math.cos(st.yaw) * 60)) : kontr.target.clone(), z = tryb === 'spacer' || foto ? 110 : Math.min(620, Math.max(110, kam.position.distanceTo(kontr.target) * 1.15)); if (cienOk && naz.distanceTo(sc) < z * .12 && Math.abs(z / zas - 1) < .15) return; sc.copy(naz); zas = z; cienOk = 1; const c = slonce.shadow.camera; c.left = c.bottom = -z; c.right = c.top = z; c.near = 10; c.far = 2600; c.updateProjectionMatrix(); slonce.target.position.copy(naz); slonce.position.copy(naz).addScaledVector(slonce.userData.k, 1200); slonce.shadow.normalBias = z / 700; gl.shadowMap.needsUpdate = true; }
+function klatka(t) {
+  const dt = Math.min(.05, (t - pop) / 1000), surowe = t - pop; pop = t; wsp.uT.value = t / 1000; if (!epoka) return;
+  if (wsp.uWzrost.value < 1) { wsp.uWzrost.value = Math.min(1, wsp.uWzrost.value + dt / 1.1); cienOk = 0; }
+  if (foto) ; else if (tryb === 'spacer') idz(dt); else { if (przelot) { przelot.t = Math.min(1, przelot.t + dt * 1000 / przelot.ms); const k = przelot.t, s = k * k * (3 - 2 * k); kam.position.lerpVectors(przelot.a, przelot.b, s); kontr.target.lerpVectors(przelot.c, przelot.d, s); if (k === 1) przelot = null; } kontr.target.x = T.MathUtils.clamp(kontr.target.x, x0 + 100, X1 - 100); kontr.target.z = T.MathUtils.clamp(kontr.target.z, -Y1 + 100, -y0 - 100); kontr.update(); const m = Math.max(H(kam.position.x, -kam.position.z), woda.position.y) + 2; if (kam.position.y < m) kam.position.y = m; }
+  if (dym.visible) for (const s of dym.children) { const { k, f } = s.userData, [x, y] = KOMINY[k], q = (t / 1000 * .045 + f + k * .13) % 1; s.position.set(x + q * 60 + Math.sin(q * 6 + k) * 5, H(x, y) + 5 + q * 85, -y - q * 22); s.scale.setScalar(9 + q * 58); s.material.opacity = Math.sin(Math.min(1, q * 1.1) * Math.PI) * (epoka.ogien ? .8 : .45); s.material.color.set(epoka.ogien && q < .14 ? 0x8a4a28 : 0x4a4542); }
+  if (!foto) for (const s of piny.children) { const q = s.position.distanceTo(kam.position); s.visible = zdjecia[s.userData.i].rok === epoka.rok && q > 4 && q < (tryb === 'spacer' ? 90 : 420); }
+  if (tryb === 'lot' && !foto) { const w = innerWidth, h = innerHeight, zaj = []; etyk.map(e => ({ e, d: vv.copy(e.v).distanceTo(kam.position), p: vv.project(kam).clone() })).sort((a, b) => a.d - b.d).forEach(({ e, p }) => { const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, s = (e.w ||= e.b.offsetWidth) / 2 + 4, ok = p.z < 1 && x > s && x < w - s && y > (x - s < 300 ? w < 700 ? 165 : 212 : 60) && y < h - 120 && !(epoka.rok < 1700 && e.k === 'jozef') && !zaj.some(q => Math.abs(q[0] - x) < q[2] + s && Math.abs(q[1] - y) < 34); if (ok) zaj.push([x, y, s]); e.b.style.visibility = ok ? '' : 'hidden'; e.b.style.transform = `translate(${x}px,${y}px) translate(-50%,calc(-100% - 20px))`; }); }
+  cienie(); gl.render(scena, kam);
+  // dopasowanie ostrości do wydajności telefonu
+  if (surowe < 200) { suma += surowe; if (++kl === 50) { const s = suma / kl; if (s > 30 && dpr > .8 && !PAR.has('foto')) { dpr = Math.max(.8, dpr * .82); gl.setPixelRatio(dpr); rozm(); } kl = suma = 0; } }
+}
+await ustaw(+location.hash.slice(1) || 2026, true); widokOg(0);
+if (PAR.get('widok') === 'spacer') przelacz('spacer'); else if (PAR.get('widok')?.startsWith('foto')) otworz(+PAR.get('widok').slice(4) || 0); else if (MIEJSCA[PAR.get('widok')]) { miejsce(PAR.get('widok')); if (przelot) { przelot.ms = 1; } }
+addEventListener('hashchange', () => ustaw(+location.hash.slice(1)));
+gl.setAnimationLoop(klatka); klatka(performance.now()); $('start').style.opacity = 0; setTimeout(() => $('start').remove(), 700);
+window.__m = { gl, scena, kam, kontr, st, ustaw, przelacz, miejsce, otworz, H, get epoka() { return epoka; } };
