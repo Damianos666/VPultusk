@@ -510,3 +510,6 @@ kontener, usunięte powtórzone reguły, strzałki osi mają właściwy stan.
 - Pominięte z `/simplify`: płótno 3D nadal rysuje się pod dolnym panelem (zmiana dotykałaby wielu miejsc),
   stałe wysokości w `kadr()` zostają.
 - Różnice wobec projektu: samo miasto to nasz model, nie grafika z obrazka.
+
+**Włączenie do `main` (30.12.2026, jedenaste).** Nowy wygląd. Właściciel: „Wypychaj nie pytając” – odtąd gotowe zmiany
+idą na stronę bez pytania. Dopisek „tylko na gałęzi” przy nowym wyglądzie jest już nieaktualny.
