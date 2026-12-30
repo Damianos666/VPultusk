@@ -301,3 +301,9 @@ geotechniczne, archiwum Muzeum Regionalnego. Sprawdzić: `index.html#2026`, przy
 palcem (na komputerze kółkiem). Sprawdzone w przeglądarce testowej o szerokości telefonu, samo przesuwanie palcem nie.
 
 **Włączenie do `main` (30.12.2026).** Na polecenie właściciela: oś lat, „Zajrzyj pod Rynek”, stragany i detale 1979.
+
+**Geoportal (30.12.2026).** Konektor wyszukuje działki po adresie i współrzędnych (Rynek 41: działka 261/1,
+25 787 m², z granicami). Wysokości i ortofotomapy nie pobrano: usługi GUGiK (`services.gugik.gov.pl/nmt`,
+WMS na `mapy.geoportal.gov.pl`, `integracja.gugik.gov.pl`) zrywają połączenie z kontenera w chmurze, a
+`www.geoportal.gov.pl` odpowiada 403. Teren w modelu nadal pochodzi z kafli Terrarium (`tools/build_data.py`),
+nie z pomiaru LiDAR. Do sprawdzenia poziomu wody potrzebny plik NMT dla Pułtuska pobrany ręcznie z Geoportalu.
