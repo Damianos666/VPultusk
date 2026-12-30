@@ -111,3 +111,4 @@ body.wykop .et, body.wykop #skok { display: none !important; }
 #kompas span { display: flex; flex-direction: column; align-items: center; font: 700 12px/1.1 SS, sans-serif; }
 #kompas i { border: 6px solid transparent; border-top: 0; border-bottom: 11px solid var(--cegla); }
 .sp #kompas, .fo #kompas, .kino #kompas, body.wykop #kompas { display: none; }
+@media (min-width: 481px) { #kompas { top: calc(154px + var(--t)); } }
