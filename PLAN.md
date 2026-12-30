@@ -360,3 +360,7 @@ i „PKS” na płytkach); obrys OSM nr 34. `miasto/dworzec.js`: skośny dach, p
 ławki, budka, tablica. W latach 1979 i 1995. Wysokości oszacowane. Sprawdzić: `index.html#1995`, etykieta
 „Dworzec PKS”. Do ustalenia: które sklepy obok (np. duża hala na południu) stały już w latach 90.; model pokazuje
 ich dzisiejsze obrysy.
+
+- **Dworzec PKS – zdjęcia z Dysku:** galeria „Zobacz zdjęcia” w opisie miejsca (11 zdjęć, `miasto/data/dworzec.json`, `miasto/foto/dworzec/`), plac z 8 stanowiskami, komin, na ścianie frontowej neon i pas płytek; dzisiejsze hale na placu ukryte w latach 1970–1999.
+  - Jak sprawdzić: rok „lata 90.” → etykieta dworca → „Zobacz zdjęcia”.
+  - Niesprawdzone: układ stanowisk i liczba „8” wzięte ze zdjęć po 2017 r. i z 1974 r., nie z lat 90. Prawa do zdjęć (pultusk24.pl, autorzy nieznani) niepotwierdzone.
