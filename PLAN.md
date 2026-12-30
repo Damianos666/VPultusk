@@ -4,6 +4,8 @@ Propozycja rozszerzenia obecnej osi 1657–2026. Aktualne funkcje opisuje [READM
 
 **Tysiąc lat historii jednego miasta** to robocze hasło projektu. Celem jest historyczny model 3D Pułtuska, w którym można prześledzić losy miejsc i mieszkańców.
 
+Dziennik wykonanych prac i etapy wdrożenia są na [końcu pliku](#etapy-wdrożenia).
+
 ## Pięć docelowych trybów
 
 | Tryb | Pierwszy test |
@@ -202,3 +204,41 @@ Przy zmianie skali sprawdzić dotychczasowe oceny ręcznie. Dawna kategoria C ob
 - https://muzeum.pultusk.pl/wp-content/uploads/2025/04/Studia-i-Materialy_srodek-pojedyncze.pdf#page=304
 - https://www.geoportal.gov.pl/pl/dane/fotogrametryczne-zdjecia-lotnicze/
 - https://pultusk.news/aktualnosci/pultusk-pod-woda-powodz-z-1979-roku/
+
+## Etapy wdrożenia
+
+| Etap | Zakres | Stan |
+|---|---|---|
+| 1 | Cerkiew (1914), stare zdjęcia „Wtedy / Dziś” | zrobione na gałęzi, czeka na przegląd |
+| 2 | Osada XIII w.: układ z artykułu, „Co jest pewne?” | pierwsza wersja na gałęzi |
+| 3 | Szybkie ładowanie, pamięć przeglądarki, opowieść przy ładowaniu | zrobione na gałęzi |
+| 4 | Przegląd na telefonie, decyzja o prawach do zdjęć, włączenie do `main` | czeka na właściciela |
+| 5 | Osada do oceny muzealnej: faza, datowanie, wymiary chat z sieniami, trzy ujęcia i spacer | potrzebne materiały z muzeum |
+| 6 | Meteoryt 30.01.1868: zimowy wieczór sprzed pożaru, bolid, mapa spadku | potrzebne relacje i mapa znalezisk |
+| 7 | Powódź 1979: porównania zdjęć z modelem | zdjęcia zebrane na Dysku |
+| 8 | Karty obiektów, skala A–E, stałe identyfikatory | do zrobienia |
+| 9 | Kolejne moduły 01–17 według dostępnych źródeł, potem AR | do zrobienia |
+
+## Dziennik prac
+
+Gałąź robocza: `claude/lucid-hypatia-qxue5m`. `main` zmienia się tylko na prośbę właściciela.
+
+### 30.12.2026
+
+**Cerkiew i rok 1914.** Bryła cerkwi św. Trójcy ze zdjęć (wymiary i barwy oszacowane), dwa zdjęcia nałożone na model.
+
+**Stare zdjęcia.** Pięć powojennych ujęć rynku i przełącznik „Wtedy (zdjęcie) / Dziś (model)” pod tym samym kadrem.
+Sprawdzić: przycisk „Stare zdjęcia”, potem „Wstecz / Dalej”. Autorzy i prawa do części zdjęć są nieustalone,
+a jedna pocztówka z muzeum ma zastrzeżone prawa. Repozytorium jest publiczne.
+
+**Osada XIII w.** Chaty, ulice, wał i most przerysowane z rys. 3 artykułu Koszewskiego i in. (2017) i dopasowane
+do obrysu zamku z rzutu muzealnego. Zielone w „Co jest pewne?” to chaty z wykopalisk, szare to domyślne.
+Sprawdzić: `index.html#1300`. Odchylenia od planu powyżej: teren jest dzisiejszy, artykuł nie pozwala datować
+pokazanego poziomu (autorzy wskazują warstwę 4 jako najbogatszą), chaty nie mają sieni, ręczne przerysowanie
+ma dokładność kilku metrów. Pozostałe z 17 warstw wymagają książki Słyka i Wrony z 2015 r.
+
+**Ładowanie.** Miasto pojawia się z małym niebem i elewacjami rysowanymi, reszta dogrywa się w tle. `sw.js`
+zapisuje pliki w przeglądarce. Sprawdzone w teście: ponowne wejście bez sieci działa. Nie sprawdzone na prawdziwym telefonie.
+
+**Nie zrobione.** Scena meteorytu i powódź 1979.
+

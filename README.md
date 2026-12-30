@@ -52,3 +52,13 @@ Muzeum Narodowe w Warszawie DI 39744; w opisie muzeum „Wszystkie prawa zastrze
 `wieza-kolor`, `rynek-kolor`, `fontanna`, `fontanna-dzieci`, `chodnik`: skany z grupy na Facebooku, autorzy i prawa nieustalone. `elewacje.json`, `jezdnia.json`, `fasady.json`, `ulica.json` i `tex/fasady*.jpg` powstały na podstawie zdjęć Mapillary (autorzy: kietlak, Apirnus, grzegorzgj), CC BY-SA 4.0.
 Dane mapy © współtwórcy OpenStreetMap (ODbL). Wysokości: Terrain Tiles (Mapzen/Tilezen).
 Tekstury i nieba: Poly Haven (CC0). three.js (MIT). Sofia Sans (OFL).
+
+## Ładowanie
+Najpierw pojawia się miasto z małą panoramą nieba i elewacjami rysowanymi. Pełne niebo HDR, zdjęcia elewacji i sąsiednie
+epoki dogrywają się w tle. `sw.js` trzyma pliki w pamięci przeglądarki, więc kolejne wejście jest szybsze i działa bez sieci
+dla tego, co było już pobrane.
+
+## Osada (XIII w.)
+`miasto/osada.js`: chaty, ulice, wał i most przerysowane z rys. 3 artykułu K. Koszewski i in., „Digital Method for Verifying
+Archaeological Hypotheses”, SDH 1(2), 2017, doi:10.14434/sdh.v1i2.23412, dopasowane do rzutu z Muzeum Regionalnego
+(rysunków w repozytorium nie ma). Wysokości, dachy i palisada to hipoteza. Stan prac: [PLAN.md](PLAN.md).

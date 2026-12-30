@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Wirtualny Pułtusk 1657–2026</title>
-<meta name="description" content="Spacer po trójwymiarowym Pułtusku w ośmiu momentach historii, od potopu szwedzkiego do dziś." />
+<title>Wirtualny Pułtusk: od XIII wieku do dziś</title>
+<meta name="description" content="Spacer po trójwymiarowym Pułtusku w dziewięciu momentach historii, od pierwszej osady do dziś." />
 <meta name="theme-color" content="#14201f" />
 <link rel="preload" href="miasto/fonts/sofia-sans-extra-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="miasto/miasto.css" />
@@ -12,7 +12,7 @@
 <body class="lad">
   <canvas id="scena" aria-label="Trójwymiarowy model Pułtuska"></canvas>
   <div id="etykiety"></div>
-  <div id="zaslona"></div>
+  <div id="zaslona"><p></p></div>
 
   <header>
     <h1><span id="rok">2026</span><small id="tytul">Pułtusk</small></h1>
@@ -52,7 +52,7 @@
   <p id="pomoc" hidden></p>
 
   <nav id="os" aria-label="Wybór roku"></nav>
-  <div id="start"><b>Pułtusk</b><span id="postep">Wczytuję miasto…</span></div>
+  <div id="start"><b>Pułtusk</b><p id="mono">Cofamy się w czasie…</p><span id="postep">Wczytuję miasto…</span></div>
   <script type="module" src="miasto/miasto.js"></script>
 </body>
 </html>

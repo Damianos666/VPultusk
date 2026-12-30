@@ -68,3 +68,6 @@ h1 small{display:block;font:600 clamp(18px,4.6vw,24px)/1.2 SS,sans-serif;letter-
 
 #fotoE:empty { display: none; }
 #fotoE button.on { background: #e0653f; color: #fff; }
+#mono, #zaslona p { max-width: min(520px, 86vw); min-height: 3em; margin: 0; text-align: center; font-size: 19px; line-height: 1.45; color: #e8ecea; }
+#legenda span[hidden], body.grod #skok { display: none; }
+#zaslona { display: flex; align-items: center; justify-content: center; }

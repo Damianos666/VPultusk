@@ -166,6 +166,7 @@ export function zabytki(g, e, b, H) {
   const R = e.rok, ring = m => { const p = b[m].p, r = []; for (let i = 0; i < p.length; i += 2) r.push([p[i] / 10, p[i + 1] / 10]); return r; };
   const min = r => Math.min(...r.map(p => H(p[0], p[1]))), avg = r => r.reduce((s, p) => s + H(p[0], p[1]), 0) / r.length;
   g.cert = 1;
+  if (R < 1400) return; // przed lokacją nie ma jeszcze żadnego z tych budynków
   if (R >= 1905 && R < 1925) cerkiew(g, H);
   const iglica = (x, y, z, r, h, kol = CIEM) => { g.profil('blacha', nkat(x, y, r, 8), [[1.25, z], [1, z + h * .08], [.62, z + h * .2], [.62, z + h * .4], [.95, z + h * .43], [.5, z + h * .56], [.18, z + h * .72], [.0, z + h]], kol); };
 
