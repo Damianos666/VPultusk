@@ -113,7 +113,7 @@ let mozTex;
 export function mozaika(H) {
   mozTex ??= Object.assign(new T.TextureLoader().load(new URL('foto/mozaika.webp', import.meta.url).href), { colorSpace: T.SRGBColorSpace, anisotropy: 8 });
   const S = 3.2, u0 = -1.45, u1 = 1.1, w0 = -3.3, w1 = 1.02; // w bokach prostokąta; obraz: góra ku mostowi (SW), prawo na NW
-  const q = new T.PlaneGeometry(1, 1, 4, 24), p = q.attributes.position, t = [.644, .764], n = [-.766, .643]; // pas cegieł wzdłuż ulicy, prostokąt od strony miasta (jak wskazują cienie na zdjęciach i właściciel)
+  const q = new T.PlaneGeometry(1, 1, 4, 24), p = q.attributes.position, t = [.819, .574], n = [-.574, .819]; // relikty ok. 15° w skos do jezdni (wskazanie właściciela), prostokąt od strony miasta
   for (let i = 0; i < p.count; i++) { const u = (u0 + (p.getX(i) + .5) * (u1 - u0) - .24) * S, w = (w0 + (.5 - p.getY(i)) * (w1 - w0) + 1.1) * S, x = BRAMA[0] + n[0] * u + t[0] * w, y = BRAMA[1] + n[1] * u + t[1] * w; p.setXYZ(i, x, H(x, y) + .09, -y); }
   q.computeVertexNormals();
   const m = new T.Mesh(q, new T.MeshStandardMaterial({ map: mozTex, color: 0xd2d0cc, transparent: true, alphaTest: .5, roughness: .9, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));

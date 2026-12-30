@@ -526,6 +526,21 @@ idą na stronę bez pytania. Dopisek „tylko na gałęzi” przy nowym wyglądz
   odległości 150 m); wygląd bram i zwieńczenie muru (domyślne); telefon.
 - Prawa do zdjęć: fotopolska i T. Gajewski – niepotwierdzone. Forum zamkidwory.forumoteka.pl zablokowane w sieci.
 
+**Mozaika: skos (31.12.2026).** Po uwagach właściciela relikty w jezdni są obrócone o ok. 15° w prawo względem
+ulicy, a pasy biegną prawie wzdłuż niej. Kąt ustawiony według wskazania, nie pomiaru.
+
+**Ekran „90% to miasto” (31.12.2026, etapy 2–5 z planu na noc).**
+- Na dole tylko kapsułka ‹ rok ›; dotknięcie roku otwiera oś czasu na całą szerokość. Mniejsze logo, w spacerze jeszcze mniejsze.
+- Menu ☰ na 85% szerokości: Odkrywaj (widok, spacer, miejsca z wyszukiwarką, zdjęcia, kalendarium), Przeżyj historię,
+  O projekcie (źródła, wiarygodność, pełny ekran, widok startowy).
+- Karta miejsca zwija się gestem w dół do paska, drugi gest ją chowa.
+- W spacerze gałka pojawia się pod lewym kciukiem i znika po puszczeniu; prawa połowa ekranu to rozglądanie.
+  Przy ciekawym miejscu pojawia się podpowiedź.
+- Jak sprawdzić: na telefonie – rok, menu, gest na karcie, spacer.
+- Sprawdzone w przeglądarce o wymiarach telefonu (390×760), bez błędów; prawdziwy telefon i komputer po tej zmianie nie.
+- Nie zrobione: samochody, „Pamiętam to miejsce”, zgłoszenia, dodawanie zdjęć (brak serwera), dzień/noc i dźwięki,
+  autorzy i wsparcie (brak danych).
+
 ## Plan na noc 30/31.12.2026
 
 Kolejność według ważności. Każdy etap po sprawdzeniu trafia do `main`, z wpisem w dzienniku.
