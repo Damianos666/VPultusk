@@ -21,7 +21,7 @@ Dziennik wykonanych prac i etapy wdrożenia są na [końcu pliku](#etapy-wdroże
 - [ ] Wybrać fazę osady i udokumentować położenie jednej chaty.
 - [ ] Oddzielić potwierdzone elementy od hipotez w widoku „Co jest pewne?”.
 - [ ] Przygotować próbny spacer i sprawdzić go na telefonie oraz komputerze.
-- [ ] Sprawdzić przełączanie epok i zachowanie dotychczasowych odnośników do lat i widoków.
+- [x] Sprawdzić przełączanie epok i zachowanie dotychczasowych odnośników do lat i widoków (30.12.2026).
 
 ## Co będzie można zobaczyć
 Interaktywna mapa miasta z osią czasu. Użytkownik wybiera miejsce i ogląda dostępne dla niego epoki z jednego punktu. Wzgórze zamkowe pokazuje przejście od drewnianej zabudowy do rezydencji i Domu Polonii. Rynek pokazuje handel, pożar, wojnę, odbudowę i powodzie. Narew łączy historię przepraw, transportu i życia mieszkańców. Waliszewo opowiada o społeczności żydowskiej. Osobne wyjścia poza granice miasta obejmują pola bitew i obszar spadku meteorytów.
@@ -216,7 +216,7 @@ Przy zmianie skali sprawdzić dotychczasowe oceny ręcznie. Dawna kategoria C ob
 | 5 | Osada do oceny muzealnej: faza, datowanie, wymiary chat z sieniami, trzy ujęcia i spacer | potrzebne materiały z muzeum |
 | 6 | Meteoryt 30.01.1868: zimowy wieczór sprzed pożaru, bolid, mapa spadku | pierwsza wersja na gałęzi; relacje i mapa znalezisk do weryfikacji |
 | 7 | Powódź 1979: porównania zdjęć z modelem | trzy porównania na gałęzi; do rozstrzygnięcia prawa do zdjęć |
-| 8 | Karty obiektów, skala A–E, stałe identyfikatory | pięć pierwszych kart na gałęzi; oceny do przeglądu, „Co jest pewne?” jeszcze w starej skali |
+| 8 | Karty obiektów, skala A–E, stałe identyfikatory | karty wszystkich 11 miejsc (5 na stronie, 6 na gałęzi); oceny do przeglądu, „Co jest pewne?” jeszcze w starej skali |
 | 9 | Kolejne moduły 01–17 według dostępnych źródeł, potem AR | do zrobienia |
 
 ## Dziennik prac
@@ -415,8 +415,12 @@ przycisk „Karta obiektu” w opisie miejsca. Treść wzięta z tego, co już b
 Identyfikator karty = klucz z `MIEJSCA`. Litery A–E nadał Claude na podstawie źródeł modelu.
 - Jak sprawdzić: `index.html#2026` → etykieta „Amfiteatr” → „Karta obiektu”.
 - [ ] Właściciel lub muzeum: przejrzeć litery i daty.
-- [ ] Brakuje kart chaty, synagogi i pozostałych miejsc; widok „Co jest pewne?” nadal w starej skali.
+- [ ] Brakuje kart chaty i synagogi (nie ma ich jeszcze w modelu); widok „Co jest pewne?” nadal w starej skali.
 
 **Włączenie do `main` (30.12.2026, czwarte).** Na zgodę właściciela: schody w piwnicach i pięć kart obiektów.
 Dopiski „tylko na gałęzi” powyżej są już nieaktualne.
+
+**Karty pozostałych miejsc i odnośniki (30.12.2026).** Karty: osada, kolegiata, zamek, kaplica, św. Piotr i Paweł,
+św. Józef (na gałęzi). Sprawdzone adresy: `#rok`, błędny `#`, `?widok=spacer|foto0|nazwa miejsca`, `?wejdz=piwnice`;
+błędne wartości otwierają rok 2026 bez błędów.
 

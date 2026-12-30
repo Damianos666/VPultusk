@@ -24,4 +24,28 @@ export const KARTY = {
     os: [['1973', 'otwarcie'], ['później', 'przebudowa na sklepy']],
     detale: [['A', 'Skośny dach, przeszklenie, płytki i napis (zdjęcia)'], ['D', 'Wymiary i układ poczekalni'], ['D', 'Które sąsiednie budynki stały w latach 90.']],
   },
+  grod: {
+    os: [['XIII w.', 'drewniane chaty, moszczone ulice, wał i most'], ['1976–1985', 'wykopaliska: 17 warstw, ponad 150 obiektów']],
+    detale: [['A', 'Ślady zabudowy w odkrytej części (wykopaliska)'], ['B', 'Układ osady (rekonstrukcja z 2017 r.)'], ['D', 'Chaty w nieodkrytej części wzgórza'], ['D', 'Kształt wzgórza przyjęty jak dziś']],
+  },
+  kolegiata: {
+    os: [['XV w.', 'budowa w połowie wieku'], ['1554–1561', 'sklepienie kolebkowe'], ['1782', 'pożar'], ['1975', 'bazylika mniejsza']],
+    detale: [['A', 'Kształt dzwonnicy w 1939 r. (zdjęcie sprzed 1932 r.)'], ['B', 'Daty budowy i przebudowy'], ['D', 'Zniszczenia w 1945 r.: dzwonnica ze zdjęcia, uszkodzeń kościoła nie potwierdzono']],
+  },
+  zamek: {
+    os: [['średniowiecze', 'siedziba biskupów płockich'], ['1806', 'lazaret wojskowy'], ['1945', 'spłonął'], ['1976–1989', 'odbudowa na Dom Polonii']],
+    detale: [['A', 'Dzisiejsza wieża jako współczesna dobudowa'], ['D', 'Wygląd wieży w 1657 r.']],
+  },
+  kaplica: {
+    os: [['1538', 'konsekracja'], ['1944', 'zniszczona'], ['1946–1951', 'rekonstrukcja']],
+    detale: [['B', 'Daty konsekracji, zniszczenia i rekonstrukcji']],
+  },
+  piotr: {
+    os: [['1646', 'budowa po pożarze'], ['1718', 'konsekracja'], ['1875', 'pożar, odbudowa do 1880 r.'], ['1944', 'uszkodzony; wież nie odbudowano']],
+    detale: [['B', 'Daty budowy, pożarów i odbudowy']],
+  },
+  jozef: {
+    os: [['XVII w.', 'kościół poreformacki'], ['zabory', 'więzienie w dawnym klasztorze']],
+    detale: [['B', 'Czas budowy i funkcje']],
+  },
 };
