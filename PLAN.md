@@ -486,3 +486,6 @@ Do albumu doszło 6 zdjęć synagogi (razem 55).
 
 **Synagoga – potwierdzenie (30.12.2026).** Właściciel: front był od ulicy Kotlarskiej, na wprost był Ogródek Jordanowski.
 To zamyka założenie o ustawieniu; opis w modelu poprawiony. Samego ogródka nie modelowałem.
+
+**Włączenie do `main` (30.12.2026, dziewiąte).** Na zgodę właściciela: synagoga i 6 jej zdjęć.
+Dopisek „tylko na gałęzi” przy synagodze jest już nieaktualny.
