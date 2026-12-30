@@ -3,7 +3,7 @@ import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
 import { wykop, DOL, DOL_GLSL, uniformDolu } from './wykop.js';
-import { Zbior, OKNO, h01, zabytki, mury, prost, nkat, CERKIEW } from './bryly.js';
+import { Zbior, OKNO, h01, zabytki, domRzemiosla, mury, prost, nkat, CERKIEW } from './bryly.js';
 
 const $ = i => document.getElementById(i), U = f => new URL(f, import.meta.url).href;
 const DOTYK = matchMedia('(pointer:coarse)').matches, PAR = new URLSearchParams(location.search);
@@ -337,6 +337,11 @@ function stragany(g, H, woda) {
   }
   g.cert = 1;
 }
+function napisNaScianie(a, b, h, tekst) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#3b3a34'; x.font = '600 72px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(tekst, 512, 50, 1000);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const m = new T.Mesh(new T.PlaneGeometry(8.5, .8), new T.MeshStandardMaterial({ map: t, transparent: true, roughness: 1 }));
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(b[1] - a[1]) / L, -(b[0] - a[0]) / L]; m.position.set((a[0] + b[0]) / 2 + n[0] * .14, h, -((a[1] + b[1]) / 2 + n[1] * .14)); m.rotation.y = Math.atan2(n[0], -n[1]); return m;
+}
 function buduj(e) {
   const g = new Zbior(), R = e.rok, wid = [];
   const grod = R < 1400;
@@ -354,11 +359,13 @@ function buduj(e) {
     const stary = b.k === 'old', w2 = h01(s * 97, 5), dr = stary && s * 1.0 < 2 && w2 < (e.drewno || 0) * (b.z === 's' ? 1.25 : 1), nowoczesny = R >= 1950;
     const fo = b.fo; let lv = fo ? fo.l : b.l; if (stary && R < 1700) lv = Math.min(lv, w2 < .85 ? 1 : 2); if (dr) lv = Math.min(lv, 1 + (w2 < .06)); if (stary && b.z === 's' && R < 1950) lv = 1;
     if (R > 1880 && R < 1950 && Math.hypot(b.x + 210, b.yy + 48) < 5) lv = 3; // narożna kamienica przy moście Świętojańskim, pocztówka sprzed I wojny
-    const ft_ = R > 2000 ? b.ft : null, ph = ft_ ? (ft_.h - .5) / Math.max(1, Math.round(ft_.h / 3.6)) : b.k === 'block' ? 2.8 : b.k === 'hall' ? 4.6 : stary ? 3.25 : 2.9, hh = ft_ ? sr + ft_.h : sr + .35 + lv * ph + (stary && lv > 1 ? .5 : 0);
+    const ft_ = R > 2000 ? b.ft : null, ph = ft_ ? (ft_.h - .5) / Math.max(1, Math.round(ft_.h / 3.6)) : b.k === 'block' ? 2.8 : b.k === 'hall' ? 4.6 : stary ? 3.25 : 2.9; let hh = ft_ ? sr + ft_.h : sr + .35 + lv * ph + (stary && lv > 1 ? .5 : 0);
     const zF = fo && R > 2000; const pal = b.k === 'block' ? PAL.blok : R > 2000 ? PAL.dzis : PAL.stare, kol = ft_ ? lin(ft_.k).map(v => Math.min(1.4, v * 1.2 + .06)) : zF ? lin(fo.g) : dr ? (w2 < .15 ? [.7, .62, .55] : [.95, .85, .75]) : pal[(h01(s * 53, 9) * pal.length) | 0];
     const mat = dr ? 'drewno' : (stary && !zF && !ft_ && h01(s * 31, 2) < (R < 1700 ? .3 : .1)) ? 'cegla' : 'tynk', L = Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]);
     const typ = b.k === 'block' || b.k === 'hall' || b.k === 'mod' || b.k === 'house' ? OKNO.nowe : dr ? (w2 < .3 ? OKNO.male : OKNO.stare) : s > .8 && lv > 1 && R > 1780 && !zF ? OKNO.palac : OKNO.stare;
+    const rz = R >= 1948 && R < 2000 && Math.hypot(b.x - (-225.83), b.yy - (-12.85)) < 2; // Dom Rzemiosła, róg Świętojańskiej przy moście
     g.cert = zF ? 1 : R >= 2000 ? .5 : 0; const od = sr + .15, sciany = { typ, kom: typ === OKNO.nowe ? 3.4 : 2.5, pietro: ph, kol: mat === 'cegla' ? [1.02, .98, .95] : kol, od, kolP: zF && fo.p && !ft_ ? lin(fo.p) : null };
+    if (rz) { hh = sr + 8.4; Object.assign(sciany, { typ: -1, kol: [1.12, 1.12, 1.04] }); }
     if (wiata(b)) { if (R > 2000) { const D = [.5, .36, .25]; for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 0]]) for (const t of [.06, .5, .94]) { const x = r[i][0] + (r[j][0] - r[i][0]) * t, y = r[i][1] + (r[j][1] - r[i][1]) * t; if (t !== .5 || Math.hypot(r[j][0] - r[i][0], r[j][1] - r[i][1]) > 5) g.mur('drewno', prost(x, y, .2, .2, 0), z, sr + 2.7, { kol: D }); } g.mur('drewno', r, sr + 2.55, sr + 2.8, { kol: D }); const dl = Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]) > Math.hypot(r[2][0] - r[1][0], r[2][1] - r[1][1]) ? r : [r[1], r[2], r[3], r[0]]; g.dwuspad('gont', 'drewno', dl, sr + 2.75, 1.1, [.34, .3, .28], D, .6); } continue; }
     // ruiny: udział procentowy według źródeł, wybór konkretnych domów jest umowny
     if (e.ruiny && stary && h01(s * 211, R) < e.ruiny * (b.z === 'i' ? 1 : .8)) { const sad = e.ogien ? .5 : .72;
@@ -368,6 +375,7 @@ function buduj(e) {
     else r.forEach((a, i) => { const ff = ft_ && ft_.s.find(q => q[0] === i); if (ff) { scianaFoto(g, a, r[(i + 1) % r.length], z, hh, ff); return; } g.sciana(mat, a, r[(i + 1) % r.length], z, hh, { ...sciany, drzwi: i === 0 || i === 2 ? Math.floor(h01(s * 77, i) * Math.max(1, Math.round(L / sciany.kom))) : -1, parter: b.z === 'i' && stary && lv > 1 && !dr && R > 1850 && h01(s * 19, i) < (zF ? .22 : .45) ? OKNO.sklep : typ }); });
     if (stary && !dr && !ft_ && b.v && r.length === 4) { const q = k => { const cx = (r[0][0] + r[2][0]) / 2, cy = (r[0][1] + r[2][1]) / 2; return r.map(([x, y]) => { const l = Math.hypot(x - cx, y - cy); return [cx + (x - cx) * (1 + k / l), cy + (y - cy) * (1 + k / l)]; }); }, B = kol.map(v => Math.min(1, v * .5 + .5)), A = q(.12), C = q(.26); g.mur('tynk', A, hh - .55, hh - .28, { kol: B, od: hh - 9 }); g.mur('tynk', C, hh - .28, hh - .02, { kol: B, od: hh - 9 }); r.forEach((_, i) => { const j = (i + 1) % 4, P = (z, k, h) => [z[k][0], h, -z[k][1]]; g.poly('tynk', [P(C, j, hh - .28), P(C, i, hh - .28), P(A, i, hh - .28), P(A, j, hh - .28)], null, null, B); g.poly('tynk', [P(A, j, hh - .55), P(A, i, hh - .55), P(r, i, hh - .55), P(r, j, hh - .55)], null, null, B); }); if (lv > 1) { const D = q(.07); g.mur('tynk', D, od + ph - .08, od + ph + .12, { kol: B, od: hh - 9 }); } }
     const pw = R > 1880 && R < 1950 && !dr, bl = pw && h01(s * 41, 6) < .45, dm = dr ? 'gont' : bl ? 'blacha' : 'dach', dk = pw ? (bl ? [[.25, .25, .245], [.18, .185, .19], [.24, .2, .17]][(s * 7 | 0) % 3] : [[.27, .32, .36], [.21, .26, .3], [.33, .37, .39]][(s * 5 | 0) % 3]) : zF ? DACH_FOTO[fo.d] : dr ? [.52, .5, .48] : R < 2000 && b.k === 'house' && s > .5 ? [.6, .58, .56] : DACHY[((s * 5) | 0) % 5];
+    if (rz) { domRzemiosla(g, [r[1], r[2]], [r[2], r[3]], sr, hh); wid.napisy = [[r[1], r[2], sr + 7.5]]; }
     // kamienice przy rynku mają kalenicę równoległą do ulicy
     if (zF && b.g && r.length === 4) { const [ax, ay, bx, by] = fo.e, mx = (ax + bx) / 2, my = (ay + by) / 2; let k = 0, m = 1e9; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, q = Math.hypot((r[i][0] + r[j][0]) / 2 - mx, (r[i][1] + r[j][1]) / 2 - my); if (q < m) { m = q; k = i; } }
       const o = [0, 1, 2, 3].map(i => r[(i + k) % 4]), gl = Math.hypot(o[2][0] - o[1][0], o[2][1] - o[1][1]), wy = Math.min(5.2, gl * .42), sp = wy / (gl / 2); g.dwuspad(dm, mat, o, hh, wy, dk, sciany.kol, .35); for (let i = 0; i < fo.u; i++) g.lukarna(o[0], o[1], (i + 1) / (fo.u + 1), hh, sp, kol, dk);
@@ -391,7 +399,7 @@ function buduj(e) {
         for (const s of [-w + .1, w - .1]) { const c = P(a, s, 0), e = P(b, s, 0); if (i % 2 === 0) g.mur('blacha', prost(c[0], -c[2], .07, .07), c[1], c[1] + 1.05, { kol: [.2, .21, .21] }); for (const q of [.55, 1]) for (const f of [1, -1]) { const v = [[c[0], c[1] + q, c[2]], [e[0], e[1] + q, e[2]], [e[0], e[1] + q + .06, e[2]], [c[0], c[1] + q + .06, c[2]]]; g.poly('blacha', f > 0 ? v : v.reverse(), null, null, [.2, .21, .21]); } } }
       continue; }
     for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
-  const gr = g.siatki(MAT); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------

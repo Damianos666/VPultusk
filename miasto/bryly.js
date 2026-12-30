@@ -285,6 +285,17 @@ export function zabytki(g, e, b, H) {
     if (R < 1850) g.profil('dach', q, [[1.12, z + 8.4], [0, z + 13]], DACH); // na zdjęciu z 1929 roku i na pocztówce z lat 80. baszta nie ma dachu, tylko blanki
     else { g.plaski('cegla', q, z + 8, [.7, .66, .62]); for (let i = 0; i < 24; i += 2) { const s = (p, k) => [-246 + (p[0] + 246) * k, 41 + (p[1] - 41) * k], a = lerp(q[i], q[(i + 1) % 24], -.42), b = lerp(q[(i + 1) % 24], q[(i + 2) % 24], .42), m = q[(i + 1) % 24], r = [s(a, 1.02), s(m, 1.02), s(b, 1.02), s(b, .88), s(a, .88)]; g.mur('cegla', r, z + 8.5, z + 10, {}); g.plaski('cegla', r, z + 10, CEG); } } }
 }
+/** Dom Rzemiosła (szczyt z datą 1948): arkady w parterze, z frontu i od Świętojańskiej, według zdjęć z 1979 r. i dzisiejszych. */
+export function domRzemiosla(g, front, bok, z, hh) {
+  g.cert = 1; const BI = [1.18, 1.18, 1.12], SZYBA = [.06, .06, .07];
+  for (const [a, b] of [front, bok]) { const L = dist(a, b), s = L / 5;
+    for (let i = 0; i < 5; i++) { const t = (i + .5) * s;
+      g.panel('tynk', a, b, t, 2.5, z, z + 3.35, BI, 1.25, .05); g.panel('tynk', a, b, t, 2.05, z, z + 3.12, SZYBA, 1.02, .08);
+      g.panel('tynk', a, b, t, 1.4, z + 4.5, z + 6.85, BI, 0, .05); g.panel('tynk', a, b, t, 1.1, z + 4.65, z + 6.7, SZYBA, 0, .08); g.panel('tynk', a, b, t, .08, z + 4.65, z + 6.7, BI, 0, .1); g.panel('tynk', a, b, t, 1.1, z + 6.05, z + 6.12, BI, 0, .1); }
+    g.panel('tynk', a, b, L / 2, L, z + 3.85, z + 4.05, BI, 0, .09); g.panel('tynk', a, b, L / 2, L, hh - .35, hh, BI, 0, .12); }
+  const [a, b] = front, u = nor(sub(b, a)), n = [u[1], -u[0]], M = mid(a, b), P = (t, h) => [M[0] + u[0] * t + n[0] * .15, h, -(M[1] + u[1] * t + n[1] * .15)];
+  g.poly('tynk', [P(-3.2, hh - .1), P(3.2, hh - .1), P(0, hh + 2)], [[0, 9], [6.4, 9], [3.2, 11]], null, BI);
+}
 /** Mury miejskie 1508-1533: przebieg po brzegu wyspy jest przybliżony. */
 export function mury(g, wyspa, H, ulice, ile) {
   g.cert = 0; const P = []; for (let i = 0; i < wyspa.length; i += 2) P.push([wyspa[i] / 10, wyspa[i + 1] / 10]);

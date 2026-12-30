@@ -328,3 +328,13 @@ prawy lub dwa palce obracają, zoom w kursor, WASD i strzałki, dwuklik lub dwa 
 potem widok startowy), cel kamery ograniczony do miasta. Spacer: kliknięcie w ziemię prowadzi do punktu.
 Sprawdzone w przeglądarce testowej (mysz i symulowany dotyk), bez błędów; dwóch stuknięć i prawdziwego telefonu
 nie testowano.
+
+**Dom Rzemiosła (30.12.2026, tylko na gałęzi).** Właściciel wskazał okolice Świętojańskiej; na klatkach Mapillary to
+narożny dom naprzeciw Mostu Świętojańskiego (dziś bank), z napisem i datą 1948. W latach 1948-1999 ma arkady po 5
+z dwóch stron, okna, szczyt i napis (zdjęcia 9 i 12). W 2026 zostaje elewacja ze zdjęcia. Woda 1979 ok. 1,5 m,
+zgodnie ze zdjęciem 12. Sprawdzić: `index.html#1979`.
+
+**Informacje o miejscach (przekazane przez właściciela, niepotwierdzone).** Baszta i popiersie (13): okolice
+Świętojańskiej (baszta w modelu stoi przy kościele św. Piotra i Pawła). Znak wielkiej wody: ul. Konopnickiej przy
+bazylice. Pierzeja ze zdjęcia 15: Rynek. Cerkiew: 52°42'27,6"N 21°05'03,7"E = 52.707667, 21.084361 (w przekazanej
+liście dziesiętnie było błędne 52.713222); model ma ją w tym miejscu. Zdjęcia 2, 4, 8, 11, 16-19, 21: bez lokalizacji.
