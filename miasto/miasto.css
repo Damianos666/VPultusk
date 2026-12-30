@@ -147,3 +147,10 @@ body.wn header:not(#wn header):not(#galeria header), body.wn #opis, body.wn #try
 #opis.zwin #karta, #opis.zwin #kartaT { display: none; }
 #karta[hidden], #kartaT[hidden] { display: none; }
 #karta button { padding: 9px 14px; border-radius: 9px; background: rgba(255,255,255,.14); font-weight: 600; font-size: 15px; }
+
+/* stan wody 1979 */
+.woda { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
+.woda[hidden] { display: none; }
+.woda input { flex: 1; min-width: 60px; height: 32px; accent-color: var(--cegla); }
+.woda output { white-space: nowrap; }
+#opis.zKarta .woda { display: none; }

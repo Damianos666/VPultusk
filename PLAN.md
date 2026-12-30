@@ -381,7 +381,7 @@ Silnik zostaje three.js. Płynności na telefonie nie zmierzono; w razie przycin
 
 **Otwarte sprawy:**
 - [ ] Sprawdzić na prawdziwym telefonie: płynność i chodzenie we wnętrzach.
-- [ ] Patelnia: czy to pawilon „40-LECIE PRL” i gdzie stał (pytanie do właściciela).
+- [ ] Patelnia: odłożona na prośbę właściciela (30.12.2026).
 - [ ] Które budynki przy Nowym Rynku nie istniały w latach 90. (pytanie do właściciela).
 - [ ] Prawa do zdjęć: powódź, dworzec (pultusk24.pl, autorzy nieznani), piwnice (Muzeum Regionalne).
 - [ ] Piwnice: różnice poziomów podłogi (ryc. 2 i 2a), cegła bliższa zdjęciom, wymiary po remontach.
@@ -423,4 +423,13 @@ Dopiski „tylko na gałęzi” powyżej są już nieaktualne.
 **Karty pozostałych miejsc i odnośniki (30.12.2026).** Karty: osada, kolegiata, zamek, kaplica, św. Piotr i Paweł,
 św. Józef (na gałęzi). Sprawdzone adresy: `#rok`, błędny `#`, `?widok=spacer|foto0|nazwa miejsca`, `?wejdz=piwnice`;
 błędne wartości otwierają rok 2026 bez błędów.
+
+**Stan wody 1979: suwak (30.12.2026, tylko na gałęzi).** Właściciel: zdjęcia z wnętrza są z kolegiaty i nie pasują
+do stanu wody w modelu; mogą pochodzić z różnych etapów powodzi, być może gdy woda już opadała.
+Dodany suwak „Stan wody” (w opisie i przy porównaniu zdjęć), od ok. 0,3 do 1,9 m przy kolegiacie; domyślnie jak dotąd (1,3 m).
+Zdjęcia 3 (wnętrze) i 10 (wejście) pokazują kolegiatę; z wielkości drzwi na zdjęciu 10 woda to z grubsza 1–1,5 m
+(oszacowanie na oko, nie pomiar).
+- Jak sprawdzić: `index.html#1979` → przesuwać „Stan wody”.
+- [ ] Właściciel: w którą stronę zdjęcia z kolegiaty nie pasują i jaki poziom pasuje do którego zdjęcia.
+- [ ] Potem: własny poziom wody dla każdego zdjęcia i daty etapów (kulminacja, opadanie).
 

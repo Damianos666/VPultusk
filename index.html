@@ -32,6 +32,7 @@
     <div id="wej" class="akcje" hidden><button id="mWej">Wejdź do środka</button></div>
     <div id="karta" class="akcje" hidden><button id="mKarta" aria-expanded="false">Karta obiektu</button></div>
     <div id="kartaT" hidden></div>
+    <label class="woda" id="woda1" hidden><span>Stan wody</span><input type="range" min="-1.4" max="0.6" step="0.05" value="0" aria-label="Stan wody w 1979 roku" /><output></output></label>
     <div id="podW" class="akcje" hidden><button id="mPod">Zajrzyj pod Rynek</button></div>
     <div id="met" hidden><button id="mLot">▶ Zobacz spadek</button><button id="mMapa">Mapa spadku</button></div>
   </section>
@@ -80,7 +81,8 @@
     <div id="fotoB">
       <div id="fotoE"></div>
       <label><span id="fotoL">Model</span><input id="fotoS" type="range" min="0" max="1" step="0.01" value="1" aria-label="Przenikanie między modelem a zdjęciem" /><span id="fotoR">Zdjęcie</span></label>
-      <div><button id="fotoW">Wstecz</button><button id="fotoD">Dalej</button><button id="fotoX">Zamknij</button></div>
+      <label class="woda" id="woda2" hidden><span>Stan wody</span><input type="range" min="-1.4" max="0.6" step="0.05" value="0" aria-label="Stan wody w 1979 roku" /><output></output></label>
+        <div><button id="fotoW">Wstecz</button><button id="fotoD">Dalej</button><button id="fotoX">Zamknij</button></div>
       <p id="fotoP"></p>
     </div>
   </section>

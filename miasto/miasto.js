@@ -432,7 +432,7 @@ async function ustaw(rok, szybko) {
   if (e.rok > 2000) { await wczytajUlice(); if (nr !== ladow) return; if (!fasady) dograjFasady(); }
   const p = pamiec[e.rok] ||= buduj(e); if (bieg) scena.remove(bieg.gr); bieg = p; scena.add(p.gr); epoka = e;
   maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uNoc.value = e.niebo === 'noc' ? 1 : 0; koniecFilmu(false); $('met').hidden = e.rok !== 1868; $('gal').hidden = e.rok !== 1979; $('miej').hidden = true; $('wej').hidden = true; wyjdz(); gZamknij(); zamknijWykop(false); $('podW').hidden = e.rok !== 2026; $('mapa').hidden = true; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
-  woda.position.y = e.powodz ? dane.rynek + e.powodz : 0; wsp.uWoda.value = e.powodz ? woda.position.y : -99; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
+  ustawWode(0); $('woda1').hidden = $('woda2').hidden = !e.powodz; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
   MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
   przywroc(); for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) karczuj(m, e.rok < 1400); const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
   if (e.rok >= 1970) for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) przesadz(m, e.rok < 2000);
@@ -496,6 +496,13 @@ $('kompas').onclick = () => { // najpierw na północ, przy kolejnym dotknięciu
 };
 const kolizja = (x, y) => { if (!siatkaKol) { siatkaKol = new Map(); for (const b of bieg.wid) { let a = 1e9, c = 1e9, d2 = -1e9, f = -1e9; for (let i = 0; i < b.p.length; i += 2) { a = Math.min(a, b.p[i]); d2 = Math.max(d2, b.p[i]); c = Math.min(c, b.p[i + 1]); f = Math.max(f, b.p[i + 1]); } for (let i = Math.floor(a / 200 - .1); i <= d2 / 200 + .1; i++) for (let j = Math.floor(c / 200 - .1); j <= f / 200 + .1; j++) { const k = i + ',' + j; siatkaKol.has(k) || siatkaKol.set(k, []); siatkaKol.get(k).push(b.p); } } }
   const X = x * 10, Y = y * 10, m = 5; for (const p of siatkaKol.get(Math.floor(X / 200) + ',' + Math.floor(Y / 200)) || []) { let w = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) { const ax = p[i], ay = p[i + 1], bx = p[j], by = p[j + 1]; if ((ay > Y) !== (by > Y) && X < (bx - ax) * (Y - ay) / (by - ay) + ax) w = !w; const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((X - ax) * dx + (Y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(X - ax - dx * t, Y - ay - dy * t) < m) return true; } if (w) return true; } return false; };
+// stan wody 1979: zdjęcia pochodzą z różnych dni, więc poziom można podnosić i opuszczać (0 = poziom przyjęty w modelu)
+function ustawWode(dz) {
+  const p = epoka?.powodz; woda.position.y = p ? dane.rynek + p + dz : 0; wsp.uWoda.value = p ? woda.position.y : -99; if (!p) return;
+  const g = Math.max(0, woda.position.y - H(MIEJSCA.kolegiata.p[0], MIEJSCA.kolegiata.p[1])).toFixed(1).replace('.', ',');
+  for (const id of ['woda1', 'woda2']) { const [we, wy] = [$(id).querySelector('input'), $(id).querySelector('output')]; we.value = dz; wy.textContent = `${g} m przy kolegiacie`; }
+}
+for (const id of ['woda1', 'woda2']) $(id).querySelector('input').oninput = e => ustawWode(+e.target.value);
 const podloga = (x, y) => Math.max(H(x, y), epoka?.powodz ? woda.position.y - .55 : -9) + 1.72;
 const naMoscie = (x, y) => dane.roads.some(r => { if (!r.b) return false; for (let i = 0; i + 3 < r.p.length; i += 2) { const ax = r.p[i] / 10, ay = r.p[i + 1] / 10, dx = r.p[i + 2] / 10 - ax, dy = r.p[i + 3] / 10 - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(x - ax - dx * t, y - ay - dy * t) < r.w / 2 + 1) return true; } return false; });
 const wolne = (x, y) => x > x0 + 20 && x < X1 - 20 && y > y0 + 20 && y < Y1 - 20 && !kolizja(x, y) && !(epoka.rok >= 1970 && epoka.rok < 2000 && wDworcu(x, y)) && !(epoka.rok > 2000 && wPortalu(x, y)) && (epoka.powodz || H(x, y) > .35 || naMoscie(x, y));
