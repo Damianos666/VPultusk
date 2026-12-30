@@ -400,7 +400,7 @@ async function ustaw(rok, szybko) {
   try { await niebo(e.niebo); } catch { /* bez nieba też działa */ } if (nr !== ladow) return;
   if (e.rok > 2000) { await wczytajUlice(); if (nr !== ladow) return; if (!fasady) dograjFasady(); }
   const p = pamiec[e.rok] ||= buduj(e); if (bieg) scena.remove(bieg.gr); bieg = p; scena.add(p.gr); epoka = e;
-  maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uNoc.value = e.niebo === 'noc' ? 1 : 0; koniecFilmu(false); $('met').hidden = e.rok !== 1868; $('mapa').hidden = true; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
+  maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uNoc.value = e.niebo === 'noc' ? 1 : 0; koniecFilmu(false); $('met').hidden = e.rok !== 1868; $('gal').hidden = e.rok !== 1979; gZamknij(); $('mapa').hidden = true; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
   woda.position.y = e.powodz ? dane.rynek + e.powodz : 0; wsp.uWoda.value = e.powodz ? woda.position.y : -99; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
   MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
   przywroc(); for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) karczuj(m, e.rok < 1400); const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
@@ -521,6 +521,21 @@ function klatkaFilmu(t) {
 $('mLot').onclick = pokazBolid; $('mMapa').onclick = pokazMape; $('mapaX').onclick = () => { $('mapa').hidden = true; };
 $('kPomin').onclick = () => koniecFilmu(true); $('kCisza').onclick = () => { cicho = !cicho; film?.d?.wycisz(cicho); $('kCisza').textContent = cicho ? 'Włącz dźwięk' : 'Wycisz'; };
 addEventListener('keydown', e => { if (e.code === 'Escape') koniecFilmu(false); });
+
+// ---------- galeria zdjęć z powodzi ----------
+let galeria = null, gNr = 0;
+function gPokaz(k) {
+  gNr = (k + galeria.length) % galeria.length; const z = galeria[gNr], im = $('gI');
+  im.src = U(`foto/${z.i}.jpg`); im.alt = z.t; $('gT').textContent = z.t; $('gN').textContent = `${gNr + 1} / ${galeria.length}`;
+  const a = document.createElement('a'); a.href = z.o; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'źródło'; $('gA').replaceChildren(`${z.a}, `, a);
+  $('gM').hidden = !z.m;
+}
+function gZamknij() { $('galeria').hidden = true; }
+$('mGal').onclick = async () => { try { galeria ||= await fetch(U('data/powodz.json')).then(r => r.json()); } catch { return; } $('galeria').hidden = false; gPokaz(gNr); };
+$('gW').onclick = () => gPokaz(gNr - 1); $('gD').onclick = () => gPokaz(gNr + 1); $('gX').onclick = gZamknij;
+$('gM').onclick = () => { const i = zdjecia.findIndex(z => z.i === galeria[gNr].m); if (i >= 0) { gZamknij(); otworz(i); } };
+addEventListener('keydown', e => { if ($('galeria').hidden) return; if (e.code === 'ArrowLeft') gPokaz(gNr - 1); else if (e.code === 'ArrowRight') gPokaz(gNr + 1); else if (e.code === 'Escape') gZamknij(); });
+{ let x = null; const g = $('gI'); g.addEventListener('pointerdown', e => { x = e.clientX; }); g.addEventListener('pointerup', e => { if (x !== null && Math.abs(e.clientX - x) > 40) gPokaz(gNr + (e.clientX < x ? 1 : -1)); x = null; }); }
 
 // ---------- interfejs ----------
 $('os').append(...EPOKI.map(e => { const b = document.createElement('button'); b.textContent = e.n || e.rok; b.dataset.r = e.rok; b.setAttribute('aria-label', `${e.n || e.rok}: ${e.tytul}`); b.onclick = () => ustaw(e.rok); return b; }));

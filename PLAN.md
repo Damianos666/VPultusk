@@ -271,3 +271,10 @@ Poziomu w modelu nie zmieniono. Do sprawdzenia: tablica z poziomem wody na budyn
 **Poprawka po weryfikacji (30.12.2026).** Lustro wody zostało płaskie i bez zmian. W 1979 r. ratusz posadowiono
 o 1,7 m wyżej (parter nad wodą, jak na zdjęciu z amfibiami), a kolegiatę z dzwonnicą o 1,5 m niżej (ok. 2 m wody).
 To korekta dopasowana do zdjęć i relacji, nie pomiar. Kamery trzech zdjęć przeliczono. Sprawdzić: `index.html#1979`.
+
+**Galeria powodzi 1979.** W roku 1979 przycisk „Zdjęcia z powodzi” otwiera 21 zdjęć z Dysku z podpisami i źródłami.
+Cztery mają „Porównaj z modelem” (doszła dzwonnica ze straganami; samych straganów w modelu nie ma).
+Sprawdzić: `index.html#1979`. Sprawdzone w przeglądarce testowej o szerokości telefonu, nie na telefonie.
+Folderu porównań 1979/2023 z Pultusk24 nie dodano. **Prawa:** wszystkie 21 zdjęć to cudze fotografie z portali
+i muzeum, część ze znakiem ©; zgód nie potwierdzono, repozytorium jest publiczne. Przed włączeniem do `main`
+uzyskać zgody (Muzeum Regionalne, Pultusk24, autorzy) albo usunąć `miasto/foto/powodz*`.
