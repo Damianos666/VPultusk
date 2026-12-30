@@ -441,3 +441,5 @@ ok. 0,6 m wyżej, pochylnia na styku C i D. Poziomy odczytane z rysunku na oko (
 Cegła jaśniejsza, z szarą fugą, według zdjęć po remoncie. Sprawdzone: przejście od wejścia do A–F i do wyjścia.
 - Jak sprawdzić: `index.html?wejdz=piwnice`, iść korytarzem C w stronę D.
 
+**Włączenie do `main` (30.12.2026, szóste).** Na zgodę właściciela: poziomy i cegła w piwnicach.
+
