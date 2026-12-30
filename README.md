@@ -5,11 +5,11 @@ np. `python3 -m http.server`, potem `http://localhost:8000/index.html`.
 
 - **Z góry**: obracanie i przybliżanie, etykiety zabytków otwierają opis.
 - **Spacer**: poziom oczu; gałka i palec na telefonie, WASD i mysz na komputerze.
-- **Stare zdjęcia** (rok 1939): trzy zdjęcia z lat 30. nałożone na model z tego samego miejsca; suwak przechodzi
+- **Stare zdjęcia** (lata 1914 i 1939): zdjęcia cerkwi i trzy zdjęcia z lat 30. nałożone na model z tego samego miejsca; suwak przechodzi
   od zdjęcia do modelu, a zmiana roku pokazuje ten sam kadr w innej epoce.
 - **Co jest pewne?**: koloruje budynki według wiarygodności.
 - Adres zapamiętuje rok (`index.html#1945`); `?widok=spacer` lub `?widok=zamek` ustawia kamerę
-  (`wieza`, `kolegiata`, `zamek`, `kaplica`, `piotr`, `jozef`), a `index.html?widok=foto0#1939` otwiera pierwsze stare zdjęcie (kolejne: `foto1`, `foto2`).
+  (`wieza`, `kolegiata`, `zamek`, `kaplica`, `piotr`, `jozef`), a `index.html?widok=foto0#1939` otwiera pierwsze stare zdjęcie (kolejne: `foto1`, `foto2`; cerkiew: `foto3#1914`, `foto4#1914`).
 
 ### Co jest prawdziwe, a co przybliżone
 
@@ -22,6 +22,8 @@ np. `python3 -m http.server`, potem `http://localhost:8000/index.html`.
 - Część latarni, słupów, ławek, koszy, słupków i drzew stoi w miejscach odczytanych z Mapillary, reszta wzdłuż krawężników rynku jest rozstawiona co stały odstęp.
 - Pozostałe wysokości budynków i kształty dachów są oszacowane, nie zmierzone.
 - Położenie aparatu na starych zdjęciach obliczono z widocznych na nich zabytków, więc kadr zgadza się w przybliżeniu.
+- Cerkiew św. Trójcy (1905–1925, rok 1914 w modelu): miejsce to orientacyjne współrzędne Wzgórza Abrahama, proporcje odczytano ze zdjęcia od południa,
+  a wymiary w metrach, barwy i ustawienie względem stron świata są przypuszczalne.
 - Wieżę, remizę, dzwonnicę, basztę i most Świętojański odtworzono według zdjęć i pocztówek z lat ok. 1910–1936 oraz współczesnych;
   wymiary odczytano ze zdjęć, a ich barwy w dawnych epokach są przypuszczeniem (zdjęcia są czarno-białe).
 - Zabytki odtworzono z opisów i zdjęć w uproszczonej bryle; ich losy w kolejnych latach pochodzą ze źródeł podanych na stronie.
@@ -43,7 +45,8 @@ np. `python3 -m http.server`, potem `http://localhost:8000/index.html`.
 
 ### Licencje
 
-Stare zdjęcia w `miasto/foto/`: domena publiczna, Wikimedia Commons (zmniejszone i przycięte; odnośnik przy każdym zdjęciu
-na stronie). `elewacje.json`, `jezdnia.json`, `fasady.json`, `ulica.json` i `tex/fasady*.jpg` powstały na podstawie zdjęć Mapillary (autorzy: kietlak, Apirnus, grzegorzgj), CC BY-SA 4.0.
+Zdjęcia `wieza`, `kolegiata` i `rynek` w `miasto/foto/`: domena publiczna, Wikimedia Commons (zmniejszone i przycięte; odnośnik przy każdym zdjęciu
+na stronie). `cerkiew.jpg` (pocztówka, autor i pochodzenie skanu nieustalone) i `cerkiew-ulica.jpg` (J.F. Lehmanns Verlag, 1914–1918,
+Muzeum Narodowe w Warszawie DI 39744; w opisie muzeum „Wszystkie prawa zastrzeżone”): status praw do sprawdzenia przed publikacją. `elewacje.json`, `jezdnia.json`, `fasady.json`, `ulica.json` i `tex/fasady*.jpg` powstały na podstawie zdjęć Mapillary (autorzy: kietlak, Apirnus, grzegorzgj), CC BY-SA 4.0.
 Dane mapy © współtwórcy OpenStreetMap (ODbL). Wysokości: Terrain Tiles (Mapzen/Tilezen).
 Tekstury i nieba: Poly Haven (CC0). three.js (MIT). Sofia Sans (OFL).

@@ -2,6 +2,8 @@
 const FP = 'https://fotopolska.eu/zdjecia/m25626,Pultusk.html';
 export const ZRODLA = {
   wiki: ['Wikipedia: Pułtusk', 'https://pl.wikipedia.org/wiki/Pu%C5%82tusk'],
+  cerkiew: ['Wikipedia: cerkiew Świętej Trójcy', 'https://pl.wikipedia.org/wiki/Cerkiew_%C5%9Awi%C4%99tej_Tr%C3%B3jcy_w_Pu%C5%82tusku'],
+  cerkiewFoto: ['Pultusk24: cerkiew', 'https://historia.pultusk24.pl/?p=390'],
   zamek: ['Architektura średniowiecza: zamek', 'https://medievalheritage.eu/pl/strona-glowna/zabytki/polska/pultusk-zamek/'],
   ratusz: ['Architektura średniowiecza: ratusz', 'https://medievalheritage.eu/pl/strona-glowna/zabytki/polska/pultusk-ratusz/'],
   powodz: ['Wielka woda 1979 w Pułtusku', 'https://wdi24.pl/artykul/wielka-woda-1979-w-pultusku-n1422544'],
@@ -16,6 +18,9 @@ export const EPOKI = [
   { rok: 1875, tytul: 'Po wielkim pożarze', niebo: 'pozar', drewno: .3, ruiny: .66, ogien: 1, zrodla: ['wiki'],
     tekst: 'Ogień strawił większość miasta. W kościele św. Piotra i Pawła zawaliło się sklepienie. Pożar opisał w prasie Henryk Sienkiewicz, a potem wykorzystał ten obraz w „Quo vadis”.',
     foto: ['Najstarsze mapy i plany', 'https://fotopolska.eu/Pultusk-Mapy-i'] },
+  { rok: 1914, tytul: 'Pod carskim berłem', niebo: 'lato', drewno: .2, zrodla: ['cerkiew', 'cerkiewFoto'],
+    tekst: 'Na wysokiej skarpie nad Narwią, zwanej Wzgórzem Abrahama, stoi prawosławna cerkiew Świętej Trójcy z pięcioma kopułami i dzwonnicą, poświęcona w 1905 roku. Rozebrano ją w 1925 roku.',
+    foto: ['Cerkiew na starych zdjęciach', 'https://fotopolska.eu/Pultusk/b67810,Cerkiew_Sw_Trojcy.html'] },
   { rok: 1939, tytul: 'Ostatnie lato pokoju', niebo: 'lato', drewno: .1, zrodla: ['wiki', 'ratusz'],
     tekst: 'Garnizon 13 Pułku Piechoty, 17 tysięcy mieszkańców. Przy wieży, w miejscu rozebranego ratusza, stoi neogotycka remiza strażacka z początku XX wieku.',
     foto: ['Zdjęcia z lat 1918–1938', FP + '?zakres=4&zdjeciaOd=1918&zdjeciaDo=1938'] },
@@ -46,6 +51,8 @@ export const MIEJSCA = {
   piotr: { n: 'Kościół św. Piotra i Pawła', p: [-235, 108, 32], kam: [75, 24, .75],
     t: 'Barokowy kościół pojezuicki, konsekrowany w 1718 roku.',
     r: { 1657: 'Trwa budowa po pożarze, rozpoczęta w 1646 roku.', 1875: 'Spłonęło wyposażenie, zawaliło się sklepienie. Odbudowa trwała do 1880 roku.', 1945: 'Poważnie uszkodzony w 1944 roku.', 1979: 'Odbudowany po wojnie bez wież.', 2026: 'Wież nie odbudowano po 1945 roku.' } },
+  cerkiew: { n: 'Cerkiew Świętej Trójcy', p: [-481, 297, 33], kam: [70, 22, -1.9],
+    t: 'Kamień węgielny położono w 1903 roku, świątynię poświęcono w 1905, a w 1925 rozebrano. Cegła posłużyła do budowy miejskiej rzeźni. Bryłę odtworzono ze zdjęć; wymiary są oszacowane, a barwy przypuszczalne.', r: {} },
   jozef: { n: 'Kościół św. Józefa', p: [-303, -210, 22], kam: [65, 20, .8],
     t: 'Poreformacki kościół z XVII wieku. W dawnym klasztorze w czasie zaborów było więzienie.', r: {} },
 };

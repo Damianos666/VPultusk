@@ -1,6 +1,6 @@
 import * as T from './vendor/three.min.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
-import { Zbior, OKNO, h01, zabytki, mury, prost, nkat } from './bryly.js';
+import { Zbior, OKNO, h01, zabytki, mury, prost, nkat, CERKIEW } from './bryly.js';
 
 const $ = i => document.getElementById(i), U = f => new URL(f, import.meta.url).href;
 const DOTYK = matchMedia('(pointer:coarse)').matches, PAR = new URLSearchParams(location.search);
@@ -306,6 +306,7 @@ function buduj(e) {
     if (b.y < 1900 && b.x > -36 && b.x < 6 && b.yy > 60 && b.yy < 100) continue; // plac przy ratuszu
     if (R < 2000 && b.l === 1 && naRynku(b.x, b.yy)) continue; // dzisiejsze kioski i wiaty; stare zdjęcia pokazują pusty rynek
     if (b.n === 'Informacja Turytstyczna w Pułtusku' && R < 1950) continue;
+    if (R >= 1905 && R < 1925 && b.x > CERKIEW[0] - 55 && b.x < CERKIEW[0] + 35 && b.yy > CERKIEW[1] - 115 && b.yy < CERKIEW[1] + 17) continue; // na zdjęciach cerkwi przed nią i wokół niej jest pusto
     wid.push(b);
     const r = []; for (let i = 0; i < b.p.length; i += 2) r.push([b.p[i] / 10, b.p[i + 1] / 10]);
     let mn = 1e9, sr = 0; for (const p of r) { const h = H(p[0], p[1]); mn = Math.min(mn, h); sr += h / r.length; } const z = mn - .4;
@@ -349,7 +350,7 @@ function buduj(e) {
         for (const s of [-w + .1, w - .1]) { const c = P(a, s, 0), e = P(b, s, 0); if (i % 2 === 0) g.mur('blacha', prost(c[0], -c[2], .07, .07), c[1], c[1] + 1.05, { kol: [.2, .21, .21] }); for (const q of [.55, 1]) for (const f of [1, -1]) { const v = [[c[0], c[1] + q, c[2]], [e[0], e[1] + q, e[2]], [e[0], e[1] + q + .06, e[2]], [c[0], c[1] + q + .06, c[2]]]; g.poly('blacha', f > 0 ? v : v.reverse(), null, null, [.2, .21, .21]); } } }
       continue; }
     for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
-  const gr = g.siatki(MAT); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939) gr.add(szpaler(R === 1939)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { gr, wid };
+  const gr = g.siatki(MAT); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------
@@ -370,12 +371,18 @@ async function ustaw(rok, szybko) {
   maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
   woda.position.y = e.powodz ? dane.rynek + e.powodz : 0; wsp.uWoda.value = e.powodz ? woda.position.y : -99; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
   MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
+  const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
   siatkaKol = null; $('rok').textContent = e.rok; $('tytul').textContent = e.tytul; $('opisH').textContent = e.tytul; $('opisT').textContent = e.tekst; $('opisR').textContent = ''; linki(e, e.zrodla); history.replaceState(null, '', '#' + e.rok); document.title = `Pułtusk ${e.rok}: ${e.tytul}`;
   gl.shadowMap.needsUpdate = true; wsp.uWzrost.value = szybko || !RUCH ? 1 : 0; $('zaslona').style.opacity = 0; $('tFoto').hidden = !zdjecia.some(z => z.rok === e.rok); if (foto) { $('fotoI').style.opacity = $('fotoS').value = e.rok === foto.rok ? 1 : 0; $('fotoL').textContent = 'Model ' + e.rok; } if (tryb === 'spacer') st.h = podloga(st.x, st.y);
 }
 function maLiscie() { cienOk = 0; }
+// drzewa z dzisiejszej mapy, które zasłaniałyby cerkiew, są na czas jej istnienia zmniejszane do zera
+function schowaj(m, tak) {
+  const u = m.userData; if (!u.pelne) { const M = new T.Matrix4(); u.pelne = m.instanceMatrix.array.slice(); u.kolo = []; for (let i = 0; i < m.instanceMatrix.count; i++) { m.getMatrixAt(i, M); const x = M.elements[12], y = -M.elements[14]; if (x > CERKIEW[0] - 55 && x < CERKIEW[0] + 35 && y > CERKIEW[1] - 115 && y < CERKIEW[1] + 25) u.kolo.push(i); } }
+  if (!u.kolo.length) return; m.instanceMatrix.array.set(u.pelne); if (tak) for (const i of u.kolo) m.instanceMatrix.array.fill(0, i * 16, i * 16 + 12); m.instanceMatrix.needsUpdate = true;
+}
 function linki(e, zr) { $('linki').replaceChildren(...[e.foto, ...zr.map(z => ZRODLA[z])].map(([n, u]) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n; return a; })); }
-function miejsce(k) { const m = MIEJSCA[k], [x, y, h] = m.p, [r, w, a] = m.kam; $('opisH').textContent = m.n; $('opisT').textContent = m.t; $('opisR').textContent = m.r[epoka.rok] ? `${epoka.rok}: ${m.r[epoka.rok]}` : ''; linki(epoka, k === 'wieza' ? ['ratusz'] : k === 'zamek' ? ['zamek'] : ['wiki']); $('opis').classList.remove('zwin');
+function miejsce(k) { const m = MIEJSCA[k], [x, y, h] = m.p, [r, w, a] = m.kam; $('opisH').textContent = m.n; $('opisT').textContent = m.t; $('opisR').textContent = m.r[epoka.rok] ? `${epoka.rok}: ${m.r[epoka.rok]}` : ''; linki(epoka, k === 'cerkiew' ? ['cerkiew', 'cerkiewFoto'] : k === 'wieza' ? ['ratusz'] : k === 'zamek' ? ['zamek'] : ['wiki']); $('opis').classList.remove('zwin');
   const s = kam.aspect < 1 ? 1.45 : 1; lec(new T.Vector3(x + Math.cos(a) * r * s, H(x, y) + w * s + 4, -y + Math.sin(a) * r * s), cel(x, y, h * .38)); }
 
 // ---------- spacer ----------
@@ -405,8 +412,9 @@ function pokazMiniature(nr) {
   img.src = U(`foto/${z.i}.jpg`);
   skok.title = `${z.t}, ${z.d}`;
   skok.setAttribute('aria-label', 'Przenieś się tutaj — ' + skok.title);
-  skok.querySelector('span').textContent = ['Wieża', 'Kolegiata', 'Rynek'][nr] + ' ↗';
-  skok.onclick = () => {
+  skok.querySelector('span').textContent = z.k + ' ↗';
+  skok.onclick = async () => {
+    if (z.rok === 1914) await ustaw(z.rok); // cerkwi nie ma w innych latach
     otworz(nr);
     $('fotoI').style.opacity = $('fotoS').value = 0;
     $('fotoS').focus();
@@ -414,13 +422,13 @@ function pokazMiniature(nr) {
 }
 let foto = null; const pinT = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#f1f4f2'; x.beginPath(); x.arc(48, 48, 40, 0, 7); x.fill(); x.fillStyle = '#14201f'; x.beginPath(); x.roundRect(23, 35, 50, 32, 6); x.fill(); x.fillRect(38, 28, 20, 9); x.fillStyle = '#f1f4f2'; x.beginPath(); x.arc(48, 51, 11, 0, 7); x.fill(); x.fillStyle = '#e0653f'; x.beginPath(); x.arc(48, 51, 7, 0, 7); x.fill(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
 const piny = new T.Group(); zdjecia.forEach((z, i) => { const s = new T.Sprite(new T.SpriteMaterial({ map: pinT, sizeAttenuation: false, depthTest: true, toneMapped: false, fog: false })); s.position.set(z.x, z.h + 1, -z.y); s.scale.setScalar(.036); s.userData.i = i; piny.add(s); }); piny.renderOrder = 5; scena.add(piny);
-function kadr() { const w = innerWidth, h = innerHeight, z = foto, W = Math.max(w, Math.min(w * 1.5, h * .6 / z.r / z.c)), Hh = W * z.r, vis = Hh * z.c, dol = w < 700 ? 215 : 150, gora = w < 700 ? 118 : 0, ox = (w - W) / 2, oy = Math.round(w < 700 ? gora + Math.max(0, h - gora - dol - vis) / 2 : Math.min(0, (h - dol - vis) / 2)), im = $('fotoI');
+function kadr() { const w = innerWidth, h = innerHeight, z = foto, W = z.r * z.c > 1 ? Math.min(w, (h - (w < 700 ? 215 : 150)) / z.r / z.c) : Math.max(w, Math.min(w * 1.5, h * .6 / z.r / z.c)), Hh = W * z.r, vis = Hh * z.c, dol = w < 700 ? 215 : 150, gora = w < 700 ? 118 : 0, ox = (w - W) / 2, oy = Math.round(w < 700 ? gora + Math.max(0, h - gora - dol - vis) / 2 : Math.min(0, (h - dol - vis) / 2)), im = $('fotoI');
   Object.assign(im.style, { left: ox + 'px', top: oy + 'px', width: W + 'px', height: vis + 'px' }); kam.fov = 2 * Math.atan(z.r / 2 / z.f) * 180 / Math.PI; kam.aspect = 1 / z.r; kam.setViewOffset(W, Hh, -ox, -oy, w, h); }
-function otworz(i) { const z = zdjecia[i]; foto = { ...z, nr: i }; przelot = null; kontr.enabled = false; document.body.classList.add('fo'); $('foto').hidden = false; const im = $('fotoI'); im.src = U(`foto/${z.i}.jpg`); im.alt = z.t; im.style.opacity = $('fotoS').value = epoka.rok === z.rok ? 1 : 0; $('fotoL').textContent = 'Model ' + epoka.rok; $('fotoR').textContent = z.d; $('fotoP').innerHTML = ''; const a = document.createElement('a'); a.href = z.o; a.target = '_blank'; a.rel = 'noopener'; a.textContent = `${z.t}, ${z.d}`; $('fotoP').append(a, `. ${z.a}, domena publiczna, przycięte`);
+function otworz(i) { const z = zdjecia[i]; foto = { ...z, nr: i }; przelot = null; kontr.enabled = false; document.body.classList.add('fo'); $('foto').hidden = false; const im = $('fotoI'); im.src = U(`foto/${z.i}.jpg`); im.alt = z.t; im.style.opacity = $('fotoS').value = epoka.rok === z.rok ? 1 : 0; $('fotoL').textContent = 'Model ' + epoka.rok; $('fotoR').textContent = z.d; $('fotoP').innerHTML = ''; const a = document.createElement(z.o ? 'a' : 'span'); if (z.o) { a.href = z.o; a.target = '_blank'; a.rel = 'noopener'; } a.textContent = `${z.t}, ${z.d}`; $('fotoP').append(a, `. ${z.a}, ${z.l || 'domena publiczna'}, przycięte`);
   st.x = z.x; st.y = z.y; kam.near = .15; kam.position.set(z.x, z.h, -z.y); kam.quaternion.fromArray(z.q); const v = new T.Vector3(0, 0, -1).applyQuaternion(kam.quaternion); st.yaw = Math.atan2(-v.x, -v.z); st.pit = 0; piny.visible = false; rozm(); cienOk = 0; }
 function zamknijFoto() { if (!foto) return; pokazMiniature((foto.nr + 1) % zdjecia.length); const wysoko = foto.h - H(foto.x, foto.y) > 5; foto = null; document.body.classList.remove('fo'); $('foto').hidden = true; const { x, y, yaw } = st; piny.visible = true; if (wysoko) { przelacz('lot'); return; } przelacz('spacer'); Object.assign(st, { x, y, yaw, pit: .05 }); st.h = podloga(x, y); }
 $('fotoS').oninput = e => $('fotoI').style.opacity = e.target.value; $('fotoX').onclick = zamknijFoto;
-const obok = k => { const n = zdjecia.length; otworz((foto.nr + k + n) % n); }; $('fotoD').onclick = () => obok(1); $('fotoW').onclick = () => obok(-1);
+const obok = k => { const n = zdjecia.length; let i = foto.nr; do i = (i + k + n) % n; while (zdjecia[i].rok !== foto.rok); otworz(i); }; $('fotoD').onclick = () => obok(1); $('fotoW').onclick = () => obok(-1);
 { let a = null; const ray = new T.Raycaster(); gl.domElement.addEventListener('pointerdown', e => a = [e.clientX, e.clientY, performance.now()]); gl.domElement.addEventListener('pointerup', e => { if (!a || foto || Math.hypot(e.clientX - a[0], e.clientY - a[1]) > 8 || performance.now() - a[2] > 500) return; let n = -1, m = 30; const v = new T.Vector3(); piny.children.forEach(s => { if (!s.visible) return; v.copy(s.position).project(kam); if (v.z > 1) return; const q = Math.hypot((v.x + 1) / 2 * innerWidth - e.clientX, (1 - v.y) / 2 * innerHeight - e.clientY); if (q < m) { m = q; n = s.userData.i; } }); if (n >= 0) otworz(n); }); }
 $('tFoto').onclick = () => { let n = 0, m = 1e9; const x = tryb === 'spacer' ? st.x : kontr.target.x, y = tryb === 'spacer' ? st.y : -kontr.target.z; zdjecia.forEach((z, i) => { const q = Math.hypot(z.x - x, z.y - y); if (z.rok === epoka.rok && q < m) { m = q; n = i; } }); otworz(n); };
 
@@ -441,7 +449,7 @@ function klatka(t) {
   if (foto) ; else if (tryb === 'spacer') idz(dt); else { if (przelot) { przelot.t = Math.min(1, przelot.t + dt * 1000 / przelot.ms); const k = przelot.t, s = k * k * (3 - 2 * k); kam.position.lerpVectors(przelot.a, przelot.b, s); kontr.target.lerpVectors(przelot.c, przelot.d, s); if (k === 1) przelot = null; } kontr.target.x = T.MathUtils.clamp(kontr.target.x, x0 + 100, X1 - 100); kontr.target.z = T.MathUtils.clamp(kontr.target.z, -Y1 + 100, -y0 - 100); kontr.update(); const m = Math.max(H(kam.position.x, -kam.position.z), woda.position.y) + 2; if (kam.position.y < m) kam.position.y = m; }
   if (dym.visible) for (const s of dym.children) { const { k, f } = s.userData, [x, y] = KOMINY[k], q = (t / 1000 * .045 + f + k * .13) % 1; s.position.set(x + q * 60 + Math.sin(q * 6 + k) * 5, H(x, y) + 5 + q * 85, -y - q * 22); s.scale.setScalar(9 + q * 58); s.material.opacity = Math.sin(Math.min(1, q * 1.1) * Math.PI) * (epoka.ogien ? .8 : .45); s.material.color.set(epoka.ogien && q < .14 ? 0x8a4a28 : 0x4a4542); }
   if (!foto) for (const s of piny.children) { const q = s.position.distanceTo(kam.position); s.visible = zdjecia[s.userData.i].rok === epoka.rok && q > 4 && q < (tryb === 'spacer' ? 90 : 420); }
-  if (tryb === 'lot' && !foto) { const w = innerWidth, h = innerHeight, zaj = []; etyk.map(e => ({ e, d: vv.copy(e.v).distanceTo(kam.position), p: vv.project(kam).clone() })).sort((a, b) => a.d - b.d).forEach(({ e, p }) => { const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, s = (e.w ||= e.b.offsetWidth) / 2 + 4, ok = p.z < 1 && x > s && x < w - s && y > (x - s < 300 ? w < 700 ? 165 : 212 : 60) && y < h - 120 && !(epoka.rok < 1700 && e.k === 'jozef') && !zaj.some(q => Math.abs(q[0] - x) < q[2] + s && Math.abs(q[1] - y) < 34); if (ok) zaj.push([x, y, s]); e.b.style.visibility = ok ? '' : 'hidden'; e.b.style.transform = `translate(${x}px,${y}px) translate(-50%,calc(-100% - 20px))`; }); }
+  if (tryb === 'lot' && !foto) { const w = innerWidth, h = innerHeight, zaj = []; etyk.map(e => ({ e, d: vv.copy(e.v).distanceTo(kam.position), p: vv.project(kam).clone() })).sort((a, b) => a.d - b.d).forEach(({ e, p }) => { const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, s = (e.w ||= e.b.offsetWidth) / 2 + 4, ok = p.z < 1 && x > s && x < w - s && y > (x - s < 300 ? w < 700 ? 165 : 212 : 60) && y < h - 120 && !(epoka.rok < 1700 && e.k === 'jozef') && !(e.k === 'cerkiew' && (epoka.rok < 1905 || epoka.rok >= 1925)) && !zaj.some(q => Math.abs(q[0] - x) < q[2] + s && Math.abs(q[1] - y) < 34); if (ok) zaj.push([x, y, s]); e.b.style.visibility = ok ? '' : 'hidden'; e.b.style.transform = `translate(${x}px,${y}px) translate(-50%,calc(-100% - 20px))`; }); }
   cienie(); gl.render(scena, kam);
   // dopasowanie ostrości do wydajności telefonu
   if (surowe < 200) { suma += surowe; if (++kl === 50) { const s = suma / kl; if (s > 30 && dpr > .8 && !PAR.has('foto')) { dpr = Math.max(.8, dpr * .82); gl.setPixelRatio(dpr); rozm(); } kl = suma = 0; } }
