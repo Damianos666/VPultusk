@@ -349,7 +349,7 @@ Nowy przystanek na osi „lata 90.” (bez własnych zdjęć z tego okresu; amfi
 „40-LECIE PRL” i gdzie stał.
 **Następne: dworzec PKS** sprzed przebudowy na centrum handlowe (prośba właściciela).
 
-**Piwnice pod Wzgórzem Abrahama (prośba właściciela, 30.12.2026), jeszcze nie zrobione.** Z wyszukiwarki
+**Piwnice pod Wzgórzem Abrahama (prośba właściciela, 30.12.2026), zrobione później, patrz „Wejście do środka” niżej.** Stan przed otrzymaniem materiałów: Z wyszukiwarki
 (streszczenia, stron nie dało się otworzyć): piwnice pojezuickie z XVI w., po 1567 r.; wejście od ul. Baltazara,
 u zbiegu z Benedyktyńską; plan bardzo nieregularny; rejestr zabytków 1997; otwarte dla zwiedzających od 2021 r.,
 opiekuje się nimi Muzeum Regionalne; zimują w nich nietoperze. Brak wymiarów, planu i zdjęć.
@@ -371,3 +371,18 @@ ich dzisiejsze obrysy.
   - Jak sprawdzić: etykieta „Piwnice we wzgórzu” (od 1657 r.) lub „Dworzec PKS” → „Wejdź do środka”; albo adres z `?wejdz=piwnice` / `?wejdz=dworzec`.
   - Sprawdzone: przejście od wejścia do A, B, C, D, E, F, H; emulacja telefonu; wszystkie lata bez błędów.
   - Niesprawdzone: płynność na prawdziwym telefonie; różnice poziomów podłogi (w modelu płaska); zgodność wymiarów po remontach; położenie etykiety piwnic jest przybliżone (z ryc. 3); prawa do zdjęć muzeum niepotwierdzone.
+
+**Włączenie do `main` (30.12.2026, drugie).** Na polecenie właściciela: amfiteatr, rok „lata 90.”, dworzec PKS
+(model, plac, zdjęcia) i wejście do środka (piwnice, poczekalnia). Dopiski „tylko na gałęzi” powyżej są już nieaktualne.
+
+**Wydajność (pomiar w przeglądarce bez karty graficznej, 30.12.2026).** Pobranie na start 6,2 MB, po 20 s 10,6 MB.
+Trójkąty / wywołania rysowania: 2026: 1,48 mln / 91; lata 90.: 0,49 mln / 80; 1868: 0,40 mln / 45.
+Silnik zostaje three.js. Płynności na telefonie nie zmierzono; w razie przycinania uprościć dalekie obiekty w 2026.
+
+**Otwarte sprawy:**
+- [ ] Sprawdzić na prawdziwym telefonie: płynność i chodzenie we wnętrzach.
+- [ ] Patelnia: czy to pawilon „40-LECIE PRL” i gdzie stał (pytanie do właściciela).
+- [ ] Które budynki przy Nowym Rynku nie istniały w latach 90. (pytanie do właściciela).
+- [ ] Prawa do zdjęć: powódź, dworzec (pultusk24.pl, autorzy nieznani), piwnice (Muzeum Regionalne).
+- [ ] Piwnice: różnice poziomów podłogi (ryc. 2 i 2a), cegła bliższa zdjęciom, wymiary po remontach.
+- [ ] Zdjęcia z powodzi bez lokalizacji: 2, 4, 8, 11, 16–19, 21.
