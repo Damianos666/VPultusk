@@ -1,5 +1,5 @@
 // Synagoga przy ul. Kotlarskiej 14 (1875 – rozebrana ok. 1970), według zdjęć z pierwszej połowy XX w. i z lat 1951–1970.
-// Położenie: adres Kotlarska 14 (działka 223/1), front do ulicy – to założenie. Wymiary oszacowane ze zdjęć, barwy przypuszczalne.
+// Położenie: adres Kotlarska 14 (działka 223/1), front od ulicy Kotlarskiej (potwierdził właściciel), naprzeciw Ogródek Jordanowski. Wymiary oszacowane ze zdjęć, barwy przypuszczalne.
 import * as T from './vendor/three.min.js';
 
 // środek lica frontu i kierunek wzdłuż ulicy (mapa: x na wschód, y na północ)

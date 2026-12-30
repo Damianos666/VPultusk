@@ -483,3 +483,6 @@ Do albumu doszło 6 zdjęć synagogi (razem 55).
 - [ ] Właściciel: potwierdzić ustawienie (front do ulicy) i czy po prawej stał przylegający dom.
 - [ ] Prawa do zdjęć z mediów społecznościowych niepotwierdzone.
 - [ ] Data 1825 (plan) dotyczy wcześniejszej synagogi przy Waliszewie; tej nie ma w modelu.
+
+**Synagoga – potwierdzenie (30.12.2026).** Właściciel: front był od ulicy Kotlarskiej, na wprost był Ogródek Jordanowski.
+To zamyka założenie o ustawieniu; opis w modelu poprawiony. Samego ogródka nie modelowałem.

@@ -70,7 +70,7 @@ export const MIEJSCA = {
   cerkiew: { n: 'Cerkiew Świętej Trójcy', p: [-481, 297, 33], kam: [70, 22, -1.9],
     t: 'Kamień węgielny położono w 1903 roku, świątynię poświęcono w 1905, a w 1925 rozebrano. Cegła posłużyła do budowy miejskiej rzeźni. Bryłę odtworzono ze zdjęć; wymiary są oszacowane, a barwy przypuszczalne.', r: {} },
   synagoga: { n: 'Synagoga', gal: 'stare:synagoga', p: [-78, -90, 14], kam: [34, 9, -.62], lata: [1875, 1945],
-    t: 'Murowana synagoga przy ul. Kotlarskiej 14 z 1875 roku. Zniszczona w czasie II wojny światowej, rozebrana około 1970 roku. Bryłę odtworzono ze zdjęć; wymiary są oszacowane, barwy przypuszczalne, a ustawienie frontem do ulicy to założenie.', r: {} },
+    t: 'Murowana synagoga przy ul. Kotlarskiej 14 z 1875 roku. Zniszczona w czasie II wojny światowej, rozebrana około 1970 roku. Bryłę odtworzono ze zdjęć; a front był od ulicy, naprzeciw Ogródka Jordanowskiego. Wymiary są oszacowane, a barwy przypuszczalne.', r: {} },
   piwnice: { n: 'Piwnice we wzgórzu', p: [-397, 220, 4], kam: [26, 11, -.34], lata: [1657, 2100], t: 'Pod Wzgórzem Abrahama ciągną się ceglane korytarze i komory – magazyny żywności jezuickiego kolegium. Dziś wejście jest od strony parku przy ul. Baltazara, a wyjście obok amfiteatru. Położenie odczytane z mapy z badań (dokładność kilku metrów).', r: {}, gal: 'piwnice', wejscie: 'piwnice' },
   amfiteatr: { n: 'Amfiteatr', p: [-417, 236, 12], kam: [52, 24, 1.57], lata: [1970, 2100],
     t: 'Scena pod skarpą i ławki w półkolu na zboczu. Dziś po amfiteatrze została zarośnięta ruina.', r: {} },
