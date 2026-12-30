@@ -260,3 +260,10 @@ na zdjęciach model nie ma. Pominięto kino „Narew” i bramę przy kościele 
 kolegiatę zza drzew. **Prawa:** dwa zdjęcia mają znak © (J. Chmielewski, E. Malinowski), autor trzeciego jest
 nieznany; zgód nie potwierdzono, a repozytorium jest publiczne. Przed włączeniem do `main` poprosić o zgodę lub usunąć.
 
+
+**Weryfikacja stanu wody 1979.** Lustro wody w modelu jest płaskie, 1,7 m nad medianą terenu Rynku, na dzisiejszej rzeźbie.
+Głębokość na Rynku: mediana 1,72 m, w 80% punktów 0,9–2,7 m. Źródła (streszczenia wyników wyszukiwania) mówią
+o 0,8–2 m w mieście, ok. 1,6 m na Starym Mieście i ok. 2 m przy kolegiacie, więc środek Rynku się zgadza.
+Rozbieżności: przy dzwonnicy model ma tylko ok. 0,5 m; przy ratuszu ma ok. 2 m i zakrywa parter, a na zdjęciu
+z amfibiami okna parteru są całe nad wodą. Daty zdjęć są nieznane, więc mogły powstać przy innym stanie wody.
+Poziomu w modelu nie zmieniono. Do sprawdzenia: tablica z poziomem wody na budynku (zdjęcie z miarką).
