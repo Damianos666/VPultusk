@@ -1,0 +1,10 @@
+__pycache__/
+tex*.pkl
+s/
+k/
+d/
+spis.json
+gr[ov].npy
+ar[01]_*.jpg
+tx*.jpg
+wynik/
