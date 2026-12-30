@@ -1,0 +1,146 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#camera {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  background: #111;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none;
+  max-width: none;
+}
+
+#handles {
+  position: absolute;
+  inset: 0;
+}
+
+.handle {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-radius: 50%;
+  background: rgba(255, 60, 60, 0.85);
+  border: 2px solid #fff;
+  box-shadow: 0 0 6px rgba(0,0,0,0.6);
+  touch-action: none;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+body.calibrating .handle { display: flex; }
+body:not(.calibrating) .handle { display: none; }
+
+.panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: rgba(20, 20, 20, 0.72);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 13px;
+  padding: 8px 10px;
+}
+
+#hint {
+  top: 0;
+  text-align: center;
+}
+
+#controls {
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.row span {
+  min-width: 110px;
+  flex-shrink: 0;
+}
+
+.row input[type="range"] {
+  flex: 1;
+}
+
+.buttons {
+  flex-wrap: wrap;
+}
+
+button {
+  flex: 1;
+  min-width: 100px;
+  padding: 8px 6px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+button.active {
+  background: rgba(255, 60, 60, 0.6);
+  border-color: rgba(255, 60, 60, 0.9);
+}
+
+button:active {
+  filter: brightness(1.2);
+}
+
+input[type="file"] {
+  color: #fff;
+  font-size: 12px;
+  flex: 1;
+}
+
+/* przejście do modelu miasta (miasto.html) */
+a.miasto {
+  color: inherit;
+  align-self: center;
+  padding: 8px 4px;
+  font-size: 14px;
+}

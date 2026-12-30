@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>Stary Pułtusk na tle dzisiejszego miasta</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <video id="camera" autoplay playsinline muted></video>
+
+  <div id="stage">
+    <img id="photo" draggable="false" alt="Stare zdjęcie" />
+    <div id="handles"></div>
+  </div>
+
+  <div id="hint" class="panel">
+    Wybierz zdjęcie, a potem przeciągnij 4 rogi, aż idealnie nałożą się na dzisiejszy widok.
+  </div>
+
+  <div id="controls" class="panel">
+    <label class="row">
+      <span>Zdjęcie</span>
+      <input type="file" id="fileInput" accept="image/*" />
+    </label>
+
+    <label class="row">
+      <span>Przezroczystość</span>
+      <input type="range" id="opacity" min="0" max="1" step="0.01" value="0.6" />
+    </label>
+
+    <div class="row buttons">
+      <button id="toggleCalibrate" class="active">Kalibracja</button>
+      <button id="resetPoints">Reset punktów</button>
+      <button id="save">Zapisz dopasowanie</button>
+      <button id="load">Wczytaj zapisane</button>
+    </div>
+
+    <div class="row buttons">
+      <button id="zoomOut">Kamera −</button>
+      <button id="zoomIn">Kamera +</button>
+      <a class="miasto" href="miasto.html">Miasto 3D: 1657–2026</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
