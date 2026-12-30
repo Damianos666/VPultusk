@@ -47,13 +47,19 @@ function planPiwnic() {
 const G0 = P(948, 1140), H0 = P(1442, 796), HU = (([ax, ay]) => { const dx = H0[0] - ax, dy = H0[1] - ay, L = Math.hypot(dx, dy); return [dx / L, dy / L]; })(P(1235, 737));
 const SCHODY = [{ nazwa: 'wejscie', o: G0, u: [0, -1], h: 1.6, dl: 3.7 }, { nazwa: 'wyjscie', o: H0, u: HU, h: 1.4, dl: 3.4 }];
 const naBiegu = (s, x, y) => [(x - s.o[0]) * s.u[0] + (y - s.o[1]) * s.u[1], Math.abs((x - s.o[0]) * s.u[1] - (y - s.o[1]) * s.u[0])];
-const poziom = (x, y) => { for (const s of SCHODY) { const [d, t] = naBiegu(s, x, y); if (d > 0 && t < 1.4) return Math.min(s.h, Math.ceil(d / .34) * .18); } return 0; };
+// poziom podłogi według ryc. 2 (0 = dno korytarzy A i C, ok. 82,4 m n.p.m.): D, E i komory leżą ok. 0,6 m wyżej
+const DNO = [[[988, 1024], 0, [575, 1030], 0], [[455, 1128], 0, [560, 992], 0], [[948, 1140], 0, [948, 1022], 0], [[948, 1012], 0, [850, 878], 0], [[850, 878], 0, [755, 752], .3],
+  [[755, 752], .3, [866, 690], .6], [[866, 690], .6, [940, 667], .6], [[940, 667], .6, [1040, 667], .6], [[1040, 667], .6, [1132, 696], .6], [[1132, 696], .6, [1235, 737], .6], [[1235, 737], .6, [1442, 796], .6],
+  [[958, 665], .6, [945, 560], .6], [[945, 560], .6, [1132, 560], .6], [[945, 560], .6, [918, 335], .6]].map(([a, ha, b, hb]) => [P(...a), ha, P(...b), hb]);
+const dno = (x, y) => { let s = 0, n = 0; for (const [a, ha, b, hb] of DNO) { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy))), w = 1 / (((x - a[0] - dx * t) ** 2 + (y - a[1] - dy * t) ** 2) ** 3 + 1e-4); s += w * (ha + (hb - ha) * t); n += w; } return s / n; };
+const stopnie = (x, y) => { for (const s of SCHODY) { const [d, t] = naBiegu(s, x, y); if (d > 0 && t < 1.4) return Math.min(s.h, Math.ceil(d / .34) * .18); } return 0; };
+const poziom = (x, y) => dno(x, y) + stopnie(x, y);
 const biegi = () => SCHODY.map(s => kor([s.o[0] - s.u[0] * .6, s.o[1] - s.u[1] * .6], [s.o[0] + s.u[0] * s.dl, s.o[1] + s.u[1] * s.dl], .88, 2.3, { m: 'n', l: .85 }));
 const naSchodach = (s, d) => [s.o[0] + s.u[0] * d, s.o[1] + s.u[1] * d];
 
 const SCENY = {
   piwnice: {
-    tytul: 'Piwnice we Wzgórzu Abrahama', tlo: 0x050403, oko: 1.6, v: 1.9, start: { x: naSchodach(SCHODY[0], 2.6)[0], y: naSchodach(SCHODY[0], 2.6)[1], yaw: 0, pit: -.3 }, pz: poziom, schody: SCHODY, starty: { wyjscie: { x: naSchodach(SCHODY[1], 2.3)[0], y: naSchodach(SCHODY[1], 2.3)[1], yaw: Math.atan2(HU[0], -HU[1]), pit: -.3 } }, polnoc: [.96, -.29], amb: [.13, .11, .095],
+    tytul: 'Piwnice we Wzgórzu Abrahama', tlo: 0x050403, oko: 1.6, v: 1.9, start: { x: naSchodach(SCHODY[0], 2.6)[0], y: naSchodach(SCHODY[0], 2.6)[1], yaw: 0, pit: -.3 }, pz: poziom, dno, schody: SCHODY, starty: { wyjscie: { x: naSchodach(SCHODY[1], 2.3)[0], y: naSchodach(SCHODY[1], 2.3)[1], yaw: Math.atan2(HU[0], -HU[1]), pit: -.3 } }, polnoc: [.96, -.29], amb: [.13, .11, .095],
     tekst: 'Jezuickie magazyny żywności, budowane od ok. 1583 r. Plan i wysokości z badań z 1996 r., beczki i worki jak na dzisiejszej ekspozycji.',
     prym: planPiwnic,
     lampy: [[948, 1205], [1500, 812], [948, 1070], [960, 1020], [760, 1015], [610, 1035], [500, 1075], [870, 900], [775, 775], [850, 705], [990, 668], [1140, 700], [1300, 765], [1420, 790], [930, 575], [1068, 578], [945, 450]].map(([x, y]) => [...P(x, y), 1.35]),
@@ -73,8 +79,8 @@ export function wnetrze(nazwa, skad) {
   const swiatlo = (x, y, z) => { const c = [...S.amb]; for (const [lx, ly, lz] of lampy) { const d2 = (x - lx) ** 2 + (y - ly) ** 2 + (z - lz) ** 2, k = dw ? .3 / (1 + d2 * .12) : .95 / (1 + d2 * .6); c[0] += k; c[1] += k * (dw ? .98 : .86); c[2] += k * (dw ? .94 : .66); } return c.map(v => Math.min(1.15, v)); };
   const mat = map => new T.MeshBasicMaterial({ map, vertexColors: true, side: T.DoubleSide, toneMapped: false });
   const M = {
-    sciana_c: mat(cegly(['#85594a', '#785044', '#93705a', '#685552', '#9c7d62', '#5b4844'], '#8d8376', 3)), sufit_c: mat(cegly(['#775143', '#6b473b', '#80604c', '#5c4c49', '#8a6c54'], '#7d7366', 17)),
-    podloga_c: mat(cegly(['#a8917a', '#9a836d', '#b5a08a', '#8c705c'], '#5f5448', 31)),
+    sciana_c: mat(cegly(['#a8705a', '#94604c', '#bd9273', '#7d6660', '#c2a284', '#8a5848'], '#aca396', 3)), sufit_c: mat(cegly(['#976350', '#865544', '#a97f64', '#72605c', '#b08f74'], '#9c9388', 17)),
+    podloga_c: mat(cegly(['#c2a58a', '#b1937b', '#cdb59a', '#a98068'], '#7a6e60', 31)),
     sciana_z: mat(ziemia()), sufit_z: null, podloga_z: null,
     sciana_n: mat(cegly(['#b98a66', '#a9744f', '#c29a74', '#9a7a62', '#b07e5c'], '#6d655c', 53)), sufit_n: mat(cegly(['#a67a5a', '#976a49', '#b08a68', '#8a6c56'], '#625a52', 59)), podloga_n: mat(gladka('#9a958c', 61)),
     sciana_s: mat(gladka('#dccf93', 41)), sufit_s: mat(gladka('#e6e2d6', 43)), podloga_s: mat(lastryko()),
@@ -111,9 +117,10 @@ export function wnetrze(nazwa, skad) {
   // ---------- wyposażenie ----------
   const przeszkody = [], baza = {};
   const jedno = (kol, map) => baza[kol + (map?.uuid || '')] ||= new T.MeshBasicMaterial({ color: kol, map: map || null, toneMapped: false });
-  const stoi = (g, kol, x, y, z, map) => { const s = swiatlo(x, y, z + .3), c = new T.Color(kol).multiply(new T.Color().setRGB(...s.map(v => Math.min(1, v)))); const m = new T.Mesh(g, map ? jedno(c.getHex(), map) : jedno(c.getHex())); m.position.set(x, z, -y); scena.add(m); return m; };
+  const podn = S.dno || (() => 0);
+  const stoi = (g, kol, x, y, z, map) => { z += podn(x, y); const s = swiatlo(x, y, z + .3), c = new T.Color(kol).multiply(new T.Color().setRGB(...s.map(v => Math.min(1, v)))); const m = new T.Mesh(g, map ? jedno(c.getHex(), map) : jedno(c.getHex())); m.position.set(x, z, -y); scena.add(m); return m; };
   const pudlo = (x, y, z, dx, dz, dy, kol, map) => stoi(new T.BoxGeometry(dx, dz, dy), kol, x, y, z, map);
-  const kartka = (t, w, h, x, y, z, ry, tlo = '#e6c9a8', kol = '#2a1a10', font = 'serif') => { const tx = plotno(256, Math.round(256 * h / w), c => { c.fillStyle = tlo; c.fillRect(0, 0, 256, 256); c.fillStyle = kol; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${Math.min(150 * h / w, 360 / t.length + 8)}px ${font}`; c.fillText(t, 128, 128 * h / w, 240); }, false); const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tx, side: T.DoubleSide, toneMapped: false, transparent: true })); m.position.set(x, z, -y); m.rotation.y = ry; scena.add(m); return m; };
+  const kartka = (t, w, h, x, y, z, ry, tlo = '#e6c9a8', kol = '#2a1a10', font = 'serif') => { const tx = plotno(256, Math.round(256 * h / w), c => { c.fillStyle = tlo; c.fillRect(0, 0, 256, 256); c.fillStyle = kol; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${Math.min(150 * h / w, 360 / t.length + 8)}px ${font}`; c.fillText(t, 128, 128 * h / w, 240); }, false); const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tx, side: T.DoubleSide, toneMapped: false, transparent: true })); m.position.set(x, z + podn(x, y), -y); m.rotation.y = ry; scena.add(m); return m; };
   if (!dw) {
     const beczka = (x, y, napis) => { const prof = [[0, 0], [.27, 0], [.32, .2], [.345, .45], [.32, .7], [.27, .9], [0, .9]].map(([r, h]) => new T.Vector2(r, h)); stoi(new T.LatheGeometry(prof, 16), 0x8a6844, x, y, 0, listwy()); for (const [h, r] of [[.1, .295], [.3, .337], [.6, .337], [.8, .295]]) stoi(new T.TorusGeometry(r, .012, 5, 20).rotateX(Math.PI / 2), 0x3a2c22, x, y, h); przeszkody.push([x, y, .36]); if (napis) kartka(napis, .34, .1, x, y - .36, .55, 0); };
     const worek = (x, y, napis, s = 1) => { stoi(new T.SphereGeometry(.22 * s, 10, 8).scale(1, 1.5, .85), 0xc2a878, x, y, .3 * s); stoi(new T.CylinderGeometry(.09 * s, .04 * s, .16 * s, 8), 0xab9266, x, y, .68 * s); przeszkody.push([x, y, .2 * s]); if (napis) kartka(napis, .2, .07, x, y - .2 * s, .34 * s, 0); };
@@ -135,7 +142,7 @@ export function wnetrze(nazwa, skad) {
       for (const t of [-.78, .78]) listwa(-.1, t, 1.0, .18, 2.0, .2, 0x9c968c); listwa(-.1, 0, 2.0, .18, .2, 1.76, 0x9c968c);
     }
     { const [x, y] = naSchodach(S.schody[0], .02); kartka('UWAGA! NISKI STROP', .7, .12, x, y, 2.12, 0, '#e8c22a', '#111', 'sans-serif'); }
-    for (const [x, y] of lampy) pudlo(x, y, pz(x, y) + gdzie(x, y).h - .05, .09, .04, .09, 0xffffff).material = new T.MeshBasicMaterial({ color: 0xfff1cc, toneMapped: false });
+    for (const [x, y] of lampy) pudlo(x, y, stopnie(x, y) + gdzie(x, y).h - .05, .09, .04, .09, 0xffffff).material = new T.MeshBasicMaterial({ color: 0xfff1cc, toneMapped: false });
   } else {
     // okienka i kiosk przy ścianie w głębi (y = 13), przeszklony front (y = 0)
     for (let i = 0; i < 6; i++) { const x = -5 + i * 2.6; pudlo(x, 12.82, .5, 2.4, 1, .3, 0xefeee8); pudlo(x, 12.64, 1.03, 2.45, .05, .1, 0x9aa0a4); pudlo(x, 12.93, 1.95, 2.4, 1.8, .06, 0x6f8a86); for (const d of [-1.2, 0, 1.2]) pudlo(x + d, 12.86, 1.95, .06, 1.8, .06, 0xd9dcda); pudlo(x, 12.86, 2.2, 2.4, .05, .06, 0xd9dcda); }

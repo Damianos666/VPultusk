@@ -384,7 +384,7 @@ Silnik zostaje three.js. Płynności na telefonie nie zmierzono; w razie przycin
 - [ ] Patelnia: odłożona na prośbę właściciela (30.12.2026).
 - [ ] Które budynki przy Nowym Rynku nie istniały w latach 90. (pytanie do właściciela).
 - [ ] Prawa do zdjęć: powódź, dworzec (pultusk24.pl, autorzy nieznani), piwnice (Muzeum Regionalne).
-- [ ] Piwnice: różnice poziomów podłogi (ryc. 2 i 2a), cegła bliższa zdjęciom, wymiary po remontach.
+- [ ] Piwnice: wymiary po remontach (poziomy i cegła poprawione, niżej).
 - [ ] Zdjęcia z powodzi bez lokalizacji: 2, 4, 8, 11, 16–19, 21.
 
 **Spacer i amfiteatr dziś (30.12.2026, tylko na gałęzi).** Spacer zaczyna się tam, gdzie patrzysz z góry (przy budynku
@@ -435,4 +435,9 @@ Zdjęcia 3 (wnętrze) i 10 (wejście) pokazują kolegiatę; z wielkości drzwi n
 
 **Włączenie do `main` (30.12.2026, piąte).** Na polecenie właściciela: suwak stanu wody i karty pozostałych miejsc.
 Dopiski „tylko na gałęzi” i „na gałęzi” powyżej są już nieaktualne.
+
+**Piwnice: poziomy i cegła (30.12.2026, tylko na gałęzi).** Według ryc. 2: A, B, C i G na jednym dnie, D, E i sala F
+ok. 0,6 m wyżej, pochylnia na styku C i D. Poziomy odczytane z rysunku na oko (±0,2 m); J i K przyjęte jak F.
+Cegła jaśniejsza, z szarą fugą, według zdjęć po remoncie. Sprawdzone: przejście od wejścia do A–F i do wyjścia.
+- Jak sprawdzić: `index.html?wejdz=piwnice`, iść korytarzem C w stronę D.
 
