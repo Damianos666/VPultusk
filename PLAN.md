@@ -299,3 +299,5 @@ geotechniczne, archiwum Muzeum Regionalnego. Sprawdzić: `index.html#2026`, przy
 
 **Oś lat (30.12.2026, tylko na gałęzi).** Wybrany rok stoi na środku, sąsiednie widać po bokach, oś przesuwa się
 palcem (na komputerze kółkiem). Sprawdzone w przeglądarce testowej o szerokości telefonu, samo przesuwanie palcem nie.
+
+**Włączenie do `main` (30.12.2026).** Na polecenie właściciela: oś lat, „Zajrzyj pod Rynek”, stragany i detale 1979.
