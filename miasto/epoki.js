@@ -2,6 +2,8 @@
 const FP = 'https://fotopolska.eu/zdjecia/m25626,Pultusk.html';
 export const ZRODLA = {
   artykul: ['Koszewski i in. 2017: rekonstrukcja grodu (po angielsku)', 'https://doi.org/10.14434/sdh.v1i2.23412'],
+  met: ['Wiki Meteoritica: Pułtusk', 'http://wiki.meteoritica.pl/index.php5/Pultusk_(Pu%C5%82tusk)'],
+  metMasa: ['Sprawy Nauki: ile ważył meteoryt', 'https://www.sprawynauki.waw.pl/index.php/2026/09/22/meteoryt-pultusk-250-kg-2-tony-8862-kg/'],
   proto: ['Muzeum Regionalne w Pułtusku', 'https://muzeum.pultusk.pl/o-nas/'],
   wiki: ['Wikipedia: Pułtusk', 'https://pl.wikipedia.org/wiki/Pu%C5%82tusk'],
   cerkiew: ['Wikipedia: cerkiew Świętej Trójcy', 'https://pl.wikipedia.org/wiki/Cerkiew_%C5%9Awi%C4%99tej_Tr%C3%B3jcy_w_Pu%C5%82tusku'],
@@ -21,6 +23,9 @@ export const EPOKI = [
   { rok: 1806, mono: 'Zima 1806 roku. Nad Pułtuskiem słychać armaty Napoleona…', tytul: 'Napoleon w Pułtusku', niebo: 'zima', snieg: .55, zima: 1, drewno: .45, zrodla: ['wiki', 'zamek'],
     tekst: '26 grudnia pod miastem starły się wojska Napoleona i Rosji. Zamek służył za lazaret, a cesarz mieszkał w kamienicy przy dzisiejszym Rynku 29. Nazwa Pułtusk trafiła na Łuk Triumfalny w Paryżu.',
     foto: ['Plan miasta z 1806 roku', 'https://fotopolska.eu/1912549,pultusk-mapy-i-plany,zdjecie.html'] },
+  { rok: 1868, mono: 'Zimowy wieczór 1868 roku. Ktoś na rynku podnosi głowę…', tytul: 'Deszcz meteorytów', niebo: 'noc', snieg: .45, zima: 1, drewno: .4, zrodla: ['met', 'metMasa'],
+    tekst: '30 stycznia około 19 na południowym zachodzie pojawiła się ognista kula ze smugą i iskrami, a po pewnym czasie słychać było huk. Kamienie spadły na północny wschód od miasta, od Wielgolasu po Rzewnie. Widok z Rynku jest inscenizacją, a miasto to przybliżony stan sprzed pożaru z 1875 roku.',
+    foto: ['Wikipedia: meteoryt Pułtusk', 'https://pl.wikipedia.org/wiki/Meteoryt_Pu%C5%82tusk'] },
   { rok: 1875, mono: 'Rok 1875. Ogień idzie od dachu do dachu…', tytul: 'Po wielkim pożarze', niebo: 'pozar', drewno: .3, ruiny: .66, ogien: 1, zrodla: ['wiki'],
     tekst: 'Ogień strawił większość miasta. W kościele św. Piotra i Pawła zawaliło się sklepienie. Pożar opisał w prasie Henryk Sienkiewicz, a potem wykorzystał ten obraz w „Quo vadis”.',
     foto: ['Najstarsze mapy i plany', 'https://fotopolska.eu/Pultusk-Mapy-i'] },

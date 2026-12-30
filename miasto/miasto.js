@@ -1,5 +1,6 @@
 import * as T from './vendor/three.min.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
+import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
 import { Zbior, OKNO, h01, zabytki, mury, prost, nkat, CERKIEW } from './bryly.js';
 
@@ -43,6 +44,7 @@ const X1 = x0 + (nx - 1) * step, Y1 = y0 + (ny - 1) * step;
 const pm = new T.PMREMGenerator(gl), NIEBA = {
   lato: { u: .594, el: 48, az: .185, sl: 4.6, kol: 0xffecd0, mgla: 0xb9cfe4, g: .00055, exp: .96, env: .8, jas: 1.45 },
   zima: { u: .582, el: 24, az: .2, sl: 1.1, kol: 0xf2f0ff, mgla: 0xa9aeb5, g: .0012, exp: .8, env: .95, jas: 1.12 },
+  noc: { u: .5, el: 34, az: .12, sl: .7, kol: 0x9db2ff, mgla: 0x1a2338, g: .0009, exp: 1.05, env: .5 },
   pozar: { u: .641, el: 11, az: .36, sl: 2.6, kol: 0xffb070, mgla: 0x8f7f78, g: .0014, exp: .85, env: .7 } }, nieba = {};
 const kopula = new T.Mesh(new T.SphereGeometry(8000, 48, 32), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, depthTest: false, uniforms: { t: { value: null }, du: { value: 0 }, jas: { value: 1 }, mg: { value: new T.Color() } },
   vertexShader: 'varying vec3 v;void main(){v=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
@@ -58,11 +60,12 @@ async function dograjHDR(n) {
 }
 async function niebo(n) {
   const o = NIEBA[n];
+  if (!nieba[n] && n === 'noc') { const b = niebieNocne(), t = b.clone(); t.mapping = T.EquirectangularReflectionMapping; t.needsUpdate = true; nieba[n] = { b, e: pm.fromEquirectangular(t).texture }; t.dispose(); }
   if (!nieba[n]) { // najpierw mała panorama JPG (tło i tymczasowe oświetlenie), pełne HDR dochodzi w tle
     const b = await tl.loadAsync(U(`sky/${n}.jpg`)); b.colorSpace = T.SRGBColorSpace; b.wrapS = T.RepeatWrapping; b.generateMipmaps = false; b.minFilter = T.LinearFilter;
     const t = b.clone(); t.mapping = T.EquirectangularReflectionMapping; t.needsUpdate = true;
     if (!nieba[n]) { nieba[n] = { b, e: pm.fromEquirectangular(t).texture }; dograjHDR(n); } t.dispose(); }
-  const s = nieba[n]; odbite.intensity = n === 'lato' ? .9 : 0; scena.add(odbite); scena.environment = s.e; scena.environmentIntensity = o.env; kopula.material.uniforms.t.value = s.b; kopula.material.uniforms.du.value = o.u - .5 - o.az; kopula.material.uniforms.mg.value.set(o.mgla); kopula.material.uniforms.jas.value = o.jas || 1;
+  const s = nieba[n]; odbite.intensity = n === 'lato' ? .9 : n === 'noc' ? .55 : 0; odbite.color.set(n === 'noc' ? 0x8ea3d8 : 0xf3efe6); odbite.groundColor.set(n === 'noc' ? 0x40445a : 0xcdbb9f); scena.add(odbite); scena.environment = s.e; scena.environmentIntensity = o.env; kopula.material.uniforms.t.value = s.b; kopula.material.uniforms.du.value = o.u - .5 - o.az; kopula.material.uniforms.mg.value.set(o.mgla); kopula.material.uniforms.jas.value = o.jas || 1;
   const az = o.az * Math.PI * 2, el = o.el * Math.PI / 180; slonce.userData.k = new T.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el));
   slonce.intensity = o.sl; slonce.color.set(o.kol); scena.fog = new T.FogExp2(o.mgla, o.g); gl.toneMappingExposure = o.exp;
 }
@@ -84,7 +87,7 @@ const S = 256, atl = document.createElement('canvas'); atl.width = S * 4; atl.he
 const oknaT = new T.CanvasTexture(atl); oknaT.colorSpace = T.SRGBColorSpace; oknaT.anisotropy = 8;
 
 // ---------- materiały budynków ----------
-const wsp = { uOk: { value: oknaT }, uPewne: { value: 0 }, uWzrost: { value: 1 }, uSnieg: { value: 0 }, uSzary: { value: 0 }, uWoda: { value: -99 }, uT: { value: 0 }, uOdb: { value: 0 } };
+const wsp = { uOk: { value: oknaT }, uPewne: { value: 0 }, uWzrost: { value: 1 }, uSnieg: { value: 0 }, uSzary: { value: 0 }, uWoda: { value: -99 }, uT: { value: 0 }, uOdb: { value: 0 }, uNoc: { value: 0 } };
 function material(map, nmap, skala, jasn, op = {}) {
   const m = new T.MeshStandardMaterial({ map, normalMap: nmap || null, roughness: op.r ?? .92, metalness: op.me ?? 0, vertexColors: true, side: op.ds ? T.DoubleSide : T.FrontSide, normalScale: new T.Vector2(op.ns ?? 1, op.ns ?? 1) });
   if (op.zar) { m.emissive = new T.Color(0xff5a14); m.emissiveMap = map; m.emissiveIntensity = 0; }
@@ -92,7 +95,7 @@ function material(map, nmap, skala, jasn, op = {}) {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aw;attribute float ak;varying vec4 vW;varying float vK;varying vec2 vM;varying float vY;varying float vUp;uniform float uWzrost;')
       .replace('#include <uv_vertex>', `#include <uv_vertex>\nvW=aw;vK=ak;vM=uv;vY=position.y;vUp=normal.y;\n#ifdef USE_MAP\nvMapUv=uv/${skala.toFixed(2)};\n#endif\n#ifdef USE_NORMALMAP\nvNormalMapUv=uv/${skala.toFixed(2)};\n#endif\n#ifdef USE_EMISSIVEMAP\nvEmissiveMapUv=uv/${(skala * 2.7).toFixed(2)};\n#endif`)
       .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y-=(1.-uWzrost)*(14.+abs(sin(position.x*.013+position.z*.017))*14.);');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vW;varying float vK;varying vec2 vM;varying float vY;varying float vUp;uniform sampler2D uOk;uniform float uPewne,uSnieg,uSzary,uWoda,uOdb;float gSz=0.;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vW;varying float vK;varying vec2 vM;varying float vY;varying float vUp;uniform sampler2D uOk;uniform float uPewne,uSnieg,uSzary,uWoda,uOdb,uNoc;float gSz=0.;')
       .replace('#include <map_fragment>', `vec4 tx=texture2D(map,vMapUv);${op.foto ? 'diffuseColor.rgb*=tx.rgb*' + jasn.toFixed(2) + ';vec3 pl=vec3(.5);' : `vec3 pl=texture2D(map,vMapUv*.17).rgb;
         diffuseColor.rgb*=tx.rgb*${jasn.toFixed(2)}*mix(.82,1.18,dot(pl,vec3(.33))*${jasn.toFixed(2)});`}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -107,7 +110,8 @@ function material(map, nmap, skala, jasn, op = {}) {
         { float s=uSnieg*smoothstep(.25,.7,vUp+(tx.g-.4)*.5)*smoothstep(.0,.5,uSnieg*1.6-tx.r*.4); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.89,.93),s*.93); }
         if(vY<uWoda+.5)diffuseColor.rgb*=.55;
         if(uPewne>0.){ vec3 k=vK>.75?vec3(.05,.42,.2):vK>.25?vec3(.7,.38,.06):vec3(.5,.52,.51); diffuseColor.rgb=mix(diffuseColor.rgb,k,uPewne*.82); }`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>${op.foto ? '\ntotalEmissiveRadiance+=diffuseColor.rgb*.3*(1.-uPewne);' : op.sciana ? '\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.95,.85)*uOdb*(1.-gSz);' : ''}`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+if(vW.z>-.5) totalEmissiveRadiance+=vec3(1.,.52,.18)*gSz*uNoc*step(.62,fract(sin(dot(floor(vW.xy)+floor(vM*.07),vec2(12.9,78.2)))*437.5))*1.3;${op.foto ? '\ntotalEmissiveRadiance+=diffuseColor.rgb*.3*(1.-uPewne);' : op.sciana ? '\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.95,.85)*uOdb*(1.-gSz);' : ''}`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.07,gSz);')
       .replace('#include <normal_fragment_maps>', 'vec3 nGl=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(normal,nGl,gSz));'); };
   m.customProgramCacheKey = () => `b${skala}|${jasn}|${op.sciana}|${op.zar}|${op.foto}`;
@@ -391,7 +395,7 @@ async function ustaw(rok, szybko) {
   try { await niebo(e.niebo); } catch { /* bez nieba też działa */ } if (nr !== ladow) return;
   if (e.rok > 2000) { await wczytajUlice(); if (nr !== ladow) return; if (!fasady) dograjFasady(); }
   const p = pamiec[e.rok] ||= buduj(e); if (bieg) scena.remove(bieg.gr); bieg = p; scena.add(p.gr); epoka = e;
-  maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
+  maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uNoc.value = e.niebo === 'noc' ? 1 : 0; koniecFilmu(false); $('met').hidden = e.rok !== 1868; $('mapa').hidden = true; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
   woda.position.y = e.powodz ? dane.rynek + e.powodz : 0; wsp.uWoda.value = e.powodz ? woda.position.y : -99; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
   MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
   przywroc(); for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) karczuj(m, e.rok < 1400); const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
@@ -431,7 +435,7 @@ const rusz = { x: 0, y: 0 }; { const g = $('galka'), b = g.firstElementChild; le
   g.addEventListener('pointerdown', e => { id = e.pointerId; g.setPointerCapture(id); m(e); }); g.addEventListener('pointermove', e => e.pointerId === id && m(e)); g.addEventListener('pointerup', k); g.addEventListener('pointercancel', k); }
 { let id = null, px, py; const c = gl.domElement; c.addEventListener('pointerdown', e => { if (tryb === 'spacer' && id === null) { id = e.pointerId; px = e.clientX; py = e.clientY; } przelot = null; }); addEventListener('pointermove', e => { if (e.pointerId !== id || tryb !== 'spacer') return; st.yaw += (e.clientX - px) * .0042; st.pit = Math.max(-1.2, Math.min(1.35, st.pit + (e.clientY - py) * .0036)); px = e.clientX; py = e.clientY; }); const k = e => { if (e.pointerId === id) id = null; }; addEventListener('pointerup', k); addEventListener('pointercancel', k); }
 addEventListener('keydown', e => { KL[e.code] = 1; if (tryb === 'spacer' && e.code.startsWith('Arrow')) e.preventDefault(); }); addEventListener('keyup', e => delete KL[e.code]); addEventListener('blur', () => { for (const k in KL) delete KL[k]; });
-function idz(dt) { let f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x; const l = Math.hypot(f, b); if (l > 1) { f /= l; b /= l; } const v = (KL.ShiftLeft ? 9 : 4.6) * dt, s = Math.sin(st.yaw), c = Math.cos(st.yaw), dx = (-s * f + c * b) * v, dy = (c * f + s * b) * v;
+function idz(dt) { if (film) return; let f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x; const l = Math.hypot(f, b); if (l > 1) { f /= l; b /= l; } const v = (KL.ShiftLeft ? 9 : 4.6) * dt, s = Math.sin(st.yaw), c = Math.cos(st.yaw), dx = (-s * f + c * b) * v, dy = (c * f + s * b) * v;
   const wolne = (x, y) => x > x0 + 20 && x < X1 - 20 && y > y0 + 20 && y < Y1 - 20 && !kolizja(x, y) && (epoka.powodz || H(x, y) > .35 || naMoscie(x, y)); if (l > .02) { if (wolne(st.x + dx, st.y + dy)) { st.x += dx; st.y += dy; } else if (wolne(st.x + dx, st.y)) st.x += dx; else if (wolne(st.x, st.y + dy)) st.y += dy; }
   let z = podloga(st.x, st.y); if (H(st.x, st.y) < 2.2 && naMoscie(st.x, st.y)) z = Math.max(z, 1.9 + 1.72); st.h += (z - st.h) * Math.min(1, dt * 9); st.krok = (st.krok || 0) + l * dt * 7.5; kam.position.set(st.x, st.h + (RUCH ? Math.sin(st.krok) * .022 : 0), -st.y); const cp = Math.cos(st.pit); kam.lookAt(st.x - Math.sin(st.yaw) * cp, st.h + Math.sin(st.pit), -(st.y + Math.cos(st.yaw) * cp)); }
 
@@ -484,6 +488,35 @@ const obok = k => { const n = zdjecia.length; let i = foto.nr; do i = (i + k + n
 { let a = null; const ray = new T.Raycaster(); gl.domElement.addEventListener('pointerdown', e => a = [e.clientX, e.clientY, performance.now()]); gl.domElement.addEventListener('pointerup', e => { if (!a || foto || Math.hypot(e.clientX - a[0], e.clientY - a[1]) > 8 || performance.now() - a[2] > 500) return; let n = -1, m = 30; const v = new T.Vector3(); piny.children.forEach(s => { if (!s.visible) return; v.copy(s.position).project(kam); if (v.z > 1) return; const q = Math.hypot((v.x + 1) / 2 * innerWidth - e.clientX, (1 - v.y) / 2 * innerHeight - e.clientY); if (q < m) { m = q; n = s.userData.i; } }); if (n >= 0) otworz(n); }); }
 $('tFoto').onclick = () => { let n = 0, m = 1e9; const x = tryb === 'spacer' ? st.x : kontr.target.x, y = tryb === 'spacer' ? st.y : -kontr.target.z; zdjecia.forEach((z, i) => { const q = Math.hypot(z.x - x, z.y - y) + (z.rok === epoka.rok ? 0 : 60); if (q < m) { m = q; n = i; } }); otworz(n); };
 
+// ---------- meteoryt 1868 ----------
+let kula = null, film = null; const WIDZ = { x: 24, y: 30 };
+const kulaP = () => tl.loadAsync(U('tex/bolid.jpg')).then(t => { t.colorSpace = T.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = T.LinearFilter; return kula ||= bolid(scena, t); });
+function pokazMape() { $('mapaS').innerHTML = mapaSpadku(); $('mapa').hidden = false; }
+async function pokazBolid() {
+  if (film) return; $('mapa').hidden = true; const d = dzwiek(); // dźwięk musi powstać od razu po dotknięciu
+  try { await kulaP(); } catch { d?.stop(); return; } if (film || epoka.rok !== 1868) { d?.stop(); return; }
+  if (tryb !== 'spacer') przelacz('spacer'); Object.assign(st, WIDZ); $('pomoc').hidden = true; document.body.classList.add('kino'); $('kino').hidden = false; d?.wycisz(cicho);
+  film = { t0: performance.now(), d, k0: slonce.userData.k.clone(), napis: null };
+}
+let cicho = false;
+function koniecFilmu(mapa) {
+  if (!film) return; film.d?.stop(); slonce.userData.k.copy(film.k0); film = null; kula.stop(); document.body.classList.remove('kino'); $('kino').hidden = true;
+  slonce.intensity = NIEBA.noc.sl; slonce.color.set(NIEBA.noc.kol); kopula.material.uniforms.jas.value = 1; cienOk = 0; if (tryb === 'spacer') przelacz('lot'); if (mapa) pokazMape();
+}
+function klatkaFilmu(t) {
+  const k = kadrFilmu(t), z = H(WIDZ.x, WIDZ.y) + k.wys;
+  kam.position.set(WIDZ.x, z, -WIDZ.y); kam.fov = k.fov; kam.near = .5; kam.updateProjectionMatrix();
+  kam.lookAt(WIDZ.x + Math.sin(k.az) * Math.cos(k.el), z + Math.sin(k.el), -WIDZ.y - Math.cos(k.az) * Math.cos(k.el));
+  st.yaw = -k.az; const { kierunek, blysk } = kula.ustaw(t, kam);
+  slonce.userData.k.copy(blysk > .02 ? kierunek : film.k0); slonce.userData.k.y = Math.max(.22, slonce.userData.k.y); slonce.userData.k.normalize(); cienOk = 0;
+  slonce.intensity = NIEBA.noc.sl + blysk * 4.5; slonce.color.set(blysk > .02 ? 0xffd9a8 : NIEBA.noc.kol); kopula.material.uniforms.jas.value = 1 + blysk * 2.6;
+  const n = NAPISY.findLast(q => t >= q[0])?.[1] || ''; if (n !== film.napis) { film.napis = n; $('napis').textContent = n; }
+  $('czern').style.opacity = Math.max(1 - t / 1.2, 0, (t - CZAS.koniec + .8) / .8);
+}
+$('mLot').onclick = pokazBolid; $('mMapa').onclick = pokazMape; $('mapaX').onclick = () => { $('mapa').hidden = true; };
+$('kPomin').onclick = () => koniecFilmu(true); $('kCisza').onclick = () => { cicho = !cicho; film?.d?.wycisz(cicho); $('kCisza').textContent = cicho ? 'Włącz dźwięk' : 'Wycisz'; };
+addEventListener('keydown', e => { if (e.code === 'Escape') koniecFilmu(false); });
+
 // ---------- interfejs ----------
 $('os').append(...EPOKI.map(e => { const b = document.createElement('button'); b.textContent = e.n || e.rok; b.dataset.r = e.rok; b.setAttribute('aria-label', `${e.n || e.rok}: ${e.tytul}`); b.onclick = () => ustaw(e.rok); return b; }));
 const etyk = Object.entries(MIEJSCA).map(([k, m]) => { const b = document.createElement('button'); b.className = 'et'; b.textContent = m.n; b.onclick = () => miejsce(k); $('etykiety').append(b); return { b, k, v: new T.Vector3(m.p[0], H(m.p[0], m.p[1]) + m.p[2], -m.p[1]) }; });
@@ -498,11 +531,12 @@ function cienie() { const naz = tryb === 'spacer' || foto ? new T.Vector3(st.x -
 function klatka(t) {
   const dt = Math.min(.05, (t - pop) / 1000), surowe = t - pop; pop = t; wsp.uT.value = t / 1000; if (!epoka) return;
   if (wsp.uWzrost.value < 1) { wsp.uWzrost.value = Math.min(1, wsp.uWzrost.value + dt / 1.1); cienOk = 0; }
-  if (foto) ; else if (tryb === 'spacer') idz(dt); else { if (przelot) { przelot.t = Math.min(1, przelot.t + dt * 1000 / przelot.ms); const k = przelot.t, s = k * k * (3 - 2 * k); kam.position.lerpVectors(przelot.a, przelot.b, s); kontr.target.lerpVectors(przelot.c, przelot.d, s); if (k === 1) przelot = null; } kontr.target.x = T.MathUtils.clamp(kontr.target.x, x0 + 100, X1 - 100); kontr.target.z = T.MathUtils.clamp(kontr.target.z, -Y1 + 100, -y0 - 100); kontr.update(); const m = Math.max(H(kam.position.x, -kam.position.z), woda.position.y) + 2; if (kam.position.y < m) kam.position.y = m; }
+  if (film) { const c = (performance.now() - film.t0) / 1000; if (c >= CZAS.koniec) koniecFilmu(true); else klatkaFilmu(c); } else if (foto) ; else if (tryb === 'spacer') idz(dt); else { if (przelot) { przelot.t = Math.min(1, przelot.t + dt * 1000 / przelot.ms); const k = przelot.t, s = k * k * (3 - 2 * k); kam.position.lerpVectors(przelot.a, przelot.b, s); kontr.target.lerpVectors(przelot.c, przelot.d, s); if (k === 1) przelot = null; } kontr.target.x = T.MathUtils.clamp(kontr.target.x, x0 + 100, X1 - 100); kontr.target.z = T.MathUtils.clamp(kontr.target.z, -Y1 + 100, -y0 - 100); kontr.update(); const m = Math.max(H(kam.position.x, -kam.position.z), woda.position.y) + 2; if (kam.position.y < m) kam.position.y = m; }
   if (dym.visible) for (const s of dym.children) { const { k, f } = s.userData, [x, y] = KOMINY[k], q = (t / 1000 * .045 + f + k * .13) % 1; s.position.set(x + q * 60 + Math.sin(q * 6 + k) * 5, H(x, y) + 5 + q * 85, -y - q * 22); s.scale.setScalar(9 + q * 58); s.material.opacity = Math.sin(Math.min(1, q * 1.1) * Math.PI) * (epoka.ogien ? .8 : .45); s.material.color.set(epoka.ogien && q < .14 ? 0x8a4a28 : 0x4a4542); }
-  if (!foto) for (const s of piny.children) { const q = s.position.distanceTo(kam.position); s.visible = epoka.rok > 1400 && q > 4 && q < (tryb === 'spacer' ? 90 : 420); }
+  if (!foto) for (const s of piny.children) { const q = s.position.distanceTo(kam.position); s.visible = !film && epoka.rok > 1400 && q > 4 && q < (tryb === 'spacer' ? 90 : 420); }
   if (tryb === 'lot' && !foto) { const w = innerWidth, h = innerHeight, zaj = []; etyk.map(e => ({ e, d: vv.copy(e.v).distanceTo(kam.position), p: vv.project(kam).clone() })).sort((a, b) => a.d - b.d).forEach(({ e, p }) => { const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, s = (e.w ||= e.b.offsetWidth) / 2 + 4, ok = p.z < 1 && x > s && x < w - s && y > (x - s < 300 ? w < 700 ? 165 : 212 : 60) && y < h - 120 && (e.k === 'grod') === (epoka.rok < 1400) && !(epoka.rok < 1700 && e.k === 'jozef') && !(e.k === 'cerkiew' && (epoka.rok < 1905 || epoka.rok >= 1925)) && !zaj.some(q => Math.abs(q[0] - x) < q[2] + s && Math.abs(q[1] - y) < 34); if (ok) zaj.push([x, y, s]); e.b.style.visibility = ok ? '' : 'hidden'; e.b.style.transform = `translate(${x}px,${y}px) translate(-50%,calc(-100% - 20px))`; }); }
-  cienie(); gl.render(scena, kam);
+  cienie();
+  gl.render(scena, kam);
   // dopasowanie ostrości do wydajności telefonu
   if (surowe < 200) { suma += surowe; if (++kl === 50) { const s = suma / kl; if (s > 30 && dpr > .8 && !PAR.has('foto')) { dpr = Math.max(.8, dpr * .82); gl.setPixelRatio(dpr); rozm(); } kl = suma = 0; } }
 }
@@ -523,7 +557,7 @@ async function wTle() {
     await Promise.all([location.origin + location.pathname, ...performance.getEntriesByType('resource').map(r => r.name).filter(n => n.startsWith(location.origin))].map(async u => { if (!await c.match(u.split('?')[0])) await c.add(u).catch(() => {}); }));
   } catch { /* bez pamięci podręcznej strona działa jak dotąd */ }
   await wczytajUlice(); await dograjFasady();
-  for (const f of [...Object.keys(NIEBA).flatMap(n => [`sky/${n}.jpg`, `sky/${n}.hdr`]), ...zdjecia.map(z => `foto/${z.i}.jpg`)]) await fetch(U(f)).then(r => r.blob()).catch(() => {});
+  for (const f of [...Object.keys(NIEBA).filter(n => n !== 'noc').flatMap(n => [`sky/${n}.jpg`, `sky/${n}.hdr`]), ...zdjecia.map(z => `foto/${z.i}.jpg`)]) await fetch(U(f)).then(r => r.blob()).catch(() => {});
   for (;;) {
     await czekaj(1500); if (document.hidden || foto || performance.now() - ruch < 4000) continue;
     // na telefonie tylko dwie sąsiednie epoki, żeby nie zapchać pamięci
@@ -532,4 +566,4 @@ async function wTle() {
   }
 }
 wTle();
-window.__m = { pamiec, gl, scena, kam, kontr, st, ustaw, przelacz, miejsce, otworz, H, get epoka() { return epoka; } };
+window.__m = { pokazBolid, klatkaFilmu, get film() { return film; }, pamiec, gl, scena, kam, kontr, st, ustaw, przelacz, miejsce, otworz, H, get epoka() { return epoka; } };

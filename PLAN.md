@@ -214,7 +214,7 @@ Przy zmianie skali sprawdzić dotychczasowe oceny ręcznie. Dawna kategoria C ob
 | 3 | Szybkie ładowanie, pamięć przeglądarki, opowieść przy ładowaniu | na stronie |
 | 4 | Przegląd na telefonie, decyzja o prawach do zdjęć, włączenie do `main` | włączone do `main`; zostaje przegląd na telefonie i prawa do zdjęć |
 | 5 | Osada do oceny muzealnej: faza, datowanie, wymiary chat z sieniami, trzy ujęcia i spacer | potrzebne materiały z muzeum |
-| 6 | Meteoryt 30.01.1868: zimowy wieczór sprzed pożaru, bolid, mapa spadku | potrzebne relacje i mapa znalezisk |
+| 6 | Meteoryt 30.01.1868: zimowy wieczór sprzed pożaru, bolid, mapa spadku | pierwsza wersja na gałęzi; relacje i mapa znalezisk do weryfikacji |
 | 7 | Powódź 1979: porównania zdjęć z modelem | zdjęcia zebrane na Dysku |
 | 8 | Karty obiektów, skala A–E, stałe identyfikatory | do zrobienia |
 | 9 | Kolejne moduły 01–17 według dostępnych źródeł, potem AR | do zrobienia |
@@ -244,4 +244,12 @@ zapisuje pliki w przeglądarce. Sprawdzone w teście: ponowne wejście bez sieci
 
 **Włączenie do `main`.** 30.12.2026, na zgodę właściciela: cerkiew, stare zdjęcia, osada i nowe ładowanie.
 Zdjęcia o nieustalonych prawach i pocztówka z muzeum zostały w repozytorium.
+
+**Etap 6: meteoryt 1868.** Nowy rok na osi: zimowy wieczór, nocne niebo, światło w oknach. „Zobacz spadek” uruchamia
+scenę filmową (ok. 22 s): kamera śledzi bolid, światło i cienie idą po mieście, rozbłysk, huk, wzlot i mapa obszaru spadku.
+Kulę ognia wyrenderowano w Blenderze (`narzedzia/bolid_blender.py`). Sprawdzić: `index.html#1868`.
+Zgodnie z planem nie ma uderzenia w miasto, a widok jest opisany jako inscenizacja. Tor, barwa, czasy i dźwięk są umowne.
+Dane wzięto ze streszczeń wyników wyszukiwania (Wiki Meteoritica, Sprawy Nauki); samych stron i PDF z Planetarium
+w Olsztynie nie dało się otworzyć. Do zrobienia: relacje z 1868 r. z miejscami obserwatorów, mapa znalezisk
+na historycznej mapie, okaz w 3D po zdobyciu dokumentacji. Nie sprawdzono na telefonie ani odsłuchu dźwięku.
 

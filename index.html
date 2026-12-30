@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Wirtualny Pułtusk: od XIII wieku do dziś</title>
-<meta name="description" content="Spacer po trójwymiarowym Pułtusku w dziewięciu momentach historii, od pierwszej osady do dziś." />
+<meta name="description" content="Spacer po trójwymiarowym Pułtusku w dziesięciu momentach historii, od pierwszej osady do dziś." />
 <meta name="theme-color" content="#14201f" />
 <link rel="preload" href="miasto/fonts/sofia-sans-extra-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="miasto/miasto.css" />
@@ -27,6 +27,20 @@
     <p id="opisT"></p>
     <p id="opisR"></p>
     <p id="linki"></p>
+    <div id="met" hidden><button id="mLot">▶ Zobacz spadek</button><button id="mMapa">Mapa spadku</button></div>
+  </section>
+
+  <div id="kino" hidden>
+    <div id="czern"></div>
+    <p id="napis" aria-live="polite"></p>
+    <div id="kinoB"><button id="kCisza">Wycisz</button><button id="kPomin">Pomiń</button></div>
+  </div>
+
+  <section id="mapa" hidden aria-label="Obszar spadku meteorytu">
+    <button id="mapaX">Zamknij</button>
+    <h2>Gdzie spadły kamienie</h2>
+    <div id="mapaS"></div>
+    <p>Schemat, nie pomiar: położenie wsi przybliżone, zasięg według mapy Samsonowicza (ok. 8,7 × 17,5 km).</p>
   </section>
 
   <section id="foto" hidden>

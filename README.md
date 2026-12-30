@@ -62,3 +62,8 @@ dla tego, co było już pobrane.
 `miasto/osada.js`: chaty, ulice, wał i most przerysowane z rys. 3 artykułu K. Koszewski i in., „Digital Method for Verifying
 Archaeological Hypotheses”, SDH 1(2), 2017, doi:10.14434/sdh.v1i2.23412, dopasowane do rzutu z Muzeum Regionalnego
 (rysunków w repozytorium nie ma). Wysokości, dachy i palisada to hipoteza. Stan prac: [PLAN.md](PLAN.md).
+
+## Meteoryt (1868)
+
+`miasto/meteoryt.js`: nocne niebo, scena filmowa z dźwiękiem liczonym w przeglądarce i schemat obszaru spadku.
+Klatki kuli ognia (`miasto/tex/bolid.jpg`) renderuje `narzedzia/bolid_blender.py` (`pip install bpy pillow`).
