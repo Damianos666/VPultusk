@@ -443,3 +443,14 @@ Cegła jaśniejsza, z szarą fugą, według zdjęć po remoncie. Sprawdzone: prz
 
 **Włączenie do `main` (30.12.2026, szóste).** Na zgodę właściciela: poziomy i cegła w piwnicach.
 
+
+**Album miasta (30.12.2026, tylko na gałęzi).** Z Dysku dodane 49 pozycji według `opisy-zdjec.csv`: 30 zdjęć z 1945 r.
+(Archiwum Państwowe, wystawa „1945–1995–2015”), 18 pocztówek, zdjęć i akwarela z fotopolska.eu (1851–1925) oraz
+pocztówka KAW z lat 1977–1980. Pliki w `miasto/foto/stare/`, opisy w `miasto/data/stare.json`. Przycisk „Album miasta”
+otwiera całość; przy wieży, kolegiacie, zamku, kaplicy, św. Piotrze i Pawle i św. Józefie „Zobacz zdjęcia” pokazuje
+tylko zdjęcia tego miejsca. Zdjęć nie ustawiałem na modelu (brak parametrów kamery).
+- Jak sprawdzić: `index.html#2026` → „Album miasta”; dotknąć kolegiaty → „Zobacz zdjęcia”.
+- Sprawdzone: 49 plików się wczytuje, filtry miejsc, brak błędów na stronie (komputer i widok telefonu w przeglądarce).
+- [ ] Prawa: źródła są podpisane, ale zgody na publikację nie potwierdziłem (archiwum, fotopolska, KAW).
+- [ ] Zostały na Dysku: 47 zdjęć z mediów społecznościowych (poz. 1–47 w CSV; część bez autora, dwie to rekonstrukcje SI),
+      7 porównań 1979/2023 z Pułtusk24, nowe zdjęcia piwnic i dworca.
