@@ -417,3 +417,6 @@ Identyfikator karty = klucz z `MIEJSCA`. Litery A–E nadał Claude na podstawie
 - [ ] Właściciel lub muzeum: przejrzeć litery i daty.
 - [ ] Brakuje kart chaty, synagogi i pozostałych miejsc; widok „Co jest pewne?” nadal w starej skali.
 
+**Włączenie do `main` (30.12.2026, czwarte).** Na zgodę właściciela: schody w piwnicach i pięć kart obiektów.
+Dopiski „tylko na gałęzi” powyżej są już nieaktualne.
+
