@@ -454,3 +454,5 @@ tylko zdjęcia tego miejsca. Zdjęć nie ustawiałem na modelu (brak parametrów
 - [ ] Prawa: źródła są podpisane, ale zgody na publikację nie potwierdziłem (archiwum, fotopolska, KAW).
 - [ ] Zostały na Dysku: 47 zdjęć z mediów społecznościowych (poz. 1–47 w CSV; część bez autora, dwie to rekonstrukcje SI),
       7 porównań 1979/2023 z Pułtusk24, nowe zdjęcia piwnic i dworca.
+
+**Włączenie do `main` (30.12.2026, siódme).** Na zgodę właściciela: „Album miasta” (49 pozycji).
