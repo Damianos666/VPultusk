@@ -307,3 +307,8 @@ palcem (na komputerze kółkiem). Sprawdzone w przeglądarce testowej o szeroko�
 WMS na `mapy.geoportal.gov.pl`, `integracja.gugik.gov.pl`) zrywają połączenie z kontenera w chmurze, a
 `www.geoportal.gov.pl` odpowiada 403. Teren w modelu nadal pochodzi z kafli Terrarium (`tools/build_data.py`),
 nie z pomiaru LiDAR. Do sprawdzenia poziomu wody potrzebny plik NMT dla Pułtuska pobrany ręcznie z Geoportalu.
+
+**Mapillary (30.12.2026).** Utworzono środowisko „VPultusk”; token zapisany przez właściciela jako sekret sieciowy dla
+`graph.mapillary.com`. Próba w obszarze Starego Miasta (ok. 600 × 600 m wokół punktu odniesienia): 801 zdjęć,
+w tym 345 z 2026 r. (autor Driven2574), których projekt jeszcze nie używa (dotąd klatki z lat 2020-2025).
+Samych obrazów nie pobrano.
