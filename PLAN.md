@@ -433,3 +433,6 @@ Zdjęcia 3 (wnętrze) i 10 (wejście) pokazują kolegiatę; z wielkości drzwi n
 - [ ] Właściciel: w którą stronę zdjęcia z kolegiaty nie pasują i jaki poziom pasuje do którego zdjęcia.
 - [ ] Potem: własny poziom wody dla każdego zdjęcia i daty etapów (kulminacja, opadanie).
 
+**Włączenie do `main` (30.12.2026, piąte).** Na polecenie właściciela: suwak stanu wody i karty pozostałych miejsc.
+Dopiski „tylko na gałęzi” i „na gałęzi” powyżej są już nieaktualne.
+
