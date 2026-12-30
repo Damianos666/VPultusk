@@ -1,5 +1,6 @@
 import * as T from './vendor/three.min.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
+import { amfiteatr, naAmfiteatrze } from './amfiteatr.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
 import { wykop, DOL, DOL_GLSL, uniformDolu } from './wykop.js';
@@ -27,18 +28,21 @@ const tl = new T.TextureLoader(); let gotowe = 0, razem = 0;
 const krok = p => { razem++; return p.then(v => { gotowe++; $('postep').textContent = `Wczytuję miasto… ${Math.round(gotowe / razem * 100)}%`; return v; }); };
 const tex = (n, srgb = true, rep = true) => krok(tl.loadAsync(U(n)).then(t => { if (srgb) t.colorSpace = T.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = DOTYK ? 4 : 8; return t; }));
 const d = n => tex(`tex/${n}_d.jpg`), nn = n => tex(`tex/${n}_n.jpg`, false);
-let dane, teren, X, elew, zdjecia, jezdnia;
+let dane, teren, X, elew, zdjecia, jezdnia, niecka;
 try {
-  [dane, teren, X, elew, zdjecia, jezdnia] = await Promise.all([
+  [dane, teren, X, elew, zdjecia, jezdnia, niecka] = await Promise.all([
     krok(fetch(U('data/city.json')).then(r => r.json())), krok(fetch(U('data/terrain.bin')).then(r => r.arrayBuffer()).then(b => new Int16Array(b))),
     (async () => { const k = { plaster: 2, brick: 2, wood: 2, roof: 2, shingle: 1, cobble: 2, grass: 2, grass2: 1, asphalt: 2, dirt: 2, snow: 2, rubble: 1 }, o = {};
       await Promise.all(Object.entries(k).flatMap(([n, c]) => [d(n).then(t => o[n] = t), ...(c > 1 ? [nn(n).then(t => o[n + 'N'] = t)] : [])])); return o; })(),
     krok(fetch(U('data/elewacje.json')).then(r => r.json())), krok(fetch(U('data/zdjecia.json')).then(r => r.json())), krok(fetch(U('data/jezdnia.json')).then(r => r.json())),
+    krok(fetch(U('data/amfiteatr.bin')).then(r => r.arrayBuffer()).then(b => new Int16Array(b))),
   ]);
 } catch (e) { $('postep').textContent = 'Nie udało się wczytać modelu. Sprawdź połączenie i odśwież stronę.'; throw e; }
 const { x0, y0, step, nx, ny } = dane;
 /** wysokość terenu nad lustrem Narwi */
-const H = (x, y) => { const u = Math.min(nx - 1.001, Math.max(0, (x - x0) / step)), v = Math.min(ny - 1.001, Math.max(0, (y - y0) / step)), i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * nx + i; return ((teren[k] * (1 - a) + teren[k + 1] * a) * (1 - b) + (teren[k + nx] * (1 - a) + teren[k + nx + 1] * a) * b) / 100; };
+// przy amfiteatrze teren co 1 m (tools/amfiteatr_teren.py)
+const NK = { x: -448, y: 212, n: 57 };
+const H = (x, y) => { const p = x - NK.x, r = y - NK.y; if (p >= 0 && p < NK.n - 1 && r >= 0 && r < NK.n - 1) { const i = p | 0, j = r | 0, a = p - i, b = r - j, k = j * NK.n + i; return ((niecka[k] * (1 - a) + niecka[k + 1] * a) * (1 - b) + (niecka[k + NK.n] * (1 - a) + niecka[k + NK.n + 1] * a) * b) / 100; } const u = Math.min(nx - 1.001, Math.max(0, (x - x0) / step)), v = Math.min(ny - 1.001, Math.max(0, (y - y0) / step)), i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * nx + i; return ((teren[k] * (1 - a) + teren[k + 1] * a) * (1 - b) + (teren[k + nx] * (1 - a) + teren[k + nx + 1] * a) * b) / 100; };
 const X1 = x0 + (nx - 1) * step, Y1 = y0 + (ny - 1) * step;
 
 // ---------- niebo ----------
@@ -163,7 +167,10 @@ const DOLU = uniformDolu();
 { // siatka terenu z rozciągniętym brzegiem
   const P = [], I = [], N = nx + 2, M = ny + 2, far = 5200;
   for (let j = -1; j <= ny; j++) for (let i = -1; i <= nx; i++) { const a = Math.min(nx - 1, Math.max(0, i)), b = Math.min(ny - 1, Math.max(0, j)); let x = x0 + a * step, y = y0 + b * step; const h = teren[b * nx + a] / 100; if (i < 0) x -= far; if (i >= nx) x += far; if (j < 0) y -= far; if (j >= ny) y += far; P.push(x, h, -y); }
-  for (let j = 0; j < M - 1; j++) for (let i = 0; i < N - 1; i++) { const k = j * N + i; I.push(k, k + 1, k + N + 1, k, k + N + 1, k + N); }
+  const ni = (NK.x - x0) / step, nj = (NK.y - y0) / step, ile = (NK.n - 1) / step; // te oczka zastępuje gęstsza siatka
+  for (let j = 0; j < M - 1; j++) for (let i = 0; i < N - 1; i++) { if (i - 1 >= ni && i - 1 < ni + ile && j - 1 >= nj && j - 1 < nj + ile) continue; const k = j * N + i; I.push(k, k + 1, k + N + 1, k, k + N + 1, k + N); }
+  const k0 = P.length / 3; for (let j = 0; j < NK.n; j++) for (let i = 0; i < NK.n; i++) P.push(NK.x + i, niecka[j * NK.n + i] / 100, -(NK.y + j));
+  for (let j = 0; j < NK.n - 1; j++) for (let i = 0; i < NK.n - 1; i++) { const k = k0 + j * NK.n + i; I.push(k, k + 1, k + NK.n + 1, k, k + NK.n + 1, k + NK.n); }
   const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setIndex(I); q.computeVertexNormals();
   const m = new T.MeshStandardMaterial({ roughness: .97 }); const gu = { tG: { value: X.grass }, tG2: { value: X.grass2 }, tGn: { value: X.grassN }, tC: { value: X.cobble }, tCn: { value: X.cobbleN }, tA: { value: X.asphalt }, tD: { value: X.dirt }, tDn: { value: X.dirtN }, tS: { value: X.snow }, tM: { value: maskT }, tO: { value: cienT }, uDzis: { value: 0 }, uB: { value: new T.Vector4(x0, Y1, X1 - x0, Y1 - y0) }, uZima: { value: 0 } }; m.userData = gu;
   m.onBeforeCompile = s => { Object.assign(s.uniforms, gu, wsp, DOLU);
@@ -399,7 +406,7 @@ function buduj(e) {
         for (const s of [-w + .1, w - .1]) { const c = P(a, s, 0), e = P(b, s, 0); if (i % 2 === 0) g.mur('blacha', prost(c[0], -c[2], .07, .07), c[1], c[1] + 1.05, { kol: [.2, .21, .21] }); for (const q of [.55, 1]) for (const f of [1, -1]) { const v = [[c[0], c[1] + q, c[2]], [e[0], e[1] + q, e[2]], [e[0], e[1] + q + .06, e[2]], [c[0], c[1] + q + .06, c[2]]]; g.poly('blacha', f > 0 ? v : v.reverse(), null, null, [.2, .21, .21]); } } }
       continue; }
     for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
-  const gr = g.siatki(MAT); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT); if (R >= 1970 && R < 2000) gr.add(amfiteatr(H)); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------
@@ -423,6 +430,7 @@ async function ustaw(rok, szybko) {
   woda.position.y = e.powodz ? dane.rynek + e.powodz : 0; wsp.uWoda.value = e.powodz ? woda.position.y : -99; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
   MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
   przywroc(); for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) karczuj(m, e.rok < 1400); const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
+  if (e.rok >= 1970 && e.rok < 2000) for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) przesadz(m);
   siatkaKol = null; $('rok').textContent = e.n || e.rok; $('tytul').textContent = e.tytul; $('opisH').textContent = e.tytul; $('opisT').textContent = e.tekst; $('opisR').textContent = ''; linki(e, e.zrodla); history.replaceState(null, '', '#' + e.rok); document.title = `Pułtusk ${e.n || e.rok}: ${e.tytul}`;
   gl.shadowMap.needsUpdate = true; wsp.uWzrost.value = szybko || !RUCH ? 1 : 0; $('zaslona').style.opacity = 0; $('tFoto').hidden = e.rok < 1400; document.body.classList.toggle('grod', e.rok < 1400); if (foto) epokiFoto(); if (tryb === 'spacer') st.h = podloga(st.x, st.y);
   if (!foto && tryb === 'lot') { if (e.widok && !wKadrze(e.widok)) { miejsce(e.widok, szybko ? 0 : undefined); $('opisH').textContent = e.tytul; $('opisT').textContent = e.tekst; linki(e, e.zrodla); } }
@@ -438,6 +446,8 @@ function karczuj(m, tak) {
   const u = m.userData; if (!u.wzg) { const M = new T.Matrix4(); u.wzg = []; const a = m.instanceMatrix.array; for (let i = 0; i < m.instanceMatrix.count; i++) { m.getMatrixAt(i, M); if (wOsadzie(M.elements[12], -M.elements[14], 14)) u.wzg.push([i, a.slice(i * 16, i * 16 + 16)]); } }
   if (!u.wzg.length) return; for (const [i, org] of u.wzg) if (tak) m.instanceMatrix.array.fill(0, i * 16, i * 16 + 12); else m.instanceMatrix.array.set(org, i * 16); m.instanceMatrix.needsUpdate = true;
 }
+// na widowni i scenie amfiteatru nie ma drzew
+function przesadz(m) { const E = new T.Matrix4(); let zmiana = false; for (let i = 0; i < m.instanceMatrix.count; i++) { m.getMatrixAt(i, E); if (naAmfiteatrze(E.elements[12], -E.elements[14])) { const u = m.userData; u.przed ||= m.instanceMatrix.array.slice(); m.instanceMatrix.array.fill(0, i * 16, i * 16 + 12); zmiana = true; } } if (zmiana) m.instanceMatrix.needsUpdate = true; }
 // drzewa z dzisiejszej mapy, które zasłaniałyby cerkiew, są na czas jej istnienia zmniejszane do zera
 function schowaj(m, tak) {
   const u = m.userData; if (!u.pelne) { const M = new T.Matrix4(); u.pelne = m.instanceMatrix.array.slice(); u.kolo = []; for (let i = 0; i < m.instanceMatrix.count; i++) { m.getMatrixAt(i, M); const x = M.elements[12], y = -M.elements[14]; if (x > CERKIEW[0] - 55 && x < CERKIEW[0] + 35 && y > CERKIEW[1] - 115 && y < CERKIEW[1] + 25) u.kolo.push(i); } }
@@ -619,7 +629,7 @@ function klatka(t) {
   if (dziura) dziura.w.ustaw((performance.now() - dziura.t0) / 1000);
   if (dym.visible) for (const s of dym.children) { const { k, f } = s.userData, [x, y] = KOMINY[k], q = (t / 1000 * .045 + f + k * .13) % 1; s.position.set(x + q * 60 + Math.sin(q * 6 + k) * 5, H(x, y) + 5 + q * 85, -y - q * 22); s.scale.setScalar(9 + q * 58); s.material.opacity = Math.sin(Math.min(1, q * 1.1) * Math.PI) * (epoka.ogien ? .8 : .45); s.material.color.set(epoka.ogien && q < .14 ? 0x8a4a28 : 0x4a4542); }
   if (!foto) for (const s of piny.children) { const q = s.position.distanceTo(kam.position); s.visible = !film && !dziura && epoka.rok > 1400 && q > 4 && q < (tryb === 'spacer' ? 90 : 420); }
-  if (tryb === 'lot' && !foto) { const w = innerWidth, h = innerHeight, zaj = []; etyk.map(e => ({ e, d: vv.copy(e.v).distanceTo(kam.position), p: vv.project(kam).clone() })).sort((a, b) => a.d - b.d).forEach(({ e, p }) => { const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, s = (e.w ||= e.b.offsetWidth) / 2 + 4, ok = p.z < 1 && x > s && x < w - s && y > (x - s < 300 ? w < 700 ? 165 : 212 : 60) && y < h - 120 && (e.k === 'grod') === (epoka.rok < 1400) && !(epoka.rok < 1700 && e.k === 'jozef') && !(e.k === 'cerkiew' && (epoka.rok < 1905 || epoka.rok >= 1925)) && !zaj.some(q => Math.abs(q[0] - x) < q[2] + s && Math.abs(q[1] - y) < 34); if (ok) zaj.push([x, y, s]); e.b.style.visibility = ok ? '' : 'hidden'; e.b.style.transform = `translate(${x}px,${y}px) translate(-50%,calc(-100% - 20px))`; }); }
+  if (tryb === 'lot' && !foto) { const w = innerWidth, h = innerHeight, zaj = []; etyk.map(e => ({ e, d: vv.copy(e.v).distanceTo(kam.position), p: vv.project(kam).clone() })).sort((a, b) => a.d - b.d).forEach(({ e, p }) => { const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, s = (e.w ||= e.b.offsetWidth) / 2 + 4, ok = p.z < 1 && x > s && x < w - s && y > (x - s < 300 ? w < 700 ? 165 : 212 : 60) && y < h - 120 && (e.k === 'grod') === (epoka.rok < 1400) && !(MIEJSCA[e.k].lata && (epoka.rok < MIEJSCA[e.k].lata[0] || epoka.rok > MIEJSCA[e.k].lata[1])) && !(epoka.rok < 1700 && e.k === 'jozef') && !(e.k === 'cerkiew' && (epoka.rok < 1905 || epoka.rok >= 1925)) && !zaj.some(q => Math.abs(q[0] - x) < q[2] + s && Math.abs(q[1] - y) < 34); if (ok) zaj.push([x, y, s]); e.b.style.visibility = ok ? '' : 'hidden'; e.b.style.transform = `translate(${x}px,${y}px) translate(-50%,calc(-100% - 20px))`; }); }
   cienie();
   gl.render(scena, kam);
   // dopasowanie ostrości do wydajności telefonu

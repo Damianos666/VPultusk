@@ -10,6 +10,7 @@ export const ZRODLA = {
   cerkiewFoto: ['Pultusk24: cerkiew', 'https://historia.pultusk24.pl/?p=390'],
   zamek: ['Architektura średniowiecza: zamek', 'https://medievalheritage.eu/pl/strona-glowna/zabytki/polska/pultusk-zamek/'],
   ratusz: ['Architektura średniowiecza: ratusz', 'https://medievalheritage.eu/pl/strona-glowna/zabytki/polska/pultusk-ratusz/'],
+  amfiteatr: ['Pultusk24: stary amfiteatr', 'https://pultusk24.pl/artykul/stary-amfiteatr-i-szekspir-n1736713'],
   powodz: ['Wielka woda 1979 w Pułtusku', 'https://wdi24.pl/artykul/wielka-woda-1979-w-pultusku-n1422544'],
 };
 export const EPOKI = [
@@ -41,6 +42,9 @@ export const EPOKI = [
   { rok: 1979, mono: 'Wiosna 1979. Narew wychodzi z brzegów…', tytul: 'Wielka woda', niebo: 'zima', szary: .55, zima: 1, powodz: 2.1, zrodla: ['wiki', 'powodz', 'zamek'],
     tekst: '5 kwietnia po południu pękł wał na Narwi. Zalało ponad 200 hektarów i przeszło 600 domów, a na rynku stało od 1,6 do 2 m wody. Zamek jest w trakcie odbudowy (1976–1989).',
     foto: ['Zdjęcia z lat 1970–1989', FP + '?zakres=8&zdjeciaOd=1970&zdjeciaDo=1989'] },
+  { rok: 1995, n: 'lata 90.', mono: 'Lata dziewięćdziesiąte. Z parku pod Wzgórzem Abrahama słychać muzykę…', tytul: 'Amfiteatr i park', niebo: 'lato', zrodla: ['wiki', 'amfiteatr', 'zamek'],
+    tekst: 'Przy Wzgórzu Abrahama, między ulicami Baltazara i 3 Maja, działa amfiteatr, obok była „Patelnia” z miejskimi dyskotekami. Miejsce i spadek widowni pochodzą z dzisiejszego pomiaru terenu, ławki ze zdjęcia z lat 70., więc wygląd z lat 90. jest przybliżony. Reszta miasta też jest przybliżeniem.',
+    foto: ['Amfiteatr na fotopolska.eu', 'https://fotopolska.eu/Amfiteatr_Pultusk'] },
   { rok: 2026, mono: 'Wracamy do dzisiaj…', tytul: 'Dziś', niebo: 'lato', zrodla: ['wiki'],
     tekst: 'Brukowany rynek ma blisko 400 m długości, a wzdłuż pierzei biegną chodniki. W zamku działa Dom Polonii, w wieży ratuszowej Muzeum Regionalne. Obrysy budynków pochodzą z OpenStreetMap, a elewacje ratusza i 113 innych domów, nawierzchnie, latarnie i drzewa odtworzono ze zdjęć Mapillary z lat 2020–2025 (autorzy: kietlak, Apirnus, grzegorzgj, CC BY-SA 4.0).',
     foto: ['Rynek na zdjęciach', 'https://fotopolska.eu/Pultusk/u77687,Rynek.html'] },
@@ -65,6 +69,8 @@ export const MIEJSCA = {
     r: { 1657: 'Trwa budowa po pożarze, rozpoczęta w 1646 roku.', 1875: 'Spłonęło wyposażenie, zawaliło się sklepienie. Odbudowa trwała do 1880 roku.', 1945: 'Poważnie uszkodzony w 1944 roku.', 1979: 'Odbudowany po wojnie bez wież.', 2026: 'Wież nie odbudowano po 1945 roku.' } },
   cerkiew: { n: 'Cerkiew Świętej Trójcy', p: [-481, 297, 33], kam: [70, 22, -1.9],
     t: 'Kamień węgielny położono w 1903 roku, świątynię poświęcono w 1905, a w 1925 rozebrano. Cegła posłużyła do budowy miejskiej rzeźni. Bryłę odtworzono ze zdjęć; wymiary są oszacowane, a barwy przypuszczalne.', r: {} },
+  amfiteatr: { n: 'Amfiteatr', p: [-417, 236, 12], kam: [52, 24, 1.57], lata: [1970, 1999],
+    t: 'Scena pod skarpą i ławki w półkolu na zboczu. Dziś po amfiteatrze została zarośnięta ruina.', r: {} },
   jozef: { n: 'Kościół św. Józefa', p: [-303, -210, 22], kam: [65, 20, .8],
     t: 'Poreformacki kościół z XVII wieku. W dawnym klasztorze w czasie zaborów było więzienie.', r: {} },
 };

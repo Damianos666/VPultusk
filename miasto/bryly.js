@@ -188,7 +188,7 @@ export function zabytki(g, e, b, H) {
       const ft = R > 2000 && b.ratusz.ft; // dziś: elewacje ze zdjęć, szczyty tylko od frontu i z tyłu
       if (ft) r.forEach((a, i) => g.foto(a, r[(i + 1) % 4], zz, zz + 11.9, ft.s.find(q => q[0] === i)));
       else { g.mur('tynk', r, zz, zz + 4.2, { typ: OKNO.palac, kom: 2.9, pietro: 4.2, kol: ZOLTY, drzwi: 3 }); g.mur('tynk', r, zz + 4.2, zz + 11.6, { typ: OKNO.palac, kom: 2.9, pietro: 3.7, kol: BIEL }); }
-      if (!ft && R === 1979) { // balkon nad wejściem i boniowany parter od frontu (zdjęcie z amfibiami)
+      if (!ft && R >= 1979 && R < 2000) { // balkon nad wejściem i boniowany parter od frontu (zdjęcie z amfibiami)
         const d = i => Math.hypot((r[i][0] + r[(i + 1) % 4][0]) / 2 + 31.8, (r[i][1] + r[(i + 1) % 4][1]) / 2 - 74.3), i = [0, 1, 2, 3].sort((a, b) => d(a) - d(b))[0], A = r[i], B = r[(i + 1) % 4], L = dist(A, B), u2 = nor(sub(B, A)), Q = (t, e) => [A[0] + u2[0] * t + u2[1] * e, A[1] + u2[1] * t - u2[0] * e];
         for (const h of [.7, 1.45, 2.2, 2.95, 3.7]) g.panel('tynk', A, B, L / 2, L, zz + h, zz + h + .07, [.55, .53, .48], 0, .07);
         const plyta = [Q(L / 2 - 2.6, 1.1), Q(L / 2 + 2.6, 1.1), Q(L / 2 + 2.6, 0), Q(L / 2 - 2.6, 0)]; g.mur('tynk', plyta, zz + 4.25, zz + 4.5, { kol: BI }); g.plaski('tynk', plyta, zz + 4.5, BI);
@@ -230,7 +230,7 @@ export function zabytki(g, e, b, H) {
     const A = P(41.5, 0), top = [A[0], z + 21.6, -A[1]], rr = [P(41.5, -6.6), P(57.2, -6.6), P(62.1, -2.8), P(62.1, 2.8), P(57.2, 6.6), P(41.5, 6.6)], K = P(55, 0), kt = [K[0], z + 21.6, -K[1]], G = p => [p[0], z + 14.3, -p[1]];
     g.poly(km, [G(rr[0]), G(rr[1]), kt, top], null, null, KD); g.poly(km, [G(rr[4]), G(rr[5]), top, kt], null, null, KD); for (const [i, j] of [[1, 2], [2, 3], [3, 4]]) g.poly(km, [G(rr[i]), G(rr[j]), kt], null, null, KD);
     // boczne ściany ze zdjęć z 1979 r.: pilastry i okrągłe okienka nad oknami naw
-    if (R === 1979) { let o2 = ring('kolegiata'); if (o2.reduce((s, A, i) => { const B = o2[(i + 1) % o2.length]; return s + A[0] * B[1] - B[0] * A[1]; }, 0) < 0) o2 = [...o2].reverse(); // wnętrze po lewej
+    if (R >= 1979 && R < 2000) { let o2 = ring('kolegiata'); if (o2.reduce((s, A, i) => { const B = o2[(i + 1) % o2.length]; return s + A[0] * B[1] - B[0] * A[1]; }, 0) < 0) o2 = [...o2].reverse(); // wnętrze po lewej
       o2.forEach((A, i) => { const B = o2[(i + 1) % o2.length], L = dist(A, B); if (L < 9) return; const n = Math.max(1, Math.round(L / 5.4));
         for (let k = 0; k <= n; k++) g.panel('tynk', A, B, Math.min(L - .35, Math.max(.35, k * L / n)), .6, z, z + 7.4, [1.12, 1.1, 1.04], 0, .16);
         for (let k = 0; k < n; k++) { const t = (k + .5) * L / n; g.panel('tynk', A, B, t, 1.15, z + 6.55, z + 7.45, [1.15, 1.13, 1.08], .45, .1); g.panel('tynk', A, B, t, .75, z + 6.65, z + 7.3, [.09, .09, .1], .33, .13); } }); }

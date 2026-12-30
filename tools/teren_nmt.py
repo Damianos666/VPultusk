@@ -62,4 +62,5 @@ def main(katalog):
     print('pokrycie NMT', round(float((ile >= 32).mean()), 3), 'zmiana mediana', round(float(np.median((nowy - stary)[w == 1])), 2), 'min/max', nowy.min(), nowy.max())
 
 
-main(sys.argv[1])
+if __name__ == '__main__':
+    main(sys.argv[1])
