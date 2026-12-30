@@ -1,6 +1,7 @@
 import * as T from './vendor/three.min.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
 import { synagoga, wSynagodze, OBRYS as SYN_OBRYS } from './synagoga.js';
+import { mury, wMurze, mozaika, BRAMA } from './mury.js';
 import { ogrodek, wOgrodku, OBWOD, DRZEWA as DRZ_OGR } from './ogrodek.js';
 import { amfiteatr, naAmfiteatrze } from './amfiteatr.js';
 import { portale, wPortalu, przyPortalu, uWejscia, WEJSCIA } from './portale.js';
@@ -9,7 +10,7 @@ import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
 import { wykop, DOL, DOL_GLSL, uniformDolu } from './wykop.js';
-import { Zbior, OKNO, h01, zabytki, domRzemiosla, mury, prost, nkat, CERKIEW } from './bryly.js';
+import { Zbior, OKNO, h01, zabytki, domRzemiosla, prost, nkat, CERKIEW } from './bryly.js';
 
 const $ = i => document.getElementById(i), U = f => new URL(f, import.meta.url).href;
 const DOTYK = matchMedia('(pointer:coarse)').matches, PAR = new URLSearchParams(location.search);
@@ -343,7 +344,7 @@ function rekwizyty(g, e, wid) {
     if (R > 2000) for (let t = 8, i = 0; t < k.L - 8; t += 2.75, i++) { if (h01(i, n + 3) < .42 || i % 9 === 0) continue; const [x, y] = k.na(t, 9.5); if (!zajete(x, y, 2.6)) auta.push([x, y, k.o + Math.PI / 2 + (h01(i, n) < .6 ? Math.PI : 0) + (h01(i, n + 2) - .5) * .07, (h01(i, n + 5) * 8) | 0, .94 + h01(i, n + 6) * .12]); }
   });
   if (R < 1950 && !e.zima) { const k = kraw.reduce((a, b) => a.L > b.L ? a : b); for (let t = 60, i = 0; t < 330; t += 5.4, i++) for (const d of [17, 23, 29]) { if (h01(i, d) < .55) continue; const [x, y] = k.na(t, d); if (!zajete(x, y, 4)) kram(x, y, k.o + (h01(i, d + 1) - .5) * .2, i + d); } }
-  return auta;
+  return auta.filter(a => R < 2020 || Math.hypot(a[0] - BRAMA[0], a[1] - BRAMA[1]) > 10); // mozaika w jezdni jest widoczna
 }
 const pamiec = {}; let bieg = null;
 // ściana ze zdjęcia: q = [bok, strona atlasu, x, y, szer, wys]; poniżej gruntu ciągnie się ostatni rząd pikseli
@@ -373,7 +374,7 @@ function buduj(e) {
   const podSyn = b => { if (wSynagodze(b.x, b.yy, .5)) return true; for (let i = 0; i < b.p.length; i += 2) if (wSynagodze(b.p[i] / 10, b.p[i + 1] / 10, -.5)) return true; return false; };
   for (const b of grod ? [] : BRYLY) {
     if (b.m) { if (!(b.m === 'jozef' && R < 1700)) wid.push(b); continue; }
-    if (b.y > R || syn && podSyn(b)) continue; const s = b.s;
+    if (b.y > R || syn && podSyn(b) || !grod && R > 1508 && R < 1850 && !b.m && wMurze(b)) continue; const s = b.s;
     if (R < 1950 && b.z === 'i' && s > (R < 1700 ? .8 : R < 1850 ? .9 : .97)) continue; if (R < 1700 && b.z !== 'i') continue;
     if (b.y < 1900 && b.x > -36 && b.x < 6 && b.yy > 60 && b.yy < 100) continue; // plac przy ratuszu
     if (R >= 1970 && R < 2000 && (Math.hypot(b.x - DWORZEC[0], b.yy - DWORZEC[1]) < 4 || naPlacu(b.x, b.yy))) continue; // dworzec PKS ma własną bryłę, a na jego placu nie było dzisiejszych hal
@@ -415,7 +416,7 @@ function buduj(e) {
       } if (stary && !dr && !b.g) g.cert = g.cert; if (b.c) g.plaski(dm, b.c.map(i => [b.v[i * 3] / 10, b.v[i * 3 + 1] / 10]), hh + b.v[b.c[0] * 3 + 2] / 10 * (b.k === 'house' ? .85 : 1), dk); }
     else { g.mur(mat, r, hh, hh + .55, { kol, od: hh - 9 }); g.plaski('papa', r, hh + .1, [.75, .76, .78]); }
   }
-  g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, H); if (R === 1979) stragany(g, H, dane.rynek + e.powodz); if (R < 1850 && !grod) mury(g, dane.island, H, doDrogi, R < 1700 ? 1 : .7);
+  g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, H); if (R === 1979) stragany(g, H, dane.rynek + e.powodz); mury(g, H, R);
   // mosty
   for (const r of grod ? [] : dane.roads) if (r.b && (r.o || R >= 1950) && !(r.n === 'Aleksandra Gajkowicza' && R < 2015) && !(R < 1950 && r.n !== 'Most Świętojański' && Math.hypot(r.p[0] / 10 + 240, r.p[1] / 10 + 53) < 26)) { // kładki po bokach mostu są dzisiejsze
     const p = r.p, n = p.length, dl = Math.hypot(p[n - 2] - p[0], p[n - 1] - p[1]) / 10, A = [p[0] / 10, p[1] / 10], B = [p[n - 2] / 10, p[n - 1] / 10], ha = Math.max(H(...A), 1.6) + .12, hb = Math.max(H(...B), 1.6) + .12, u = [(B[0] - A[0]) / dl, (B[1] - A[1]) / dl], N = Math.max(3, dl / 8 | 0), w = r.w / 2 + .5, dw = R < 1850; g.cert = R > 2000 ? .5 : 0;
@@ -427,7 +428,7 @@ function buduj(e) {
       continue; }
     for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
   if (syn) wid.push({ p: SYN_OBRYS.flatMap(([x, y]) => [x * 10, y * 10]), x: SYN_OBRYS[0][0], yy: SYN_OBRYS[0][1], z: 's' }); // obrys dla cienia i spaceru
-  const gr = g.siatki(MAT); if (syn) gr.add(synagoga(H, R)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R > 2000) gr.add(portale(H)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT); if (syn) gr.add(synagoga(H, R)); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R > 2000) gr.add(portale(H)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------

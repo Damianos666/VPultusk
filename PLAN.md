@@ -513,3 +513,33 @@ kontener, usunięte powtórzone reguły, strzałki osi mają właściwy stan.
 
 **Włączenie do `main` (30.12.2026, jedenaste).** Nowy wygląd. Właściciel: „Wypychaj nie pytając” – odtąd gotowe zmiany
 idą na stronę bez pytania. Dopisek „tylko na gałęzi” przy nowym wyglądzie jest już nieaktualny.
+
+**Mur obronny i relikty w jezdni (30.12.2026).** Nowy moduł `miasto/mury.js` zastąpił zmyślony pierścień wokół wyspy.
+- Źródła z folderu „Mur obronny”: wytyczne właściciela, K. Wiśniewski s. 147–150, W. Pela 1980, karta baszty, zdjęcia.
+- Mur tylko od zachodu (brama na Benedyktyńskiej – zakrystia – baszta – brama główna – baszta południowa),
+  grubość 1,4 m, wysokość 6,1–6,3 m, od miasta wnęki z łukami. Baszta: korona według zdjęć.
+- Rok 1657 bez bramy na Benedyktyńskiej i bez baszty przy zakrystii; po 1818 tylko baszta z resztkami muru.
+- W 2026 w jezdni leży mozaika reliktów z pasami, wyprostowana ze zdjęć M05 i M06 (fot. Tomasz Gajewski).
+- Album „Mury i baszta” (8 zdjęć) i karta obiektu.
+- Jak sprawdzić: epoka 1657 (mur, brama), 1868 (baszta pod dachem), 2026 (Świętojańska przy moście).
+- Nie sprawdzone lub przybliżone: położenie mozaiki co do metra i skos pasów; odcinek południowy (z samej
+  odległości 150 m); wygląd bram i zwieńczenie muru (domyślne); telefon.
+- Prawa do zdjęć: fotopolska i T. Gajewski – niepotwierdzone. Forum zamkidwory.forumoteka.pl zablokowane w sieci.
+
+## Plan na noc 30/31.12.2026
+
+Kolejność według ważności. Każdy etap po sprawdzeniu trafia do `main`, z wpisem w dzienniku.
+
+1. **Mur obronny (w toku).** Przebieg tylko od zachodu (ok. 450 m), wnęki z łukami, baszta według zdjęć, brama
+   na Świętojańskiej, mozaika reliktów w jezdni, album i karta.
+2. **Ekran „90% to miasto”.** Mniejsze logo (w spacerze jeszcze mniejsze), mała kapsułka ‹ rok › zamiast dolnych
+   paneli, pełna oś czasu po dotknięciu roku, karta miejsca zwijana gestem w dół.
+3. **Menu ☰ na ok. 85% szerokości.** Sekcje: Odkrywaj Pułtusk, Przeżyj historię, Twoje miasto, O projekcie.
+   Tylko pozycje, które działają; reszta nie udaje, że działa.
+4. **Sterowanie.** Joystick pojawia się w miejscu dotknięcia i znika po puszczeniu; przycisk pełnego ekranu.
+5. **Podpowiedzi w spacerze.** Przy miejscu mały komunikat „Poznaj historię” lub „Zobacz dawne zdjęcia”.
+6. **Samochody.** Lepsze bryły, jeśli starczy czasu.
+
+**Wymaga Twojej decyzji (w nocy nie robię):** „Pamiętam to miejsce”, dodawanie zdjęć i wspomnień, zgłoszenia
+nieścisłości – strona nie ma serwera; trzeba ustalić, dokąd trafiają wpisy, kto je zatwierdza i na jakich zasadach.
+Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) oraz dźwięki miasta (potrzebne nagrania).

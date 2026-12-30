@@ -281,9 +281,6 @@ export function zabytki(g, e, b, H) {
   }
   { const r = ring('jozef'), z = min(r) - .3; if (R >= 1700) { g.mur('tynk', r, z, z + 10, { typ: OKNO.luk, kom: 5, pietro: 9, kol: BIEL }); g.dachF('dach', b.jozef.v, b.jozef.f, z + 10, DACH, 1.15); iglica(-309, -209, z + 15.5, .9, 6); } }
   { const r = ring('nmp'), z = min(r) - .3; g.mur('cegla', r, z, z + 8.5, { typ: OKNO.luk, kom: 4.5, pietro: 8, kol: CEG }); g.dachF('dach', b.nmp.v, b.nmp.f, z + 8.5, DACH, 1.35); }
-  { const q = nkat(-246, 41, 4.2, 24), z = min(q) - .3; g.mur('cegla', q, z, z + 8.6, {}); for (let i = 0; i < 24; i += 3) for (const [t, h] of [[0, 3.2], [1, 5.4], [2, 7]]) g.panel('tynk', q[i + t], q[(i + t + 1) % 24], .5, .3, z + h, z + h + .35, [.06, .05, .05]);
-    if (R < 1850) g.profil('dach', q, [[1.12, z + 8.4], [0, z + 13]], DACH); // na zdjęciu z 1929 roku i na pocztówce z lat 80. baszta nie ma dachu, tylko blanki
-    else { g.plaski('cegla', q, z + 8, [.7, .66, .62]); for (let i = 0; i < 24; i += 2) { const s = (p, k) => [-246 + (p[0] + 246) * k, 41 + (p[1] - 41) * k], a = lerp(q[i], q[(i + 1) % 24], -.42), b = lerp(q[(i + 1) % 24], q[(i + 2) % 24], .42), m = q[(i + 1) % 24], r = [s(a, 1.02), s(m, 1.02), s(b, 1.02), s(b, .88), s(a, .88)]; g.mur('cegla', r, z + 8.5, z + 10, {}); g.plaski('cegla', r, z + 10, CEG); } } }
 }
 /** Dom Rzemiosła (szczyt z datą 1948): arkady w parterze, z frontu i od Świętojańskiej, według zdjęć z 1979 r. i dzisiejszych. */
 export function domRzemiosla(g, front, bok, z, hh) {
@@ -295,13 +292,4 @@ export function domRzemiosla(g, front, bok, z, hh) {
     g.panel('tynk', a, b, L / 2, L, z + 3.85, z + 4.05, BI, 0, .09); g.panel('tynk', a, b, L / 2, L, hh - .35, hh, BI, 0, .12); }
   const [a, b] = front, u = nor(sub(b, a)), n = [u[1], -u[0]], M = mid(a, b), P = (t, h) => [M[0] + u[0] * t + n[0] * .15, h, -(M[1] + u[1] * t + n[1] * .15)];
   g.poly('tynk', [P(-3.2, hh - .1), P(3.2, hh - .1), P(0, hh + 2)], [[0, 9], [6.4, 9], [3.2, 11]], null, BI);
-}
-/** Mury miejskie 1508-1533: przebieg po brzegu wyspy jest przybliżony. */
-export function mury(g, wyspa, H, ulice, ile) {
-  g.cert = 0; const P = []; for (let i = 0; i < wyspa.length; i += 2) P.push([wyspa[i] / 10, wyspa[i + 1] / 10]);
-  P.forEach((a, i) => { const b = P[(i + 1) % P.length], L = dist(a, b), n = Math.max(1, Math.round(L / 7)); if (a[1] > 330 && b[1] > 330) return;
-    for (let k = 0; k < n; k++) { const p = lerp(a, b, k / n), q = lerp(a, b, (k + 1) / n), m = mid(p, q); if (h01(i * 9 + k, 3) > ile || ulice(m[0], m[1]) < 5) continue;
-      const u = nor(sub(q, p)), t = 1.1, o = x => [x[0] - u[1] * t, x[1] + u[0] * t], z = Math.min(H(...p), H(...q)) - .5, h = z + 5.6, r = [p, q, o(q), o(p)]; g.mur('cegla', r, z, h, {}); g.plaski('cegla', r, h, CEG);
-      for (let c = 0; c < 3; c++) { const s = [lerp(p, q, (c + .2) / 3), lerp(p, q, (c + .75) / 3)], rr = [s[0], s[1], [s[1][0] - u[1] * .5, s[1][1] + u[0] * .5], [s[0][0] - u[1] * .5, s[0][1] + u[0] * .5]]; g.mur('cegla', rr, h, h + .9, {}); g.plaski('cegla', rr, h + .9, CEG); }
-      if (k === 0 && i % 5 === 0) { const w = nkat(a[0], a[1], 3.4, 12), zz = z; g.mur('cegla', w, zz, zz + 8.5, { typ: OKNO.szczelina, kom: 4, pietro: 4 }); g.profil('dach', w, [[1.15, zz + 8.3], [0, zz + 12.5]], DACH); } } });
 }
