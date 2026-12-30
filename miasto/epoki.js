@@ -69,6 +69,8 @@ export const MIEJSCA = {
     r: { 1657: 'Trwa budowa po pożarze, rozpoczęta w 1646 roku.', 1875: 'Spłonęło wyposażenie, zawaliło się sklepienie. Odbudowa trwała do 1880 roku.', 1945: 'Poważnie uszkodzony w 1944 roku.', 1979: 'Odbudowany po wojnie bez wież.', 2026: 'Wież nie odbudowano po 1945 roku.' } },
   cerkiew: { n: 'Cerkiew Świętej Trójcy', p: [-481, 297, 33], kam: [70, 22, -1.9],
     t: 'Kamień węgielny położono w 1903 roku, świątynię poświęcono w 1905, a w 1925 rozebrano. Cegła posłużyła do budowy miejskiej rzeźni. Bryłę odtworzono ze zdjęć; wymiary są oszacowane, a barwy przypuszczalne.', r: {} },
+  ogrodek: { n: 'Ogródek Jordanowski', p: [-45, -68, 9], kam: [62, 30, -1.05], lata: [1939, 1999],
+    t: 'Ogródek po drugiej stronie Kotlarskiej, na wprost synagogi. Płot, drzewa i ławki według zdjęć z lat 60.; ich rozstawienie jest umowne, a granica wzięta z dzisiejszych alejek.', r: {} },
   synagoga: { n: 'Synagoga', gal: 'stare:synagoga', p: [-78, -90, 14], kam: [34, 9, -.62], lata: [1875, 1945],
     t: 'Murowana synagoga przy ul. Kotlarskiej 14 z 1875 roku. Zniszczona w czasie II wojny światowej, rozebrana około 1970 roku. Bryłę odtworzono ze zdjęć; a front był od ulicy, naprzeciw Ogródka Jordanowskiego. Wymiary są oszacowane, a barwy przypuszczalne.', r: {} },
   piwnice: { n: 'Piwnice we wzgórzu', p: [-397, 220, 4], kam: [26, 11, -.34], lata: [1657, 2100], t: 'Pod Wzgórzem Abrahama ciągną się ceglane korytarze i komory – magazyny żywności jezuickiego kolegium. Dziś wejście jest od strony parku przy ul. Baltazara, a wyjście obok amfiteatru. Położenie odczytane z mapy z badań (dokładność kilku metrów).', r: {}, gal: 'piwnice', wejscie: 'piwnice' },

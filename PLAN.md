@@ -489,3 +489,11 @@ To zamyka założenie o ustawieniu; opis w modelu poprawiony. Samego ogródka ni
 
 **Włączenie do `main` (30.12.2026, dziewiąte).** Na zgodę właściciela: synagoga i 6 jej zdjęć.
 Dopisek „tylko na gałęzi” przy synagodze jest już nieaktualny.
+
+**Ogródek Jordanowski (30.12.2026, tylko na gałęzi).** Naprzeciw synagogi; widoczny w latach 1939–1995 (dziś się zmienił).
+Granica z dzisiejszej pętli alejek, ogrodzenie ze słupkami, bramy, ławki i drzewa według zdjęć z lat 60.
+- Jak sprawdzić: `index.html#1995` → „Ogródek Jordanowski”.
+- Sprawdzone na zrzutach, bez błędów na stronie.
+- Założenia: początek w 1939 r. (nie wiem, od kiedy istniał), rozstawienie drzew, ławek i bram umowne.
+- Zdjęć ogródka nie dodałem do albumu: to prywatne zdjęcia z rozpoznawalnymi dziećmi.
+- [ ] Właściciel: co stało w środku (piaskownice, huśtawki, budynek)?
