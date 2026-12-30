@@ -395,13 +395,30 @@ function idz(dt) { let f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.Arro
   let z = podloga(st.x, st.y); if (H(st.x, st.y) < 2.2 && naMoscie(st.x, st.y)) z = Math.max(z, 1.9 + 1.72); st.h += (z - st.h) * Math.min(1, dt * 9); st.krok = (st.krok || 0) + l * dt * 7.5; kam.position.set(st.x, st.h + (RUCH ? Math.sin(st.krok) * .022 : 0), -st.y); const cp = Math.cos(st.pit); kam.lookAt(st.x - Math.sin(st.yaw) * cp, st.h + Math.sin(st.pit), -(st.y + Math.cos(st.yaw) * cp)); }
 
 // ---------- stare zdjęcia w tym samym kadrze co model ----------
+const skok = $('skok');
+function pokazMiniature(nr) {
+  const z = zdjecia[nr];
+  if (!z) return;
+  const img = skok.querySelector('img');
+  skok.hidden = true;
+  img.onload = () => { skok.hidden = false; };
+  img.src = U(`foto/${z.i}.jpg`);
+  skok.title = `${z.t}, ${z.d}`;
+  skok.setAttribute('aria-label', 'Przenieś się tutaj — ' + skok.title);
+  skok.querySelector('span').textContent = ['Wieża', 'Kolegiata', 'Rynek'][nr] + ' ↗';
+  skok.onclick = () => {
+    otworz(nr);
+    $('fotoI').style.opacity = $('fotoS').value = 0;
+    $('fotoS').focus();
+  };
+}
 let foto = null; const pinT = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#f1f4f2'; x.beginPath(); x.arc(48, 48, 40, 0, 7); x.fill(); x.fillStyle = '#14201f'; x.beginPath(); x.roundRect(23, 35, 50, 32, 6); x.fill(); x.fillRect(38, 28, 20, 9); x.fillStyle = '#f1f4f2'; x.beginPath(); x.arc(48, 51, 11, 0, 7); x.fill(); x.fillStyle = '#e0653f'; x.beginPath(); x.arc(48, 51, 7, 0, 7); x.fill(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
 const piny = new T.Group(); zdjecia.forEach((z, i) => { const s = new T.Sprite(new T.SpriteMaterial({ map: pinT, sizeAttenuation: false, depthTest: true, toneMapped: false, fog: false })); s.position.set(z.x, z.h + 1, -z.y); s.scale.setScalar(.036); s.userData.i = i; piny.add(s); }); piny.renderOrder = 5; scena.add(piny);
 function kadr() { const w = innerWidth, h = innerHeight, z = foto, W = Math.max(w, Math.min(w * 1.5, h * .6 / z.r / z.c)), Hh = W * z.r, vis = Hh * z.c, dol = w < 700 ? 215 : 150, gora = w < 700 ? 118 : 0, ox = (w - W) / 2, oy = Math.round(w < 700 ? gora + Math.max(0, h - gora - dol - vis) / 2 : Math.min(0, (h - dol - vis) / 2)), im = $('fotoI');
   Object.assign(im.style, { left: ox + 'px', top: oy + 'px', width: W + 'px', height: vis + 'px' }); kam.fov = 2 * Math.atan(z.r / 2 / z.f) * 180 / Math.PI; kam.aspect = 1 / z.r; kam.setViewOffset(W, Hh, -ox, -oy, w, h); }
 function otworz(i) { const z = zdjecia[i]; foto = { ...z, nr: i }; przelot = null; kontr.enabled = false; document.body.classList.add('fo'); $('foto').hidden = false; const im = $('fotoI'); im.src = U(`foto/${z.i}.jpg`); im.alt = z.t; im.style.opacity = $('fotoS').value = epoka.rok === z.rok ? 1 : 0; $('fotoL').textContent = 'Model ' + epoka.rok; $('fotoR').textContent = z.d; $('fotoP').innerHTML = ''; const a = document.createElement('a'); a.href = z.o; a.target = '_blank'; a.rel = 'noopener'; a.textContent = `${z.t}, ${z.d}`; $('fotoP').append(a, `. ${z.a}, domena publiczna, przycięte`);
   st.x = z.x; st.y = z.y; kam.near = .15; kam.position.set(z.x, z.h, -z.y); kam.quaternion.fromArray(z.q); const v = new T.Vector3(0, 0, -1).applyQuaternion(kam.quaternion); st.yaw = Math.atan2(-v.x, -v.z); st.pit = 0; piny.visible = false; rozm(); cienOk = 0; }
-function zamknijFoto() { if (!foto) return; const wysoko = foto.h - H(foto.x, foto.y) > 5; foto = null; document.body.classList.remove('fo'); $('foto').hidden = true; const { x, y, yaw } = st; piny.visible = true; if (wysoko) { przelacz('lot'); return; } przelacz('spacer'); Object.assign(st, { x, y, yaw, pit: .05 }); st.h = podloga(x, y); }
+function zamknijFoto() { if (!foto) return; pokazMiniature((foto.nr + 1) % zdjecia.length); const wysoko = foto.h - H(foto.x, foto.y) > 5; foto = null; document.body.classList.remove('fo'); $('foto').hidden = true; const { x, y, yaw } = st; piny.visible = true; if (wysoko) { przelacz('lot'); return; } przelacz('spacer'); Object.assign(st, { x, y, yaw, pit: .05 }); st.h = podloga(x, y); }
 $('fotoS').oninput = e => $('fotoI').style.opacity = e.target.value; $('fotoX').onclick = zamknijFoto;
 const obok = k => { const n = zdjecia.length; otworz((foto.nr + k + n) % n); }; $('fotoD').onclick = () => obok(1); $('fotoW').onclick = () => obok(-1);
 { let a = null; const ray = new T.Raycaster(); gl.domElement.addEventListener('pointerdown', e => a = [e.clientX, e.clientY, performance.now()]); gl.domElement.addEventListener('pointerup', e => { if (!a || foto || Math.hypot(e.clientX - a[0], e.clientY - a[1]) > 8 || performance.now() - a[2] > 500) return; let n = -1, m = 30; const v = new T.Vector3(); piny.children.forEach(s => { if (!s.visible) return; v.copy(s.position).project(kam); if (v.z > 1) return; const q = Math.hypot((v.x + 1) / 2 * innerWidth - e.clientX, (1 - v.y) / 2 * innerHeight - e.clientY); if (q < m) { m = q; n = s.userData.i; } }); if (n >= 0) otworz(n); }); }
@@ -433,4 +450,5 @@ await ustaw(+location.hash.slice(1) || 2026, true); widokOg(0);
 if (PAR.get('widok') === 'spacer') przelacz('spacer'); else if (PAR.get('widok')?.startsWith('foto')) otworz(+PAR.get('widok').slice(4) || 0); else if (MIEJSCA[PAR.get('widok')]) { miejsce(PAR.get('widok')); if (przelot) { przelot.ms = 1; } }
 addEventListener('hashchange', () => ustaw(+location.hash.slice(1)));
 gl.setAnimationLoop(klatka); klatka(performance.now()); $('start').style.opacity = 0; setTimeout(() => $('start').remove(), 700);
+pokazMiniature(0);
 window.__m = { gl, scena, kam, kontr, st, ustaw, przelacz, miejsce, otworz, H, get epoka() { return epoka; } };

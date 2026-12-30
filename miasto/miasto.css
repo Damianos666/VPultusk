@@ -58,3 +58,10 @@ h1 small{display:block;font:600 clamp(18px,4.6vw,24px)/1.2 SS,sans-serif;letter-
 .fo #opis,.fo #tryby,.fo #etykiety,.fo #galka,.fo #pomoc,.fo #legenda{display:none!important}
 #os,header{z-index:2}
 @media (max-width:480px){#tryby button{padding:10px 9px;font-size:14px}}
+
+#skok{pointer-events:auto;position:relative;width:clamp(104px,28vw,156px);aspect-ratio:1.55;border:2px solid #fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px #0006;background:#14201f;color:white}
+#skok img{width:100%;height:100%;object-fit:cover;display:block}
+#skok span{position:absolute;inset:auto 0 0;padding:16px 2px 6px;background:linear-gradient(transparent,#071612ef);font:600 14px SS,sans-serif}
+#skok:hover,#skok:focus-visible{outline:3px solid #ffcf77;outline-offset:2px}
+.fo #skok{display:none}
+@media(max-height:500px){#skok{width:104px}}
