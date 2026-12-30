@@ -386,3 +386,9 @@ Silnik zostaje three.js. Płynności na telefonie nie zmierzono; w razie przycin
 - [ ] Prawa do zdjęć: powódź, dworzec (pultusk24.pl, autorzy nieznani), piwnice (Muzeum Regionalne).
 - [ ] Piwnice: różnice poziomów podłogi (ryc. 2 i 2a), cegła bliższa zdjęciom, wymiary po remontach.
 - [ ] Zdjęcia z powodzi bez lokalizacji: 2, 4, 8, 11, 16–19, 21.
+
+**Spacer i amfiteatr dziś (30.12.2026, tylko na gałęzi).** Spacer zaczyna się tam, gdzie patrzysz z góry (przy budynku
+kilka metrów od ściany, od strony kamery), a „Z góry” wraca nad to samo miejsce. Dworzec zatrzymuje pieszego.
+Amfiteatr jest też w 2026 jako zarośnięta ruina; wygląd ruiny umowny, bez dzisiejszych zdjęć.
+- [ ] Wejścia do piwnic na zboczu Wzgórza Abrahama: czekają na zdjęcia właściciela.
+- [ ] Zgłaszanie poprawek: czeka na wybór (mail i adres albo formularz Google).

@@ -4,6 +4,7 @@ import * as T from './vendor/three.min.js';
 import { h01 } from './bryly.js';
 
 export const DWORZEC = [-361.8, -477];
+export const wDworcu = (x, y) => x > -371 && x < -344 && y > -486.5 && y < -460.5; // ściany dla spaceru
 // plac dworca ze stanowiskami (zdjęcia z 1974 i 2017 r.); dzisiejszych hal wtedy tu nie było
 export const PLAC = [[-372, -490], [-290, -490], [-262, -505], [-262, -562], [-330, -602], [-372, -602]];
 export const naPlacu = (x, y) => { let w = false; for (let i = 0, j = PLAC.length - 1; i < PLAC.length; j = i++) { const [ax, ay] = PLAC[i], [bx, by] = PLAC[j]; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) w = !w; } return w; };

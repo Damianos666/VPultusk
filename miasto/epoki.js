@@ -70,7 +70,7 @@ export const MIEJSCA = {
   cerkiew: { n: 'Cerkiew Świętej Trójcy', p: [-481, 297, 33], kam: [70, 22, -1.9],
     t: 'Kamień węgielny położono w 1903 roku, świątynię poświęcono w 1905, a w 1925 rozebrano. Cegła posłużyła do budowy miejskiej rzeźni. Bryłę odtworzono ze zdjęć; wymiary są oszacowane, a barwy przypuszczalne.', r: {} },
   piwnice: { n: 'Piwnice we wzgórzu', p: [-416, 224, 6], kam: [58, 24, 1.45], lata: [1657, 2100], t: 'Pod Wzgórzem Abrahama ciągną się ceglane korytarze i komory – magazyny żywności jezuickiego kolegium. Wejście dziś od ul. Baltazara. Miejsce etykiety jest przybliżone.', r: {}, gal: 'piwnice', wejscie: 'piwnice' },
-  amfiteatr: { n: 'Amfiteatr', p: [-417, 236, 12], kam: [52, 24, 1.57], lata: [1970, 1999],
+  amfiteatr: { n: 'Amfiteatr', p: [-417, 236, 12], kam: [52, 24, 1.57], lata: [1970, 2100],
     t: 'Scena pod skarpą i ławki w półkolu na zboczu. Dziś po amfiteatrze została zarośnięta ruina.', r: {} },
   dworzec: { n: 'Dworzec PKS', p: [-357, -470, 14], kam: [62, 17, -.55], lata: [1970, 1999],
     t: 'Hala ze skośnym dachem, przeszklona, ze ścianą z brązowych płytek i napisem „Pułtusk”. Za nią plac z ośmioma stanowiskami. Budynek otwarto w 1973 roku, stoi do dziś przy Nowym Rynku, przebudowany na sklepy.', r: {}, gal: 'dworzec', wejscie: 'dworzec' },
