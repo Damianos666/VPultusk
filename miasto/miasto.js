@@ -1,5 +1,6 @@
 import * as T from './vendor/three.min.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
+import { synagoga, wSynagodze, OBRYS as SYN_OBRYS } from './synagoga.js';
 import { amfiteatr, naAmfiteatrze } from './amfiteatr.js';
 import { portale, wPortalu, przyPortalu, uWejscia, WEJSCIA } from './portale.js';
 import { KARTY, SKALA } from './karty.js';
@@ -361,10 +362,11 @@ function napisNaScianie(a, b, h, tekst) {
 }
 function buduj(e) {
   const g = new Zbior(), R = e.rok, wid = [];
-  const grod = R < 1400;
+  const grod = R < 1400, syn = R >= 1875 && R <= 1945; // synagoga stała w tych latach; dzisiejsze domy w jej miejscu wtedy znikają
+  const podSyn = b => { if (wSynagodze(b.x, b.yy, .5)) return true; for (let i = 0; i < b.p.length; i += 2) if (wSynagodze(b.p[i] / 10, b.p[i + 1] / 10, -.5)) return true; return false; };
   for (const b of grod ? [] : BRYLY) {
     if (b.m) { if (!(b.m === 'jozef' && R < 1700)) wid.push(b); continue; }
-    if (b.y > R) continue; const s = b.s;
+    if (b.y > R || syn && podSyn(b)) continue; const s = b.s;
     if (R < 1950 && b.z === 'i' && s > (R < 1700 ? .8 : R < 1850 ? .9 : .97)) continue; if (R < 1700 && b.z !== 'i') continue;
     if (b.y < 1900 && b.x > -36 && b.x < 6 && b.yy > 60 && b.yy < 100) continue; // plac przy ratuszu
     if (R >= 1970 && R < 2000 && (Math.hypot(b.x - DWORZEC[0], b.yy - DWORZEC[1]) < 4 || naPlacu(b.x, b.yy))) continue; // dworzec PKS ma własną bryłę, a na jego placu nie było dzisiejszych hal
@@ -417,7 +419,8 @@ function buduj(e) {
         for (const s of [-w + .1, w - .1]) { const c = P(a, s, 0), e = P(b, s, 0); if (i % 2 === 0) g.mur('blacha', prost(c[0], -c[2], .07, .07), c[1], c[1] + 1.05, { kol: [.2, .21, .21] }); for (const q of [.55, 1]) for (const f of [1, -1]) { const v = [[c[0], c[1] + q, c[2]], [e[0], e[1] + q, e[2]], [e[0], e[1] + q + .06, e[2]], [c[0], c[1] + q + .06, c[2]]]; g.poly('blacha', f > 0 ? v : v.reverse(), null, null, [.2, .21, .21]); } } }
       continue; }
     for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
-  const gr = g.siatki(MAT); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R > 2000) gr.add(portale(H)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  if (syn) wid.push({ p: SYN_OBRYS.flatMap(([x, y]) => [x * 10, y * 10]), x: SYN_OBRYS[0][0], yy: SYN_OBRYS[0][1], z: 's' }); // obrys dla cienia i spaceru
+  const gr = g.siatki(MAT); if (syn) gr.add(synagoga(H, R)); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R > 2000) gr.add(portale(H)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------

@@ -469,3 +469,17 @@ przy obniżonym suwaku wody, bez błędów.
 
 **Włączenie do `main` (30.12.2026, ósme).** Na zgodę właściciela: chodnik przy Rynku w 1979 r. i w latach 90.
 Dopisek „tylko na gałęzi” powyżej jest już nieaktualny.
+
+**Synagoga (30.12.2026, tylko na gałęzi).** Model w `miasto/synagoga.js`, widoczny w latach 1875, 1914, 1939 i 1945.
+Miejsce: ul. Kotlarska 14 według Geoportalu (działka 223/1). Współrzędne z hasła encyklopedycznego (52.705, 21.083889)
+leżą ok. 450 m na zachód, poza Kotlarską, więc ich nie użyłem. Bryła według zdjęć: dwa piętra, okulus nad portalem,
+okna łukowe, pilastry, gzymsy, trójkątny szczyt, dach czterospadowy. Dzisiejsze domy z tego miejsca znikają w tych latach.
+Do albumu doszło 6 zdjęć synagogi (razem 55).
+- Jak sprawdzić: `index.html#1914` → dotknąć „Synagoga”.
+- Sprawdzone na zrzutach 1914 i 1945, bez błędów na stronie.
+- Założenia: front równolegle do Kotlarskiej; wymiary 16 × 22 m, wysokość ścian 9 m (z oszacowania ze zdjęć);
+  barwy przypuszczalne; liczba okien w bocznej ścianie (6) i wygląd tyłu przybliżone.
+- Kolorowego obrazka z portykiem i trzema oknami (poz. 34, rekonstrukcja SI) nie użyłem: nie zgadza się ze zdjęciami.
+- [ ] Właściciel: potwierdzić ustawienie (front do ulicy) i czy po prawej stał przylegający dom.
+- [ ] Prawa do zdjęć z mediów społecznościowych niepotwierdzone.
+- [ ] Data 1825 (plan) dotyczy wcześniejszej synagogi przy Waliszewie; tej nie ma w modelu.
