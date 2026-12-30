@@ -42,7 +42,7 @@ export const EPOKI = [
   { rok: 1979, mono: 'Wiosna 1979. Narew wychodzi z brzegów…', tytul: 'Wielka woda', niebo: 'zima', szary: .55, zima: 1, powodz: 2.1, zrodla: ['wiki', 'powodz', 'zamek'],
     tekst: '5 kwietnia po południu pękł wał na Narwi. Zalało ponad 200 hektarów i przeszło 600 domów, a na rynku stało od 1,6 do 2 m wody. Zamek jest w trakcie odbudowy (1976–1989).',
     foto: ['Zdjęcia z lat 1970–1989', FP + '?zakres=8&zdjeciaOd=1970&zdjeciaDo=1989'] },
-  { rok: 1995, n: 'lata 90.', mono: 'Lata dziewięćdziesiąte. Z parku pod Wzgórzem Abrahama słychać muzykę…', tytul: 'Amfiteatr i park', niebo: 'lato', zrodla: ['wiki', 'amfiteatr', 'zamek'],
+  { rok: 1995, n: 'lata 90.', chodnik: 1, mono: 'Lata dziewięćdziesiąte. Z parku pod Wzgórzem Abrahama słychać muzykę…', tytul: 'Amfiteatr i park', niebo: 'lato', zrodla: ['wiki', 'amfiteatr', 'zamek'],
     tekst: 'Przy Wzgórzu Abrahama, między ulicami Baltazara i 3 Maja, działa amfiteatr, obok była „Patelnia” z miejskimi dyskotekami. Miejsce i spadek widowni pochodzą z dzisiejszego pomiaru terenu, ławki ze zdjęcia z lat 70., więc wygląd z lat 90. jest przybliżony. Reszta miasta też jest przybliżeniem.',
     foto: ['Amfiteatr na fotopolska.eu', 'https://fotopolska.eu/Amfiteatr_Pultusk'] },
   { rok: 2026, mono: 'Wracamy do dzisiaj…', tytul: 'Dziś', niebo: 'lato', zrodla: ['wiki'],

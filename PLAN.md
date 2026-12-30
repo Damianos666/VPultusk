@@ -456,3 +456,10 @@ tylko zdjęcia tego miejsca. Zdjęć nie ustawiałem na modelu (brak parametrów
       7 porównań 1979/2023 z Pułtusk24, nowe zdjęcia piwnic i dworca.
 
 **Włączenie do `main` (30.12.2026, siódme).** Na zgodę właściciela: „Album miasta” (49 pozycji).
+
+**Chodnik przy Rynku w latach 90. (30.12.2026, tylko na gałęzi).** Według właściciela w latach 90. wokół Rynku był chodnik
+podobnie jak dziś, a model miał tam sam bruk. Dodany chodnik z płyt przy pierzejach i krawężnik. Przebieg i szerokość
+wzięte z dzisiejszego układu (dane 2026), nie z pomiaru zdjęć z lat 90.; środek Rynku bez zmian.
+- Jak sprawdzić: `index.html#1995`, popatrzeć na Rynek z bliska.
+- Sprawdzone na zrzutach z przeglądarki, bez błędów na stronie.
+- [ ] Ten sam chodnik w 1979 r.? (pocztówka KAW z lat 1977–1980 wygląda, jakby już był).

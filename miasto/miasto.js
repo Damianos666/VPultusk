@@ -161,6 +161,9 @@ function maluj(e, bud) {
     if (!pas && (r.w < 4 || e.rok < 1950 || e.rok > 2000 && r.s === 'c')) continue; let s = r.s; if (e.rok > 2000 && s === 'a' && r.w < 3.5) s = 'p'; if (e.rok < 1950) s = s === 'c' && e.rok > 1700 ? 'c' : 'p'; c.strokeStyle = !pas ? (dzis ? '#00f' : '#f00') : s === 'c' ? '#f00' : s === 'a' ? '#0f0' : '#00f'; c.lineWidth = w; linia(c, r.p); c.stroke(); }
   linia(c, dane.square); c.closePath(); c.fillStyle = c.strokeStyle = dzis ? '#00f' : '#f00'; c.lineWidth = dzis ? 5 : 16; c.stroke(); c.fill();
   if (dzis) for (const [k, L] of [['#ff0', ulica.plac], ['#f00', ulica.jez]]) { c.fillStyle = k; c.beginPath(); for (const q of L) for (const r of q) { for (let i = 0; i < r.length; i += 2) c[i ? 'lineTo' : 'moveTo'](r[i] - x0, Y1 - r[i + 1]); c.closePath(); } c.fill('evenodd'); } // chodnik pod pierzejami, kocie łby na środku, jezdnie z kostki
+  if (e.chodnik && ulica.plac) { // chodnik pod pierzejami rynku: to, co zostaje z placu poza dzisiejszym brukiem i jezdniami
+    linia(c, dane.square); c.closePath(); c.fillStyle = c.strokeStyle = '#f0f'; c.lineWidth = 5; c.stroke(); c.fill(); c.fillStyle = '#f00';
+    for (const L of [ulica.plac, ulica.jez]) { c.beginPath(); for (const q of L) for (const r of q) { for (let i = 0; i < r.length; i += 2) c[i ? 'lineTo' : 'moveTo'](r[i] - x0, Y1 - r[i + 1]); c.closePath(); } c.fill('evenodd'); } }
   if (e.rok >= 1970) { const q = []; for (let a = 0; a < 360; a += 15) q.push((-419 + 16 * Math.cos(a * Math.PI / 180)) * 10, (236 + 16 * Math.sin(a * Math.PI / 180)) * 10); linia(c, q); c.closePath(); c.fillStyle = '#000'; c.fill(); if (e.rok < 2000) { c.beginPath(); linia(c, PLAC.flatMap(([x, y]) => [x * 10, y * 10])); c.closePath(); c.fillStyle = '#f00'; c.fill(); } } // na widowni trawa zamiast ścieżek, na placu dworca bruk
   maskT.needsUpdate = true; malujCien(bud);
 }
@@ -176,12 +179,12 @@ const DOLU = uniformDolu();
   const k0 = P.length / 3; for (let j = 0; j < NK.n; j++) for (let i = 0; i < NK.n; i++) P.push(NK.x + i, niecka[j * NK.n + i] / 100, -(NK.y + j));
   for (let j = 0; j < NK.n - 1; j++) for (let i = 0; i < NK.n - 1; i++) { const k = k0 + j * NK.n + i; I.push(k, k + 1, k + NK.n + 1, k, k + NK.n + 1, k + NK.n); }
   const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setIndex(I); q.computeVertexNormals();
-  const m = new T.MeshStandardMaterial({ roughness: .97 }); const gu = { tG: { value: X.grass }, tG2: { value: X.grass2 }, tGn: { value: X.grassN }, tC: { value: X.cobble }, tCn: { value: X.cobbleN }, tA: { value: X.asphalt }, tD: { value: X.dirt }, tDn: { value: X.dirtN }, tS: { value: X.snow }, tM: { value: maskT }, tO: { value: cienT }, uDzis: { value: 0 }, uB: { value: new T.Vector4(x0, Y1, X1 - x0, Y1 - y0) }, uZima: { value: 0 } }; m.userData = gu;
+  const m = new T.MeshStandardMaterial({ roughness: .97 }); const gu = { tG: { value: X.grass }, tG2: { value: X.grass2 }, tGn: { value: X.grassN }, tC: { value: X.cobble }, tCn: { value: X.cobbleN }, tA: { value: X.asphalt }, tD: { value: X.dirt }, tDn: { value: X.dirtN }, tS: { value: X.snow }, tM: { value: maskT }, tO: { value: cienT }, uDzis: { value: 0 }, uPlyty: { value: 0 }, uB: { value: new T.Vector4(x0, Y1, X1 - x0, Y1 - y0) }, uZima: { value: 0 } }; m.userData = gu;
   m.onBeforeCompile = s => { Object.assign(s.uniforms, gu, wsp, DOLU);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;varying vec3 vNw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position;vNw=normal;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       ${DOL_GLSL}
-      varying vec3 vP;varying vec3 vNw;uniform sampler2D tG,tG2,tGn,tC,tCn,tA,tD,tDn,tS,tM,tO;uniform vec4 uB;uniform float uSnieg,uPewne,uWoda,uZima,uDzis;vec3 gN=vec3(0.);float gR=.97;vec2 los(vec2 c){return fract(sin(vec2(dot(c,vec2(127.1,311.7)),dot(c,vec2(269.5,183.3))))*43758.5453);}`)
+      varying vec3 vP;varying vec3 vNw;uniform sampler2D tG,tG2,tGn,tC,tCn,tA,tD,tDn,tS,tM,tO;uniform vec4 uB;uniform float uSnieg,uPewne,uWoda,uZima,uDzis,uPlyty;vec3 gN=vec3(0.);float gR=.97;vec2 los(vec2 c){return fract(sin(vec2(dot(c,vec2(127.1,311.7)),dot(c,vec2(269.5,183.3))))*43758.5453);}`)
       .replace('#include <map_fragment>', `if(wDole(vP))discard;
       { vec2 p=vP.xz; vec2 mu=vec2((p.x-uB.x)/uB.z,1.-(p.y+uB.y)/uB.w); vec3 M=vec3(0.);float ao=1.; if(mu.x>0.&&mu.x<1.&&mu.y>0.&&mu.y<1.){M=texture2D(tM,mu).rgb;ao=texture2D(tO,mu).r;}
         float mac=clamp(((texture2D(tG2,p/310.,1.5).g*.6+texture2D(tG2,p/83.,1.5).g*.4)-.122)*7.+.5,0.,1.);
@@ -195,6 +198,7 @@ const DOLU = uniformDolu();
           k=mix(k,mix(sr,ks,osb),wk); kn=vec2(-nr.x,nr.y)*osb*1.1*mat2(.92,.39,-.39,.92); }
         float wet=smoothstep(1.5,.2,vP.y);k=mix(k,dr*.55,wet);
         gN=mix(texture2D(tGn,p/3.1).xyz,texture2D(tDn,p/4.3).xyz,wd)*2.-1.;gN=mix(gN,vec3(0.,0.,1.),wa);gN=mix(gN,vec3(0.,0.,1.),uDzis*wd*.85);gN=mix(gN,texture2D(tCn,pc).xyz*2.-1.,wc);gN=mix(gN,vec3(kn,1.),wk);
+        if(uPlyty>.5){ float sl=smoothstep(.55,.8,min(M.r,M.b)); vec2 q=p/.5,f=abs(fract(q)-.5),w=fwidth(q); float fuga=max(smoothstep(.47-w.x,.5,f.x),smoothstep(.47-w.y,.5,f.y))*clamp(1.-max(w.x,w.y)*1.6,0.,1.); vec3 pl=vec3(.25,.245,.232)*mix(.9,1.08,los(floor(q)).x)*(1.-.4*fuga); k=mix(k,pl,sl); gN=mix(gN,vec3(0.,0.,1.),sl); }
         if(uSnieg>0.){ float nz=clamp(((texture2D(tG2,p/57.,2.).g*.55+texture2D(tG2,p.yx/19.,2.).g*.45)-.122)*8.+.5,0.,1.); float tw=max(wc,wa); float s=smoothstep(mix(-.1,.25,tw),mix(.45,.8,tw),nz+uSnieg-.5+(.28-co.g)*tw*1.1-(gl-.12)*(1.-tw)*1.2)*(1.-wet)*mix(1.,.9,tw); vec3 sc=texture2D(tS,p/6.).rgb*1.75; k=mix(k,sc,s); gN=mix(gN,vec3(0.,0.,1.),s*.7); }
         k*=mix(.42,1.,ao); if(uPewne>0.)k=mix(k,vec3(dot(k,vec3(.33))),uPewne*.7);
         gR=mix(.98,.8,wc); diffuseColor.rgb*=k; }`)
@@ -280,6 +284,7 @@ function auta3d(L) { const m = new T.InstancedMesh(autoG, autoM, L.length), M = 
 // ---------- to, co stoi na rynku ----------
 // krawężniki 2026: wysokie między jezdnią a chodnikiem (z ciemnym pasem kostki), zatopione wokół kocich łbów
 // linie osiowe i przejścia dla pieszych: pozycje z obiektów rozpoznanych przez Mapillary, rysunek umowny
+const naRynku = (x, y) => { const Q = dane.square; let w = false; for (let i = 0, j = Q.length - 2; i < Q.length; j = i, i += 2) { const ax = Q[i] / 10, ay = Q[i + 1] / 10, bx = Q[j] / 10, by = Q[j + 1] / 10; if (ay > y !== by > y && x < (bx - ax) * (y - ay) / (by - ay) + ax) w = !w; } return w; };
 function oznakowanie() {
   const P = [], N = [], C = [], I = [], pas = (x, y, a, d, s) => { // pasek o długości d wzdłuż kąta a
     if (DOTYK && Math.hypot(x + 30, y - 90) > 450) return; const c = Math.cos(a), t = Math.sin(a), o = P.length / 3, n = Math.max(1, Math.ceil(d / 1.4)), k = .32 + h01(x * 3.1, y) * .14;
@@ -290,9 +295,11 @@ function oznakowanie() {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I);
   const m = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .9, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); m.receiveShadow = true; return m;
 }
-function krawezniki() {
+// tylko: które krawężniki (lata 90. biorą same te przy rynku)
+function krawezniki(tylko = () => true) {
   const P = [], N = [], C = [], I = [], GR = [.24, .24, .235], OP = [.12, .124, .128], PR = { w: [[0, -.3, GR], [0, .1, GR], [.025, .125, GR], [.2, .125, GR], [.2, .125, OP], [.62, .03, OP], [.62, -.1, OP]], n: [[-.15, -.1, GR], [-.15, .03, GR], [.15, .03, GR], [.15, -.1, GR]] };
   for (const [L, pr] of [[ulica.kw, PR.w], [ulica.kn, PR.n]]) for (const [zn, ...q] of L) {
+    if (!tylko(q, zn)) continue;
     if (DOTYK && Math.hypot(q[0] + 30, q[1] - 90) > 330) continue;
     const pk = []; for (let i = 0; i + 3 < q.length; i += 2) { const d = Math.hypot(q[i + 2] - q[i], q[i + 3] - q[i + 1]), n = Math.max(1, Math.ceil(d / (DOTYK ? 3 : 1.6))); for (let k = 0; k < n; k++) pk.push([q[i] + (q[i + 2] - q[i]) * k / n, q[i + 1] + (q[i + 3] - q[i + 1]) * k / n]); } pk.push(q.slice(-2));
     const nn = pk.map((p, i) => { const a = pk[Math.max(0, i - 1)], b = pk[Math.min(pk.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l * (zn || 1), (b[0] - a[0]) / l * (zn || 1)]; });
@@ -330,7 +337,6 @@ function rekwizyty(g, e, wid) {
   if (R < 1950 && !e.zima) { const k = kraw.reduce((a, b) => a.L > b.L ? a : b); for (let t = 60, i = 0; t < 330; t += 5.4, i++) for (const d of [17, 23, 29]) { if (h01(i, d) < .55) continue; const [x, y] = k.na(t, d); if (!zajete(x, y, 4)) kram(x, y, k.o + (h01(i, d + 1) - .5) * .2, i + d); } }
   return auta;
 }
-const naRynku = (x, y) => { const Q = dane.square; let w = false; for (let i = 0, j = Q.length - 2; i < Q.length; j = i, i += 2) { const ax = Q[i] / 10, ay = Q[i + 1] / 10, bx = Q[j] / 10, by = Q[j + 1] / 10; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) w = !w; } return w; };
 const pamiec = {}; let bieg = null;
 // ściana ze zdjęcia: q = [bok, strona atlasu, x, y, szer, wys]; poniżej gruntu ciągnie się ostatni rząd pikseli
 function scianaFoto(g, a, b, z0, z1, q) {
@@ -411,7 +417,7 @@ function buduj(e) {
         for (const s of [-w + .1, w - .1]) { const c = P(a, s, 0), e = P(b, s, 0); if (i % 2 === 0) g.mur('blacha', prost(c[0], -c[2], .07, .07), c[1], c[1] + 1.05, { kol: [.2, .21, .21] }); for (const q of [.55, 1]) for (const f of [1, -1]) { const v = [[c[0], c[1] + q, c[2]], [e[0], e[1] + q, e[2]], [e[0], e[1] + q + .06, e[2]], [c[0], c[1] + q + .06, c[2]]]; g.poly('blacha', f > 0 ? v : v.reverse(), null, null, [.2, .21, .21]); } } }
       continue; }
     for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
-  const gr = g.siatki(MAT); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R > 2000) gr.add(portale(H)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R > 2000) gr.add(portale(H)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------
@@ -429,9 +435,9 @@ async function ustaw(rok, szybko) {
   document.querySelectorAll('#os button').forEach(b => { const o = +b.dataset.r === e.rok; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); }); naSrodek(!szybko && RUCH);
   if (!szybko && RUCH) { $('zaslona').firstElementChild.textContent = pamiec[e.rok] ? '' : e.mono; $('zaslona').style.opacity = 1; await new Promise(r => setTimeout(r, 290)); } if (nr !== ladow) return;
   try { await niebo(e.niebo); } catch { /* bez nieba też działa */ } if (nr !== ladow) return;
-  if (e.rok > 2000) { await wczytajUlice(); if (nr !== ladow) return; if (!fasady) dograjFasady(); }
+  if (e.rok > 2000 || e.chodnik) { await wczytajUlice(); if (nr !== ladow) return; if (e.rok > 2000 && !fasady) dograjFasady(); }
   const p = pamiec[e.rok] ||= buduj(e); if (bieg) scena.remove(bieg.gr); bieg = p; scena.add(p.gr); epoka = e;
-  maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uNoc.value = e.niebo === 'noc' ? 1 : 0; koniecFilmu(false); $('met').hidden = e.rok !== 1868; $('gal').hidden = e.rok !== 1979; $('miej').hidden = true; $('wej').hidden = true; wyjdz(); gZamknij(); zamknijWykop(false); $('podW').hidden = e.rok !== 2026; $('mapa').hidden = true; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
+  maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uNoc.value = e.niebo === 'noc' ? 1 : 0; koniecFilmu(false); $('met').hidden = e.rok !== 1868; $('gal').hidden = e.rok !== 1979; $('miej').hidden = true; $('wej').hidden = true; wyjdz(); gZamknij(); zamknijWykop(false); $('podW').hidden = e.rok !== 2026; $('mapa').hidden = true; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0; scena.userData.grunt.uPlyty.value = e.chodnik ? 1 : 0;
   ustawWode(0); $('woda1').hidden = $('woda2').hidden = !e.powodz; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
   MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
   przywroc(); for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) karczuj(m, e.rok < 1400); const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
