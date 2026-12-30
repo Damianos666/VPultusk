@@ -1,6 +1,7 @@
 import * as T from './vendor/three.min.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
 import { amfiteatr, naAmfiteatrze } from './amfiteatr.js';
+import { portale, wPortalu, przyPortalu, uWejscia } from './portale.js';
 import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
@@ -409,7 +410,7 @@ function buduj(e) {
         for (const s of [-w + .1, w - .1]) { const c = P(a, s, 0), e = P(b, s, 0); if (i % 2 === 0) g.mur('blacha', prost(c[0], -c[2], .07, .07), c[1], c[1] + 1.05, { kol: [.2, .21, .21] }); for (const q of [.55, 1]) for (const f of [1, -1]) { const v = [[c[0], c[1] + q, c[2]], [e[0], e[1] + q, e[2]], [e[0], e[1] + q + .06, e[2]], [c[0], c[1] + q + .06, c[2]]]; g.poly('blacha', f > 0 ? v : v.reverse(), null, null, [.2, .21, .21]); } } }
       continue; }
     for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
-  const gr = g.siatki(MAT); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R > 2000) gr.add(portale(H)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------
@@ -450,7 +451,7 @@ function karczuj(m, tak) {
   if (!u.wzg.length) return; for (const [i, org] of u.wzg) if (tak) m.instanceMatrix.array.fill(0, i * 16, i * 16 + 12); else m.instanceMatrix.array.set(org, i * 16); m.instanceMatrix.needsUpdate = true;
 }
 // na widowni i scenie amfiteatru nie ma drzew
-function przesadz(m, plac) { const E = new T.Matrix4(); let zmiana = false; for (let i = 0; i < m.instanceMatrix.count; i++) { m.getMatrixAt(i, E); if ((naAmfiteatrze(E.elements[12], -E.elements[14]) || (plac && naPlacu(E.elements[12], -E.elements[14])))) { const u = m.userData; u.przed ||= m.instanceMatrix.array.slice(); m.instanceMatrix.array.fill(0, i * 16, i * 16 + 12); zmiana = true; } } if (zmiana) m.instanceMatrix.needsUpdate = true; }
+function przesadz(m, plac) { const E = new T.Matrix4(); let zmiana = false; for (let i = 0; i < m.instanceMatrix.count; i++) { m.getMatrixAt(i, E); if ((naAmfiteatrze(E.elements[12], -E.elements[14]) || przyPortalu(E.elements[12], -E.elements[14]) || (plac && naPlacu(E.elements[12], -E.elements[14])))) { const u = m.userData; u.przed ||= m.instanceMatrix.array.slice(); m.instanceMatrix.array.fill(0, i * 16, i * 16 + 12); zmiana = true; } } if (zmiana) m.instanceMatrix.needsUpdate = true; }
 // drzewa z dzisiejszej mapy, które zasłaniałyby cerkiew, są na czas jej istnienia zmniejszane do zera
 function schowaj(m, tak) {
   const u = m.userData; if (!u.pelne) { const M = new T.Matrix4(); u.pelne = m.instanceMatrix.array.slice(); u.kolo = []; for (let i = 0; i < m.instanceMatrix.count; i++) { m.getMatrixAt(i, M); const x = M.elements[12], y = -M.elements[14]; if (x > CERKIEW[0] - 55 && x < CERKIEW[0] + 35 && y > CERKIEW[1] - 115 && y < CERKIEW[1] + 25) u.kolo.push(i); } }
@@ -486,7 +487,7 @@ const kolizja = (x, y) => { if (!siatkaKol) { siatkaKol = new Map(); for (const 
   const X = x * 10, Y = y * 10, m = 5; for (const p of siatkaKol.get(Math.floor(X / 200) + ',' + Math.floor(Y / 200)) || []) { let w = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) { const ax = p[i], ay = p[i + 1], bx = p[j], by = p[j + 1]; if ((ay > Y) !== (by > Y) && X < (bx - ax) * (Y - ay) / (by - ay) + ax) w = !w; const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((X - ax) * dx + (Y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(X - ax - dx * t, Y - ay - dy * t) < m) return true; } if (w) return true; } return false; };
 const podloga = (x, y) => Math.max(H(x, y), epoka?.powodz ? woda.position.y - .55 : -9) + 1.72;
 const naMoscie = (x, y) => dane.roads.some(r => { if (!r.b) return false; for (let i = 0; i + 3 < r.p.length; i += 2) { const ax = r.p[i] / 10, ay = r.p[i + 1] / 10, dx = r.p[i + 2] / 10 - ax, dy = r.p[i + 3] / 10 - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(x - ax - dx * t, y - ay - dy * t) < r.w / 2 + 1) return true; } return false; });
-const wolne = (x, y) => x > x0 + 20 && x < X1 - 20 && y > y0 + 20 && y < Y1 - 20 && !kolizja(x, y) && !(epoka.rok >= 1970 && epoka.rok < 2000 && wDworcu(x, y)) && (epoka.powodz || H(x, y) > .35 || naMoscie(x, y));
+const wolne = (x, y) => x > x0 + 20 && x < X1 - 20 && y > y0 + 20 && y < Y1 - 20 && !kolizja(x, y) && !(epoka.rok >= 1970 && epoka.rok < 2000 && wDworcu(x, y)) && !(epoka.rok > 2000 && wPortalu(x, y)) && (epoka.powodz || H(x, y) > .35 || naMoscie(x, y));
 // najbliższe miejsce, na którym da się stanąć; jeśli pod środkiem widoku stoi budynek, to kawałek od niego, żeby nie patrzeć nosem w ścianę
 function gdzieStanac(x, y, od) { // od: kierunek ku kamerze, od niego zaczynamy szukać
   if (wolne(x, y)) return [x, y];
@@ -505,6 +506,8 @@ function idz(dt) { if (film) return; let f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (
   const px = st.x, py = st.y;
   if (l > .02) { if (wolne(st.x + dx, st.y + dy)) { st.x += dx; st.y += dy; } else if (wolne(st.x + dx, st.y)) st.x += dx; else if (wolne(st.x, st.y + dy)) st.y += dy; }
   if (st.cel) st.cel.stoi = Math.hypot(st.x - px, st.y - py) < v * .2 ? st.cel.stoi + dt : 0; // ściana na drodze: zatrzymaj się
+  const w = epoka.rok > 2000 && uWejscia(st.x, st.y); // podejście pod portal: schodzimy do piwnic
+  if (w && !wn) { const a = w.kat * Math.PI / 180; Object.assign(st, { x: w.x + Math.cos(a) * 3, y: w.y + Math.sin(a) * 3, yaw: Math.atan2(-Math.cos(a), Math.sin(a)), cel: null }); wejdz('piwnice', w.nazwa); } // po wyjściu stoimy przed wejściem, tyłem do niego
   let z = podloga(st.x, st.y); if (H(st.x, st.y) < 2.2 && naMoscie(st.x, st.y)) z = Math.max(z, 1.9 + 1.72); st.h += (z - st.h) * Math.min(1, dt * 9); st.krok = (st.krok || 0) + l * dt * 7.5; kam.position.set(st.x, st.h + (RUCH ? Math.sin(st.krok) * .022 : 0), -st.y); const cp = Math.cos(st.pit); kam.lookAt(st.x - Math.sin(st.yaw) * cp, st.h + Math.sin(st.pit), -(st.y + Math.cos(st.yaw) * cp)); }
 
 // ---------- stare zdjęcia w tym samym kadrze co model ----------
@@ -632,10 +635,10 @@ $('tPewne').onclick = () => { const o = !wsp.uPewne.value; wsp.uPewne.value = +o
 const rozm = () => { const w = innerWidth, h = innerHeight; gl.setSize(w, h, false); if (foto) { kadr(); kam.updateProjectionMatrix(); return; } kam.aspect = w / h; if (w < h && tryb === 'lot') kam.setViewOffset(w, h, 0, h * .13, w, h); else kam.clearViewOffset(); kam.updateProjectionMatrix(); }; addEventListener('resize', rozm); rozm();
 
 // ---------- wejście do środka ----------
-let wn = null;
-async function wejdz(n) {
-  if (wn) return; let m; try { m = await import('./wnetrze.js'); } catch { return; }
-  wn = m.wnetrze(n); wn.nazwa = n; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = !DOTYK; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n;
+let wn = null, wchodze = false;
+async function wejdz(n, skad) {
+  if (wn || wchodze) return; wchodze = true; let m; try { m = await import('./wnetrze.js'); } catch { return; } finally { wchodze = false; }
+  wn = m.wnetrze(n, skad); wn.nazwa = n; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = !DOTYK; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n;
   $('wnP').textContent = DOTYK ? 'Gałką idziesz, palcem się rozglądasz.' : 'WASD lub strzałki: idziesz. Myszą się rozglądasz.'; $('wnP').hidden = false; $('wnO').hidden = false; clearTimeout(wn.czas); wn.czas = setTimeout(() => { $('wnP').hidden = true; if (DOTYK) $('wnO').hidden = true; }, 7000);
 }
 function wyjdz() { if (!wn) return; clearTimeout(wn.czas); wn.zamknij(); wn = null; document.body.classList.remove('wn'); $('wn').hidden = true; kontr.enabled = tryb === 'lot'; $('galka').hidden = !(tryb === 'spacer' && DOTYK); rusz.x = rusz.y = 0; }

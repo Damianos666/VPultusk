@@ -390,5 +390,14 @@ Silnik zostaje three.js. Płynności na telefonie nie zmierzono; w razie przycin
 **Spacer i amfiteatr dziś (30.12.2026, tylko na gałęzi).** Spacer zaczyna się tam, gdzie patrzysz z góry (przy budynku
 kilka metrów od ściany, od strony kamery), a „Z góry” wraca nad to samo miejsce. Dworzec zatrzymuje pieszego.
 Amfiteatr jest też w 2026 jako zarośnięta ruina; wygląd ruiny umowny, bez dzisiejszych zdjęć.
-- [ ] Wejścia do piwnic na zboczu Wzgórza Abrahama: czekają na zdjęcia właściciela.
+- [x] Wejścia do piwnic na zboczu Wzgórza Abrahama: zrobione po otrzymaniu zdjęć (niżej).
 - [ ] Zgłaszanie poprawek: czeka na wybór (mail i adres albo formularz Google).
+
+**Wejścia do piwnic (30.12.2026, tylko na gałęzi).** `miasto/portale.js`: portal od strony parku według zdjęć z 2025 r.
+i wyjście przy amfiteatrze (zbudowane tak samo, bez własnych zdjęć). Położenie: plan z ryc. 1 nałożony na mapę z ryc. 3
+(trzy punkty zgadzają się co do kierunku i długości, skala z promienia widowni), dokładność kilku metrów. Tylko w 2026.
+W spacerze podejście pod portal otwiera piwnice; po „Wyjdź” stoi się przed wejściem. Galeria: 3 zdjęcia z 2025 r.
+(pominięte zdjęcia z widocznymi dziećmi).
+- Jak sprawdzić: `index.html#2026` → „Piwnice we wzgórzu” → „Spacer” i idź w portal.
+- [ ] We wnętrzu brak schodów przy wejściu i wyjściu (są na zdjęciach i planie muzeum).
+- [ ] Muzeum datuje korytarze nieco inaczej (do 1573 r.) niż badania (do 1583 r.); w opisie zostało „od ok. 1583 r.”.

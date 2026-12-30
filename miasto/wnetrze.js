@@ -45,7 +45,7 @@ function planPiwnic() {
 
 const SCENY = {
   piwnice: {
-    tytul: 'Piwnice we Wzgórzu Abrahama', tlo: 0x050403, oko: 1.6, v: 1.9, start: { x: P(948, 1112)[0], y: P(948, 1112)[1], yaw: 0, pit: -.05 }, polnoc: [.96, -.29], amb: [.13, .11, .095],
+    tytul: 'Piwnice we Wzgórzu Abrahama', tlo: 0x050403, oko: 1.6, v: 1.9, start: { x: P(948, 1112)[0], y: P(948, 1112)[1], yaw: 0, pit: -.05 }, starty: { wyjscie: { x: P(1400, 784)[0], y: P(1400, 784)[1], yaw: 1.3, pit: -.05 } }, polnoc: [.96, -.29], amb: [.13, .11, .095],
     tekst: 'Jezuickie magazyny żywności, budowane od ok. 1583 r. Plan i wysokości z badań z 1996 r., beczki i worki jak na dzisiejszej ekspozycji.',
     prym: planPiwnic,
     lampy: [[948, 1070], [960, 1020], [760, 1015], [610, 1035], [500, 1075], [870, 900], [775, 775], [850, 705], [990, 668], [1140, 700], [1300, 765], [1420, 790], [930, 575], [1068, 578], [945, 450]].map(([x, y]) => [...P(x, y), 1.35]),
@@ -58,7 +58,7 @@ const SCENY = {
   },
 };
 
-export function wnetrze(nazwa) {
+export function wnetrze(nazwa, skad) {
   const S = SCENY[nazwa], prym = S.prym(), scena = new T.Scene(), kam = new T.PerspectiveCamera(70, 1, .05, 80), dw = nazwa === 'dworzec';
   scena.background = new T.Color(S.tlo);
   const swiatlo = (x, y, z) => { const c = [...S.amb]; for (const [lx, ly, lz] of S.lampy) { const d2 = (x - lx) ** 2 + (y - ly) ** 2 + (z - lz) ** 2, k = dw ? .3 / (1 + d2 * .12) : .95 / (1 + d2 * .6); c[0] += k; c[1] += k * (dw ? .98 : .86); c[2] += k * (dw ? .94 : .66); } return c.map(v => Math.min(1.15, v)); };
@@ -137,7 +137,7 @@ export function wnetrze(nazwa) {
   }
 
   // ---------- chodzenie ----------
-  const st = { ...S.start, krok: 0, z: S.oko };
+  const st = { ...(S.starty?.[skad] || S.start), krok: 0, z: S.oko };
   const wolne = (x, y) => D(x, y) < -.22 && gdzie(x, y).h > .95 && !przeszkody.some(([a, b, r]) => (x - a) ** 2 + (y - b) ** 2 < (r + .18) ** 2);
   function ruch(dt, f, b, ruchGlowy) {
     let l = Math.hypot(f, b); if (l > 1) { f /= l; b /= l; l = 1; } const v = S.v * dt, s = Math.sin(st.yaw), c = Math.cos(st.yaw), dx = (-s * f + c * b) * v, dy = (c * f + s * b) * v;
