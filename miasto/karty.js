@@ -1,0 +1,27 @@
+// Karty obiektów: kiedy co się działo i skąd wiemy, jak coś wygląda.
+// Klucz = identyfikator miejsca z MIEJSCA (stały, nie zmieniać). Litery wg skali w PLAN.md.
+// Oceny nadane na podstawie tego, z czego zbudowano model; do sprawdzenia przez właściciela i muzeum.
+export const SKALA = { A: 'dokument, zdjęcie lub wykopaliska', B: 'kilka zgodnych źródeł', C: 'analogia do podobnego obiektu', D: 'hipoteza do sprawdzenia', E: 'wizja artystyczna' };
+
+export const KARTY = {
+  wieza: {
+    os: [['XV w.', 'czworoboczna dolna część'], ['XV/XVI w.', 'ośmioboczne piętra, ponad 30 m'], ['1782', 'pożar'], ['1964', 'Muzeum Regionalne']],
+    detale: [['A', 'Widok wieży i remizy w 1939 r. (pocztówki z lat 1915–1936)'], ['B', 'Daty budowy i wymiary dolnej części 7,9 × 6,6 m']],
+  },
+  cerkiew: {
+    os: [['1903', 'kamień węgielny'], ['1905', 'poświęcenie'], ['1925', 'rozbiórka; cegła na rzeźnię']],
+    detale: [['A', 'Bryła według zdjęć'], ['D', 'Wymiary oszacowane'], ['D', 'Barwy przypuszczalne']],
+  },
+  piwnice: {
+    os: [['XVI w.', 'jezuickie magazyny żywności'], ['1996', 'badania i plan korytarzy'], ['dziś', 'trasa zwiedzania po remoncie']],
+    detale: [['A', 'Plan i wysokości korytarzy (badania D. Stabrowskiej)'], ['A', 'Portal od strony parku (zdjęcia z 2025 r.)'], ['B', 'Położenie wejść w terenie (plan nałożony na mapę, kilka metrów)'], ['C', 'Wygląd wyjścia przy amfiteatrze (jak wejście)'], ['D', 'Długość schodów i liczba stopni']],
+  },
+  amfiteatr: {
+    os: [['lata 70.', 'ławki i mur znane ze zdjęcia'], ['dziś', 'zarośnięta ruina']],
+    detale: [['A', 'Niecka i spadek widowni (pomiar terenu LiDAR)'], ['A', 'Ławki w łukach i mur (zdjęcie z lat 70.)'], ['D', 'Liczba rzędów'], ['D', 'Wygląd w latach 90.'], ['E', 'Dzisiejsza ruina (bez aktualnych zdjęć)']],
+  },
+  dworzec: {
+    os: [['1973', 'otwarcie'], ['później', 'przebudowa na sklepy']],
+    detale: [['A', 'Skośny dach, przeszklenie, płytki i napis (zdjęcia)'], ['D', 'Wymiary i układ poczekalni'], ['D', 'Które sąsiednie budynki stały w latach 90.']],
+  },
+};

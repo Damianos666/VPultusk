@@ -2,6 +2,7 @@ import * as T from './vendor/three.min.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
 import { amfiteatr, naAmfiteatrze } from './amfiteatr.js';
 import { portale, wPortalu, przyPortalu, uWejscia, WEJSCIA } from './portale.js';
+import { KARTY, SKALA } from './karty.js';
 import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
@@ -435,9 +436,9 @@ async function ustaw(rok, szybko) {
   MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
   przywroc(); for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) karczuj(m, e.rok < 1400); const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
   if (e.rok >= 1970) for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) przesadz(m, e.rok < 2000);
-  siatkaKol = null; $('rok').textContent = e.n || e.rok; $('tytul').textContent = e.tytul; $('opisH').textContent = e.tytul; $('opisT').textContent = e.tekst; $('opisR').textContent = ''; linki(e, e.zrodla); history.replaceState(null, '', '#' + e.rok); document.title = `Pułtusk ${e.n || e.rok}: ${e.tytul}`;
+  siatkaKol = null; $('rok').textContent = e.n || e.rok; $('tytul').textContent = e.tytul; $('opisH').textContent = e.tytul; $('opisT').textContent = e.tekst; $('opisR').textContent = ''; $('miej').hidden = $('wej').hidden = $('karta').hidden = true; zamknijKarte(); linki(e, e.zrodla); history.replaceState(null, '', '#' + e.rok); document.title = `Pułtusk ${e.n || e.rok}: ${e.tytul}`;
   gl.shadowMap.needsUpdate = true; wsp.uWzrost.value = szybko || !RUCH ? 1 : 0; $('zaslona').style.opacity = 0; $('tFoto').hidden = e.rok < 1400; document.body.classList.toggle('grod', e.rok < 1400); if (foto) epokiFoto(); if (tryb === 'spacer') st.h = podloga(st.x, st.y);
-  if (!foto && tryb === 'lot') { if (e.widok && !wKadrze(e.widok)) { miejsce(e.widok, szybko ? 0 : undefined); $('opisH').textContent = e.tytul; $('opisT').textContent = e.tekst; linki(e, e.zrodla); } }
+  if (!foto && tryb === 'lot') { if (e.widok && !wKadrze(e.widok)) { miejsce(e.widok, szybko ? 0 : undefined); $('opisH').textContent = e.tytul; $('opisT').textContent = e.tekst; $('karta').hidden = true; linki(e, e.zrodla); } }
   legenda(e);
 }
 function maLiscie() { cienOk = 0; }
@@ -458,7 +459,17 @@ function schowaj(m, tak) {
   if (!u.kolo.length) return; m.instanceMatrix.array.set(u.pelne); if (tak) for (const i of u.kolo) m.instanceMatrix.array.fill(0, i * 16, i * 16 + 12); m.instanceMatrix.needsUpdate = true;
 }
 function linki(e, zr) { $('linki').replaceChildren(...[e.foto, ...zr.map(z => ZRODLA[z])].map(([n, u]) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n; return a; })); }
-function miejsce(k, ms) { const m = MIEJSCA[k], [x, y, h] = m.p, [r, w, a] = m.kam; $('opisH').textContent = m.n; $('opisT').textContent = m.t; $('miej').hidden = !m.gal; $('mMiej').dataset.k = m.gal || ''; $('wej').hidden = !m.wejscie; $('mWej').dataset.k = m.wejscie || ''; $('opisR').textContent = m.r[epoka.rok] ? `${epoka.rok}: ${m.r[epoka.rok]}` : ''; linki(epoka, k === 'cerkiew' ? ['cerkiew', 'cerkiewFoto'] : k === 'wieza' ? ['ratusz'] : k === 'zamek' ? ['zamek'] : ['wiki']); $('opis').classList.remove('zwin');
+function zamknijKarte() { $('opis').classList.remove('zKarta'); $('mKarta').textContent = 'Karta obiektu'; $('kartaT').hidden = true; $('mKarta').setAttribute('aria-expanded', 'false'); }
+$('mKarta').onclick = e => {
+  if (!$('kartaT').hidden) return zamknijKarte();
+  const K = KARTY[e.currentTarget.dataset.k], el = (tag, t, cls) => { const x = document.createElement(tag); x.textContent = t; if (cls) x.className = cls; return x; };
+  const wiersz = (a, b, cls, opis) => { const li = el('li', ''), z = el('b', a, cls); if (opis) z.title = opis; li.append(z, el('span', b)); return li; };
+  const os = el('ul', ''), de = el('ul', ''); os.append(...K.os.map(([a, b]) => wiersz(a, b, 'rok')));
+  de.append(...K.detale.map(([l, t]) => wiersz(l, t, 'lit l' + l, SKALA[l])));
+  const uzyte = [...new Set(K.detale.map(d => d[0]))].sort().map(l => `${l}: ${SKALA[l]}`).join(' · ');
+  $('kartaT').replaceChildren(el('h3', 'Dzieje'), os, el('h3', 'Jak pewny jest model'), de, el('small', uzyte)); $('kartaT').hidden = false; e.currentTarget.setAttribute('aria-expanded', 'true'); e.currentTarget.textContent = 'Zamknij kartę'; $('opis').classList.add('zKarta');
+};
+function miejsce(k, ms) { const m = MIEJSCA[k], [x, y, h] = m.p, [r, w, a] = m.kam; $('opisH').textContent = m.n; $('opisT').textContent = m.t; $('miej').hidden = !m.gal; $('mMiej').dataset.k = m.gal || ''; $('wej').hidden = !m.wejscie; zamknijKarte(); $('karta').hidden = !KARTY[k]; $('mKarta').dataset.k = k; $('mWej').dataset.k = m.wejscie || ''; $('opisR').textContent = m.r[epoka.rok] ? `${epoka.rok}: ${m.r[epoka.rok]}` : ''; linki(epoka, k === 'cerkiew' ? ['cerkiew', 'cerkiewFoto'] : k === 'wieza' ? ['ratusz'] : k === 'zamek' ? ['zamek'] : ['wiki']); $('opis').classList.remove('zwin');
   const s = kam.aspect < 1 ? 1.45 : 1; lec(new T.Vector3(x + Math.cos(a) * r * s, H(x, y) + w * s + 4, -y + Math.sin(a) * r * s), cel(x, y, h * .38), ms); }
 
 // ---------- spacer ----------

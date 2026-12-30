@@ -216,7 +216,7 @@ Przy zmianie skali sprawdzić dotychczasowe oceny ręcznie. Dawna kategoria C ob
 | 5 | Osada do oceny muzealnej: faza, datowanie, wymiary chat z sieniami, trzy ujęcia i spacer | potrzebne materiały z muzeum |
 | 6 | Meteoryt 30.01.1868: zimowy wieczór sprzed pożaru, bolid, mapa spadku | pierwsza wersja na gałęzi; relacje i mapa znalezisk do weryfikacji |
 | 7 | Powódź 1979: porównania zdjęć z modelem | trzy porównania na gałęzi; do rozstrzygnięcia prawa do zdjęć |
-| 8 | Karty obiektów, skala A–E, stałe identyfikatory | do zrobienia |
+| 8 | Karty obiektów, skala A–E, stałe identyfikatory | pięć pierwszych kart na gałęzi; oceny do przeglądu, „Co jest pewne?” jeszcze w starej skali |
 | 9 | Kolejne moduły 01–17 według dostępnych źródeł, potem AR | do zrobienia |
 
 ## Dziennik prac
@@ -409,3 +409,11 @@ w 2026 i wejścia do piwnic. Dopiski „tylko na gałęzi” powyżej są już n
 nowa cegła, poręcze, rama drzwi i tabliczka, według zdjęć z 2025 r.; długość i liczba stopni przybliżone. Schodzi się
 od góry; dojście na szczyt któregokolwiek biegu wyprowadza na zewnątrz (w spacerze przed odpowiedni portal).
 Sprawdzone: przejście od wejścia do A–F i do wyjścia. Niesprawdzone: telefon.
+
+**Karty obiektów (30.12.2026, tylko na gałęzi).** `miasto/karty.js`: wieża ratuszowa, cerkiew, piwnice, amfiteatr, dworzec;
+przycisk „Karta obiektu” w opisie miejsca. Treść wzięta z tego, co już było w projekcie, bez nowej kwerendy.
+Identyfikator karty = klucz z `MIEJSCA`. Litery A–E nadał Claude na podstawie źródeł modelu.
+- Jak sprawdzić: `index.html#2026` → etykieta „Amfiteatr” → „Karta obiektu”.
+- [ ] Właściciel lub muzeum: przejrzeć litery i daty.
+- [ ] Brakuje kart chaty, synagogi i pozostałych miejsc; widok „Co jest pewne?” nadal w starej skali.
+
