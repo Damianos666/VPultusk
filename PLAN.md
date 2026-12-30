@@ -322,3 +322,9 @@ Opis epoki mówi o 1,6-2 m na Rynku, więc zostaje rozbieżność do wyjaśnieni
 Sprawdzić: `index.html#1979`, stare zdjęcia w 1914, 1939, 2026.
 
 **Włączenie do `main` (30.12.2026).** Na polecenie właściciela: nowy teren GUGiK i poziom wody 1979.
+
+**Sterowanie jak w mapach (30.12.2026, tylko na gałęzi).** Widok z góry: lewy przycisk lub jeden palec przesuwa,
+prawy lub dwa palce obracają, zoom w kursor, WASD i strzałki, dwuklik lub dwa stuknięcia = podlot, kompas (północ,
+potem widok startowy), cel kamery ograniczony do miasta. Spacer: kliknięcie w ziemię prowadzi do punktu.
+Sprawdzone w przeglądarce testowej (mysz i symulowany dotyk), bez błędów; dwóch stuknięć i prawdziwego telefonu
+nie testowano.
