@@ -113,3 +113,22 @@ body.wykop .et, body.wykop #skok { display: none !important; }
 #kompas i { border: 6px solid transparent; border-top: 0; border-bottom: 11px solid var(--cegla); }
 .sp #kompas, .fo #kompas, .kino #kompas, body.wykop #kompas { display: none; }
 @media (min-width: 481px) { #kompas { top: calc(154px + var(--t)); } }
+
+/* wnętrza */
+#gal, #miej, #wej { display: flex; margin-top: 10px; }
+#wej[hidden] { display: none; }
+#wej button { padding: 9px 14px; border-radius: 9px; background: #e0653f; color: #fff; font-weight: 600; font-size: 15px; }
+body.wn > *:not(canvas):not(#wn):not(#galka):not(#galeria):not(script) { display: none !important; }
+body.wn header:not(#wn header):not(#galeria header), body.wn #opis, body.wn #tryby, body.wn #os, body.wn #etykiety, body.wn #kompas, body.wn #pomoc, body.wn #legenda { display: none !important; }
+#wn { position: fixed; inset: 0; pointer-events: none; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; padding: calc(10px + var(--t)) 12px calc(12px + var(--b)); }
+#wn[hidden] { display: none; }
+#wn header { position: static; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-shadow: 0 1px 4px #000; color: #fff; }
+#wn h2 { font-size: 17px; }
+#wn button { pointer-events: auto; padding: 10px 16px; border-radius: 9px; background: rgba(18,29,28,.7); color: #fff; font-weight: 600; font-size: 15px; }
+#wnM { position: absolute; right: 8px; top: calc(62px + var(--t)); width: 140px; height: 140px; background: rgba(12,16,15,.55); border-radius: 10px; }
+#wnP { align-self: center; padding: 8px 12px; border-radius: 9px; background: rgba(12,16,15,.75); color: #fff; font-size: 14px; }
+#wn footer { display: flex; align-items: flex-end; gap: 10px; }
+#wn footer p[hidden] { display: none; }
+#wn footer p { max-width: 420px; font-size: 13px; color: #fff; background: rgba(12,16,15,.62); border-radius: 9px; padding: 8px 10px; }
+#galka { z-index: 4; }
+@media (pointer:coarse) { .wn #wn footer p { max-width: calc(100vw - 270px); font-size: 12px; } .wn #galka { bottom: calc(20px + var(--b)); } }

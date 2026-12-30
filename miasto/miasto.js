@@ -429,7 +429,7 @@ async function ustaw(rok, szybko) {
   try { await niebo(e.niebo); } catch { /* bez nieba też działa */ } if (nr !== ladow) return;
   if (e.rok > 2000) { await wczytajUlice(); if (nr !== ladow) return; if (!fasady) dograjFasady(); }
   const p = pamiec[e.rok] ||= buduj(e); if (bieg) scena.remove(bieg.gr); bieg = p; scena.add(p.gr); epoka = e;
-  maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uNoc.value = e.niebo === 'noc' ? 1 : 0; koniecFilmu(false); $('met').hidden = e.rok !== 1868; $('gal').hidden = e.rok !== 1979; $('miej').hidden = true; gZamknij(); zamknijWykop(false); $('podW').hidden = e.rok !== 2026; $('mapa').hidden = true; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
+  maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uNoc.value = e.niebo === 'noc' ? 1 : 0; koniecFilmu(false); $('met').hidden = e.rok !== 1868; $('gal').hidden = e.rok !== 1979; $('miej').hidden = true; $('wej').hidden = true; wyjdz(); gZamknij(); zamknijWykop(false); $('podW').hidden = e.rok !== 2026; $('mapa').hidden = true; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
   woda.position.y = e.powodz ? dane.rynek + e.powodz : 0; wsp.uWoda.value = e.powodz ? woda.position.y : -99; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
   MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
   przywroc(); for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) karczuj(m, e.rok < 1400); const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
@@ -457,7 +457,7 @@ function schowaj(m, tak) {
   if (!u.kolo.length) return; m.instanceMatrix.array.set(u.pelne); if (tak) for (const i of u.kolo) m.instanceMatrix.array.fill(0, i * 16, i * 16 + 12); m.instanceMatrix.needsUpdate = true;
 }
 function linki(e, zr) { $('linki').replaceChildren(...[e.foto, ...zr.map(z => ZRODLA[z])].map(([n, u]) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n; return a; })); }
-function miejsce(k, ms) { const m = MIEJSCA[k], [x, y, h] = m.p, [r, w, a] = m.kam; $('opisH').textContent = m.n; $('opisT').textContent = m.t; $('miej').hidden = !m.gal; $('mMiej').dataset.k = m.gal || ''; $('opisR').textContent = m.r[epoka.rok] ? `${epoka.rok}: ${m.r[epoka.rok]}` : ''; linki(epoka, k === 'cerkiew' ? ['cerkiew', 'cerkiewFoto'] : k === 'wieza' ? ['ratusz'] : k === 'zamek' ? ['zamek'] : ['wiki']); $('opis').classList.remove('zwin');
+function miejsce(k, ms) { const m = MIEJSCA[k], [x, y, h] = m.p, [r, w, a] = m.kam; $('opisH').textContent = m.n; $('opisT').textContent = m.t; $('miej').hidden = !m.gal; $('mMiej').dataset.k = m.gal || ''; $('wej').hidden = !m.wejscie; $('mWej').dataset.k = m.wejscie || ''; $('opisR').textContent = m.r[epoka.rok] ? `${epoka.rok}: ${m.r[epoka.rok]}` : ''; linki(epoka, k === 'cerkiew' ? ['cerkiew', 'cerkiewFoto'] : k === 'wieza' ? ['ratusz'] : k === 'zamek' ? ['zamek'] : ['wiki']); $('opis').classList.remove('zwin');
   const s = kam.aspect < 1 ? 1.45 : 1; lec(new T.Vector3(x + Math.cos(a) * r * s, H(x, y) + w * s + 4, -y + Math.sin(a) * r * s), cel(x, y, h * .38), ms); }
 
 // ---------- spacer ----------
@@ -490,7 +490,7 @@ function przelacz(t) { tryb = t; const s = t === 'spacer'; document.body.classLi
   if (s) { Object.assign(st, { x: 44, y: 17, yaw: .62, pit: .1 }); st.h = podloga(st.x, st.y); const p = $('pomoc'); p.textContent = epoka.powodz ? 'Woda sięga tu ponad pas. Patrzysz jak z łodzi.' : DOTYK ? 'Gałką idziesz, palcem się rozglądasz. Stuknij w ziemię, żeby tam podejść.' : 'WASD lub kliknięcie w ziemię: idziesz. Shift: szybciej. Myszą się rozglądasz.'; p.hidden = false; setTimeout(() => p.hidden = true, 3800); } else widokOg(0); }
 const rusz = { x: 0, y: 0 }; { const g = $('galka'), b = g.firstElementChild; let id = null; const m = e => { const r = g.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } rusz.x = x; rusz.y = y; b.style.transform = `translate(${x * 34}px,${y * 34}px)`; }, k = () => { id = null; rusz.x = rusz.y = 0; b.style.transform = ''; };
   g.addEventListener('pointerdown', e => { id = e.pointerId; g.setPointerCapture(id); m(e); }); g.addEventListener('pointermove', e => e.pointerId === id && m(e)); g.addEventListener('pointerup', k); g.addEventListener('pointercancel', k); }
-{ let id = null, px, py; const c = gl.domElement; c.addEventListener('pointerdown', e => { if (tryb === 'spacer' && id === null) { id = e.pointerId; px = e.clientX; py = e.clientY; } przelot = null; }); addEventListener('pointermove', e => { if (e.pointerId !== id || tryb !== 'spacer') return; if (Math.abs(e.clientX - px) + Math.abs(e.clientY - py) > 4) st.cel = null; st.yaw += (e.clientX - px) * .0042; st.pit = Math.max(-1.2, Math.min(1.35, st.pit + (e.clientY - py) * .0036)); px = e.clientX; py = e.clientY; }); const k = e => { if (e.pointerId === id) id = null; }; addEventListener('pointerup', k); addEventListener('pointercancel', k); }
+{ let id = null, px, py; const c = gl.domElement; c.addEventListener('pointerdown', e => { if ((tryb === 'spacer' || wn) && id === null) { id = e.pointerId; px = e.clientX; py = e.clientY; } przelot = null; }); addEventListener('pointermove', e => { if (e.pointerId !== id || (tryb !== 'spacer' && !wn)) return; const o = wn ? wn.st : st; if (Math.abs(e.clientX - px) + Math.abs(e.clientY - py) > 4) st.cel = null; o.yaw += (e.clientX - px) * .0042; o.pit = Math.max(-1.2, Math.min(1.35, o.pit + (e.clientY - py) * .0036)); px = e.clientX; py = e.clientY; }); const k = e => { if (e.pointerId === id) id = null; }; addEventListener('pointerup', k); addEventListener('pointercancel', k); }
 addEventListener('keydown', e => { KL[e.code] = 1; if (e.code.startsWith('Arrow') && !foto && $('galeria').hidden) e.preventDefault(); }); addEventListener('keyup', e => delete KL[e.code]); addEventListener('blur', () => { for (const k in KL) delete KL[k]; });
 function idz(dt) { if (film) return; let f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x; let l = Math.hypot(f, b); if (l > 1) { f /= l; b /= l; } const v = (KL.ShiftLeft || KL.ShiftRight ? 9 : 4.6) * dt, s = Math.sin(st.yaw), c = Math.cos(st.yaw); let dx = (-s * f + c * b) * v, dy = (c * f + s * b) * v;
   if (l > .02) st.cel = null; else if (st.cel) { const ex = st.cel.x - st.x, ey = st.cel.y - st.y, d = Math.hypot(ex, ey); if (d < .6 || st.cel.stoi > .6) st.cel = null; else { const k = Math.min(d, v) / d; dx = ex * k; dy = ey * k; l = 1; } }
@@ -623,12 +623,28 @@ $('tLot').onclick = () => tryb === 'lot' ? widokOg() : przelacz('lot'); $('tSpac
 $('tPewne').onclick = () => { const o = !wsp.uPewne.value; wsp.uPewne.value = +o; $('tPewne').classList.toggle('on', o); $('tPewne').setAttribute('aria-pressed', o); $('legenda').hidden = !o; };
 const rozm = () => { const w = innerWidth, h = innerHeight; gl.setSize(w, h, false); if (foto) { kadr(); kam.updateProjectionMatrix(); return; } kam.aspect = w / h; if (w < h && tryb === 'lot') kam.setViewOffset(w, h, 0, h * .13, w, h); else kam.clearViewOffset(); kam.updateProjectionMatrix(); }; addEventListener('resize', rozm); rozm();
 
+// ---------- wejście do środka ----------
+let wn = null;
+async function wejdz(n) {
+  if (wn) return; let m; try { m = await import('./wnetrze.js'); } catch { return; }
+  wn = m.wnetrze(n); wn.nazwa = n; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = !DOTYK; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n;
+  $('wnP').textContent = DOTYK ? 'Gałką idziesz, palcem się rozglądasz.' : 'WASD lub strzałki: idziesz. Myszą się rozglądasz.'; $('wnP').hidden = false; $('wnO').hidden = false; clearTimeout(wn.czas); wn.czas = setTimeout(() => { $('wnP').hidden = true; if (DOTYK) $('wnO').hidden = true; }, 7000);
+}
+function wyjdz() { if (!wn) return; clearTimeout(wn.czas); wn.zamknij(); wn = null; document.body.classList.remove('wn'); $('wn').hidden = true; kontr.enabled = tryb === 'lot'; $('galka').hidden = !(tryb === 'spacer' && DOTYK); rusz.x = rusz.y = 0; }
+$('wnX').onclick = wyjdz; $('mWej').onclick = () => wejdz($('mWej').dataset.k); $('wnF').onclick = () => gOtworz($('wnF').dataset.k);
+addEventListener('keydown', e => { if (e.code === 'Escape' && $('galeria').hidden) wyjdz(); });
+
 // ---------- pętla ----------
 let cienOk = 0, pop = performance.now(), kl = 0, suma = 0; const sc = new T.Vector3(1e9, 0, 0), vv = new T.Vector3(); let zas = 0;
 gl.shadowMap.autoUpdate = false;
 function cienie() { const naz = tryb === 'spacer' || foto ? new T.Vector3(st.x - Math.sin(st.yaw) * 60, 6, -(st.y + Math.cos(st.yaw) * 60)) : kontr.target.clone(), z = tryb === 'spacer' || foto ? 110 : Math.min(620, Math.max(110, kam.position.distanceTo(kontr.target) * 1.15)); if (cienOk && naz.distanceTo(sc) < z * .12 && Math.abs(z / zas - 1) < .15) return; sc.copy(naz); zas = z; cienOk = 1; const c = slonce.shadow.camera; c.left = c.bottom = -z; c.right = c.top = z; c.near = 10; c.far = 2600; c.updateProjectionMatrix(); slonce.target.position.copy(naz); slonce.position.copy(naz).addScaledVector(slonce.userData.k, 1200); slonce.shadow.normalBias = z / 700; gl.shadowMap.needsUpdate = true; }
 function klatka(t) {
   const dt = Math.min(.05, (t - pop) / 1000), surowe = t - pop; pop = t; wsp.uT.value = t / 1000; if (!epoka) return;
+  if (wn) {
+    if (!$('galeria').hidden) return; const f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x;
+    if (wn.kam.aspect !== innerWidth / innerHeight) { wn.kam.aspect = innerWidth / innerHeight; wn.kam.fov = wn.kam.aspect < 1 ? 82 : 68; wn.kam.updateProjectionMatrix(); }
+    wn.ruch(dt, f, b, RUCH); wn.plan($('wnM')); gl.render(wn.scena, wn.kam); return;
+  }
   if (wsp.uWzrost.value < 1) { wsp.uWzrost.value = Math.min(1, wsp.uWzrost.value + dt / 1.1); cienOk = 0; }
   if (film) { const c = (performance.now() - film.t0) / 1000; if (c >= CZAS.koniec) koniecFilmu(true); else klatkaFilmu(c); } else if (foto) ; else if (tryb === 'spacer') idz(dt); else { klawiszeLotu(dt); if (przelot) { przelot.t = Math.min(1, przelot.t + dt * 1000 / przelot.ms); const k = przelot.t, s = k * k * (3 - 2 * k); kam.position.lerpVectors(przelot.a, przelot.b, s); kontr.target.lerpVectors(przelot.c, przelot.d, s); if (k === 1) przelot = null; } kontr.update(); wObszarze(); $('kompas').firstElementChild.style.transform = `rotate(${kontr.getAzimuthalAngle()}rad)`; const m = Math.max(H(kam.position.x, -kam.position.z), woda.position.y) + 2; if (kam.position.y < m) kam.position.y = m; }
   if (dziura) dziura.w.ustaw((performance.now() - dziura.t0) / 1000);
@@ -643,6 +659,7 @@ function klatka(t) {
 await ustaw(+location.hash.slice(1) || 2026, true); if (!epoka.widok) widokOg(0); poZaladowaniu = true;
 { const p = $('pomoc'); p.textContent = DOTYK ? 'Jednym palcem przesuwasz, dwoma obracasz i przybliżasz. Dwa stuknięcia: podlot.' : 'Lewy przycisk przesuwa, prawy obraca, kółko przybliża. Dwuklik: podlot.'; p.hidden = false; setTimeout(() => { if (tryb === 'lot') p.hidden = true; }, 6000); }
 if (PAR.get('widok') === 'spacer') przelacz('spacer'); else if (PAR.get('widok')?.startsWith('foto')) otworz(+PAR.get('widok').slice(4) || 0); else if (MIEJSCA[PAR.get('widok')]) { miejsce(PAR.get('widok')); if (przelot) { przelot.ms = 1; } }
+if (PAR.get('wejdz') === 'piwnice' || PAR.get('wejdz') === 'dworzec') wejdz(PAR.get('wejdz'));
 addEventListener('hashchange', () => ustaw(+location.hash.slice(1)));
 gl.setAnimationLoop(klatka); klatka(performance.now()); $('start').style.opacity = 0; setTimeout(() => $('start').remove(), 700);
 pokazMiniature(0);
@@ -667,4 +684,4 @@ async function wTle() {
   }
 }
 wTle();
-window.__m = { pokazBolid, klatkaFilmu, get film() { return film; }, pamiec, gl, scena, kam, kontr, st, ustaw, przelacz, miejsce, otworz, H, otworzWykop, get epoka() { return epoka; } };
+window.__m = { wejdz, get wn() { return wn; }, pokazBolid, klatkaFilmu, get film() { return film; }, pamiec, gl, scena, kam, kontr, st, ustaw, przelacz, miejsce, otworz, H, otworzWykop, get epoka() { return epoka; } };

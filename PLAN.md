@@ -364,3 +364,10 @@ ich dzisiejsze obrysy.
 - **Dworzec PKS – zdjęcia z Dysku:** galeria „Zobacz zdjęcia” w opisie miejsca (11 zdjęć, `miasto/data/dworzec.json`, `miasto/foto/dworzec/`), plac z 8 stanowiskami, komin, na ścianie frontowej neon i pas płytek; dzisiejsze hale na placu ukryte w latach 1970–1999.
   - Jak sprawdzić: rok „lata 90.” → etykieta dworca → „Zobacz zdjęcia”.
   - Niesprawdzone: układ stanowisk i liczba „8” wzięte ze zdjęć po 2017 r. i z 1974 r., nie z lat 90. Prawa do zdjęć (pultusk24.pl, autorzy nieznani) niepotwierdzone.
+
+- **Wejście do środka (nowy tryb, `miasto/wnetrze.js`):** osobna scena na three.js, chodzenie (gałka / WASD), rozglądanie, mały plan z położeniem.
+  - Piwnice we Wzgórzu Abrahama: korytarze A, B, C, D, E, G, H, komora F, niskie komory J i K (tylko do zajrzenia). Rzut i wysokości według D. Stabrowskiej (ryc. 1, badania 1996 r.), skala odczytana ze skanu (30 px = 1 m). Zdjęcia w galerii: Muzeum Regionalne.
+  - Poczekalnia dworca PKS (tylko „lata 90.”): ze zdjęć sprzed zamknięcia (ok. 2017 r.), wymiary hali przybliżone.
+  - Jak sprawdzić: etykieta „Piwnice we wzgórzu” (od 1657 r.) lub „Dworzec PKS” → „Wejdź do środka”; albo adres z `?wejdz=piwnice` / `?wejdz=dworzec`.
+  - Sprawdzone: przejście od wejścia do A, B, C, D, E, F, H; emulacja telefonu; wszystkie lata bez błędów.
+  - Niesprawdzone: płynność na prawdziwym telefonie; różnice poziomów podłogi (w modelu płaska); zgodność wymiarów po remontach; położenie etykiety piwnic jest przybliżone (z ryc. 3); prawa do zdjęć muzeum niepotwierdzone.
