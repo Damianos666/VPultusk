@@ -500,3 +500,13 @@ Granica z dzisiejszej pętli alejek, ogrodzenie ze słupkami, bramy, ławki i dr
 
 **Włączenie do `main` (30.12.2026, dziesiąte).** Na zgodę właściciela: Ogródek Jordanowski.
 Dopisek „tylko na gałęzi” przy ogródku jest już nieaktualny.
+
+**Nowy wygląd według projektu właściciela (30.12.2026, tylko na gałęzi).** Nagłówek „Pułtusk · Powrót do przeszłości”,
+menu i kompas w złotych obwódkach, etykiety i pinezki zdjęć, zwijana karta miejsca ze zdjęciem, oś czasu ze strzałkami,
+zakładki Z góry / Spacer / Zdjęcia / Źródła, cieplejsze światło latem. Po przeglądzie `/simplify`: dolny panel to jeden
+kontener, usunięte powtórzone reguły, strzałki osi mają właściwy stan.
+- Jak sprawdzić: otworzyć stronę na telefonie i na komputerze.
+- Sprawdzone na zrzutach (telefon, telefon poziomo, komputer), bez błędów na stronie; prawdziwy telefon nie.
+- Pominięte z `/simplify`: płótno 3D nadal rysuje się pod dolnym panelem (zmiana dotykałaby wielu miejsc),
+  stałe wysokości w `kadr()` zostają.
+- Różnice wobec projektu: samo miasto to nasz model, nie grafika z obrazka.

@@ -45,7 +45,7 @@ export const EPOKI = [
   { rok: 1995, n: 'lata 90.', chodnik: 1, mono: 'Lata dziewięćdziesiąte. Z parku pod Wzgórzem Abrahama słychać muzykę…', tytul: 'Amfiteatr i park', niebo: 'lato', zrodla: ['wiki', 'amfiteatr', 'zamek'],
     tekst: 'Przy Wzgórzu Abrahama, między ulicami Baltazara i 3 Maja, działa amfiteatr, obok była „Patelnia” z miejskimi dyskotekami. Miejsce i spadek widowni pochodzą z dzisiejszego pomiaru terenu, ławki ze zdjęcia z lat 70., więc wygląd z lat 90. jest przybliżony. Reszta miasta też jest przybliżeniem.',
     foto: ['Amfiteatr na fotopolska.eu', 'https://fotopolska.eu/Amfiteatr_Pultusk'] },
-  { rok: 2026, mono: 'Wracamy do dzisiaj…', tytul: 'Dziś', niebo: 'lato', zrodla: ['wiki'],
+  { rok: 2026, karta: 'Rynek', mono: 'Wracamy do dzisiaj…', tytul: 'Dziś', niebo: 'lato', zrodla: ['wiki'],
     tekst: 'Brukowany rynek ma blisko 400 m długości, a wzdłuż pierzei biegną chodniki. W zamku działa Dom Polonii, w wieży ratuszowej Muzeum Regionalne. Obrysy budynków pochodzą z OpenStreetMap, a elewacje ratusza i 113 innych domów, nawierzchnie, latarnie i drzewa odtworzono ze zdjęć Mapillary z lat 2020–2025 (autorzy: kietlak, Apirnus, grzegorzgj, CC BY-SA 4.0).',
     foto: ['Rynek na zdjęciach', 'https://fotopolska.eu/Pultusk/u77687,Rynek.html'] },
 ];
