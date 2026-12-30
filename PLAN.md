@@ -278,3 +278,7 @@ Sprawdzić: `index.html#1979`. Sprawdzone w przeglądarce testowej o szerokości
 Folderu porównań 1979/2023 z Pultusk24 nie dodano. **Prawa:** wszystkie 21 zdjęć to cudze fotografie z portali
 i muzeum, część ze znakiem ©; zgód nie potwierdzono, repozytorium jest publiczne. Przed włączeniem do `main`
 uzyskać zgody (Muzeum Regionalne, Pultusk24, autorzy) albo usunąć `miasto/foto/powodz*`.
+
+**Włączenie do `main`.** 30.12.2026, na zgodę właściciela: meteoryt 1868, porównania i galeria powodzi 1979, poprawka
+wysokości ratusza i kolegiaty. Zdjęcia włączono mimo braku zgód autorów; na prośbę uprawnionego należy je usunąć.
+
