@@ -401,3 +401,6 @@ W spacerze podejście pod portal otwiera piwnice; po „Wyjdź” stoi się prze
 - Jak sprawdzić: `index.html#2026` → „Piwnice we wzgórzu” → „Spacer” i idź w portal.
 - [ ] We wnętrzu brak schodów przy wejściu i wyjściu (są na zdjęciach i planie muzeum).
 - [ ] Muzeum datuje korytarze nieco inaczej (do 1573 r.) niż badania (do 1583 r.); w opisie zostało „od ok. 1583 r.”.
+
+**Włączenie do `main` (30.12.2026, trzecie).** Na polecenie właściciela: spacer od oglądanego miejsca, amfiteatr
+w 2026 i wejścia do piwnic. Dopiski „tylko na gałęzi” powyżej są już nieaktualne.
