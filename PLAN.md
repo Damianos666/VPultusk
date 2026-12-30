@@ -2,6 +2,18 @@
 
 Propozycja rozszerzenia obecnej osi 1657–2026. Aktualne funkcje opisuje [README](README.md). Materiały fotograficzne projektu pozostają na Dysku Google.
 
+**Tysiąc lat historii jednego miasta** to robocze hasło projektu. Celem jest historyczny model 3D Pułtuska, w którym można prześledzić losy miejsc i mieszkańców.
+
+## Pięć docelowych trybów
+
+| Tryb | Pierwszy test |
+|---|---|
+| Podróż w czasie | Zmienić rok suwakiem bez zmiany położenia kamery i porównać widoki Rynku. |
+| Spacer historyczny | Przejść od chaty do sąsiedniego podwórza i otworzyć kartę obiektu. |
+| Wydarzenia | Uruchomić scenę z 1868 r. i wrócić do widoku miasta. Dalej dodać bitwy, pożary i powodzie. |
+| Wspomnienia mieszkańców | Powiązać zdjęcie, nagranie i rodzinną opowieść z adresem oraz okresem. Zapisać zgodę i zakres publikacji. |
+| Rozszerzona rzeczywistość (AR) | Z jednego oznaczonego punktu na Rynku nałożyć dawną pierzeję na obraz z telefonu. Sprawdzić dopasowanie na narożnikach budynków. |
+
 ## Pierwsze zadania
 
 - [ ] Wybrać fazę osady i udokumentować położenie jednej chaty.
@@ -124,6 +136,49 @@ Kolejność poniżej służy opowieści. W produkcji zacząć od pozycji 02, ró
 
 **Rezultat** – Współczesny model odniesienia. **Kwerenda** – Geoportal, urząd i zdjęcia własne.
 
+## Priorytety historyczne
+
+Po pilotażu osady wybierać sceny według dostępności źródeł. W każdej epoce pokazać także zwykły dzień mieszkańców.
+
+- [ ] **Pierwsza kolejność.** Rozdzielić zniszczenia z 1338 r. i odbudowę na prawie chełmińskim w 1339 r. Przygotować sceny handlu w XVI w., potopu szwedzkiego (1655–1660), bitew z 1703 i 1806 r., deszczu meteorytów w 1868 r. i pożaru w 1875 r.
+- [ ] **Pierwsza kolejność dla XX w.** Opracować I wojnę światową, walki z 1920 r., wielokulturowe miasto lat 30., okupację i Zagładę, zniszczenia oraz odbudowę z lat 1945–1960. Pokazać osobno powodzie z 1958 i 1979 r.
+- [ ] **Dalsza kwerenda.** Uzupełnić krajobraz sprzed osady, szkołę jezuicką od 1566 r., epidemię 1653 r., powódź 1714 r., pożar kolegiaty 1782 r., obecność rosyjską i oba powstania (1830–1831 i 1863–1864), powódź 1887 r., otwarcie Domu Polonii w 1989 r. oraz przemiany po 1990 r.
+
+### Pułtusk około 1570 roku • droga zboża
+
+- [ ] Na podstawie [historii miejscowości w Wirtualnym Sztetlu](https://sztetl.org.pl/pl/miejscowosci/p/599-pultusk/96-historia-miejscowosci/67696-historia-miejscowosci) zbadać handel z Gdańskiem. Liczba 54 kupców zbożowych dotyczy całego okresu 1537–1576.
+- [ ] Ustalić przebieg drogi od targu do przystani. Pokazać warsztaty, wozy, składowanie zboża, załadunek łodzi i uczniów kolegium. Dźwięki pracy i rozmów oznaczyć jako interpretację.
+
+### Bitwa pod Pułtuskiem • maj 1703 roku
+
+- [ ] Porównać [rycinę opisaną przez Muzeum Regionalne](https://muzeum.pultusk.pl/karol-xii-pod-murami-miasta-pultusk/) z planami miasta. Wskazać przeprawę pontonową, sylwetę zabudowy i położenie wojsk Karola XII oraz korpusu saskiego. Przed podaniem dnia bitwy wyjaśnić rozbieżność dat w tytule i opisie muzeum.
+- [ ] Sprawdzić model 1657 z podobnego punktu widzenia. Dla każdej różnicy zbadać przebudowy z kolejnych 46 lat i możliwe uproszczenia perspektywy ryciny.
+
+## Miejsca zaginione i przekształcone
+
+- [ ] Zinwentaryzować Waliszewo, synagogę, miejsca życia społeczności żydowskiej i dawne cmentarze. Powiązać je z historiami rodzin.
+- [ ] Zlokalizować mury, bramy, drewniane mosty, młyny, spichlerze i przystanie. Sprawdzić zmiany koryta Narwi.
+- [ ] Ustalić położenie karczm, zajazdów, targowisk i drewnianych domów sprzed pożaru w 1875 r. Dodać koszary i nieistniejące zakłady przemysłowe.
+- [ ] Dla każdej lokalizacji podać najwcześniejsze i najpóźniejsze potwierdzenie. Przy wątpliwościach zaznaczyć obszar poszukiwań. Jako punkt wyjścia sprawdzić [fragmenty ksiąg miejskich z lat 1590–1772](https://ksiegimiejskie.pth.net.pl/szukaj?city%5B%5D=Pu%C5%82tusk&kmSearch=) w AGAD, sygn. 1/474/0/-/1.
+
+## Karta historyczna obiektu
+
+- [ ] Po kliknięciu pokazać historyczne nazwy i adresy, czas budowy, poprzednią zabudowę, funkcje, udokumentowanych właścicieli, wydarzenia, zniszczenia i odbudowy.
+- [ ] Dodać oś zmian, odsyłacze do fotografii, sygnatury źródeł oraz uzasadnienie oceny poszczególnych detali. Materiały robocze pozostają na Dysku Google.
+- [ ] Przygotować pierwsze karty dla chaty, synagogi i wieży ratuszowej. Zaprosić muzeum i historyków do recenzji, szkoły i mieszkańców do zbierania relacji, a samorząd do udostępnienia planów.
+
+### Docelowa skala wiarygodności w widoku „Co jest pewne?”
+
+| Poziom | Podstawa rekonstrukcji |
+|---|---|
+| A | Bezpośrednie potwierdzenie w dokumencie, fotografii lub wykopaliskach |
+| B | Wniosek z kilku zgodnych, niezależnych źródeł |
+| C | Analogia do udokumentowanego obiektu z tej samej epoki i regionu |
+| D | Hipoteza badawcza wymagająca sprawdzenia |
+| E | Wizja artystyczna |
+
+Przy zmianie skali sprawdzić dotychczasowe oceny ręcznie. Dawna kategoria C obejmowała hipotezy. Brak oceny oznaczyć osobno. Oprócz koloru wyświetlać literę i opis.
+
 ## Scena specjalna • Meteoryt Pułtusk
 30 stycznia 1868 roku. Najpierw zimowa panorama miasta sprzed pożaru z 1875 roku. Punkt obserwacyjny na Rynku jest propozycją inscenizacji. Potem widok jasnego bolidu i przejście na mapę na północny wschód od miasta, od rejonu Wielgolasu po Rzewnie. Zakończenie stanowi obrotowy widok okazu po uzyskaniu dokumentacji muzealnej.
 - Zgromadzić relacje z 1868 r. i oznaczyć miejsce każdego obserwatora. Rozróżnić czas lokalny i późniejsze przeliczenia.
@@ -134,7 +189,7 @@ Kolejność poniżej służy opowieści. W produkcji zacząć od pozycji 02, ró
 - Miesiąc 2. Zbudować mapę QGIS i współczesne punkty odniesienia. Przypisać adresom dawne nazwy i numery działek. Zinwentaryzować mosty i dawne koryta.
 - Miesiąc 3. Rozszerzyć osadę o sąsiednie obiekty o zgodnym datowaniu. Przygotować przekrój wzgórza i porównanie z zamkiem. Równolegle zebrać świadectwa najstarszych mieszkańców.
 - Miesiące 4–6. Opracować próbny odcinek Rynku przed pożarem, scenę bolidu i jeden dobrze udokumentowany widok XX wieku. Pozostałe moduły wycenić po ocenie materiałów. To orientacyjny harmonogram pilotażu.
-- Każdy obiekt otrzymuje stały identyfikator, przedział dat, geometrię, źródło, autora, prawa, wersję i ocenę. A oznacza świadectwo bezpośrednie, B wniosek z porównań, C hipotezę. Oceny nadawać osobno konstrukcji, kolorom i wyposażeniu. Zachować oryginały, rekonstrukcje i materiały generowane w oddzielnych katalogach.
+- Każdy obiekt otrzymuje stały identyfikator, przedział dat, geometrię, źródło, autora, prawa, wersję i ocenę. Stosować skalę A–E z karty historycznej. Oceny nadawać osobno konstrukcji, kolorom i wyposażeniu. Zachować oryginały, rekonstrukcje i materiały generowane w oddzielnych katalogach.
 - Warunek odbioru to porównanie z niezależnym źródłem lub jawna adnotacja o jego braku, recenzja specjalisty, lista rozbieżności oraz sprawdzenie uprawnień przed publikacją. Rozległe epoki z niewielką liczbą danych pokazywać na mapie z opisem niepewności.
 
 ## Materiały wyjściowe
