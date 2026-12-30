@@ -320,3 +320,5 @@ niższy niż dziś (nie rozdzielono jeszcze). Wodę 1979 podniesiono o 0,4 m do 
 nie wodowskaz): Rynek mediana 1,15 m, ratusz 0,7 m, kolegiata i dzwonnica 1,45 m, ok. 10% obrysu Rynku suche.
 Opis epoki mówi o 1,6-2 m na Rynku, więc zostaje rozbieżność do wyjaśnienia. Kamery zdjęć przeliczono.
 Sprawdzić: `index.html#1979`, stare zdjęcia w 1914, 1939, 2026.
+
+**Włączenie do `main` (30.12.2026).** Na polecenie właściciela: nowy teren GUGiK i poziom wody 1979.
