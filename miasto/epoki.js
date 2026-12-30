@@ -71,6 +71,8 @@ export const MIEJSCA = {
     t: 'Kamień węgielny położono w 1903 roku, świątynię poświęcono w 1905, a w 1925 rozebrano. Cegła posłużyła do budowy miejskiej rzeźni. Bryłę odtworzono ze zdjęć; wymiary są oszacowane, a barwy przypuszczalne.', r: {} },
   amfiteatr: { n: 'Amfiteatr', p: [-417, 236, 12], kam: [52, 24, 1.57], lata: [1970, 1999],
     t: 'Scena pod skarpą i ławki w półkolu na zboczu. Dziś po amfiteatrze została zarośnięta ruina.', r: {} },
+  dworzec: { n: 'Dworzec PKS', p: [-357, -470, 14], kam: [62, 17, -.55], lata: [1970, 1999],
+    t: 'Hala ze skośnym dachem, przeszklona, ze ścianą z brązowych płytek i napisem „Pułtusk”. Budynek stoi do dziś przy Nowym Rynku, przebudowany na sklepy.', r: {} },
   jozef: { n: 'Kościół św. Józefa', p: [-303, -210, 22], kam: [65, 20, .8],
     t: 'Poreformacki kościół z XVII wieku. W dawnym klasztorze w czasie zaborów było więzienie.', r: {} },
 };

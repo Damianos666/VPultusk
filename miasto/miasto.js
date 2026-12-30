@@ -1,6 +1,7 @@
 import * as T from './vendor/three.min.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
 import { amfiteatr, naAmfiteatrze } from './amfiteatr.js';
+import { dworzec, DWORZEC } from './dworzec.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
 import { wykop, DOL, DOL_GLSL, uniformDolu } from './wykop.js';
@@ -358,6 +359,7 @@ function buduj(e) {
     if (b.y > R) continue; const s = b.s;
     if (R < 1950 && b.z === 'i' && s > (R < 1700 ? .8 : R < 1850 ? .9 : .97)) continue; if (R < 1700 && b.z !== 'i') continue;
     if (b.y < 1900 && b.x > -36 && b.x < 6 && b.yy > 60 && b.yy < 100) continue; // plac przy ratuszu
+    if (R >= 1970 && R < 2000 && Math.hypot(b.x - DWORZEC[0], b.yy - DWORZEC[1]) < 4) continue; // dworzec PKS ma własną bryłę
     if (R < 2000 && b.l === 1 && naRynku(b.x, b.yy)) continue; // dzisiejsze kioski i wiaty; stare zdjęcia pokazują pusty rynek
     if (b.n === 'Informacja Turytstyczna w Pułtusku' && R < 1950) continue;
     if (R >= 1905 && R < 1925 && b.x > CERKIEW[0] - 55 && b.x < CERKIEW[0] + 35 && b.yy > CERKIEW[1] - 115 && b.yy < CERKIEW[1] + 17) continue; // na zdjęciach cerkwi przed nią i wokół niej jest pusto
@@ -407,7 +409,7 @@ function buduj(e) {
         for (const s of [-w + .1, w - .1]) { const c = P(a, s, 0), e = P(b, s, 0); if (i % 2 === 0) g.mur('blacha', prost(c[0], -c[2], .07, .07), c[1], c[1] + 1.05, { kol: [.2, .21, .21] }); for (const q of [.55, 1]) for (const f of [1, -1]) { const v = [[c[0], c[1] + q, c[2]], [e[0], e[1] + q, e[2]], [e[0], e[1] + q + .06, e[2]], [c[0], c[1] + q + .06, c[2]]]; g.poly('blacha', f > 0 ? v : v.reverse(), null, null, [.2, .21, .21]); } } }
       continue; }
     for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
-  const gr = g.siatki(MAT); if (R >= 1970 && R < 2000) gr.add(amfiteatr(H)); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT); if (R >= 1970 && R < 2000) gr.add(amfiteatr(H), dworzec(H)); for (const n of wid.napisy || []) gr.add(napisNaScianie(...n, 'DOM RZEMIOSŁA')); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------

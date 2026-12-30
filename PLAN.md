@@ -353,3 +353,10 @@ Nowy przystanek na osi „lata 90.” (bez własnych zdjęć z tego okresu; amfi
 (streszczenia, stron nie dało się otworzyć): piwnice pojezuickie z XVI w., po 1567 r.; wejście od ul. Baltazara,
 u zbiegu z Benedyktyńską; plan bardzo nieregularny; rejestr zabytków 1997; otwarte dla zwiedzających od 2021 r.,
 opiekuje się nimi Muzeum Regionalne; zimują w nich nietoperze. Brak wymiarów, planu i zdjęć.
+
+**Dworzec PKS sprzed przebudowy (30.12.2026, tylko na gałęzi).** Właściciel podał Nowy Rynek 2/3A (3A to dziś mała
+poczekalnia). Na klatkach Mapillary z 2022 r. ten sam budynek stoi przy Nowym Rynku (sklep Empik, napisy „PUŁTUSK”
+i „PKS” na płytkach); obrys OSM nr 34. `miasto/dworzec.js`: skośny dach, przeszklenie, ściana z płytek, zegar,
+ławki, budka, tablica. W latach 1979 i 1995. Wysokości oszacowane. Sprawdzić: `index.html#1995`, etykieta
+„Dworzec PKS”. Do ustalenia: które sklepy obok (np. duża hala na południu) stały już w latach 90.; model pokazuje
+ich dzisiejsze obrysy.
