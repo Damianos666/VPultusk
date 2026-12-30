@@ -65,3 +65,6 @@ h1 small{display:block;font:600 clamp(18px,4.6vw,24px)/1.2 SS,sans-serif;letter-
 #skok:hover,#skok:focus-visible{outline:3px solid #ffcf77;outline-offset:2px}
 .fo #skok{display:none}
 @media(max-height:500px){#skok{width:104px}}
+
+#fotoE:empty { display: none; }
+#fotoE button.on { background: #e0653f; color: #fff; }

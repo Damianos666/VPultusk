@@ -5,7 +5,8 @@ np. `python3 -m http.server`, potem `http://localhost:8000/index.html`.
 
 - **Z góry**: obracanie i przybliżanie, etykiety zabytków otwierają opis.
 - **Spacer**: poziom oczu; gałka i palec na telefonie, WASD i mysz na komputerze.
-- **Stare zdjęcia** (lata 1914 i 1939): zdjęcia cerkwi i trzy zdjęcia z lat 30. nałożone na model z tego samego miejsca; suwak przechodzi
+- **Stare zdjęcia** (w każdym roku): zdjęcia cerkwi, trzy z lat 30. i pięć powojennych z rynku nałożone na model z tego samego miejsca;
+  przyciski „Wtedy (zdjęcie) / Dziś (model)” i suwak przełączają ten sam kadr; suwak przechodzi
   od zdjęcia do modelu, a zmiana roku pokazuje ten sam kadr w innej epoce.
 - **Co jest pewne?**: koloruje budynki według wiarygodności.
 - Adres zapamiętuje rok (`index.html#1945`); `?widok=spacer` lub `?widok=zamek` ustawia kamerę
@@ -47,6 +48,7 @@ np. `python3 -m http.server`, potem `http://localhost:8000/index.html`.
 
 Zdjęcia `wieza`, `kolegiata` i `rynek` w `miasto/foto/`: domena publiczna, Wikimedia Commons (zmniejszone i przycięte; odnośnik przy każdym zdjęciu
 na stronie). `cerkiew.jpg` (pocztówka, autor i pochodzenie skanu nieustalone) i `cerkiew-ulica.jpg` (J.F. Lehmanns Verlag, 1914–1918,
-Muzeum Narodowe w Warszawie DI 39744; w opisie muzeum „Wszystkie prawa zastrzeżone”): status praw do sprawdzenia przed publikacją. `elewacje.json`, `jezdnia.json`, `fasady.json`, `ulica.json` i `tex/fasady*.jpg` powstały na podstawie zdjęć Mapillary (autorzy: kietlak, Apirnus, grzegorzgj), CC BY-SA 4.0.
+Muzeum Narodowe w Warszawie DI 39744; w opisie muzeum „Wszystkie prawa zastrzeżone”): status praw do sprawdzenia przed publikacją.
+`wieza-kolor`, `rynek-kolor`, `fontanna`, `fontanna-dzieci`, `chodnik`: skany z grupy na Facebooku, autorzy i prawa nieustalone. `elewacje.json`, `jezdnia.json`, `fasady.json`, `ulica.json` i `tex/fasady*.jpg` powstały na podstawie zdjęć Mapillary (autorzy: kietlak, Apirnus, grzegorzgj), CC BY-SA 4.0.
 Dane mapy © współtwórcy OpenStreetMap (ODbL). Wysokości: Terrain Tiles (Mapzen/Tilezen).
 Tekstury i nieba: Poly Haven (CC0). three.js (MIT). Sofia Sans (OFL).

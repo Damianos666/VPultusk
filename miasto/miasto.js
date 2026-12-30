@@ -371,9 +371,9 @@ async function ustaw(rok, szybko) {
   maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
   woda.position.y = e.powodz ? dane.rynek + e.powodz : 0; wsp.uWoda.value = e.powodz ? woda.position.y : -99; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
   MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
-  const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
+  przywroc(); const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
   siatkaKol = null; $('rok').textContent = e.rok; $('tytul').textContent = e.tytul; $('opisH').textContent = e.tytul; $('opisT').textContent = e.tekst; $('opisR').textContent = ''; linki(e, e.zrodla); history.replaceState(null, '', '#' + e.rok); document.title = `Pułtusk ${e.rok}: ${e.tytul}`;
-  gl.shadowMap.needsUpdate = true; wsp.uWzrost.value = szybko || !RUCH ? 1 : 0; $('zaslona').style.opacity = 0; $('tFoto').hidden = !zdjecia.some(z => z.rok === e.rok); if (foto) { $('fotoI').style.opacity = $('fotoS').value = e.rok === foto.rok ? 1 : 0; $('fotoL').textContent = 'Model ' + e.rok; } if (tryb === 'spacer') st.h = podloga(st.x, st.y);
+  gl.shadowMap.needsUpdate = true; wsp.uWzrost.value = szybko || !RUCH ? 1 : 0; $('zaslona').style.opacity = 0; $('tFoto').hidden = false; if (foto) epokiFoto(); if (tryb === 'spacer') st.h = podloga(st.x, st.y);
 }
 function maLiscie() { cienOk = 0; }
 // drzewa z dzisiejszej mapy, które zasłaniałyby cerkiew, są na czas jej istnienia zmniejszane do zera
@@ -413,10 +413,8 @@ function pokazMiniature(nr) {
   skok.title = `${z.t}, ${z.d}`;
   skok.setAttribute('aria-label', 'Przenieś się tutaj — ' + skok.title);
   skok.querySelector('span').textContent = z.k + ' ↗';
-  skok.onclick = async () => {
-    if (z.rok === 1914) await ustaw(z.rok); // cerkwi nie ma w innych latach
+  skok.onclick = () => {
     otworz(nr);
-    $('fotoI').style.opacity = $('fotoS').value = 0;
     $('fotoS').focus();
   };
 }
@@ -424,13 +422,33 @@ let foto = null; const pinT = (() => { const c = document.createElement('canvas'
 const piny = new T.Group(); zdjecia.forEach((z, i) => { const s = new T.Sprite(new T.SpriteMaterial({ map: pinT, sizeAttenuation: false, depthTest: true, toneMapped: false, fog: false })); s.position.set(z.x, z.h + 1, -z.y); s.scale.setScalar(.036); s.userData.i = i; piny.add(s); }); piny.renderOrder = 5; scena.add(piny);
 function kadr() { const w = innerWidth, h = innerHeight, z = foto, W = z.r * z.c > 1 ? Math.min(w, (h - (w < 700 ? 215 : 150)) / z.r / z.c) : Math.max(w, Math.min(w * 1.5, h * .6 / z.r / z.c)), Hh = W * z.r, vis = Hh * z.c, dol = w < 700 ? 215 : 150, gora = w < 700 ? 118 : 0, ox = (w - W) / 2, oy = Math.round(w < 700 ? gora + Math.max(0, h - gora - dol - vis) / 2 : Math.min(0, (h - dol - vis) / 2)), im = $('fotoI');
   Object.assign(im.style, { left: ox + 'px', top: oy + 'px', width: W + 'px', height: vis + 'px' }); kam.fov = 2 * Math.atan(z.r / 2 / z.f) * 180 / Math.PI; kam.aspect = 1 / z.r; kam.setViewOffset(W, Hh, -ox, -oy, w, h); }
-function otworz(i) { const z = zdjecia[i]; foto = { ...z, nr: i }; przelot = null; kontr.enabled = false; document.body.classList.add('fo'); $('foto').hidden = false; const im = $('fotoI'); im.src = U(`foto/${z.i}.jpg`); im.alt = z.t; im.style.opacity = $('fotoS').value = epoka.rok === z.rok ? 1 : 0; $('fotoL').textContent = 'Model ' + epoka.rok; $('fotoR').textContent = z.d; $('fotoP').innerHTML = ''; const a = document.createElement(z.o ? 'a' : 'span'); if (z.o) { a.href = z.o; a.target = '_blank'; a.rel = 'noopener'; } a.textContent = `${z.t}, ${z.d}`; $('fotoP').append(a, `. ${z.a}, ${z.l || 'domena publiczna'}, przycięte`);
-  st.x = z.x; st.y = z.y; kam.near = .15; kam.position.set(z.x, z.h, -z.y); kam.quaternion.fromArray(z.q); const v = new T.Vector3(0, 0, -1).applyQuaternion(kam.quaternion); st.yaw = Math.atan2(-v.x, -v.z); st.pit = 0; piny.visible = false; rozm(); cienOk = 0; }
-function zamknijFoto() { if (!foto) return; pokazMiniature((foto.nr + 1) % zdjecia.length); const wysoko = foto.h - H(foto.x, foto.y) > 5; foto = null; document.body.classList.remove('fo'); $('foto').hidden = true; const { x, y, yaw } = st; piny.visible = true; if (wysoko) { przelacz('lot'); return; } przelacz('spacer'); Object.assign(st, { x, y, yaw, pit: .05 }); st.h = podloga(x, y); }
-$('fotoS').oninput = e => $('fotoI').style.opacity = e.target.value; $('fotoX').onclick = zamknijFoto;
+function otworz(i) { const z = zdjecia[i]; foto = { ...z, nr: i }; przelot = null; kontr.enabled = false; document.body.classList.add('fo'); $('foto').hidden = false; const im = $('fotoI'); im.src = U(`foto/${z.i}.jpg`); im.alt = z.t; im.style.opacity = $('fotoS').value = 1; $('fotoR').textContent = z.d; $('fotoP').innerHTML = ''; const a = document.createElement(z.o ? 'a' : 'span'); if (z.o) { a.href = z.o; a.target = '_blank'; a.rel = 'noopener'; } a.textContent = `${z.t}, ${z.d}`; $('fotoP').append(a, `. ${z.a}, ${z.l || 'domena publiczna'}, przycięte`);
+  st.x = z.x; st.y = z.y; kam.near = .15; kam.position.set(z.x, z.h, -z.y); kam.quaternion.fromArray(z.q); const v = new T.Vector3(0, 0, -1).applyQuaternion(kam.quaternion); st.yaw = Math.atan2(-v.x, -v.z); st.pit = 0; piny.visible = false; rozm(); cienOk = 0; if (epoka.rok !== z.rok) { odslon(); ustaw(z.rok, true); } else epokiFoto(); }
+// przełącznik „wtedy / dziś”: ten sam kadr, model z roku zdjęcia albo dzisiejszy
+function przywroc() { scena.traverse(m => { const u = m.userData; if (m.isInstancedMesh && u.przed) { m.instanceMatrix.array.set(u.przed); u.przed = null; m.instanceMatrix.needsUpdate = true; } }); }
+function odslon() { // w trybie zdjęcia znikają drzewa i auta tuż przed obiektywem, żeby nie zasłaniały kadru
+  przywroc();
+  const M = new T.Matrix4(), v = foto ? new T.Vector3(0, 0, -1).applyQuaternion(kam.quaternion) : null;
+  scena.traverse(m => { if (!m.isInstancedMesh) return; const u = m.userData, a = m.instanceMatrix.array;
+    if (!foto) return; for (let i = 0; i < m.instanceMatrix.count; i++) { m.getMatrixAt(i, M); const dx = M.elements[12] - foto.x, dz = M.elements[14] + foto.y, d = Math.hypot(dx, dz);
+      if (d < 14 || d < (foto.w || 0) && (dx * v.x + dz * v.z) / d > .8) { u.przed ||= a.slice(); a.fill(0, i * 16, i * 16 + 12); m.instanceMatrix.needsUpdate = true; } } });
+  cienOk = 0;
+}
+function epokiFoto() {
+  odslon();
+  $('fotoL').textContent = 'Model ' + epoka.rok;
+  $('fotoE').replaceChildren(...[['Wtedy (zdjęcie)', foto.rok, 1], ['Dziś (model)', 2026, 0]].map(([n, r, op]) => { const b = document.createElement('button'); b.textContent = n; b.dataset.rok = r; b.dataset.op = op;
+    b.onclick = () => { $('fotoI').style.opacity = $('fotoS').value = op; if (epoka.rok !== r) ustaw(r); else zaznacz(); }; return b; }));
+  zaznacz();
+}
+function zaznacz() { // który z dwóch stanów widać; w pośrednim położeniu suwaka żaden
+  for (const b of $('fotoE').children) { const on = +$('fotoS').value === +b.dataset.op && epoka.rok === +b.dataset.rok; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+}
+function zamknijFoto() { if (!foto) return; pokazMiniature((foto.nr + 1) % zdjecia.length); const wysoko = foto.h - H(foto.x, foto.y) > 5; foto = null; odslon(); document.body.classList.remove('fo'); $('foto').hidden = true; const { x, y, yaw } = st; piny.visible = true; if (wysoko) { przelacz('lot'); return; } przelacz('spacer'); Object.assign(st, { x, y, yaw, pit: .05 }); st.h = podloga(x, y); }
+$('fotoS').oninput = e => { $('fotoI').style.opacity = e.target.value; zaznacz(); }; $('fotoX').onclick = zamknijFoto;
 const obok = k => { const n = zdjecia.length; let i = foto.nr; do i = (i + k + n) % n; while (zdjecia[i].rok !== foto.rok); otworz(i); }; $('fotoD').onclick = () => obok(1); $('fotoW').onclick = () => obok(-1);
 { let a = null; const ray = new T.Raycaster(); gl.domElement.addEventListener('pointerdown', e => a = [e.clientX, e.clientY, performance.now()]); gl.domElement.addEventListener('pointerup', e => { if (!a || foto || Math.hypot(e.clientX - a[0], e.clientY - a[1]) > 8 || performance.now() - a[2] > 500) return; let n = -1, m = 30; const v = new T.Vector3(); piny.children.forEach(s => { if (!s.visible) return; v.copy(s.position).project(kam); if (v.z > 1) return; const q = Math.hypot((v.x + 1) / 2 * innerWidth - e.clientX, (1 - v.y) / 2 * innerHeight - e.clientY); if (q < m) { m = q; n = s.userData.i; } }); if (n >= 0) otworz(n); }); }
-$('tFoto').onclick = () => { let n = 0, m = 1e9; const x = tryb === 'spacer' ? st.x : kontr.target.x, y = tryb === 'spacer' ? st.y : -kontr.target.z; zdjecia.forEach((z, i) => { const q = Math.hypot(z.x - x, z.y - y); if (z.rok === epoka.rok && q < m) { m = q; n = i; } }); otworz(n); };
+$('tFoto').onclick = () => { let n = 0, m = 1e9; const x = tryb === 'spacer' ? st.x : kontr.target.x, y = tryb === 'spacer' ? st.y : -kontr.target.z; zdjecia.forEach((z, i) => { const q = Math.hypot(z.x - x, z.y - y) + (z.rok === epoka.rok ? 0 : 60); if (q < m) { m = q; n = i; } }); otworz(n); };
 
 // ---------- interfejs ----------
 $('os').append(...EPOKI.map(e => { const b = document.createElement('button'); b.textContent = e.rok; b.dataset.r = e.rok; b.setAttribute('aria-label', `${e.rok}: ${e.tytul}`); b.onclick = () => ustaw(e.rok); return b; }));
@@ -448,7 +466,7 @@ function klatka(t) {
   if (wsp.uWzrost.value < 1) { wsp.uWzrost.value = Math.min(1, wsp.uWzrost.value + dt / 1.1); cienOk = 0; }
   if (foto) ; else if (tryb === 'spacer') idz(dt); else { if (przelot) { przelot.t = Math.min(1, przelot.t + dt * 1000 / przelot.ms); const k = przelot.t, s = k * k * (3 - 2 * k); kam.position.lerpVectors(przelot.a, przelot.b, s); kontr.target.lerpVectors(przelot.c, przelot.d, s); if (k === 1) przelot = null; } kontr.target.x = T.MathUtils.clamp(kontr.target.x, x0 + 100, X1 - 100); kontr.target.z = T.MathUtils.clamp(kontr.target.z, -Y1 + 100, -y0 - 100); kontr.update(); const m = Math.max(H(kam.position.x, -kam.position.z), woda.position.y) + 2; if (kam.position.y < m) kam.position.y = m; }
   if (dym.visible) for (const s of dym.children) { const { k, f } = s.userData, [x, y] = KOMINY[k], q = (t / 1000 * .045 + f + k * .13) % 1; s.position.set(x + q * 60 + Math.sin(q * 6 + k) * 5, H(x, y) + 5 + q * 85, -y - q * 22); s.scale.setScalar(9 + q * 58); s.material.opacity = Math.sin(Math.min(1, q * 1.1) * Math.PI) * (epoka.ogien ? .8 : .45); s.material.color.set(epoka.ogien && q < .14 ? 0x8a4a28 : 0x4a4542); }
-  if (!foto) for (const s of piny.children) { const q = s.position.distanceTo(kam.position); s.visible = zdjecia[s.userData.i].rok === epoka.rok && q > 4 && q < (tryb === 'spacer' ? 90 : 420); }
+  if (!foto) for (const s of piny.children) { const q = s.position.distanceTo(kam.position); s.visible = q > 4 && q < (tryb === 'spacer' ? 90 : 420); }
   if (tryb === 'lot' && !foto) { const w = innerWidth, h = innerHeight, zaj = []; etyk.map(e => ({ e, d: vv.copy(e.v).distanceTo(kam.position), p: vv.project(kam).clone() })).sort((a, b) => a.d - b.d).forEach(({ e, p }) => { const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, s = (e.w ||= e.b.offsetWidth) / 2 + 4, ok = p.z < 1 && x > s && x < w - s && y > (x - s < 300 ? w < 700 ? 165 : 212 : 60) && y < h - 120 && !(epoka.rok < 1700 && e.k === 'jozef') && !(e.k === 'cerkiew' && (epoka.rok < 1905 || epoka.rok >= 1925)) && !zaj.some(q => Math.abs(q[0] - x) < q[2] + s && Math.abs(q[1] - y) < 34); if (ok) zaj.push([x, y, s]); e.b.style.visibility = ok ? '' : 'hidden'; e.b.style.transform = `translate(${x}px,${y}px) translate(-50%,calc(-100% - 20px))`; }); }
   cienie(); gl.render(scena, kam);
   // dopasowanie ostrości do wydajności telefonu
