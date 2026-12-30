@@ -15,8 +15,7 @@ button{background:none;border:0;cursor:pointer}
 header{position:fixed;top:calc(12px + var(--t));left:calc(18px + var(--l));right:18px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 h1{font:700 clamp(76px,19vw,132px)/.8 SSX,sans-serif;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(12,24,30,.55)}
 h1 small{display:block;font:600 clamp(18px,4.6vw,24px)/1.2 SS,sans-serif;letter-spacing:0;margin-top:12px}
-.pigulka{pointer-events:auto;text-decoration:none;background:var(--tafla);border-radius:99px;padding:10px 16px;font-weight:600;font-size:15px}
-.prawa{display:grid;justify-items:end;gap:7px}.osm{pointer-events:auto;font-size:12px;text-decoration:none;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+ .prawa{display:grid;justify-items:end;gap:7px}.osm{pointer-events:auto;font-size:12px;text-decoration:none;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 #os{position:fixed;left:0;right:0;bottom:0;padding:0 calc(10px + var(--l)) calc(8px + var(--b));display:flex;background:var(--tafla);justify-content:center}
 #os button{position:relative;flex:1;max-width:130px;padding:20px 0 8px;font:700 24px/1 SSX,sans-serif;color:var(--cicho)}
 #os button:before{content:"";position:absolute;top:10px;left:0;right:0;height:2px;background:#4b5e5a}

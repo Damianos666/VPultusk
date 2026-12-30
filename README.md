@@ -1,11 +1,4 @@
-# AR — stary Pułtusk na tle dzisiejszego miasta (MVP)
-
-W repozytorium są dwie strony:
-
-- `ar.html`: aparat AR, stare zdjęcie nałożone na obraz z kamery (opis niżej),
-- `index.html`: wirtualny Pułtusk w 3D w siedmiu latach (1657, 1806, 1875, 1939, 1945, 1979, 2026).
-
-## Miasto 3D (`index.html`)
+# Wirtualny Pułtusk 1657–2026
 
 Strona statyczna, bez kroku budowania. Wymaga serwera HTTP (moduły JS i pliki danych),
 np. `python3 -m http.server`, potem `http://localhost:8000/index.html`.
@@ -54,41 +47,3 @@ Stare zdjęcia w `miasto/foto/`: domena publiczna, Wikimedia Commons (zmniejszon
 na stronie). `elewacje.json`, `jezdnia.json`, `fasady.json`, `ulica.json` i `tex/fasady*.jpg` powstały na podstawie zdjęć Mapillary (autorzy: kietlak, Apirnus, grzegorzgj), CC BY-SA 4.0.
 Dane mapy © współtwórcy OpenStreetMap (ODbL). Wysokości: Terrain Tiles (Mapzen/Tilezen).
 Tekstury i nieba: Poly Haven (CC0). three.js (MIT). Sofia Sans (OFL).
-
-# Aparat AR
-
-Prosta aplikacja webowa (bez instalacji, bez build stepu) do jak najdokładniejszego
-nałożenia jednego archiwalnego zdjęcia na obraz z kamery telefonu/laptopa.
-
-## Jak to działa
-
-1. Otwórz `ar.html` w przeglądarce (najlepiej na telefonie, z dostępem do kamery
-   tylnej — wymagane HTTPS lub `localhost`).
-2. Wybierz plik ze starym zdjęciem Pułtuska (przycisk „Zdjęcie”).
-3. Stań w miejscu, z którego zdjęcie było prawdopodobnie zrobione, i przeciągnij
-   4 czerwone punkty (rogi zdjęcia) tak, aby charakterystyczne elementy budynków
-   na starym zdjęciu pokryły się z tymi samymi elementami widocznymi dziś przez kamerę.
-4. Suwakiem „Przezroczystość” możesz płynnie porównywać wtedy/teraz.
-5. „Zapisz dopasowanie” zapamiętuje ustawione punkty w przeglądarce (localStorage),
-   pod nazwą pliku — przy ponownym wybraniu tego samego zdjęcia wczytają się automatycznie
-   albo przez przycisk „Wczytaj zapisane”.
-
-## Dlaczego tak dokładnie
-
-Dopasowanie nie jest zwykłym przesunięciem/skalowaniem — to pełna transformacja
-projekcyjna (homografia) między czterema rogami zdjęcia a dowolnym czworokątem
-wskazanym na żywym obrazie z kamery (CSS `matrix3d`). Dzięki temu zdjęcie
-poprawnie „siada" na perspektywę dzisiejszej ulicy, nawet jeśli było robione
-pod kątem.
-
-## Ograniczenia tego MVP
-
-- Dopasowanie jest zapisywane **lokalnie w przeglądarce** (localStorage) —
-  inne osoby wchodzące na stronę go nie zobaczą. To świadomy zakres MVP:
-  najpierw dopracowujemy dokładność samego nakładania dla jednego zdjęcia.
-  Współdzielenie dopasowań między użytkownikami (np. przez GPS/kompas + bazę
-  danych) to kolejny krok.
-- Brak automatycznego rozpoznawania obrazu — dopasowanie jest ręczne, ale
-  za to maksymalnie precyzyjne.
-- Cyfrowy zoom kamery („Kamera +/−”) to tylko przybliżenie kadru, nie zastępuje
-  prawdziwego zoomu optycznego telefonu.
