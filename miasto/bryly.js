@@ -188,6 +188,13 @@ export function zabytki(g, e, b, H) {
       const ft = R > 2000 && b.ratusz.ft; // dziś: elewacje ze zdjęć, szczyty tylko od frontu i z tyłu
       if (ft) r.forEach((a, i) => g.foto(a, r[(i + 1) % 4], zz, zz + 11.9, ft.s.find(q => q[0] === i)));
       else { g.mur('tynk', r, zz, zz + 4.2, { typ: OKNO.palac, kom: 2.9, pietro: 4.2, kol: ZOLTY, drzwi: 3 }); g.mur('tynk', r, zz + 4.2, zz + 11.6, { typ: OKNO.palac, kom: 2.9, pietro: 3.7, kol: BIEL }); }
+      if (!ft && R === 1979) { // balkon nad wejściem i boniowany parter od frontu (zdjęcie z amfibiami)
+        const d = i => Math.hypot((r[i][0] + r[(i + 1) % 4][0]) / 2 + 31.8, (r[i][1] + r[(i + 1) % 4][1]) / 2 - 74.3), i = [0, 1, 2, 3].sort((a, b) => d(a) - d(b))[0], A = r[i], B = r[(i + 1) % 4], L = dist(A, B), u2 = nor(sub(B, A)), Q = (t, e) => [A[0] + u2[0] * t + u2[1] * e, A[1] + u2[1] * t - u2[0] * e];
+        for (const h of [.7, 1.45, 2.2, 2.95, 3.7]) g.panel('tynk', A, B, L / 2, L, zz + h, zz + h + .07, [.55, .53, .48], 0, .07);
+        const plyta = [Q(L / 2 - 2.6, 1.1), Q(L / 2 + 2.6, 1.1), Q(L / 2 + 2.6, 0), Q(L / 2 - 2.6, 0)]; g.mur('tynk', plyta, zz + 4.25, zz + 4.5, { kol: BI }); g.plaski('tynk', plyta, zz + 4.5, BI);
+        for (let t = -2.55; t <= 2.56; t += .3) g.mur('blacha', prost(...Q(L / 2 + t, 1.04), .06, .06), zz + 4.5, zz + 5.4, { kol: [.1, .1, .11] });
+        g.sciana('blacha', Q(L / 2 - 2.6, 1.04), Q(L / 2 + 2.6, 1.04), zz + 5.38, zz + 5.48, { kol: [.1, .1, .11] });
+      }
       g.profil('tynk', r, [[1, zz + 4], [1.012, zz + 4.1], [1.012, zz + 4.35], [1, zz + 4.45]], BI); g.profil('tynk', r, [[1, zz + 11.2], [1.03, zz + 11.6], [1.03, zz + 11.9]], BI);
       g.dachF('dach', b.ratusz.v, b.ratusz.f, zz + 11.9, DACH, .52);
       const s = ft ? prost(cx, cy, 10, 10, o) : prost(cx, cy, 11.6, 11.6, o); g.mur('tynk', s, zz + 12.6, zz + 18.6, { kol: BI }); g.profil('tynk', s, [[1, zz + 17.6], [1.03, zz + 17.8], [1.03, zz + 18], [1, zz + 18.1]], BI); g.profil('tynk', s, [[1, zz + 18.4], [1.07, zz + 18.9], [1.07, zz + 19.2]], BI); g.profil('blacha', s, [[1.07, zz + 19.2], [0, zz + 19.7]], [.7, .68, .62]);
@@ -222,6 +229,11 @@ export function zabytki(g, e, b, H) {
     g.mur('tynk', pr, z, z + 14.6, { typ: OKNO.luk, kom: 4.6, pietro: 10.5, od: z + 3, kol });
     const A = P(41.5, 0), top = [A[0], z + 21.6, -A[1]], rr = [P(41.5, -6.6), P(57.2, -6.6), P(62.1, -2.8), P(62.1, 2.8), P(57.2, 6.6), P(41.5, 6.6)], K = P(55, 0), kt = [K[0], z + 21.6, -K[1]], G = p => [p[0], z + 14.3, -p[1]];
     g.poly(km, [G(rr[0]), G(rr[1]), kt, top], null, null, KD); g.poly(km, [G(rr[4]), G(rr[5]), top, kt], null, null, KD); for (const [i, j] of [[1, 2], [2, 3], [3, 4]]) g.poly(km, [G(rr[i]), G(rr[j]), kt], null, null, KD);
+    // boczne ściany ze zdjęć z 1979 r.: pilastry i okrągłe okienka nad oknami naw
+    if (R === 1979) { let o2 = ring('kolegiata'); if (o2.reduce((s, A, i) => { const B = o2[(i + 1) % o2.length]; return s + A[0] * B[1] - B[0] * A[1]; }, 0) < 0) o2 = [...o2].reverse(); // wnętrze po lewej
+      o2.forEach((A, i) => { const B = o2[(i + 1) % o2.length], L = dist(A, B); if (L < 9) return; const n = Math.max(1, Math.round(L / 5.4));
+        for (let k = 0; k <= n; k++) g.panel('tynk', A, B, Math.min(L - .35, Math.max(.35, k * L / n)), .6, z, z + 7.4, [1.12, 1.1, 1.04], 0, .16);
+        for (let k = 0; k < n; k++) { const t = (k + .5) * L / n; g.panel('tynk', A, B, t, 1.15, z + 6.55, z + 7.45, [1.15, 1.13, 1.08], .45, .1); g.panel('tynk', A, B, t, .75, z + 6.65, z + 7.3, [.09, .09, .1], .33, .13); } }); }
     // transept i zakrystia
     for (const s of [-1, 1]) { const c = P(37, s * 9), q = prost(c[0], c[1], 9, 9, o); g.mur('tynk', q, z, z + 11.5, { typ: OKNO.luk, kom: 5, pietro: 5.6, kol }); g.dwuspad(km, 'tynk', [q[1], q[2], q[3], q[0]], z + 11.5, 3.2, KD, kol); }
     // fasada: ośmioboczne kaplice z kopułami i szczyt z wolutami

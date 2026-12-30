@@ -282,3 +282,20 @@ uzyskać zgody (Muzeum Regionalne, Pultusk24, autorzy) albo usunąć `miasto/fot
 **Włączenie do `main`.** 30.12.2026, na zgodę właściciela: meteoryt 1868, porównania i galeria powodzi 1979, poprawka
 wysokości ratusza i kolegiaty. Zdjęcia włączono mimo braku zgód autorów; na prośbę uprawnionego należy je usunąć.
 
+
+**Dopasowanie do zdjęć z powodzi (30.12.2026, tylko na gałęzi).** W 1979 r.: rząd straganów na Rynku (położenie
+z dwóch zdjęć, wysokość liczona od lustra wody), balkon i boniowany parter ratusza, pilastry i okulusy kolegiaty
+(słabo widoczne). Nieumiejscowione, czekają na wskazanie przez właściciela: Dom Rzemiosła z arkadami, restauracja
+z pomostami, popiersie przy baszcie, ulica z balkonem i murkiem, ulica z białymi słupkami.
+Niezrobione: pozostałe epoki i budynki nie były porównywane ze zdjęciami.
+
+**„Zajrzyj pod Rynek” (rok 2026, tylko na gałęzi).** Płyta rynku unosi się i odsłania poglądowy wykop.
+Z wyszukiwarki (samych tekstów nie otwarto): W. Pela, „Rynek w Pułtusku w świetle źródeł archeologicznych”,
+KHKM 1992, nr 3, s. 347-363 (drewno z najniższych warstw: lata 40. i 50. XIV w., za M. Starskim); droga z bali z XVI w.
+znaleziona przy pracach ciepłowniczych (pultusk.biz). Gród XIII w. badano na wzgórzu zamkowym, nie pod Rynkiem.
+Głębokość: właściciel pamięta 2-3 m; przekazana przez niego informacja mówi o hipotetycznych 1,5-4 m.
+Do zdobycia: artykuł Peli, karty AZP, raporty z nadzorów (WUOZ, delegatura w Ciechanowie), wiercenia
+geotechniczne, archiwum Muzeum Regionalnego. Sprawdzić: `index.html#2026`, przycisk pod opisem.
+
+**Oś lat (30.12.2026, tylko na gałęzi).** Wybrany rok stoi na środku, sąsiednie widać po bokach, oś przesuwa się
+palcem (na komputerze kółkiem). Sprawdzone w przeglądarce testowej o szerokości telefonu, samo przesuwanie palcem nie.

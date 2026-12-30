@@ -2,6 +2,7 @@ import * as T from './vendor/three.min.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
+import { wykop, DOL, DOL_GLSL, uniformDolu } from './wykop.js';
 import { Zbior, OKNO, h01, zabytki, mury, prost, nkat, CERKIEW } from './bryly.js';
 
 const $ = i => document.getElementById(i), U = f => new URL(f, import.meta.url).href;
@@ -158,17 +159,20 @@ function maluj(e, bud) {
 function malujCien(bud) {
   const a = cien.getContext('2d'); a.setTransform(1, 0, 0, 1, 0, 0); a.fillStyle = '#fff'; a.fillRect(0, 0, cien.width, cien.height); a.setTransform(1 / 1.5, 0, 0, 1 / 1.5, 0, 0); a.shadowColor = 'rgba(0,0,0,.75)'; a.shadowBlur = 5; a.fillStyle = '#333'; for (const b of bud) { linia(a, b.p); a.closePath(); a.fill(); } cienT.needsUpdate = true;
 }
+const DOLU = uniformDolu();
 { // siatka terenu z rozciągniętym brzegiem
   const P = [], I = [], N = nx + 2, M = ny + 2, far = 5200;
   for (let j = -1; j <= ny; j++) for (let i = -1; i <= nx; i++) { const a = Math.min(nx - 1, Math.max(0, i)), b = Math.min(ny - 1, Math.max(0, j)); let x = x0 + a * step, y = y0 + b * step; const h = teren[b * nx + a] / 100; if (i < 0) x -= far; if (i >= nx) x += far; if (j < 0) y -= far; if (j >= ny) y += far; P.push(x, h, -y); }
   for (let j = 0; j < M - 1; j++) for (let i = 0; i < N - 1; i++) { const k = j * N + i; I.push(k, k + 1, k + N + 1, k, k + N + 1, k + N); }
   const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setIndex(I); q.computeVertexNormals();
   const m = new T.MeshStandardMaterial({ roughness: .97 }); const gu = { tG: { value: X.grass }, tG2: { value: X.grass2 }, tGn: { value: X.grassN }, tC: { value: X.cobble }, tCn: { value: X.cobbleN }, tA: { value: X.asphalt }, tD: { value: X.dirt }, tDn: { value: X.dirtN }, tS: { value: X.snow }, tM: { value: maskT }, tO: { value: cienT }, uDzis: { value: 0 }, uB: { value: new T.Vector4(x0, Y1, X1 - x0, Y1 - y0) }, uZima: { value: 0 } }; m.userData = gu;
-  m.onBeforeCompile = s => { Object.assign(s.uniforms, gu, wsp);
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, gu, wsp, DOLU);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;varying vec3 vNw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position;vNw=normal;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+      ${DOL_GLSL}
       varying vec3 vP;varying vec3 vNw;uniform sampler2D tG,tG2,tGn,tC,tCn,tA,tD,tDn,tS,tM,tO;uniform vec4 uB;uniform float uSnieg,uPewne,uWoda,uZima,uDzis;vec3 gN=vec3(0.);float gR=.97;vec2 los(vec2 c){return fract(sin(vec2(dot(c,vec2(127.1,311.7)),dot(c,vec2(269.5,183.3))))*43758.5453);}`)
-      .replace('#include <map_fragment>', `{ vec2 p=vP.xz; vec2 mu=vec2((p.x-uB.x)/uB.z,1.-(p.y+uB.y)/uB.w); vec3 M=vec3(0.);float ao=1.; if(mu.x>0.&&mu.x<1.&&mu.y>0.&&mu.y<1.){M=texture2D(tM,mu).rgb;ao=texture2D(tO,mu).r;}
+      .replace('#include <map_fragment>', `if(wDole(vP))discard;
+      { vec2 p=vP.xz; vec2 mu=vec2((p.x-uB.x)/uB.z,1.-(p.y+uB.y)/uB.w); vec3 M=vec3(0.);float ao=1.; if(mu.x>0.&&mu.x<1.&&mu.y>0.&&mu.y<1.){M=texture2D(tM,mu).rgb;ao=texture2D(tO,mu).r;}
         float mac=clamp(((texture2D(tG2,p/310.,1.5).g*.6+texture2D(tG2,p/83.,1.5).g*.4)-.122)*7.+.5,0.,1.);
         vec3 g=mix(texture2D(tG,p/3.1).rgb,texture2D(tG,p.yx/13.7).rgb,.45); float gl=dot(g,vec3(.33)); vec3 lato=mix(vec3(gl)*vec3(.52,.66,.24),g*vec3(.55,.8,.3),.35)*mix(.5,1.05,mac); vec3 zim=g*vec3(1.05,.93,.72)*mix(.65,1.1,mac); g=mix(lato,zim,uZima);
         vec3 dr=texture2D(tD,p/4.3).rgb; g=mix(g,dr*1.1,smoothstep(.62,1.,mac+gl*.6)*.3);
@@ -192,8 +196,8 @@ function malujCien(bud) {
 const fala = (() => { const n = 256, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(n, n), f = []; for (let i = 0; i < 26; i++) { const k = 1 + (h01(i, 1) * 13 | 0), l = 1 + (h01(i, 2) * 13 | 0) * (h01(i, 3) > .5 ? 1 : -1); f.push([k, l, h01(i, 4) * 7, 1 / Math.hypot(k, l) ** .8]); }
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let a = 0, b = 0; for (const [k, l, p, w] of f) { const s = Math.cos((k * i + l * j) / n * 6.28318 + p) * w; a += s * k; b += s * l; } const o = (j * n + i) * 4; im.data[o] = 128 + a * 5; im.data[o + 1] = 128 + b * 5; im.data[o + 2] = 255; im.data[o + 3] = 255; } x.putImageData(im, 0, 0); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; })();
 const wodaM = new T.MeshStandardMaterial({ color: 0x24332f, roughness: .09, metalness: 0, normalMap: fala, normalScale: new T.Vector2(.22, .22), envMapIntensity: 1.5, transparent: true, opacity: .93 });
-wodaM.onBeforeCompile = s => { s.uniforms.uT = wsp.uT; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=(modelMatrix*vec4(position,1.)).xyz;');
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;uniform float uT;').replace('#include <normal_fragment_maps>', `{ vec2 p=vP.xz; float dd=length(cameraPosition-vP); vec3 a=texture2D(normalMap,p/19.+vec2(uT*.012,uT*.008)).xyz*2.-1.,b=texture2D(normalMap,p.yx/53.+vec2(-uT*.006,uT*.007)).xyz*2.-1.; vec2 n=(a.xy+b.xy)*normalScale.x/(1.+dd*.0016); normal=normalize((viewMatrix*vec4(normalize(vec3(n.x,1.,n.y)),0.)).xyz); }`); };
+wodaM.onBeforeCompile = s => { s.uniforms.uT = wsp.uT; Object.assign(s.uniforms, DOLU); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=(modelMatrix*vec4(position,1.)).xyz;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vP;uniform float uT;\n${DOL_GLSL}`).replace('#include <map_fragment>', 'if(wDole(vP))discard;').replace('#include <normal_fragment_maps>', `{ vec2 p=vP.xz; float dd=length(cameraPosition-vP); vec3 a=texture2D(normalMap,p/19.+vec2(uT*.012,uT*.008)).xyz*2.-1.,b=texture2D(normalMap,p.yx/53.+vec2(-uT*.006,uT*.007)).xyz*2.-1.; vec2 n=(a.xy+b.xy)*normalScale.x/(1.+dd*.0016); normal=normalize((viewMatrix*vec4(normalize(vec3(n.x,1.,n.y)),0.)).xyz); }`); };
 const woda = new T.Mesh(new T.PlaneGeometry(13000, 13000).rotateX(-Math.PI / 2), wodaM); woda.receiveShadow = true; scena.add(woda);
 
 // ---------- drzewa ----------
@@ -328,6 +332,17 @@ const posadowienie = e => { if (!e.korekta) return H;
   const q = Object.entries(e.korekta).map(([m, dz]) => { const p = LM[m].p, xs = p.filter((_, i) => !(i % 2)), ys = p.filter((_, i) => i % 2); return [Math.min(...xs) / 10 - 4, Math.max(...xs) / 10 + 4, Math.min(...ys) / 10 - 4, Math.max(...ys) / 10 + 4, dz]; });
   return (x, y) => H(x, y) + (q.find(([a, b, c, d]) => x >= a && x <= b && y >= c && y <= d)?.[4] || 0);
 };
+// stragany na rynku ze zdjęć z 1979 r.: wysokość dachu liczona od lustra wody, bo tak widać je na fotografiach
+function stragany(g, H, woda) {
+  g.cert = .5; const A = [-70, 134], B = [-130, 229], L = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], N = Math.round(L / 3.2), P = (t, s, h) => [A[0] + u[0] * t - u[1] * s, h, -(A[1] + u[1] * t + u[0] * s)];
+  for (let i = 0; i < N; i++) {
+    const a = i * L / N, b = a + L / N - .12, k = .9 + .12 * h01(i, 4), kol = [k * .86, k * .86, k * .84];
+    g.poly('blacha', [P(a, -1.9, woda + 1.1), P(b, -1.9, woda + 1.1), P(b, 0, woda + 1.8), P(a, 0, woda + 1.8)], null, null, kol);
+    g.poly('blacha', [P(a, 0, woda + 1.8), P(b, 0, woda + 1.8), P(b, 1.9, woda + 1.1), P(a, 1.9, woda + 1.1)], null, null, kol);
+    for (const s of [-1.7, 1.7]) for (const t of [a + .1, (a + b) / 2]) { const p = P(t, s, 0); g.mur('blacha', prost(p[0], -p[2], .09, .09), H(p[0], -p[2]), woda + 1.18, { kol: [.16, .16, .17] }); }
+  }
+  g.cert = 1;
+}
 function buduj(e) {
   const g = new Zbior(), R = e.rok, wid = [];
   const grod = R < 1400;
@@ -371,7 +386,7 @@ function buduj(e) {
       } if (stary && !dr && !b.g) g.cert = g.cert; if (b.c) g.plaski(dm, b.c.map(i => [b.v[i * 3] / 10, b.v[i * 3 + 1] / 10]), hh + b.v[b.c[0] * 3 + 2] / 10 * (b.k === 'house' ? .85 : 1), dk); }
     else { g.mur(mat, r, hh, hh + .55, { kol, od: hh - 9 }); g.plaski('papa', r, hh + .1, [.75, .76, .78]); }
   }
-  g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, posadowienie(e)); if (R < 1850 && !grod) mury(g, dane.island, H, doDrogi, R < 1700 ? 1 : .7);
+  g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, posadowienie(e)); if (R === 1979) stragany(g, H, dane.rynek + e.powodz); if (R < 1850 && !grod) mury(g, dane.island, H, doDrogi, R < 1700 ? 1 : .7);
   // mosty
   for (const r of grod ? [] : dane.roads) if (r.b && (r.o || R >= 1950) && !(r.n === 'Aleksandra Gajkowicza' && R < 2015) && !(R < 1950 && r.n !== 'Most Świętojański' && Math.hypot(r.p[0] / 10 + 240, r.p[1] / 10 + 53) < 26)) { // kładki po bokach mostu są dzisiejsze
     const p = r.p, n = p.length, dl = Math.hypot(p[n - 2] - p[0], p[n - 1] - p[1]) / 10, A = [p[0] / 10, p[1] / 10], B = [p[n - 2] / 10, p[n - 1] / 10], ha = Math.max(H(...A), 1.6) + .12, hb = Math.max(H(...B), 1.6) + .12, u = [(B[0] - A[0]) / dl, (B[1] - A[1]) / dl], N = Math.max(3, dl / 8 | 0), w = r.w / 2 + .5, dw = R < 1850; g.cert = R > 2000 ? .5 : 0;
@@ -395,12 +410,12 @@ const wys = () => kam.aspect < 1 ? 1.35 : 1;
 const widokOg = ms => { const t = cel(0, 60, 4), k = wys(); lec(new T.Vector3(175 * k, 130 * k + 6, 205 * k), t, ms); };
 async function ustaw(rok, szybko) {
   const e = EPOKI.find(q => q.rok === rok) || EPOKI.at(-1), nr = ++ladow; if (epoka === e) return;
-  document.querySelectorAll('#os button').forEach(b => { const o = +b.dataset.r === e.rok; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
+  document.querySelectorAll('#os button').forEach(b => { const o = +b.dataset.r === e.rok; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); }); naSrodek(!szybko && RUCH);
   if (!szybko && RUCH) { $('zaslona').firstElementChild.textContent = pamiec[e.rok] ? '' : e.mono; $('zaslona').style.opacity = 1; await new Promise(r => setTimeout(r, 290)); } if (nr !== ladow) return;
   try { await niebo(e.niebo); } catch { /* bez nieba też działa */ } if (nr !== ladow) return;
   if (e.rok > 2000) { await wczytajUlice(); if (nr !== ladow) return; if (!fasady) dograjFasady(); }
   const p = pamiec[e.rok] ||= buduj(e); if (bieg) scena.remove(bieg.gr); bieg = p; scena.add(p.gr); epoka = e;
-  maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uNoc.value = e.niebo === 'noc' ? 1 : 0; koniecFilmu(false); $('met').hidden = e.rok !== 1868; $('gal').hidden = e.rok !== 1979; gZamknij(); $('mapa').hidden = true; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
+  maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uNoc.value = e.niebo === 'noc' ? 1 : 0; koniecFilmu(false); $('met').hidden = e.rok !== 1868; $('gal').hidden = e.rok !== 1979; gZamknij(); zamknijWykop(false); $('podW').hidden = e.rok !== 2026; $('mapa').hidden = true; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 ? 1 : 0;
   woda.position.y = e.powodz ? dane.rynek + e.powodz : 0; wsp.uWoda.value = e.powodz ? woda.position.y : -99; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
   MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
   przywroc(); for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) karczuj(m, e.rok < 1400); const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
@@ -522,6 +537,22 @@ $('mLot').onclick = pokazBolid; $('mMapa').onclick = pokazMape; $('mapaX').oncli
 $('kPomin').onclick = () => koniecFilmu(true); $('kCisza').onclick = () => { cicho = !cicho; film?.d?.wycisz(cicho); $('kCisza').textContent = cicho ? 'Włącz dźwięk' : 'Wycisz'; };
 addEventListener('keydown', e => { if (e.code === 'Escape') koniecFilmu(false); });
 
+// ---------- zajrzyj pod Rynek ----------
+let dziura = null;
+function otworzWykop() {
+  if (dziura) return; if (tryb !== 'lot') przelacz('lot');
+  dziura = { w: wykop(scena, H, X.cobble), t0: performance.now(), widok: [kam.position.clone(), kontr.target.clone()], min: kontr.minDistance };
+  DOLU.uDolO.value.z = 1; kontr.minDistance = 6; $('pod').hidden = false; $('opis').hidden = true; document.body.classList.add('wykop');
+  const [ax, ay] = dziura.w.os, pion = kam.aspect < 1, [kx, ky] = pion ? [-ax * 40, -ay * 40] : [-ay * 34 - ax * 10, ax * 34 - ay * 10];
+  lec(new T.Vector3(DOL.x + kx, dziura.w.z + (pion ? 40 : 30), -(DOL.y + ky)), new T.Vector3(DOL.x, dziura.w.z - (pion ? 7 : 3), -DOL.y), 1600); cienOk = 0;
+}
+function zamknijWykop(wroc) {
+  if (!dziura) return; dziura.w.usun(); DOLU.uDolO.value.z = 0; kontr.minDistance = dziura.min; $('pod').hidden = true; $('opis').hidden = false; document.body.classList.remove('wykop');
+  if (wroc) lec(...dziura.widok, 1200); dziura = null; cienOk = 0;
+}
+$('mPod').onclick = otworzWykop; $('podX').onclick = () => zamknijWykop(true);
+addEventListener('keydown', e => { if (e.code === 'Escape') zamknijWykop(true); });
+
 // ---------- galeria zdjęć z powodzi ----------
 let galeria = null, gNr = 0;
 function gPokaz(k) {
@@ -539,6 +570,10 @@ addEventListener('keydown', e => { if ($('galeria').hidden) return; if (e.code =
 
 // ---------- interfejs ----------
 $('os').append(...EPOKI.map(e => { const b = document.createElement('button'); b.textContent = e.n || e.rok; b.dataset.r = e.rok; b.setAttribute('aria-label', `${e.n || e.rok}: ${e.tytul}`); b.onclick = () => ustaw(e.rok); return b; }));
+// wybrany rok stoi na środku osi, sąsiednie widać po bokach i można je przesuwać
+function naSrodek(plynnie) { const os = $('os'), b = os.querySelector('.on'); if (b) os.scrollTo({ left: b.offsetLeft - (os.clientWidth - b.offsetWidth) / 2, behavior: plynnie ? 'smooth' : 'auto' }); }
+$('os').addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { $('os').scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+addEventListener('resize', () => naSrodek(false));
 const etyk = Object.entries(MIEJSCA).map(([k, m]) => { const b = document.createElement('button'); b.className = 'et'; b.textContent = m.n; b.onclick = () => miejsce(k); $('etykiety').append(b); return { b, k, v: new T.Vector3(m.p[0], H(m.p[0], m.p[1]) + m.p[2], -m.p[1]) }; });
 $('tLot').onclick = () => tryb === 'lot' ? widokOg() : przelacz('lot'); $('tSpacer').onclick = () => tryb !== 'spacer' && przelacz('spacer'); $('opisX').onclick = () => $('opis').classList.toggle('zwin');
 $('tPewne').onclick = () => { const o = !wsp.uPewne.value; wsp.uPewne.value = +o; $('tPewne').classList.toggle('on', o); $('tPewne').setAttribute('aria-pressed', o); $('legenda').hidden = !o; };
@@ -552,8 +587,9 @@ function klatka(t) {
   const dt = Math.min(.05, (t - pop) / 1000), surowe = t - pop; pop = t; wsp.uT.value = t / 1000; if (!epoka) return;
   if (wsp.uWzrost.value < 1) { wsp.uWzrost.value = Math.min(1, wsp.uWzrost.value + dt / 1.1); cienOk = 0; }
   if (film) { const c = (performance.now() - film.t0) / 1000; if (c >= CZAS.koniec) koniecFilmu(true); else klatkaFilmu(c); } else if (foto) ; else if (tryb === 'spacer') idz(dt); else { if (przelot) { przelot.t = Math.min(1, przelot.t + dt * 1000 / przelot.ms); const k = przelot.t, s = k * k * (3 - 2 * k); kam.position.lerpVectors(przelot.a, przelot.b, s); kontr.target.lerpVectors(przelot.c, przelot.d, s); if (k === 1) przelot = null; } kontr.target.x = T.MathUtils.clamp(kontr.target.x, x0 + 100, X1 - 100); kontr.target.z = T.MathUtils.clamp(kontr.target.z, -Y1 + 100, -y0 - 100); kontr.update(); const m = Math.max(H(kam.position.x, -kam.position.z), woda.position.y) + 2; if (kam.position.y < m) kam.position.y = m; }
+  if (dziura) dziura.w.ustaw((performance.now() - dziura.t0) / 1000);
   if (dym.visible) for (const s of dym.children) { const { k, f } = s.userData, [x, y] = KOMINY[k], q = (t / 1000 * .045 + f + k * .13) % 1; s.position.set(x + q * 60 + Math.sin(q * 6 + k) * 5, H(x, y) + 5 + q * 85, -y - q * 22); s.scale.setScalar(9 + q * 58); s.material.opacity = Math.sin(Math.min(1, q * 1.1) * Math.PI) * (epoka.ogien ? .8 : .45); s.material.color.set(epoka.ogien && q < .14 ? 0x8a4a28 : 0x4a4542); }
-  if (!foto) for (const s of piny.children) { const q = s.position.distanceTo(kam.position); s.visible = !film && epoka.rok > 1400 && q > 4 && q < (tryb === 'spacer' ? 90 : 420); }
+  if (!foto) for (const s of piny.children) { const q = s.position.distanceTo(kam.position); s.visible = !film && !dziura && epoka.rok > 1400 && q > 4 && q < (tryb === 'spacer' ? 90 : 420); }
   if (tryb === 'lot' && !foto) { const w = innerWidth, h = innerHeight, zaj = []; etyk.map(e => ({ e, d: vv.copy(e.v).distanceTo(kam.position), p: vv.project(kam).clone() })).sort((a, b) => a.d - b.d).forEach(({ e, p }) => { const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, s = (e.w ||= e.b.offsetWidth) / 2 + 4, ok = p.z < 1 && x > s && x < w - s && y > (x - s < 300 ? w < 700 ? 165 : 212 : 60) && y < h - 120 && (e.k === 'grod') === (epoka.rok < 1400) && !(epoka.rok < 1700 && e.k === 'jozef') && !(e.k === 'cerkiew' && (epoka.rok < 1905 || epoka.rok >= 1925)) && !zaj.some(q => Math.abs(q[0] - x) < q[2] + s && Math.abs(q[1] - y) < 34); if (ok) zaj.push([x, y, s]); e.b.style.visibility = ok ? '' : 'hidden'; e.b.style.transform = `translate(${x}px,${y}px) translate(-50%,calc(-100% - 20px))`; }); }
   cienie();
   gl.render(scena, kam);
@@ -586,4 +622,4 @@ async function wTle() {
   }
 }
 wTle();
-window.__m = { pokazBolid, klatkaFilmu, get film() { return film; }, pamiec, gl, scena, kam, kontr, st, ustaw, przelacz, miejsce, otworz, H, get epoka() { return epoka; } };
+window.__m = { pokazBolid, klatkaFilmu, get film() { return film; }, pamiec, gl, scena, kam, kontr, st, ustaw, przelacz, miejsce, otworz, H, otworzWykop, get epoka() { return epoka; } };
