@@ -215,7 +215,7 @@ Przy zmianie skali sprawdzić dotychczasowe oceny ręcznie. Dawna kategoria C ob
 | 4 | Przegląd na telefonie, decyzja o prawach do zdjęć, włączenie do `main` | włączone do `main`; zostaje przegląd na telefonie i prawa do zdjęć |
 | 5 | Osada do oceny muzealnej: faza, datowanie, wymiary chat z sieniami, trzy ujęcia i spacer | potrzebne materiały z muzeum |
 | 6 | Meteoryt 30.01.1868: zimowy wieczór sprzed pożaru, bolid, mapa spadku | pierwsza wersja na gałęzi; relacje i mapa znalezisk do weryfikacji |
-| 7 | Powódź 1979: porównania zdjęć z modelem | zdjęcia zebrane na Dysku |
+| 7 | Powódź 1979: porównania zdjęć z modelem | trzy porównania na gałęzi; do rozstrzygnięcia prawa do zdjęć |
 | 8 | Karty obiektów, skala A–E, stałe identyfikatory | do zrobienia |
 | 9 | Kolejne moduły 01–17 według dostępnych źródeł, potem AR | do zrobienia |
 
@@ -252,4 +252,11 @@ Zgodnie z planem nie ma uderzenia w miasto, a widok jest opisany jako inscenizac
 Dane wzięto ze streszczeń wyników wyszukiwania (Wiki Meteoritica, Sprawy Nauki); samych stron i PDF z Planetarium
 w Olsztynie nie dało się otworzyć. Do zrobienia: relacje z 1868 r. z miejscami obserwatorów, mapa znalezisk
 na historycznej mapie, okaz w 3D po zdobyciu dokumentacji. Nie sprawdzono na telefonie ani odsłuchu dźwięku.
+
+**Etap 7: powódź 1979.** Trzy zdjęcia nałożone na model: rynek w stronę dzwonnicy, amfibie przed ratuszem
+i widok z lotu ptaka. Sprawdzić: `index.html#1979`, „Stare zdjęcia”, potem „Wtedy / Dziś” i suwak.
+Kamery dopasowano z dokładnością do kilku metrów. Model ratusza i domów jest uproszczony, a amfibii i straganów
+na zdjęciach model nie ma. Pominięto kino „Narew” i bramę przy kościele (brak tych obiektów w modelu) oraz
+kolegiatę zza drzew. **Prawa:** dwa zdjęcia mają znak © (J. Chmielewski, E. Malinowski), autor trzeciego jest
+nieznany; zgód nie potwierdzono, a repozytorium jest publiczne. Przed włączeniem do `main` poprosić o zgodę lub usunąć.
 
