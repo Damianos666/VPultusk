@@ -327,12 +327,6 @@ function scianaFoto(g, a, b, z0, z1, q) {
   const P = (h0, h1, a0, a1) => g.poly('fot' + q[1], [[a[0], h0, -a[1]], [b[0], h0, -b[1]], [b[0], h1, -b[1]], [a[0], h1, -a[1]]], [[u0, a0], [u1, a0], [u1, a1], [u0, a1]], null, [1, 1, 1]);
   if (zg > z0 + .05) P(z0, zg, v0, v0 + .5 / V); P(zg, z1, v0, v1); g.cert = c;
 }
-// teren dzisiejszy nie oddaje tego, jak wysoko stały te budynki względem wody: korekta w metrach (zdjęcia i relacje z 1979 r.)
-const posadowienie = e => { if (!e.korekta) return H;
-  const q = Object.entries(e.korekta).map(([m, dz]) => { const p = LM[m].p, xs = p.filter((_, i) => !(i % 2)), ys = p.filter((_, i) => i % 2); return [Math.min(...xs) / 10 - 4, Math.max(...xs) / 10 + 4, Math.min(...ys) / 10 - 4, Math.max(...ys) / 10 + 4, dz]; });
-  return (x, y) => H(x, y) + (q.find(([a, b, c, d]) => x >= a && x <= b && y >= c && y <= d)?.[4] || 0);
-};
-// stragany na rynku ze zdjęć z 1979 r.: wysokość dachu liczona od lustra wody, bo tak widać je na fotografiach
 function stragany(g, H, woda) {
   g.cert = .5; const A = [-70, 134], B = [-130, 229], L = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], N = Math.round(L / 3.2), P = (t, s, h) => [A[0] + u[0] * t - u[1] * s, h, -(A[1] + u[1] * t + u[0] * s)];
   for (let i = 0; i < N; i++) {
@@ -386,7 +380,7 @@ function buduj(e) {
       } if (stary && !dr && !b.g) g.cert = g.cert; if (b.c) g.plaski(dm, b.c.map(i => [b.v[i * 3] / 10, b.v[i * 3 + 1] / 10]), hh + b.v[b.c[0] * 3 + 2] / 10 * (b.k === 'house' ? .85 : 1), dk); }
     else { g.mur(mat, r, hh, hh + .55, { kol, od: hh - 9 }); g.plaski('papa', r, hh + .1, [.75, .76, .78]); }
   }
-  g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, posadowienie(e)); if (R === 1979) stragany(g, H, dane.rynek + e.powodz); if (R < 1850 && !grod) mury(g, dane.island, H, doDrogi, R < 1700 ? 1 : .7);
+  g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, H); if (R === 1979) stragany(g, H, dane.rynek + e.powodz); if (R < 1850 && !grod) mury(g, dane.island, H, doDrogi, R < 1700 ? 1 : .7);
   // mosty
   for (const r of grod ? [] : dane.roads) if (r.b && (r.o || R >= 1950) && !(r.n === 'Aleksandra Gajkowicza' && R < 2015) && !(R < 1950 && r.n !== 'Most Świętojański' && Math.hypot(r.p[0] / 10 + 240, r.p[1] / 10 + 53) < 26)) { // kładki po bokach mostu są dzisiejsze
     const p = r.p, n = p.length, dl = Math.hypot(p[n - 2] - p[0], p[n - 1] - p[1]) / 10, A = [p[0] / 10, p[1] / 10], B = [p[n - 2] / 10, p[n - 1] / 10], ha = Math.max(H(...A), 1.6) + .12, hb = Math.max(H(...B), 1.6) + .12, u = [(B[0] - A[0]) / dl, (B[1] - A[1]) / dl], N = Math.max(3, dl / 8 | 0), w = r.w / 2 + .5, dw = R < 1850; g.cert = R > 2000 ? .5 : 0;

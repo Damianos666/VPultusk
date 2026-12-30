@@ -312,3 +312,11 @@ nie z pomiaru LiDAR. Do sprawdzenia poziomu wody potrzebny plik NMT dla Pułtusk
 `graph.mapillary.com`. Próba w obszarze Starego Miasta (ok. 600 × 600 m wokół punktu odniesienia): 801 zdjęć,
 w tym 345 z 2026 r. (autor Driven2574), których projekt jeszcze nie używa (dotąd klatki z lat 2020-2025).
 Samych obrazów nie pobrano.
+
+**Teren z pomiaru GUGiK (30.12.2026, tylko na gałęzi).** Źródło: `Pultusk_NMT_1m_2025.zip` (wydanie `nmt`),
+skrypt `tools/teren_nmt.py`, siatka modelu 8 m. Usunięto ręczne korekty wysokości ratusza i kolegiaty: pomiar pokazał
+prawie te same różnice (+1,8 i -1,6 m). Wzgórze zamkowe jest o ok. 5 m wyższe niż dotąd; w XIII w. teren był
+niższy niż dziś (nie rozdzielono jeszcze). Wodę 1979 podniesiono o 0,4 m do ok. 83,9 m n.p.m. (dopasowanie do zdjęć,
+nie wodowskaz): Rynek mediana 1,15 m, ratusz 0,7 m, kolegiata i dzwonnica 1,45 m, ok. 10% obrysu Rynku suche.
+Opis epoki mówi o 1,6-2 m na Rynku, więc zostaje rozbieżność do wyjaśnienia. Kamery zdjęć przeliczono.
+Sprawdzić: `index.html#1979`, stare zdjęcia w 1914, 1939, 2026.

@@ -14,7 +14,7 @@ np. `python3 -m http.server`, potem `http://localhost:8000/index.html`.
 
 ### Co jest prawdziwe, a co przybliżone
 
-- Obrysy budynków, ulice i rzeka: dzisiejsze OpenStreetMap. Rzeźba terenu: model wysokości Terrarium.
+- Obrysy budynków, ulice i rzeka: dzisiejsze OpenStreetMap. Rzeźba terenu: pomiar lotniczy GUGiK z 2025 r. (NMT 1 m, uśredniony do siatki 8 m, `tools/teren_nmt.py`); koryto Narwi i tło z modelu wysokości Terrarium.
 - W 2026 roku liczba pięter, kolory ścian, lukarny i kolor dachu 82 domów są odczytane na oko ze zdjęć Mapillary.
   ratusz i 113 innych domów na Starym Mieście i przy sąsiednich ulicach ma elewacje wycięte z tych zdjęć (głównie 2022 r., część 2024 i 2025); osie jezdni i przejścia dla pieszych stoją w miejscach rozpoznanych przez Mapillary, a ich rysunek jest umowny; dwie niesfotografowane ściany ratusza powtarzają układ widocznych; miejsca zasłonięte przez auta i drzewa uzupełniono
   z sąsiednich fragmentów, a ściany bez zdjęcia są rysowane.
