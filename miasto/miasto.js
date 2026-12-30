@@ -158,6 +158,7 @@ function maluj(e, bud) {
     if (!pas && (r.w < 4 || e.rok < 1950 || e.rok > 2000 && r.s === 'c')) continue; let s = r.s; if (e.rok > 2000 && s === 'a' && r.w < 3.5) s = 'p'; if (e.rok < 1950) s = s === 'c' && e.rok > 1700 ? 'c' : 'p'; c.strokeStyle = !pas ? (dzis ? '#00f' : '#f00') : s === 'c' ? '#f00' : s === 'a' ? '#0f0' : '#00f'; c.lineWidth = w; linia(c, r.p); c.stroke(); }
   linia(c, dane.square); c.closePath(); c.fillStyle = c.strokeStyle = dzis ? '#00f' : '#f00'; c.lineWidth = dzis ? 5 : 16; c.stroke(); c.fill();
   if (dzis) for (const [k, L] of [['#ff0', ulica.plac], ['#f00', ulica.jez]]) { c.fillStyle = k; c.beginPath(); for (const q of L) for (const r of q) { for (let i = 0; i < r.length; i += 2) c[i ? 'lineTo' : 'moveTo'](r[i] - x0, Y1 - r[i + 1]); c.closePath(); } c.fill('evenodd'); } // chodnik pod pierzejami, kocie łby na środku, jezdnie z kostki
+  if (e.rok >= 1970 && e.rok < 2000) { const q = []; for (let a = 0; a < 360; a += 15) q.push((-419 + 16 * Math.cos(a * Math.PI / 180)) * 10, (236 + 16 * Math.sin(a * Math.PI / 180)) * 10); linia(c, q); c.closePath(); c.fillStyle = '#000'; c.fill(); } // na widowni trawa zamiast dzisiejszych ścieżek
   maskT.needsUpdate = true; malujCien(bud);
 }
 function malujCien(bud) {

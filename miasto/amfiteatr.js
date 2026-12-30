@@ -21,7 +21,7 @@ export function amfiteatr(H) {
   const gora = Math.max(...SCENA.map(([x, y]) => H(x, y)), H(-410, 237)) + .12, dol = Math.min(...SCENA.map(([x, y]) => H(x, y))) - .6;
   const ksztalt = new T.Shape(SCENA.map(([x, y]) => new T.Vector2(x, y)));
   const bryla = new T.ExtrudeGeometry(ksztalt, { depth: gora - dol, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, dol, 0);
-  const scena = new T.Mesh(bryla, [new T.MeshStandardMaterial({ color: 0xb9b3a6, roughness: .95 }), new T.MeshStandardMaterial({ color: 0x7d776c, roughness: 1 })]); scena.receiveShadow = scena.castShadow = true; gr.add(scena);
-  const obrzeze = []; SCENA.forEach(([x, y], i) => { const [bx, by] = SCENA[(i + 1) % SCENA.length]; obrzeze.push([(x + bx) / 2, gora + .09, (y + by) / 2, Math.atan2(by - y, bx - x), Math.hypot(bx - x, by - y) + .2, .2, .38]); }); pudla(obrzeze, 0xcfc9bc);
+  const scena = new T.Mesh(bryla, [new T.MeshStandardMaterial({ color: 0x8f8a7f, roughness: .95 }), new T.MeshStandardMaterial({ color: 0x7d776c, roughness: 1 })]); scena.receiveShadow = scena.castShadow = true; gr.add(scena);
+  const obrzeze = []; SCENA.forEach(([x, y], i) => { const [bx, by] = SCENA[(i + 1) % SCENA.length]; obrzeze.push([(x + bx) / 2, gora + .09, (y + by) / 2, Math.atan2(by - y, bx - x), Math.hypot(bx - x, by - y) + .2, .2, .38]); }); pudla(obrzeze, 0xa39d90);
   return gr;
 }

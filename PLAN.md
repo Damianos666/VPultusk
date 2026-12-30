@@ -340,3 +340,16 @@ bazylice. Pierzeja ze zdjęcia 15: Rynek. Cerkiew: 52°42'27,6"N 21°05'03,7"E =
 liście dziesiętnie było błędne 52.713222); model ma ją w tym miejscu. Zdjęcia 2, 4, 8, 11, 16-19, 21: bez lokalizacji.
 
 **Włączenie do `main` (30.12.2026).** Na polecenie właściciela: nowe sterowanie i Dom Rzemiosła.
+
+**Amfiteatr i lata 90. (30.12.2026, tylko na gałęzi).** Miejsce i obrys sceny odczytane z LiDAR (niecka przy
+ul. 3 Maja, środek widowni x=-419, y=236). Teren 56 × 56 m co 1 m (`tools/amfiteatr_teren.py` →
+`data/amfiteatr.bin`). Ławki w łukach i mur według zdjęcia „Amfiteatr lata 70” z Dysku; liczba rzędów przybliżona.
+Nowy przystanek na osi „lata 90.” (bez własnych zdjęć z tego okresu; amfiteatr także w 1979). Sprawdzić:
+`index.html#1995`, etykieta „Amfiteatr”. **Patelnia czeka na odpowiedź**, czy to pawilon ze zdjęcia
+„40-LECIE PRL” i gdzie stał.
+**Następne: dworzec PKS** sprzed przebudowy na centrum handlowe (prośba właściciela).
+
+**Piwnice pod Wzgórzem Abrahama (prośba właściciela, 30.12.2026), jeszcze nie zrobione.** Z wyszukiwarki
+(streszczenia, stron nie dało się otworzyć): piwnice pojezuickie z XVI w., po 1567 r.; wejście od ul. Baltazara,
+u zbiegu z Benedyktyńską; plan bardzo nieregularny; rejestr zabytków 1997; otwarte dla zwiedzających od 2021 r.,
+opiekuje się nimi Muzeum Regionalne; zimują w nich nietoperze. Brak wymiarów, planu i zdjęć.
