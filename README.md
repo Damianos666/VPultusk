@@ -2,21 +2,21 @@
 
 W repozytorium są dwie strony:
 
-- `index.html`: aparat AR, stare zdjęcie nałożone na obraz z kamery (opis niżej),
-- `miasto.html`: wirtualny Pułtusk w 3D w siedmiu latach (1657, 1806, 1875, 1939, 1945, 1979, 2026).
+- `ar.html`: aparat AR, stare zdjęcie nałożone na obraz z kamery (opis niżej),
+- `index.html`: wirtualny Pułtusk w 3D w siedmiu latach (1657, 1806, 1875, 1939, 1945, 1979, 2026).
 
-## Miasto 3D (`miasto.html`)
+## Miasto 3D (`index.html`)
 
 Strona statyczna, bez kroku budowania. Wymaga serwera HTTP (moduły JS i pliki danych),
-np. `python3 -m http.server`, potem `http://localhost:8000/miasto.html`.
+np. `python3 -m http.server`, potem `http://localhost:8000/index.html`.
 
 - **Z góry**: obracanie i przybliżanie, etykiety zabytków otwierają opis.
 - **Spacer**: poziom oczu; gałka i palec na telefonie, WASD i mysz na komputerze.
 - **Stare zdjęcia** (rok 1939): trzy zdjęcia z lat 30. nałożone na model z tego samego miejsca; suwak przechodzi
   od zdjęcia do modelu, a zmiana roku pokazuje ten sam kadr w innej epoce.
 - **Co jest pewne?**: koloruje budynki według wiarygodności.
-- Adres zapamiętuje rok (`miasto.html#1945`); `?widok=spacer` lub `?widok=zamek` ustawia kamerę
-  (`wieza`, `kolegiata`, `zamek`, `kaplica`, `piotr`, `jozef`), a `miasto.html?widok=foto0#1939` otwiera pierwsze stare zdjęcie (kolejne: `foto1`, `foto2`).
+- Adres zapamiętuje rok (`index.html#1945`); `?widok=spacer` lub `?widok=zamek` ustawia kamerę
+  (`wieza`, `kolegiata`, `zamek`, `kaplica`, `piotr`, `jozef`), a `index.html?widok=foto0#1939` otwiera pierwsze stare zdjęcie (kolejne: `foto1`, `foto2`).
 
 ### Co jest prawdziwe, a co przybliżone
 
@@ -62,7 +62,7 @@ nałożenia jednego archiwalnego zdjęcia na obraz z kamery telefonu/laptopa.
 
 ## Jak to działa
 
-1. Otwórz `index.html` w przeglądarce (najlepiej na telefonie, z dostępem do kamery
+1. Otwórz `ar.html` w przeglądarce (najlepiej na telefonie, z dostępem do kamery
    tylnej — wymagane HTTPS lub `localhost`).
 2. Wybierz plik ze starym zdjęciem Pułtuska (przycisk „Zdjęcie”).
 3. Stań w miejscu, z którego zdjęcie było prawdopodobnie zrobione, i przeciągnij

@@ -2,48 +2,54 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-<title>Stary Pułtusk na tle dzisiejszego miasta</title>
-<link rel="stylesheet" href="style.css" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Wirtualny Pułtusk 1657–2026</title>
+<meta name="description" content="Spacer po trójwymiarowym Pułtusku w siedmiu momentach historii, od potopu szwedzkiego do dziś." />
+<meta name="theme-color" content="#14201f" />
+<link rel="preload" href="miasto/fonts/sofia-sans-extra-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="miasto/miasto.css" />
 </head>
-<body>
+<body class="lad">
+  <canvas id="scena" aria-label="Trójwymiarowy model Pułtuska"></canvas>
+  <div id="etykiety"></div>
+  <div id="zaslona"></div>
 
-  <video id="camera" autoplay playsinline muted></video>
+  <header>
+    <h1><span id="rok">2026</span><small id="tytul">Pułtusk</small></h1>
+    <span class="prawa"><a class="pigulka" href="ar.html">Aparat AR</a><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></span>
+  </header>
 
-  <div id="stage">
-    <img id="photo" draggable="false" alt="Stare zdjęcie" />
-    <div id="handles"></div>
-  </div>
+  <section id="opis" aria-live="polite">
+    <button id="opisX" aria-label="Zwiń opis"><i></i></button>
+    <h2 id="opisH"></h2>
+    <p id="opisT"></p>
+    <p id="opisR"></p>
+    <p id="linki"></p>
+  </section>
 
-  <div id="hint" class="panel">
-    Wybierz zdjęcie, a potem przeciągnij 4 rogi, aż idealnie nałożą się na dzisiejszy widok.
-  </div>
-
-  <div id="controls" class="panel">
-    <label class="row">
-      <span>Zdjęcie</span>
-      <input type="file" id="fileInput" accept="image/*" />
-    </label>
-
-    <label class="row">
-      <span>Przezroczystość</span>
-      <input type="range" id="opacity" min="0" max="1" step="0.01" value="0.6" />
-    </label>
-
-    <div class="row buttons">
-      <button id="toggleCalibrate" class="active">Kalibracja</button>
-      <button id="resetPoints">Reset punktów</button>
-      <button id="save">Zapisz dopasowanie</button>
-      <button id="load">Wczytaj zapisane</button>
+  <section id="foto" hidden>
+    <img id="fotoI" alt="" />
+    <div id="fotoB">
+      <label><span id="fotoL">Model</span><input id="fotoS" type="range" min="0" max="1" step="0.01" value="1" aria-label="Przenikanie między modelem a zdjęciem" /><span id="fotoR">Zdjęcie</span></label>
+      <div><button id="fotoW">Wstecz</button><button id="fotoD">Dalej</button><button id="fotoX">Zamknij</button></div>
+      <p id="fotoP"></p>
     </div>
+  </section>
 
-    <div class="row buttons">
-      <button id="zoomOut">Kamera −</button>
-      <button id="zoomIn">Kamera +</button>
-      <a class="miasto" href="miasto.html">Miasto 3D: 1657–2026</a>
-    </div>
+  <div id="legenda" hidden>
+    <span style="--k:#3fae7a">ze źródeł lub zdjęć, bryła uproszczona</span>
+    <span style="--k:#d9a441">dzisiejszy obrys, wygląd przybliżony</span>
+    <span style="--k:#b9bdbb">schemat zabudowy z epoki</span>
   </div>
 
-  <script src="app.js"></script>
+  <nav id="tryby">
+    <button id="tLot" class="on">Z góry</button><button id="tSpacer">Spacer</button><button id="tFoto" hidden>Stare zdjęcia</button><button id="tPewne" aria-pressed="false">Co jest pewne?</button>
+  </nav>
+  <div id="galka" hidden><b></b></div>
+  <p id="pomoc" hidden></p>
+
+  <nav id="os" aria-label="Wybór roku"></nav>
+  <div id="start"><b>Pułtusk</b><span id="postep">Wczytuję miasto…</span></div>
+  <script type="module" src="miasto/miasto.js"></script>
 </body>
 </html>
