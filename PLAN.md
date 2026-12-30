@@ -399,8 +399,13 @@ i wyjście przy amfiteatrze (zbudowane tak samo, bez własnych zdjęć). Położ
 W spacerze podejście pod portal otwiera piwnice; po „Wyjdź” stoi się przed wejściem. Galeria: 3 zdjęcia z 2025 r.
 (pominięte zdjęcia z widocznymi dziećmi).
 - Jak sprawdzić: `index.html#2026` → „Piwnice we wzgórzu” → „Spacer” i idź w portal.
-- [ ] We wnętrzu brak schodów przy wejściu i wyjściu (są na zdjęciach i planie muzeum).
+- [x] We wnętrzu schody przy wejściu i wyjściu (zrobione, niżej).
 - [ ] Muzeum datuje korytarze nieco inaczej (do 1573 r.) niż badania (do 1583 r.); w opisie zostało „od ok. 1583 r.”.
 
 **Włączenie do `main` (30.12.2026, trzecie).** Na polecenie właściciela: spacer od oglądanego miejsca, amfiteatr
 w 2026 i wejścia do piwnic. Dopiski „tylko na gałęzi” powyżej są już nieaktualne.
+
+**Schody w piwnicach (30.12.2026, tylko na gałęzi).** Biegi przy wejściu (1,6 m) i wyjściu (1,4 m, wysokość z badań),
+nowa cegła, poręcze, rama drzwi i tabliczka, według zdjęć z 2025 r.; długość i liczba stopni przybliżone. Schodzi się
+od góry; dojście na szczyt któregokolwiek biegu wyprowadza na zewnątrz (w spacerze przed odpowiedni portal).
+Sprawdzone: przejście od wejścia do A–F i do wyjścia. Niesprawdzone: telefon.

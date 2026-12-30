@@ -1,7 +1,7 @@
 import * as T from './vendor/three.min.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
 import { amfiteatr, naAmfiteatrze } from './amfiteatr.js';
-import { portale, wPortalu, przyPortalu, uWejscia } from './portale.js';
+import { portale, wPortalu, przyPortalu, uWejscia, WEJSCIA } from './portale.js';
 import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
@@ -507,7 +507,7 @@ function idz(dt) { if (film) return; let f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (
   if (l > .02) { if (wolne(st.x + dx, st.y + dy)) { st.x += dx; st.y += dy; } else if (wolne(st.x + dx, st.y)) st.x += dx; else if (wolne(st.x, st.y + dy)) st.y += dy; }
   if (st.cel) st.cel.stoi = Math.hypot(st.x - px, st.y - py) < v * .2 ? st.cel.stoi + dt : 0; // ściana na drodze: zatrzymaj się
   const w = epoka.rok > 2000 && uWejscia(st.x, st.y); // podejście pod portal: schodzimy do piwnic
-  if (w && !wn) { const a = w.kat * Math.PI / 180; Object.assign(st, { x: w.x + Math.cos(a) * 3, y: w.y + Math.sin(a) * 3, yaw: Math.atan2(-Math.cos(a), Math.sin(a)), cel: null }); wejdz('piwnice', w.nazwa); } // po wyjściu stoimy przed wejściem, tyłem do niego
+  if (w && !wn) { przedPortalem(w.nazwa); wejdz('piwnice', w.nazwa); } // po wyjściu stoimy przed wejściem, tyłem do niego
   let z = podloga(st.x, st.y); if (H(st.x, st.y) < 2.2 && naMoscie(st.x, st.y)) z = Math.max(z, 1.9 + 1.72); st.h += (z - st.h) * Math.min(1, dt * 9); st.krok = (st.krok || 0) + l * dt * 7.5; kam.position.set(st.x, st.h + (RUCH ? Math.sin(st.krok) * .022 : 0), -st.y); const cp = Math.cos(st.pit); kam.lookAt(st.x - Math.sin(st.yaw) * cp, st.h + Math.sin(st.pit), -(st.y + Math.cos(st.yaw) * cp)); }
 
 // ---------- stare zdjęcia w tym samym kadrze co model ----------
@@ -636,6 +636,7 @@ const rozm = () => { const w = innerWidth, h = innerHeight; gl.setSize(w, h, fal
 
 // ---------- wejście do środka ----------
 let wn = null, wchodze = false;
+function przedPortalem(nazwa) { const w = WEJSCIA.find(q => q.nazwa === nazwa), a = w.kat * Math.PI / 180; Object.assign(st, { x: w.x + Math.cos(a) * 3, y: w.y + Math.sin(a) * 3, yaw: Math.atan2(-Math.cos(a), Math.sin(a)), pit: 0, cel: null }); st.h = podloga(st.x, st.y); }
 async function wejdz(n, skad) {
   if (wn || wchodze) return; wchodze = true; let m; try { m = await import('./wnetrze.js'); } catch { return; } finally { wchodze = false; }
   wn = m.wnetrze(n, skad); wn.nazwa = n; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = !DOTYK; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n;
@@ -654,7 +655,9 @@ function klatka(t) {
   if (wn) {
     if (!$('galeria').hidden) return; const f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x;
     if (wn.kam.aspect !== innerWidth / innerHeight) { wn.kam.aspect = innerWidth / innerHeight; wn.kam.fov = wn.kam.aspect < 1 ? 82 : 68; wn.kam.updateProjectionMatrix(); }
-    wn.ruch(dt, f, b, RUCH); wn.plan($('wnM')); gl.render(wn.scena, wn.kam); return;
+    wn.ruch(dt, f, b, RUCH);
+    const k = wn.koniec(); if (k) { const szedl = tryb === 'spacer'; wyjdz(); if (szedl) przedPortalem(k); return; }
+    wn.plan($('wnM')); gl.render(wn.scena, wn.kam); return;
   }
   if (wsp.uWzrost.value < 1) { wsp.uWzrost.value = Math.min(1, wsp.uWzrost.value + dt / 1.1); cienOk = 0; }
   if (film) { const c = (performance.now() - film.t0) / 1000; if (c >= CZAS.koniec) koniecFilmu(true); else klatkaFilmu(c); } else if (foto) ; else if (tryb === 'spacer') idz(dt); else { klawiszeLotu(dt); if (przelot) { przelot.t = Math.min(1, przelot.t + dt * 1000 / przelot.ms); const k = przelot.t, s = k * k * (3 - 2 * k); kam.position.lerpVectors(przelot.a, przelot.b, s); kontr.target.lerpVectors(przelot.c, przelot.d, s); if (k === 1) przelot = null; } kontr.update(); wObszarze(); $('kompas').firstElementChild.style.transform = `rotate(${kontr.getAzimuthalAngle()}rad)`; const m = Math.max(H(kam.position.x, -kam.position.z), woda.position.y) + 2; if (kam.position.y < m) kam.position.y = m; }
