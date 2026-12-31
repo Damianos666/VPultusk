@@ -39,6 +39,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 
 ### Do zrobienia
 
+- **Następne: piwnice pod Wzgórzem Abrahama** w tej samej technologii co kino i synagoga (decyzja właściciela; szczegóły w [stanie na koniec dnia](#stan-prac-na-koniec-31122026)).
 - Przegląd na prawdziwych telefonach: płynność, wnętrza, przewodnik, aplikacja z ikony. Prawie nic nie było tam sprawdzane.
 - Domek Ogrodnika, schody od parku i alejki parkowe przy zamku.
 - Osada do oceny muzealnej: datowanie poziomu, wymiary chat z sieniami (potrzebne materiały z muzeum).
@@ -990,15 +991,30 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Jak sprawdzić**: `?widok=kino#1979`, `?wejdz=kino#2026`, `?wejdz=synagoga#1914`, `?wejdz=wieza#2026`.
 **Niesprawdzone**: prawdziwy telefon. Pominięte: galeria z kolumnami i sale z kina (nie wiadomo, gdzie są w budynku) oraz ceglana piwnica ze zdjęcia muzeum.
 
-## Stan na 31.12.2026 (wieczór) — od tego zacząć następną pracę
+## Stan prac na koniec 31.12.2026
 
-**Na `main`, lepsze bryły i materiały**: dom nr 324 przy Rynku, dzwonnica, bazylika (z zewnątrz i wewnątrz), Dom Polonii z kaplicą, ratusz z wieżą. Szczegóły w wpisach wyżej. Poza wnętrzem bazyliki zmiany dotyczą tylko roku 2026.
+**Od tego zacząć następną pracę.**
 
-**Ustalenie właściciela**: gotowe i sprawdzone zmiany zawsze włączać na `main`.
+**Decyzje właściciela**:
+- Środek kina „Narew” pomijamy: dalej go nie rozbudowujemy. To, co jest, zostaje na stronie; pytania o salę z kolumnami i o wnętrze z 1979 r. są zamknięte.
+- Następne są piwnice pod Wzgórzem Abrahama, w technologii użytej w kinie i synagodze.
+- Kamienic na Rynku teraz nie przerabiać; robić kolejne atrakcje i zabytki.
+- Gotowe i sprawdzone zmiany zawsze włączać na `main`.
 
-**Decyzja właściciela**: kamienic na Rynku teraz nie przerabiać; robić kolejne atrakcje i zabytki, takie jak piwnice i synagoga.
+**Piwnice: co zrobić**
+- Jest: `miasto/wnetrze.js`, scena `piwnice`. Rzut, wysokości i poziomy podłogi z badań z 1996 r., płaskie materiały ze światłem zapisanym w kolorach, proste beczki i worki.
+- Zmienić: materiały reagujące na światło, prawdziwe lampy, faktura cegły i lessu, dokładniejsze wyposażenie według zdjęć.
+- Wzór: `miasto/sale.js`. Nieruchome elementy łączone w jedną siatkę na materiał (w sali kina zmierzono 20 rysowań na klatkę), mało lamp punktowych, bez cieni.
+- Zachować: rzut i wysokości, schody, wejście ze spaceru przez portal i wyjście drugim końcem, mały plan, różnice między latami (przed remontem zamurowane wyjście, bez stopni i tabliczki), kolizje.
+- Sprawdzić: przejście całej trasy w 1657, 1979, 1995 i 2026, porównanie ze zdjęciami muzeum, mały ekran.
 
-**Następne propozycje**: kino „Narew” (potrzebne zdjęcia fasady i sali), wnętrze synagogi (potrzebny opis lub zdjęcia), klasztor przy św. Józefie, droga zboża ok. 1570 r.
+**Zrobione 31.12, jest na `main`**: kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
+
+**Pytanie do właściciela**: czy ceglane pomieszczenie ze zdjęcia muzeum to podziemia pod wieżą ratuszową.
+
+**Później**: klasztor przy św. Józefie, droga zboża ok. 1570 r.
+
+### Pozostałe sprawy
 
 **Nie sprawdzone**: płynność na prawdziwym telefonie (najpierw bazylika w środku) i strona po wdrożeniu.
 
