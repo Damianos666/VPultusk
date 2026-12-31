@@ -5,7 +5,8 @@ export const NOWE = [
     'Odgłos kroków i płynniejszy spacer.',
     'Targ na Rynku, detale kolegiaty, kominy na zamku.',
     'Narew z trzcinami i łodziami, mosty z poręczami.',
-    'Przewodnik po aplikacji i nowe ikonki w menu.' ] },
+    'Przewodnik po aplikacji i nowe ikonki w menu.',
+    'W średniowiecznym grodzie uważaj: mieszkańcy nie lubią obcych, a ktoś przy bramie ma do Ciebie prośbę.' ] },
 ];
 const zapisz = () => { try { localStorage.setItem('nowe', NOWE[0].id); } catch { /* tryb prywatny */ } };
 export const widzial = zapisz; // nowy odwiedzający dostaje przewodnik, więc nowości ma już za sobą

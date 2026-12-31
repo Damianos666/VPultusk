@@ -8,6 +8,7 @@ import { portale, wPortalu, przyPortalu, uWejscia, WEJSCIA } from './portale.js'
 import { KARTY, SKALA } from './karty.js';
 import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
 import { rzeka } from './rzeka.js';
+import { obcy } from './obcy.js';
 import { kroki, przelaczKroki, wyciszone } from './kroki.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
@@ -473,7 +474,7 @@ function buduj(e) {
         else g.mur('tynk', prost(c[0], -c[2], .9, r.w, kat), -3, c[1] - .1, { kol: k, od: -9 }); } } }
   const trzciny = grod ? null : rzeka(g, H, e, przeprawy);
   if (syn) wid.push({ p: SYN_OBRYS.flatMap(([x, y]) => [x * 10, y * 10]), x: SYN_OBRYS[0][0], yy: SYN_OBRYS[0][1], z: 's' }); // obrys dla cienia i spaceru
-  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (syn) gr.add(synagoga(H, R)); if (trzciny) gr.add(trzciny); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) { const a = auta3d(auta); a.name = 'auta'; gr.add(a); } if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (syn) gr.add(synagoga(H, R)); if (trzciny) gr.add(trzciny); if (grod) gr.add(obcy(H)); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) { const a = auta3d(auta); a.name = 'auta'; gr.add(a); } if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------
@@ -792,6 +793,7 @@ function klatka(t) {
     wn.plan($('wnM')); if (wn.naz) cienie(); gl.render(wn.scena, wn.kam); return;
   }
   if (wsp.uWzrost.value < 1) { wsp.uWzrost.value = Math.min(1, wsp.uWzrost.value + dt / 1.1); cienOk = 0; }
+  scena.getObjectByName('zaczepki')?.userData.rusz(st, performance.now(), tryb === 'spacer' && !film);
   if (film) { const c = (performance.now() - film.t0) / 1000; if (c >= CZAS.koniec) koniecFilmu(true); else klatkaFilmu(c); } else if (foto) ; else if (tryb === 'spacer') idz(dt); else { klawiszeLotu(dt); if (przelot) { przelot.t = Math.min(1, przelot.t + dt * 1000 / przelot.ms); const k = przelot.t, s = k * k * (3 - 2 * k); kam.position.lerpVectors(przelot.a, przelot.b, s); kontr.target.lerpVectors(przelot.c, przelot.d, s); if (k === 1) przelot = null; } kontr.update(); wObszarze(); $('kompas').firstElementChild.style.transform = `rotate(${kontr.getAzimuthalAngle()}rad)`; const m = Math.max(H(kam.position.x, -kam.position.z), woda.position.y) + 2; if (kam.position.y < m) kam.position.y = m; }
   if (dziura) dziura.w.ustaw((performance.now() - dziura.t0) / 1000);
   if (dym.visible) for (const s of dym.children) { const { k, f } = s.userData, [x, y] = KOMINY[k], q = (t / 1000 * .045 + f + k * .13) % 1; s.position.set(x + q * 60 + Math.sin(q * 6 + k) * 5, H(x, y) + 5 + q * 85, -y - q * 22); s.scale.setScalar(9 + q * 58); s.material.opacity = Math.sin(Math.min(1, q * 1.1) * Math.PI) * (epoka.ogien ? .8 : .45); s.material.color.set(epoka.ogien && q < .14 ? 0x8a4a28 : 0x4a4542); }

@@ -713,3 +713,10 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Jak sprawdzić**: menu → „Co nowego”.
 
 **Niesprawdzone**: prawdziwy telefon.
+
+### 2026-12-31 (cd.) — Żart w osadzie
+**Zrobione**: w spacerze po grodzie (XIII w.) mieszkańcy zauważają obcego, podskakują i pieklą się w komiksowych dymkach bez słów; przy bramie człowiek w kapturze prosi: „Kierowniku, daj złotego!”, a gdy odchodzisz: „Chociaż denara!”. Plik `miasto/obcy.js`. To zabawa, nie rekonstrukcja – postaci nie pochodzą ze źródeł.
+
+**Jak sprawdzić**: rok XIII w. → menu → „Spacer po mieście”.
+
+**Niesprawdzone**: prawdziwy telefon.
