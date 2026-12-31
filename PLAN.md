@@ -680,3 +680,8 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 **Jak sprawdzić**: okno prywatne – przewodnik raz, po odświeżeniu już nie.
 
 **Niesprawdzone**: prawdziwy telefon.
+
+### 2026-12-31 (cd.) — Bez przycisku „Album miasta” na karcie
+**Zrobione**: przycisk usunięty z karty na prośbę właściciela; album otwiera się z menu → „Archiwalne fotografie”.
+
+**Jak sprawdzić**: otworzyć kartę dowolnego miejsca, potem menu.
