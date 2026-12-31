@@ -10,6 +10,7 @@ import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
 import { rzeka } from './rzeka.js';
 import { obcy } from './obcy.js';
 import { progiWylewu } from './wylew.js';
+import { auta3d } from './auta.js';
 import { alejki, POPIERSIE } from './alejki.js';
 import { naMoscieZamku, murMostu, naScenie } from './zamek.js';
 import { kroki, przelaczKroki, wyciszone } from './kroki.js';
@@ -39,7 +40,7 @@ let ktora = 0; const mowa = setInterval(() => { const p = $('mono'); if (p && kt
 const tl = new T.TextureLoader(); let gotowe = 0, razem = 0;
 const krok = p => { razem++; return p.then(v => { gotowe++; $('postep').textContent = `Wczytuję miasto… ${Math.round(gotowe / razem * 100)}%`; return v; }); };
 const tex = (n, srgb = true, rep = true) => krok(tl.loadAsync(U(n)).then(t => { if (srgb) t.colorSpace = T.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = DOTYK ? 4 : 8; return t; }));
-const d = n => tex(`tex/${n}_d.jpg`), nn = n => tex(`tex/${n}_n.jpg`, false);
+const d = n => tex(`tex/${n}_d.webp`), nn = n => tex(`tex/${n}_n.webp`, false);
 let dane, teren, X, elew, zdjecia, jezdnia, niecka;
 try {
   [dane, teren, X, elew, zdjecia, jezdnia, niecka] = await Promise.all([
@@ -82,13 +83,16 @@ async function dograjHDR(n) {
   const { data: D, width: w, height: hh } = h.image, k = D.length / w / hh, sh = Math.round(((o.az + .5 - o.u) % 1 + 1) % 1 * w) * k; for (let y = 0; y < hh; y++) { const wi = D.slice(y * w * k, (y + 1) * w * k); D.set(wi.subarray(0, w * k - sh), y * w * k + sh); D.set(wi.subarray(w * k - sh), y * w * k); } h.needsUpdate = true;
   const stare = nieba[n].e; nieba[n].e = pm.fromEquirectangular(h).texture; h.dispose(); if (scena.environment === stare) scena.environment = nieba[n].e; stare.dispose();
 }
+let wystartowal = false; // pełne HDR (ponad 1 MB) dochodzi dopiero po pokazaniu miasta
 async function niebo(n) {
   const o = NIEBA[n];
   if (!nieba[n] && n === 'noc') { const b = niebieNocne(), t = b.clone(); t.mapping = T.EquirectangularReflectionMapping; t.needsUpdate = true; nieba[n] = { b, e: pm.fromEquirectangular(t).texture }; t.dispose(); }
   if (!nieba[n]) { // najpierw mała panorama JPG (tło i tymczasowe oświetlenie), pełne HDR dochodzi w tle
-    const b = await tl.loadAsync(U(`sky/${n}.jpg`)); b.colorSpace = T.SRGBColorSpace; b.wrapS = T.RepeatWrapping; b.generateMipmaps = false; b.minFilter = T.LinearFilter;
-    const t = b.clone(); t.mapping = T.EquirectangularReflectionMapping; t.needsUpdate = true;
-    if (!nieba[n]) { nieba[n] = { b, e: pm.fromEquirectangular(t).texture }; dograjHDR(n); } t.dispose(); }
+    const b = await tl.loadAsync(U(`sky/${n}.webp`)); b.colorSpace = T.SRGBColorSpace; b.wrapS = T.RepeatWrapping; b.generateMipmaps = false; b.minFilter = T.LinearFilter;
+    // odbicia w tym samym rozmiarze co pełne HDR: mniej liczenia i po podmianie nic się nie kompiluje od nowa
+    const m = Object.assign(document.createElement('canvas'), { width: 1024, height: 512 }); m.getContext('2d').drawImage(b.image, 0, 0, 1024, 512);
+    const t = new T.CanvasTexture(m); t.colorSpace = T.SRGBColorSpace; t.mapping = T.EquirectangularReflectionMapping;
+    if (!nieba[n]) { nieba[n] = { b, e: pm.fromEquirectangular(t).texture }; if (wystartowal) dograjHDR(n); } t.dispose(); }
   const s = nieba[n]; odbite.intensity = n === 'lato' ? .9 : n === 'noc' ? .55 : 0; odbite.color.set(n === 'noc' ? 0x8ea3d8 : 0xf3efe6); odbite.groundColor.set(n === 'noc' ? 0x40445a : 0xcdbb9f); scena.add(odbite); scena.environment = s.e; scena.environmentIntensity = o.env; kopula.material.uniforms.t.value = s.b; kopula.material.uniforms.du.value = o.u - .5 - o.az; kopula.material.uniforms.mg.value.set(o.mgla); kopula.material.uniforms.jas.value = o.jas || 1;
   const az = o.az * Math.PI * 2, el = o.el * Math.PI / 180; slonce.userData.k = new T.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el));
   slonce.intensity = o.sl; slonce.color.set(o.kol); scena.fog = new T.FogExp2(o.mgla, o.g); gl.toneMappingExposure = o.exp;
@@ -171,7 +175,7 @@ const wczytajFasady = () => fasadyP ||= (async () => {
 function dograjFasady() {
   return wczytajFasady().then(() => { const p = pamiec[2026]; if (!fasady || !p || p.zdjecia) return; delete pamiec[2026];
     if (epoka?.rok === 2026) { const e = epoka; bieg = pamiec[2026] = buduj(e); scena.remove(p.gr); scena.add(bieg.gr); siatkaKol = null; gl.shadowMap.needsUpdate = true; cienOk = 0; if (foto) odslon(); }
-    p.gr.traverse(o => o.geometry && o.geometry !== autoG && o.geometry !== autoG2 && o.geometry.dispose()); });
+    p.gr.traverse(o => o.geometry && !o.geometry.userData.wspolna && o.geometry.dispose() /* nadwozia aut są wspólne dla epok */); });
 }
 const cienM = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide });
 
@@ -304,32 +308,6 @@ const doDrogi = (() => { const s = dane.roads.filter(r => r.o).map(r => r.p); re
 const wys2 = L => L.map(c => c.map(v => v ** 1.9)); const PAL = { stare: [[.93, .86, .7], [.96, .94, .88], [.86, .76, .6], [.9, .78, .66], [.82, .82, .76], [.95, .88, .62], [.84, .72, .62]], dzis: [[.98, .88, .6], [.97, .95, .9], [.95, .8, .62], [.86, .9, .8], [.98, .93, .78], [.92, .74, .62], [.84, .88, .92], [.98, .86, .74]], blok: [[.93, .92, .88], [.95, .88, .72], [.86, .9, .9], [.95, .84, .76]] };
 PAL.stare = wys2(PAL.stare); PAL.dzis = wys2(PAL.dzis); PAL.blok = wys2(PAL.blok);
 const DACHY = [[.62, .7, .74], [.48, .56, .62], [.7, .74, .74], [.42, .44, .48], [.56, .6, .62]];
-// ---------- samochody (2026) ----------
-// auto w dwóch wersjach: dokładne z bliska, uproszczone z daleka (połowa trójkątów w klatce szła na parkingi)
-const autoBryla = (A, B, N) => {
-  const P = [], C = [], I = [], kl = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const dach = x => .74 + .2 * kl(x, 2.16, 1.75) + .08 * kl(x, 1.7, .9) + .46 * kl(x, 1.02, .2) * kl(x, -2.12, -1.35) - .1 * kl(x, -1.9, -2.16), pas = x => .93 + .06 * kl(x, .8, -1.4) - .2 * kl(x, 1.4, 2.16);
-  for (let i = 0; i <= A; i++) { const x = -2.16 + 4.32 * i / A, top = dach(x), pb = Math.min(top - .02, pas(x)), W = .9 * (1 - .3 * kl(Math.abs(x), 1.5, 2.3) ** 1.6), dol = .2 + .16 * kl(Math.abs(x), 1.8, 2.16);
-    for (let j = 0; j <= B; j++) { const t = j / B * 2 - 1, a = Math.abs(t), zn = Math.sign(t); let y, z; if (a > .62) { const q = (1 - a) / .38; z = dol + (pb - dol) * q; y = W * (.95 + .05 * Math.sin(q * 3.14)); } else if (a > .3) { const q = (.62 - a) / .32; z = pb + (top - .05 - pb) * q; y = W * (.95 - .24 * q * Math.min(1, (top - pb) / .4)); } else { const q = a / .3; z = top - .05 * q * q; y = W * (.95 - .24 * Math.min(1, (top - pb) / .4)) * q; }
-      P.push(x, z, y * zn); const bok = a > .33 && a < .6 && x > -1.75 && x < .72 && Math.abs(x + .42) > .07 && top - pb > .22, sz = a <= .28 && (x > .28 && x < .98 || x > -2 && x < -1.5), lam = x > 2.02 && a > .5 && a < .74, tyl = x < -2.02 && a > .5 && a < .72, listwa = a > .9; const c = bok || sz ? [.03, .035, .04] : lam ? [1.6, 1.6, 1.5] : tyl ? [.5, .02, .02] : listwa ? [.06, .06, .06] : [1, 1, 1]; C.push(...c); } }
-  const M = B + 1; for (let i = 0; i < A; i++) for (let j = 0; j < B; j++) { const k = i * M + j; I.push(k, k + 1, k + M + 1, k, k + M + 1, k + M); }
-  for (const e of [0, A]) { const o = P.length / 3; for (let j = 0; j <= B; j++) { P.push(...P.slice((e * M + j) * 3, (e * M + j) * 3 + 3)); const yy = P[P.length - 2]; C.push(...(yy > .5 ? [.95, .95, .95] : yy > .36 ? [.12, .12, .12] : [.05, .05, .05])); } for (let j = 1; j < B; j++) e ? I.push(o, o + j, o + j + 1) : I.push(o, o + j + 1, o + j); }
-  for (const x of [-1.32, 1.36]) for (const s of [-1, 1]) { const kr = (r, z, c) => { const o = P.length / 3; for (let q = 0; q < N; q++) { const t = q / N * 6.2832; P.push(x + Math.cos(t) * r, .33 + Math.sin(t) * r, z * s); C.push(...c); } return o; }, a = kr(.33, .7, [.02, .02, .02]), b = kr(.33, .92, [.02, .02, .02]), c = kr(.31, .925, [.03, .03, .03]), d = kr(.21, .925, [.03, .03, .03]), f = kr(.2, .915, [.42, .42, .44]), g = kr(.01, .9, [.25, .25, .26]);
-    for (const [u, v] of [[a, b], [b, c], [c, d], [d, f], [f, g]]) for (let q = 0; q < N; q++) { const n = (q + 1) % N, T2 = [u + q, v + n, u + n, u + q, v + q, v + n]; I.push(...(s > 0 ? [T2[0], T2[2], T2[1], T2[3], T2[5], T2[4]] : T2)); } }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
-const autoG = autoBryla(34, 22, 14), autoG2 = autoBryla(12, 10, 7);
-const autoM = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .34, metalness: .15, clearcoat: 1, clearcoatRoughness: .06, side: T.DoubleSide });
-const LAKIER = [0xb9bcc0, 0x16181b, 0xd9d9d6, 0x5b6066, 0x7e1512, 0x1d3557, 0x33383d, 0x6b6f5e];
-function auta3d(L) {
-  const g = new T.Group(), M = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color();
-  const dane = L.map(([x, y, a, k, s]) => { q.setFromAxisAngle(new T.Vector3(0, 1, 0), a); return { x, y, k, m: new T.Matrix4().compose(new T.Vector3(x, H(x, y) + .02, -y), q, new T.Vector3(s, s * 1.02, s)) }; });
-  const [blisko, daleko] = [autoG, autoG2].map(geo => { const m = new T.InstancedMesh(geo, autoM, L.length); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; dane.forEach((d, i) => { m.setMatrixAt(i, d.m); m.setColorAt(i, c.set(LAKIER[d.k])); }); g.add(m); return m; });
-  blisko.count = 0;
-  let px = 1e9, py = 1e9;
-  g.userData.lod = p => { if (Math.hypot(p.x - px, -p.z - py) < 4) return; px = p.x; py = -p.z; let a = 0, b = 0;
-    for (const d of dane) { const m = Math.hypot(d.x - px, d.y - py, p.y - d.m.elements[13]) < 40 ? blisko : daleko, i = m === blisko ? a++ : b++; m.setMatrixAt(i, d.m); m.setColorAt(i, c.set(LAKIER[d.k])); }
-    blisko.count = a; daleko.count = b; for (const m of [blisko, daleko]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; } };
-  return g; }
 // ---------- to, co stoi na rynku ----------
 // krawężniki 2026: wysokie między jezdnią a chodnikiem (z ciemnym pasem kostki), zatopione wokół kocich łbów
 // linie osiowe i przejścia dla pieszych: pozycje z obiektów rozpoznanych przez Mapillary, rysunek umowny
@@ -387,10 +365,10 @@ function rekwizyty(g, e, wid) {
     g.cert = c0;
   }
   const auta = [];
-  if (R > 2000) for (const [x, y, a] of ulica.auta) auta.push([x, y, a, (h01(x, y) * 8) | 0, .94 + h01(y, x) * .12]);
+  if (R > 2000) for (const [x, y, a] of ulica.auta) if (h01(y * 3.7, x) < .55) auta.push([x, y, a, (h01(x, y) * 8) | 0, .94 + h01(y, x) * .12]);
   if (!(R > 2000 && ulica.jez)) kraw.forEach((k, n) => {
     if (R > 1880) for (let t = 12; t < k.L - 5; t += 24) { const [x, y] = k.na(t, 5); if (zajete(x, y, 1.2) || ulica.lat.some(l => R > 2000 && Math.hypot(l[0] - x, l[1] - y) < 17)) continue; if (R > 2000) { if (!naJezdni(x, y)) podwojna(x, y, k.o + Math.PI / 2); } else latarnia(x, y); }
-    if (R > 2000) for (let t = 8, i = 0; t < k.L - 8; t += 2.75, i++) { if (h01(i, n + 3) < .42 || i % 9 === 0) continue; const [x, y] = k.na(t, 9.5); if (!zajete(x, y, 2.6)) auta.push([x, y, k.o + Math.PI / 2 + (h01(i, n) < .6 ? Math.PI : 0) + (h01(i, n + 2) - .5) * .07, (h01(i, n + 5) * 8) | 0, .94 + h01(i, n + 6) * .12]); }
+    if (R > 2000) for (let t = 8, i = 0; t < k.L - 8; t += 2.75, i++) { if (h01(i, n + 3) < .72 || i % 9 === 0) continue; const [x, y] = k.na(t, 9.5); if (!zajete(x, y, 2.6)) auta.push([x, y, k.o + Math.PI / 2 + (h01(i, n) < .6 ? Math.PI : 0) + (h01(i, n + 2) - .5) * .07, (h01(i, n + 5) * 8) | 0, .94 + h01(i, n + 6) * .12]); }
   });
   if (R < 1950 && !e.zima) { const k = kraw.reduce((a, b) => a.L > b.L ? a : b); for (let t = 60, i = 0; t < 330; t += 5.4, i++) for (const d of [17, 23, 29]) { if (h01(i, d) < .55) continue; const [x, y] = k.na(t, d); if (!zajete(x, y, 4)) (R > 1850 && h01(i, d + 7) < .3 ? namiot : kram)(x, y, k.o + (h01(i, d + 1) - .5) * .2, i + d); }
     // tłum w dzień targowy (zdjęcie z 1907 r.), w skupiskach wokół straganów
@@ -488,7 +466,7 @@ function buduj(e) {
         else g.mur('tynk', prost(c[0], -c[2], .9, r.w, kat), -3, c[1] - .1, { kol: k, od: -9 }); } } }
   const trzciny = grod ? null : rzeka(g, H, e, przeprawy);
   if (syn) wid.push({ p: SYN_OBRYS.flatMap(([x, y]) => [x * 10, y * 10]), x: SYN_OBRYS[0][0], yy: SYN_OBRYS[0][1], z: 's' }); // obrys dla cienia i spaceru
-  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (syn) gr.add(synagoga(H, R)); if (trzciny) gr.add(trzciny); if (grod) gr.add(obcy(H)); if (R >= 1974 && ALEJA) gr.add(alejki(H, R, ALEJA.p)); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) { const a = auta3d(auta); a.name = 'auta'; gr.add(a); } if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (syn) gr.add(synagoga(H, R)); if (trzciny) gr.add(trzciny); if (grod) gr.add(obcy(H)); if (R >= 1974 && ALEJA) gr.add(alejki(H, R, ALEJA.p)); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) { const a = auta3d(auta, H); a.name = 'auta'; gr.add(a); } if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------
@@ -827,7 +805,10 @@ await ustaw(+location.hash.slice(1) || 2026, true); if (!epoka.widok) widokOg(0)
 if (PAR.get('widok') === 'spacer') przelacz('spacer'); else if (PAR.get('widok')?.startsWith('foto')) otworz(+PAR.get('widok').slice(4) || 0); else if (MIEJSCA[PAR.get('widok')]) { miejsce(PAR.get('widok')); if (przelot) { przelot.ms = 1; } }
 if (['piwnice', 'dworzec', 'kolegiata', 'dzwonnica'].includes(PAR.get('wejdz'))) wejdz(PAR.get('wejdz'));
 addEventListener('hashchange', () => ustaw(+location.hash.slice(1)));
-gl.setAnimationLoop(klatka); klatka(performance.now()); $('start').style.opacity = 0; setTimeout(() => $('start').remove(), 700);
+// wszystkie programy graficzne naraz, zanim padnie pierwsza klatka: bez tego powstają po kolei i start trwa wielokrotnie dłużej
+$('postep').textContent = 'Wczytuję miasto… ostatnie szlify';
+try { await Promise.race([gl.compileAsync(scena, kam), new Promise(r => setTimeout(r, 6000))]); } catch { /* skompiluje się przy rysowaniu */ }
+gl.setAnimationLoop(klatka); klatka(performance.now()); wystartowal = true; if (epoka.niebo !== 'noc') dograjHDR(epoka.niebo); $('start').style.opacity = 0; setTimeout(() => $('start').remove(), 700);
 const powitanie = () => import('./intro.js').then(m => m.intro());
 $('mIntro').onclick = () => { menu(false); if (tryb === 'spacer') przelacz('lot'); powitanie(); };
 { let byl = false; try { byl = !!localStorage.getItem('intro'); } catch { /* tryb prywatny */ } if (!['widok', 'wejdz', 'foto'].some(k => PAR.has(k))) setTimeout(() => import('./nowe.js').then(m => { if (byl && !window.powitany) m.coNowego(true); else { m.widzial(); if (!window.powitany) powitanie(); } }), 900); }
@@ -845,7 +826,7 @@ async function wTle() {
     await Promise.all([location.origin + location.pathname, ...performance.getEntriesByType('resource').map(r => r.name).filter(n => n.startsWith(location.origin))].map(async u => { if (!await c.match(u.split('?')[0])) await c.add(u).catch(() => {}); }));
   } catch { /* bez pamięci podręcznej strona działa jak dotąd */ }
   await wczytajUlice(); await dograjFasady();
-  for (const f of [...Object.keys(NIEBA).filter(n => n !== 'noc').flatMap(n => [`sky/${n}.jpg`, `sky/${n}.hdr`]), ...zdjecia.map(z => `foto/${z.i}.jpg`)]) await fetch(U(f)).then(r => r.blob()).catch(() => {});
+  for (const f of [...Object.keys(NIEBA).filter(n => n !== 'noc').flatMap(n => [`sky/${n}.webp`, `sky/${n}.hdr`]), ...zdjecia.map(z => `foto/${z.i}.jpg`)]) await fetch(U(f)).then(r => r.blob()).catch(() => {});
   for (;;) {
     await czekaj(1500); if (document.hidden || foto || performance.now() - ruch < 4000) continue;
     // na telefonie tylko dwie sąsiednie epoki, żeby nie zapchać pamięci

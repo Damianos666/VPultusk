@@ -11,6 +11,36 @@
 <meta name="theme-color" content="#14201f" />
 <link rel="preload" href="miasto/fonts/sofia-sans-extra-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="miasto/miasto.css" />
+  <!-- wszystko, czego kod i tak zażąda: pobierane równolegle zamiast po kolei -->
+  <link rel="modulepreload" href="miasto/miasto.js" />
+  <link rel="modulepreload" href="miasto/vendor/three.min.js" />
+  <link rel="modulepreload" href="miasto/epoki.js" />
+  <link rel="modulepreload" href="miasto/synagoga.js" />
+  <link rel="modulepreload" href="miasto/mury.js" />
+  <link rel="modulepreload" href="miasto/bryly.js" />
+  <link rel="modulepreload" href="miasto/zamek.js" />
+  <link rel="modulepreload" href="miasto/ogrodek.js" />
+  <link rel="modulepreload" href="miasto/amfiteatr.js" />
+  <link rel="modulepreload" href="miasto/portale.js" />
+  <link rel="modulepreload" href="miasto/karty.js" />
+  <link rel="modulepreload" href="miasto/dworzec.js" />
+  <link rel="modulepreload" href="miasto/rzeka.js" />
+  <link rel="modulepreload" href="miasto/obcy.js" />
+  <link rel="modulepreload" href="miasto/osada.js" />
+  <link rel="modulepreload" href="miasto/wylew.js" />
+  <link rel="modulepreload" href="miasto/auta.js" />
+  <link rel="modulepreload" href="miasto/alejki.js" />
+  <link rel="modulepreload" href="miasto/iglaki.js" />
+  <link rel="modulepreload" href="miasto/deptak.js" />
+  <link rel="modulepreload" href="miasto/nepomucen.js" />
+  <link rel="modulepreload" href="miasto/pomnik.js" />
+  <link rel="modulepreload" href="miasto/kroki.js" />
+  <link rel="modulepreload" href="miasto/meteoryt.js" />
+  <link rel="modulepreload" href="miasto/wykop.js" />
+  <link rel="preload" href="miasto/data/city.json" as="fetch" crossorigin />
+  <link rel="preload" href="miasto/data/terrain.bin" as="fetch" crossorigin />
+  <link rel="preload" href="miasto/data/ulica.json" as="fetch" crossorigin />
+  <link rel="preload" href="miasto/sky/lato.webp" as="image" crossorigin />
 </head>
 <body class="lad">
   <canvas id="scena" aria-label="Trójwymiarowy model Pułtuska"></canvas>

@@ -814,3 +814,10 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Zrobione**: przy pierwszej wizycie przewodnik startuje od razu nad ekranem ładowania, z postępem w procentach; najpierw kroki z samym tekstem, kroki wskazujące przyciski po zbudowaniu miasta.
 
 **Niesprawdzone**: prawdziwy telefon i wolne łącze. Podczas samego budowania miasta przyciski przewodnika mogą reagować z opóźnieniem.
+
+### 2026-12-31 (cd.) — szybszy start i samochody
+**Pomiar** (emulowany telefon, 8 Mb/s, opóźnienie 80 ms, grafika programowa w kontenerze): przed zmianami ok. 17 s, po zmianach ok. 5,4 s; przed pokazaniem miasta 4366 KB → 2520 KB. Najdłużej trwała pierwsza klatka (przygotowanie shaderów po kolei).
+
+**Zrobione**: shadery przygotowywane razem przed pierwszą klatką; pełne niebo HDR po starcie; pliki pobierane równolegle (lista `preload` w `index.html` – po dodaniu modułu warto go dopisać); tekstury i niebo w WebP. Samochody: nowy `miasto/auta.js` (sedan, hatchback, SUV), około połowy mniej.
+
+**Niesprawdzone**: prawdziwy telefon – tam czasy będą inne; serwer Vercel (pomiar na lokalnym z gzip).
