@@ -672,7 +672,7 @@ function gPokaz(k) {
   $('gM').hidden = !z.m;
 }
 function gZamknij() { $('galeria').hidden = true; }
-const GAL = { powodz: ['Powódź 1979', 0], dworzec: ['Dworzec PKS', 0], piwnice: ['Piwnice we wzgórzu', 0], stare: ['Album miasta', 0] }, zbiory = {}; let gKtora = 'powodz';
+const GAL = { powodz: ['Powódź 1979', 0], dworzec: ['Dworzec PKS', 0], piwnice: ['Piwnice we wzgórzu', 0], kolegiata: ['Wnętrze kolegiaty', 0], stare: ['Album miasta', 0] }, zbiory = {}; let gKtora = 'powodz';
 // „stare:wieza” = tylko zdjęcia z tego zbioru oznaczone danym miejscem
 async function gOtworz(co) {
   const [k, f] = co.split(':');
@@ -725,9 +725,10 @@ const rozm = () => { const w = innerWidth, h = innerHeight; gl.setSize(w, h, fal
 let wn = null, wchodze = false;
 function przedPortalem(nazwa) { const w = WEJSCIA.find(q => q.nazwa === nazwa), a = w.kat * Math.PI / 180; Object.assign(st, { x: w.x + Math.cos(a) * 3, y: w.y + Math.sin(a) * 3, yaw: Math.atan2(-Math.cos(a), Math.sin(a)), pit: 0, cel: null }); st.h = podloga(st.x, st.y); }
 async function wejdz(n, skad) {
-  if (wn || wchodze) return; wchodze = true; let m; try { m = await import('./wnetrze.js'); } catch { return; } finally { wchodze = false; }
-  wn = m.wnetrze(n, skad, epoka.rok); wn.nazwa = n; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n === 'kolegiata' ? 'stare:kolegiata' : n; $('wnL').hidden = n !== 'kolegiata'; $('wnL').textContent = 'Z bliska';
-  $('wnP').textContent = DOTYK ? 'Gałką idziesz, palcem się rozglądasz.' : 'WASD lub strzałki: idziesz. Myszą się rozglądasz.'; $('wnP').hidden = false; $('wnO').hidden = false; clearTimeout(wn.czas); wn.czas = setTimeout(() => { $('wnP').hidden = true; if (DOTYK) $('wnO').hidden = true; }, 7000);
+  if (wn || wchodze) return; wchodze = true; const kol = n === 'kolegiata'; let m; try { m = await import(kol ? './kolegiata.js' : './wnetrze.js'); } catch { return; } finally { wchodze = false; } // wnętrza i ich zdjęcia pobierają się dopiero przy wejściu
+  wn = kol ? m.kolegiata(epoka.rok) : m.wnetrze(n, skad, epoka.rok); wn.nazwa = n; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n; $('wnL').hidden = n !== 'kolegiata'; $('wnL').textContent = 'Z bliska';
+  $('wnP').textContent = DOTYK ? 'Gałką idziesz, palcem się rozglądasz.' : 'WASD lub strzałki: idziesz. Myszą się rozglądasz.'; $('wnP').hidden = false; $('wnO').hidden = false; clearTimeout(wn.czas); const w = wn, chowaj = () => { w.czas = setTimeout(() => { $('wnP').hidden = true; if (DOTYK) $('wnO').hidden = true; }, 7000); };
+  if (w.gotowe) { const rada = $('wnP').textContent; $('wnP').textContent = 'Wczytuję malowidła…'; w.gotowe.then(() => { if (wn !== w) return; $('wnP').textContent = rada; chowaj(); }); } else chowaj();
 }
 function wyjdz() { if (!wn) return; clearTimeout(wn.czas); wn.zamknij(); wn = null; document.body.classList.remove('wn'); $('wn').hidden = true; kontr.enabled = tryb === 'lot'; $('galka').hidden = true; rusz.x = rusz.y = 0; }
 $('wnX').onclick = wyjdz; $('mWej').onclick = () => wejdz($('mWej').dataset.k); $('wnF').onclick = () => gOtworz($('wnF').dataset.k);

@@ -592,3 +592,19 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 - Pas wnęk po stronie południowej powtarza motywy z północnej; sklepienie dalej niż ok. 20 m jest odbiciem lustrzanym. Koncha w apsydzie jest rysowana, nie ze zdjęcia.
 - Obrazy w ołtarzach to zaślepki.
 - **Prawa do zdjęć UKSW (fot. MW 2019) niepotwierdzone** — przed szerszym udostępnieniem zapytać.
+
+### 2026-12-31 (cd.) — Kolegiata: ambona, ołtarze, album
+**Zrobione**
+- Pas wnęk z prostego zdjęcia (UKSW nr 16): sześć wnęk z prawdziwymi postaciami, powtarzanych co 12 m.
+- Ołtarze boczne i epitafia wycięte ze zdjęcia nawy (nr 09), obraz w ołtarzu głównym z tego samego zdjęcia. Ambona bryłowa ze schodami i baldachimem.
+- Album „Wnętrze kolegiaty” (przycisk „Zdjęcia” w środku), 10 zdjęć z podpisami źródeł.
+- Kod i zdjęcia kolegiaty pobierają się dopiero po wejściu; podczas pobierania napis „Wczytuję malowidła…”.
+
+**Jak sprawdzić**: 2026 → Kolegiata → Wejdź do środka; obejrzeć ambonę (po lewej, przed prezbiterium), ołtarze, „Zdjęcia”.
+
+**Niesprawdzone / przybliżone**
+- Nie testowane na prawdziwym telefonie.
+- Zdjęcie nawy ma tylko 600×400 px, więc ołtarze z bliska są nieostre. Potrzebne zdjęcia ambony i każdego ołtarza na wprost.
+- Ustawienie ołtarzy i ich przypisanie do miejsc jest przybliżone.
+- **Prawa niepotwierdzone** dla zdjęć w albumie i wycinków: UKSW (fot. MW 2019), gdziebytudalej.pl (ma znak ©), publikacja z 1936 r.
+- Wikimedia Commons ma kategorię „Basilica of the Annunciation in Pułtusk” (zdjęcia na wolnych licencjach) — nie udało się jej pobrać (limit zapytań); spróbować ponownie.

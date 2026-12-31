@@ -11,7 +11,8 @@ export function kolegiata(rok) {
   const scena = new T.Scene(), kam = new T.PerspectiveCamera(70, 1, .1, 160); scena.background = new T.Color(0x0b0908);
   scena.add(new T.HemisphereLight(0xfff4e0, 0x5a4a3a, 2.1)); const sl = new T.DirectionalLight(0xfff1d8, .9); sl.position.set(.3, 1, .6); scena.add(sl);
   const malowane = rok > 2000, czesc = rok >= 1987 && rok <= 2000, barok = rok >= 1721;
-  const ladowacz = new T.TextureLoader(), foto = n => Object.assign(ladowacz.load(new URL(`foto/kolegiata/${n}.webp`, import.meta.url).href), { colorSpace: T.SRGBColorSpace, anisotropy: 8, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping });
+  let koniecLadowania; const gotowe = new Promise(r => koniecLadowania = r), kolejka = new T.LoadingManager(() => koniecLadowania());
+  const ladowacz = new T.TextureLoader(kolejka), foto = n => Object.assign(ladowacz.load(new URL(`foto/kolegiata/${n}.webp`, import.meta.url).href), { colorSpace: T.SRGBColorSpace, anisotropy: 8, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping });
   const plotno = (w, h, f, powt) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; if (powt) t.wrapS = t.wrapT = T.RepeatWrapping; return t; };
   const pamiec = {}, mat = (color, o) => pamiec[color + JSON.stringify(o || '')] ||= new T.MeshLambertMaterial({ color, emissive: color, emissiveIntensity: color === BIEL ? .24 : .12, ...o });
   const obraz = (map, o) => new T.MeshBasicMaterial({ map, toneMapped: false, side: T.DoubleSide, ...o });
@@ -42,8 +43,8 @@ export function kolegiata(rok) {
   }
 
   // ---------- pas wnęk i sklepienie ----------
-  const pas = foto('pas'), sklep = foto('sklep');
-  const OKRES = 20, SZESC = 8.1, WYS = 2.75, ZP = 10.66; // sklepienie: tyle metrów obejmuje zdjęcie, dalej odbicie lustrzane; pas: sześć wnęk
+  const pas = foto('wneki'), sklep = foto('sklep');
+  const OKRES = 20, SZESC = 12, WYS = 2.75, ZP = 10.66; // sklepienie: tyle metrów obejmuje zdjęcie, dalej odbicie lustrzane; pas: sześć wnęk
   sklep.wrapS = T.MirroredRepeatWrapping;
   const wstega = (x0, x1, y, obr, kolor, przes) => { const L = x1 - x0, g = new T.PlaneGeometry(L, WYS), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, ((x0 + x1) / 2 + p.getX(i) * Math.cos(obr) + przes) / SZESC * Math.cos(obr));
     const m = kolor ? obraz(pas) : mat(0xe9e3d6); dodaj(g, m, (x0 + x1) / 2, y, ZP).rotation.y = obr;
@@ -120,16 +121,33 @@ export function kolegiata(rok) {
     for (const s of [-1, 1]) dodaj(new T.CylinderGeometry(.11, .13, 2.5 * w, 12), barok ? zloto : drewno, x + .1, y + s * .85 * w, 1.15 + 1.25 * w);
     pudlo(x + .2, y, 1.25 + 2.5 * w, .45, 2.2 * w, .25, barok ? zloto : drewno); if (barok) { promienie(x + .1, y, 2.2 + 2.5 * w, 1.1 * w, -PI / 2); for (let i = 0; i < 12; i++) dodaj(new T.SphereGeometry(.14 + h01(i, k) * .1, 8, 6), mat(0xd9d4c8), x + .12, y + (h01(i, k + 1) - .5) * 1.5 * w, 1.6 + 2.5 * w + h01(i, k + 2) * .35); }
     for (const s of [-1, 1]) dodaj(new T.CylinderGeometry(.025, .04, .5, 8), zloto, x - .2, y + s * .6 * w, 1.4); stoj(x, y, 1, 2.4 * w); };
-  boczny(31.2, 3.25, 1, .72); boczny(31.2, -3.25, 2, .72);
-  for (const s of [-1, 1]) boczny(5.3, s * 7.7, s + 4, .9);
-  for (const s of [-1, 1]) boczny(24.1, s * 7.7, s + 8, .9);
-  // nagrobki-kenotafy Załuskich na filarach (od ok. 1720 r.)
-  if (barok) for (const x of [12, 18.2, 24.8]) for (const s of [-1, 1]) { const y = s * (HW - .2); pudlo(x, y, 2.5, 1.2, .2, .7, zloto); pudlo(x, y, 3.9, .85, .16, 2.1, czarny); for (const k of [-1, 1]) { pudlo(x + k * .55, y, 3.9, .18, .24, 2.1, zloto); dodaj(new T.SphereGeometry(.16, 10, 8), zloto, x + k * .6, y - s * .1, 3.1); } pudlo(x, y, 5.05, 1.35, .24, .2, zloto); const o = dodaj(new T.CircleGeometry(.36, 20), bialy, x, y - s * .12, 4.3); o.rotation.y = s > 0 ? 0 : PI; o.scale.y = 1.25; dodaj(new T.ConeGeometry(.3, .7, 8), zloto, x, y, 5.5); }
-  // ambona
-  if (barok) { const x = 24.8, y = HW - .9; dodaj(new T.CylinderGeometry(.85, .5, 1.3, 8), zloto, x, y, 2.6); dodaj(new T.ConeGeometry(.5, .8, 8), zloto, x, y, 1.55).rotation.x = PI; dodaj(new T.CylinderGeometry(1, 1, .2, 8), zloto, x, y, 4.9); dodaj(new T.ConeGeometry(.7, 1, 8), zloto, x, y, 5.5); for (let i = 0; i < 9; i++) pudlo(x - 3 + i * .3, y + .1, .25 + i * .22, .34, .9, .1, mat(0xcdbb8a)); stoj(x - 1.2, y, 3.8, 1.6); }
+  // od ok. 1720 r.: ołtarze wycięte ze zdjęcia nawy, z mensą i obrusem przed nimi
+  const wycinek = n => obraz(foto(n), { transparent: true, alphaTest: .5 });
+  const ze_zdjecia = (m, x, y, w, h, lustro) => { const q = plyta(w, h, m, x + .15, y, h / 2 + .15, -PI / 2); if (lustro) q.scale.x = -1; pudlo(x - .15, y, .55, .6, w * .8, 1.1, mat(0x3c332c)); pudlo(x - .2, y, 1.12, .75, w * .86, .07, bialy); pudlo(x - .57, y, .98, .02, w * .86, .28, bialy); stoj(x, y, 1, w); };
+  const OA = barok && wycinek('oltarz_a'), OB = barok && wycinek('oltarz_b');
+  for (const s of [-1, 1]) {
+    if (barok) { ze_zdjecia(OB, 31.2, s * 3.25, 1.5, 4.35, s > 0); for (const x of [5.3, 24.1]) ze_zdjecia(OA, x, s * 7.7, 2.15, 5.15, s > 0); }
+    else { boczny(31.2, s * 3.25, s + 2, .72); boczny(5.3, s * 7.7, s + 4, .9); boczny(24.1, s * 7.7, s + 8, .9); }
+  }
+  // nagrobki Załuskich na filarach (od ok. 1720 r.); przy północnym filarze nr 4 stoi ambona
+  if (barok) { const m = wycinek('epitafium'); for (const x of [12, 18.2, 24.8]) for (const s of [-1, 1]) if (x < 24 || s < 0) plyta(1.35, 5.3, m, x, s * (HW - .06), 3.2, s > 0 ? 0 : PI); }
+  // ambona: kosz przy filarze, schody w prześwicie arkady (balustrada ze zdjęcia), baldachim
+  if (barok) { const x = 24.8 - .95, y = HW - .55;
+    const kosz = foto('ambona'); kosz.repeat.set(3, 1); const mk = obraz(kosz);
+    dodaj(new T.CylinderGeometry(.8, .72, 1.25, 8, 1, true, PI / 8), mk, x, y, 2.75);
+    for (const [r, z] of [[.88, 3.4], [.8, 2.12]]) dodaj(new T.CylinderGeometry(r, r - .05, .12, 8, 1, false, PI / 8), zloto, x, y, z);
+    dodaj(new T.CylinderGeometry(.72, .12, 1, 8, 1, false, PI / 8), bialy, x, y, 1.56); dodaj(new T.SphereGeometry(.17, 12, 8), zloto, x, y, 1);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2 + PI / 8; pudlo(x + Math.cos(a) * .4, y + Math.sin(a) * .4, 1.6, .07, .07, .5, zloto); }
+    plyta(2.5, 2.95, wycinek('schody'), x + .05, y + 1.95, 1.9, -PI / 2);
+    dodaj(new T.CylinderGeometry(.95, .95, .16, 8, 1, false, PI / 8), bialy, x, y, 5.15); dodaj(new T.CylinderGeometry(.99, .99, .06, 8, 1, false, PI / 8), zloto, x, y, 5.04);
+    for (let i = 0; i < 16; i++) { const a = i / 16 * PI * 2; dodaj(new T.SphereGeometry(.09, 8, 6), zloto, x + Math.cos(a) * .9, y + Math.sin(a) * .9, 4.92); }
+    for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; const q = dodaj(new T.TorusGeometry(.45, .04, 6, 12, PI / 2), zloto, x, y, 5.23); q.rotation.y = a; }
+    pudlo(x + .8, y + .1, 4.3, .1, 1, 1.75, bialy); pudlo(x + .74, y + .1, 4.3, .04, .7, 1.4, zloto); pudlo(x + .71, y + .1, 4.3, .03, .56, 1.26, mat(0x6e2620)); // zaplecek łączy kosz z baldachimem
+    promienie(x - .05, y, 6.05, .5, -PI / 2);
+    stoj(x, y, 1.6, 1.6); }
   // ołtarz główny
   { const x = 49.3, z0 = .45; pudlo(x - 1.7, 0, z0 + .55, .9, 3.2, 1.1, zloto); pudlo(x - 1.75, 0, z0 + 1.13, 1.05, 3.4, .06, bialy);
-    pudlo(x + .3, 0, z0 + 3.2, .5, 5.2, 6.1, mat(0xa8802e)); plyta(2.1, 3.4, obraz(plotnoObrazu(7)), x, 0, z0 + 3.5, -PI / 2);
+    pudlo(x + .3, 0, z0 + 3.2, .5, 5.2, 6.1, mat(0xa8802e)); plyta(2.1, 3.4, obraz(barok ? foto('obraz') : plotnoObrazu(7)), x, 0, z0 + 3.5, -PI / 2);
     for (const y of [-2.3, -1.5, 1.5, 2.3]) { dodaj(new T.CylinderGeometry(.17, .2, 4.4, 14), zloto, x - .15, y, z0 + 3.5); pudlo(x - .15, y, z0 + 5.8, .5, .5, .25, zloto); }
     pudlo(x, 0, z0 + 6.05, .8, 5.6, .35, zloto);
     plyta(6, 5.85, obraz(foto('oltarz'), { transparent: true, alphaTest: .4 }), x - .12, 0, 9.4, -PI / 2);
@@ -175,5 +193,5 @@ export function kolegiata(rok) {
   const tekst = malowane ? 'Sklepienie pokrywa polichromia z połowy XVI wieku, odsłonięta i odnowiona w latach 1987–2009. Malowidła w modelu pochodzą ze zdjęć (katalog UKSW, fot. MW 2019); wymiary i wyposażenie są przybliżone.'
     : czesc ? 'W latach 90. polichromię dopiero odsłaniano: najpierw na sklepieniu prezbiterium. Zasięg prac w modelu jest przybliżony.'
     : 'Po pożarze z 1613 r. malowidła zatynkowano (1615–1617). Sklepienie z siecią żeber jest białe. Wyposażenie pokazane w przybliżeniu.';
-  return { scena, kam, st, ruch, plan, zamknij, wolne, koniec: () => null, tytul: 'Bazylika kolegiacka', tekst };
+  return { gotowe, scena, kam, st, ruch, plan, zamknij, wolne, koniec: () => null, tytul: 'Bazylika kolegiacka', tekst };
 }
