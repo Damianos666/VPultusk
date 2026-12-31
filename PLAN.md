@@ -20,6 +20,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 | Rynek | Ratusz z wieżą (wejście do środka, lunety), targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie |
 | Kolegiata i dzwonnica | Wnętrze z polichromią, amboną i ołtarzami, album zdjęć, wejście na dzwonnicę |
 | Zamek i okolica | Dom Polonii z frontonem i mostem, ogrodzenie parku, amfiteatr, scena, Port Pułtusk, korty |
+| Kino „Narew” i synagoga | Kino: fasada (dziś i 1979), foyer i sala, film ze starych zdjęć, woda w 1979; synagoga: wnętrze 1875–1939 |
 | Inne miejsca | Cerkiew, synagoga, Ogródek Jordanowski, mur obronny z reliktami w jezdni, piwnice pod Wzgórzem Abrahama, dworzec PKS, Dom Rzemiosła, św. Jan Nepomucen, Alejki Gomulickiego z popiersiem i muralem |
 | Powódź 1979 | Suwak: Narew wylewa z koryta po terenie; woda także w kolegiacie; galeria zdjęć |
 | Zdjęcia | „Wtedy / Dziś” pod tym samym kadrem, album miasta, zdjęcia w kartach miejsc |
@@ -977,6 +978,17 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Niesprawdzone**: telefon. **Przydadzą się**: zdjęcia pięter muzeum, schodów i lunet.
 
 ---
+
+### 2026-12-31 (cd.) — kino „Narew”, synagoga od środka, wieża według zdjęć
+**Zrobione**:
+- Kino „Narew” z zewnątrz (od 1979): bryła według zdjęć z 2015 r.; w 1979 r. ciemne drzwi, neon z falami, drugi napis na dachu i jadłodajnia „Jutrzenka” ze zdjęcia z powodzi. Plik `miasto/kino.js`.
+- Kino od środka: foyer, sala, balkon, scena. „Puść film” gasi światła, sadza w fotelu i pokazuje 10 zdjęć z albumu. W 1979 r. w środku stoi woda zależna od suwaka, wtedy filmu nie ma. Plik `miasto/sale.js`.
+- Synagoga od środka (1875, 1914, 1939): okna i drzwi ze zdjęcia ruiny, wyposażenie z opisu w Księdze pamięci. Ten sam plik `miasto/sale.js`.
+- Wieża w 2026 r.: biały tynk, czarne belki i schody, szara podłoga, gabloty i eksponaty według zdjęć muzeum.
+**Źródła** (Dysk): „Kino Narew”, „Wieża ratuszowa”, „Synagoga”. Zdjęcia z tych folderów służyły tylko za wzór, nie ma ich na stronie.
+**Hipotezy**: kino – wysokości, układ foyer, kasa, tył budynku, wnętrze w 1979 i 1995 r.; synagoga – bima, babiniec, strop, kształt sprzętów; wieża – co stoi na którym piętrze.
+**Jak sprawdzić**: `?widok=kino#1979`, `?wejdz=kino#2026`, `?wejdz=synagoga#1914`, `?wejdz=wieza#2026`.
+**Niesprawdzone**: prawdziwy telefon. Pominięte: galeria z kolumnami i sale z kina (nie wiadomo, gdzie są w budynku) oraz ceglana piwnica ze zdjęcia muzeum.
 
 ## Stan na 31.12.2026 (wieczór) — od tego zacząć następną pracę
 

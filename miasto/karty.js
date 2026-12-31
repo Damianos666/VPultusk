@@ -10,7 +10,7 @@ export const KARTY = {
   },
   wieza: {
     os: [['XV w.', 'czworoboczna dolna część'], ['XV/XVI w.', 'ośmioboczne piętra, ponad 30 m'], ['1782', 'pożar'], ['1964', 'Muzeum Regionalne']],
-    detale: [['A', 'Widok wieży i remizy w 1939 r. (pocztówki z lat 1915–1936)'], ['B', 'Daty budowy i wymiary dolnej części 7,9 × 6,6 m'], ['B', 'Wnętrze: siedem kondygnacji, makiety, wąskie drewniane schody i lunety (opisy muzeum i portali)'], ['E', 'Rozstawienie eksponatów, bieg schodów i wielkość okien; całe wnętrze sprzed 1964 r.']],
+    detale: [['A', 'Widok wieży i remizy w 1939 r. (pocztówki z lat 1915–1936)'], ['B', 'Daty budowy i wymiary dolnej części 7,9 × 6,6 m'], ['B', 'Wnętrze: siedem kondygnacji, makiety, wąskie drewniane schody i lunety (opisy muzeum i portali)'], ['A', 'Wystrój i eksponaty w 2026 r. (zdjęcia z ostatnich lat)'], ['E', 'Rozstawienie eksponatów, bieg schodów i wielkość okien; całe wnętrze sprzed 1964 r.']],
   },
   cerkiew: {
     os: [['1903', 'kamień węgielny'], ['1905', 'poświęcenie'], ['1925', 'rozbiórka; cegła na rzeźnię']],
@@ -23,6 +23,14 @@ export const KARTY = {
   amfiteatr: {
     os: [['lata 70.', 'ławki i mur znane ze zdjęcia'], ['dziś', 'zarośnięta ruina']],
     detale: [['A', 'Niecka i spadek widowni (pomiar terenu LiDAR)'], ['A', 'Ławki w łukach i mur (zdjęcie z lat 70.)'], ['D', 'Liczba rzędów'], ['D', 'Wygląd w latach 90.'], ['E', 'Dzisiejsza ruina (bez aktualnych zdjęć)']],
+  },
+  kino: {
+    os: [['1979', 'powódź: woda u drzwi kina'], ['2015', 'na fasadzie baner „100 lat kina w Pułtusku”']],
+    detale: [['A', 'Fasada, napis, drzwi i gabloty (zdjęcia z 1979 i 2015 r.)'], ['A', 'Obrys budynku (mapa)'], ['A', 'Wygląd foyer, sali, balkonu i foteli (zdjęcia z ostatnich lat)'], ['D', 'Wysokości, liczba miejsc i układ foyer'], ['D', 'Barwy fasady w 1979 r. (zdjęcie czarno-białe)'], ['E', 'Tył budynku, kasa, kabina projekcyjna; wnętrze w 1979 i 1995 r. (jak dziś)']],
+  },
+  synagoga: {
+    os: [['1875', 'budowa'], ['II wojna światowa', 'zniszczona'], ['ok. 1970', 'rozbiórka']],
+    detale: [['A', 'Front i okna (zdjęcia)'], ['A', 'Układ okien i drzwi od środka (zdjęcie ruiny zimą)'], ['B', 'Prosta sala bez malowideł; ławki, pulpity, stoły i szafa na zwoje (Księga pamięci Pułtuska)'], ['C', 'Babiniec nad wejściem (ślad stropu na zdjęciu ruiny)'], ['C', 'Bima pośrodku sali (jak w podobnych synagogach)'], ['D', 'Wymiary, strop i barwy'], ['E', 'Kształt sprzętów i świeczników']],
   },
   dworzec: {
     os: [['1973', 'otwarcie'], ['później', 'przebudowa na sklepy']],

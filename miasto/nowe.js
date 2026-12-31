@@ -1,7 +1,11 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2026-12-31e', data: 'Najnowsze, 31 grudnia 2026', lista: [
+  { id: '2026-12-31f', data: 'Najnowsze, 31 grudnia 2026', lista: [
+    'Kino „Narew”: nowa bryła przy Placu Teatralnym i wejście do środka. Usiądź w fotelu i puść film ze starych zdjęć Pułtuska.',
+    'Synagoga od środka: wybierz rok 1875, 1914 albo 1939, stuknij „Synagoga” i „Wejdź do środka”.',
+    'Wieża ratuszowa w 2026 roku ma w środku białe ściany, czarne schody i gabloty jak na zdjęciach z muzeum.' ] },
+  { id: '2026-12-31e', data: '31 grudnia 2026', lista: [
     'Wieża ratuszowa od środka: stuknij „Wieża ratuszowa” i „Wejdź do środka”. Siedem poziomów, makiety grodu i chaty, stare zdjęcia.',
     'Na szczycie wieży czekają lunety. Miasto obejrzysz z góry w różnych latach, od 1657 do dziś.' ] },
   { id: '2026-12-31d', data: '31 grudnia 2026', lista: [
