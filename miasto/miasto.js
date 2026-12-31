@@ -9,6 +9,7 @@ import { KARTY, SKALA } from './karty.js';
 import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
 import { rzeka } from './rzeka.js';
 import { obcy } from './obcy.js';
+import { progiWylewu } from './wylew.js';
 import { alejki, POPIERSIE } from './alejki.js';
 import { naMoscieZamku, murMostu, naScenie } from './zamek.js';
 import { kroki, przelaczKroki, wyciszone } from './kroki.js';
@@ -55,6 +56,13 @@ const { x0, y0, step, nx, ny } = dane;
 const NK = { x: -448, y: 212, n: 57 };
 const H = (x, y) => { const p = x - NK.x, r = y - NK.y; if (p >= 0 && p < NK.n - 1 && r >= 0 && r < NK.n - 1) { const i = p | 0, j = r | 0, a = p - i, b = r - j, k = j * NK.n + i; return ((niecka[k] * (1 - a) + niecka[k + 1] * a) * (1 - b) + (niecka[k + NK.n] * (1 - a) + niecka[k + NK.n + 1] * a) * b) / 100; } const u = Math.min(nx - 1.001, Math.max(0, (x - x0) / step)), v = Math.min(ny - 1.001, Math.max(0, (y - y0) / step)), i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * nx + i; return ((teren[k] * (1 - a) + teren[k + 1] * a) * (1 - b) + (teren[k + nx] * (1 - a) + teren[k + nx + 1] * a) * b) / 100; };
 const X1 = x0 + (nx - 1) * step, Y1 = y0 + (ny - 1) * step;
+
+// którędy rozlewa się Narew (progi w decymetrach, na tekstury starcza do 25 m)
+const PROGI = progiWylewu(Float32Array.from({ length: nx * ny }, (_, i) => H(x0 + (i % nx) * step, y0 + (i / nx | 0) * step)), nx, ny);
+const progiT = new T.DataTexture(Uint8Array.from(PROGI, v => Math.min(255, Math.ceil(v * 10))), nx, ny, T.RedFormat);
+progiT.magFilter = progiT.minFilter = T.LinearFilter; progiT.unpackAlignment = 1; progiT.needsUpdate = true;
+/** czy przy takim stanie woda dochodzi do punktu (zapas na zgrubną siatkę) */
+const zalane = (x, y, stan) => PROGI[Math.max(0, Math.min(ny - 1, Math.round((y - y0) / step))) * nx + Math.max(0, Math.min(nx - 1, Math.round((x - x0) / step)))] <= stan + .6;
 
 // ---------- niebo ----------
 const pm = new T.PMREMGenerator(gl), NIEBA = {
@@ -238,8 +246,8 @@ const DOLU = uniformDolu();
 const fala = (() => { const n = 256, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(n, n), f = []; for (let i = 0; i < 26; i++) { const k = 1 + (h01(i, 1) * 13 | 0), l = 1 + (h01(i, 2) * 13 | 0) * (h01(i, 3) > .5 ? 1 : -1); f.push([k, l, h01(i, 4) * 7, 1 / Math.hypot(k, l) ** .8]); }
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let a = 0, b = 0; for (const [k, l, p, w] of f) { const s = Math.cos((k * i + l * j) / n * 6.28318 + p) * w; a += s * k; b += s * l; } const o = (j * n + i) * 4; im.data[o] = 128 + a * 5; im.data[o + 1] = 128 + b * 5; im.data[o + 2] = 255; im.data[o + 3] = 255; } x.putImageData(im, 0, 0); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; })();
 const wodaM = new T.MeshStandardMaterial({ color: 0x24332f, roughness: .09, metalness: 0, normalMap: fala, normalScale: new T.Vector2(.22, .22), envMapIntensity: 1.5, transparent: true, opacity: .93 });
-wodaM.onBeforeCompile = s => { s.uniforms.uT = wsp.uT; Object.assign(s.uniforms, DOLU); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=(modelMatrix*vec4(position,1.)).xyz;');
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vP;uniform float uT;\n${DOL_GLSL}`).replace('#include <map_fragment>', 'if(wDole(vP))discard;').replace('#include <normal_fragment_maps>', `{ vec2 p=vP.xz; float dd=length(cameraPosition-vP); vec3 a=texture2D(normalMap,p/19.+vec2(uT*.012,uT*.008)).xyz*2.-1.,b=texture2D(normalMap,p.yx/53.+vec2(-uT*.006,uT*.007)).xyz*2.-1.; vec2 n=(a.xy+b.xy)*normalScale.x/(1.+dd*.0016); normal=normalize((viewMatrix*vec4(normalize(vec3(n.x,1.,n.y)),0.)).xyz); }`); };
+wodaM.onBeforeCompile = s => { s.uniforms.uT = wsp.uT; s.uniforms.tProgi = { value: progiT }; Object.assign(s.uniforms, DOLU); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=(modelMatrix*vec4(position,1.)).xyz;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vP;uniform float uT;uniform sampler2D tProgi;\n${DOL_GLSL}`).replace('#include <map_fragment>', `if(wDole(vP)||texture2D(tProgi,(vec2(vP.x,-vP.z)-vec2(${x0}.,${y0}.))/${step}./vec2(${nx}.,${ny}.)+.5/vec2(${nx}.,${ny}.)).r*25.5>vP.y+.6)discard;`).replace('#include <normal_fragment_maps>', `{ vec2 p=vP.xz; float dd=length(cameraPosition-vP); vec3 a=texture2D(normalMap,p/19.+vec2(uT*.012,uT*.008)).xyz*2.-1.,b=texture2D(normalMap,p.yx/53.+vec2(-uT*.006,uT*.007)).xyz*2.-1.; vec2 n=(a.xy+b.xy)*normalScale.x/(1.+dd*.0016); normal=normalize((viewMatrix*vec4(normalize(vec3(n.x,1.,n.y)),0.)).xyz); }`); };
 const woda = new T.Mesh(new T.PlaneGeometry(13000, 13000).rotateX(-Math.PI / 2), wodaM); woda.receiveShadow = true; scena.add(woda);
 
 // ---------- drzewa ----------
@@ -460,7 +468,7 @@ function buduj(e) {
       } if (stary && !dr && !b.g) g.cert = g.cert; if (b.c) g.plaski(dm, b.c.map(i => [b.v[i * 3] / 10, b.v[i * 3 + 1] / 10]), hh + b.v[b.c[0] * 3 + 2] / 10 * (b.k === 'house' ? .85 : 1), dk); }
     else { g.mur(mat, r, hh, hh + .55, { kol, od: hh - 9 }); g.plaski('papa', r, hh + .1, [.75, .76, .78]); }
   }
-  g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, H); if (R === 1979) stragany(g, H, dane.rynek + e.powodz); mury(g, H, R);
+  g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, H); if (R === 1979) stragany(g, H, dane.rynek + 1.4); mury(g, H, R);
   // mosty
   const przeprawy = [];
   for (const r of grod ? [] : dane.roads) if (r.b && !(R >= 1989 && Math.hypot(r.p[0] / 10 - 220.7, r.p[1] / 10 + 60.5) < 1) && /* most zamkowy ma własną bryłę */ (r.o || R >= 1950) && !(r.n === 'Aleksandra Gajkowicza' && R < 2015) && !(R < 1950 && r.n !== 'Most Świętojański' && Math.hypot(r.p[0] / 10 + 240, r.p[1] / 10 + 53) < 26)) { // kładki po bokach mostu są dzisiejsze
@@ -501,7 +509,7 @@ async function ustaw(rok, szybko) {
   if (e.rok > 2000 || e.chodnik) { await wczytajUlice(); if (nr !== ladow) return; if (e.rok > 2000 && !fasady) dograjFasady(); }
   const p = pamiec[e.rok] ||= buduj(e); if (bieg) scena.remove(bieg.gr); bieg = p; scena.add(p.gr); epoka = e;
   maluj(e, p.wid); wsp.uSnieg.value = e.snieg || 0; wsp.uOdb.value = e.rok > 2000 ? .27 : 0; wsp.uNoc.value = e.niebo === 'noc' ? 1 : 0; koniecFilmu(false); $('met').hidden = e.rok !== 1868; $('gal').hidden = e.rok !== 1979; $('miej').hidden = true; $('wej').hidden = true; wyjdz(); gZamknij(); zamknijWykop(false); $('podW').hidden = e.rok !== 2026; $('mapa').hidden = true; wsp.uSzary.value = e.szary || (e.ruiny ? .25 : 0); scena.userData.grunt.uZima.value = e.zima ? 1 : e.ogien ? .6 : 0; scena.userData.grunt.uDzis.value = e.rok > 2000 || e.rok === 1995 ? 1 : 0; scena.userData.grunt.uPlyty.value = e.chodnik ? 1 : 0;
-  ustawWode(0); $('woda0').hidden = $('woda1').hidden = $('woda2').hidden = !e.powodz; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
+  ustawWode(); $('woda0').hidden = $('woda1').hidden = $('woda2').hidden = !e.powodz; wodaM.color.set(e.powodz ? 0x3d3a2c : e.zima ? 0x2a3335 : 0x24332f);
   MAT.gruz.emissiveIntensity = e.ogien ? .28 : 0; drzewa.l.visible = !e.zima && !e.ruiny; drzewa.z.visible = !drzewa.l.visible; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) m.count = m.userData.ile[e.rok > 1850 && e.rok < 1950 ? 0 : 1]; dym.visible = !!(e.dym || e.ogien); maLiscie();
   przywroc(); for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) karczuj(m, e.rok < 1400); const bezCerkwi = e.rok < 1905 || e.rok >= 1925; for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) schowaj(m, !bezCerkwi);
   if (e.rok >= 1970) for (const g of [drzewa.l, drzewa.z]) for (const m of g.children) przesadz(m, e.rok < 2000);
@@ -567,14 +575,15 @@ $('kompas').onclick = () => { // najpierw na północ, przy kolejnym dotknięciu
 };
 const kolizja = (x, y) => { if (!siatkaKol) { siatkaKol = new Map(); for (const b of bieg.wid) { let a = 1e9, c = 1e9, d2 = -1e9, f = -1e9; for (let i = 0; i < b.p.length; i += 2) { a = Math.min(a, b.p[i]); d2 = Math.max(d2, b.p[i]); c = Math.min(c, b.p[i + 1]); f = Math.max(f, b.p[i + 1]); } for (let i = Math.floor(a / 200 - .1); i <= d2 / 200 + .1; i++) for (let j = Math.floor(c / 200 - .1); j <= f / 200 + .1; j++) { const k = i + ',' + j; siatkaKol.has(k) || siatkaKol.set(k, []); siatkaKol.get(k).push(b.p); } } }
   const X = x * 10, Y = y * 10, m = 5; for (const p of siatkaKol.get(Math.floor(X / 200) + ',' + Math.floor(Y / 200)) || []) { let w = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) { const ax = p[i], ay = p[i + 1], bx = p[j], by = p[j + 1]; if ((ay > Y) !== (by > Y) && X < (bx - ax) * (Y - ay) / (by - ay) + ax) w = !w; const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((X - ax) * dx + (Y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(X - ax - dx * t, Y - ay - dy * t) < m) return true; } if (w) return true; } return false; };
-// stan wody 1979: zdjęcia pochodzą z różnych dni, więc poziom można podnosić i opuszczać (0 = poziom przyjęty w modelu)
-function ustawWode(dz) {
-  const p = epoka?.powodz; woda.position.y = p ? dane.rynek + p + dz : 0; wsp.uWoda.value = p ? woda.position.y : -99; if (!p) return;
-  const g = Math.max(0, woda.position.y - H(MIEJSCA.kolegiata.p[0], MIEJSCA.kolegiata.p[1])).toFixed(1).replace('.', ',');
-  for (const id of ['woda0', 'woda1', 'woda2']) { const [we, wy] = [$(id).querySelector('input'), $(id).querySelector('output')]; we.value = dz; wy.textContent = `${g} m przy kolegiacie`; }
+// stan wody 1979 liczony od zwykłego lustra Narwi: 0 to rzeka w korycie, wyżej woda rozlewa się po terenie
+function ustawWode(stan) {
+  const p = epoka?.powodz, model = p ? dane.rynek + p : 0, v = stan ?? model; woda.position.y = p ? v : 0; wsp.uWoda.value = p && v > .05 ? v : -99; if (!p) return;
+  const k = MIEJSCA.kolegiata.p, g = zalane(k[0], k[1], v) ? v - H(k[0], k[1]) : 0, m = x => x.toFixed(1).replace('.', ',');
+  const opis = v < .05 ? 'Narew w korycie' : g > .05 ? `${m(g)} m przy kolegiacie` : `+${m(v)} m nad Narwią`;
+  for (const id of ['woda0', 'woda1', 'woda2']) { const [we, wy] = [$(id).querySelector('input'), $(id).querySelector('output')]; we.min = 0; we.max = (model + .6).toFixed(2); we.value = v; wy.textContent = opis; }
 }
 for (const id of ['woda0', 'woda1', 'woda2']) $(id).querySelector('input').oninput = e => ustawWode(+e.target.value);
-const podloga = (x, y) => Math.max(H(x, y), epoka?.rok >= 1989 ? naMoscieZamku(H, x, y) ?? -9 : -9, epoka?.powodz ? woda.position.y - .55 : -9) + 1.72;
+const podloga = (x, y) => Math.max(H(x, y), epoka?.rok >= 1989 ? naMoscieZamku(H, x, y) ?? -9 : -9, epoka?.powodz && zalane(x, y, woda.position.y) ? woda.position.y - .55 : -9) + 1.72;
 const naMoscie = (x, y) => dane.roads.some(r => { if (!r.b) return false; for (let i = 0; i + 3 < r.p.length; i += 2) { const ax = r.p[i] / 10, ay = r.p[i + 1] / 10, dx = r.p[i + 2] / 10 - ax, dy = r.p[i + 3] / 10 - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(x - ax - dx * t, y - ay - dy * t) < r.w / 2 + 1) return true; } return false; });
 const wolne = (x, y) => !(epoka.rok >= 1989 && murMostu(x, y)) && x > x0 + 20 && x < X1 - 20 && y > y0 + 20 && y < Y1 - 20 && !kolizja(x, y) && !(epoka.rok >= 1970 && epoka.rok < 2000 && wDworcu(x, y)) && !(epoka.rok >= 1600 && wPortalu(x, y, epoka.rok)) && (epoka.powodz || H(x, y) > .35 || naMoscie(x, y));
 // najbliższe miejsce, na którym da się stanąć; jeśli pod środkiem widoku stoi budynek, to kawałek od niego, żeby nie patrzeć nosem w ścianę
@@ -796,7 +805,7 @@ function klatka(t) {
   if (wn) {
     if (!$('galeria').hidden) return; const f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x;
     if (wn.kam.aspect !== innerWidth / innerHeight) { wn.kam.aspect = innerWidth / innerHeight; wn.kam.fov = wn.blisko ? 30 : wn.kam.aspect < 1 ? 82 : 68; wn.kam.updateProjectionMatrix(); }
-    wn.ruch(dt, f, b, RUCH); kroki(wn.st.x, wn.st.y, { kolegiata: epoka.powodz ? 'woda' : 'kamien', dworzec: 'kamien', piwnice: 'ziemia', dzwonnica: 'drewno' }[wn.nazwa] || 'kamien', wn.nazwa !== 'dzwonnica');
+    wn.ruch(dt, f, b, RUCH); kroki(wn.st.x, wn.st.y, { kolegiata: epoka.powodz && woda.position.y > H(MIEJSCA.kolegiata.p[0], MIEJSCA.kolegiata.p[1]) + .1 ? 'woda' : 'kamien', dworzec: 'kamien', piwnice: 'ziemia', dzwonnica: 'drewno' }[wn.nazwa] || 'kamien', wn.nazwa !== 'dzwonnica');
     const k = wn.koniec(); if (k) { const szedl = tryb === 'spacer'; wyjdz(); if (szedl) przedPortalem(k); return; }
     wn.plan($('wnM')); if (wn.naz) cienie(); gl.render(wn.scena, wn.kam); return;
   }

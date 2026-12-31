@@ -13,6 +13,7 @@ export const NOWE = [
     'Alejki Gomulickiego są deptakiem, z popiersiem pisarza przy baszcie. Są też jego zdjęcia.',
     'Przed Domem Rzemiosła stoi św. Jan Nepomucen; na alejkach jest plac z szachownicą, wierzby i mural.',
     'Dom Polonii ma fronton z bramą, most z latarniami i scenę z pasiastym dachem.',
+    'Powódź 1979: suwak pokazuje, jak Narew wylewa z koryta i wraca. Na zero woda jest tylko w rzece.',
     'W średniowiecznym grodzie uważaj: mieszkańcy nie lubią obcych, a ktoś przy bramie ma do Ciebie prośbę.' ] },
 ];
 const zapisz = () => { try { localStorage.setItem('nowe', NOWE[0].id); } catch { /* tryb prywatny */ } };

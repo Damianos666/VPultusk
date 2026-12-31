@@ -804,3 +804,8 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Następne**: przystań wodna (zapowiedziana przez właściciela).
 
 **Niesprawdzone**: prawdziwy telefon; przejście po moście w spacerze.
+
+### 2026-12-31 (cd.) — wylew Narwi
+**Zrobione**: suwak wody w 1979 r. idzie od zera (rzeka w korycie) do 0,6 m ponad poziom przyjęty w modelu; woda pojawia się tylko tam, dokąd może dopłynąć od koryta po terenie (`miasto/wylew.js`). Stragany na targowisku mają stałą wysokość.
+
+**Czego to nie liczy**: przepływu i czasu; wałów węższych niż siatka terenu (8 m); zmian terenu od 1979 r. Poziom powodzi jest nadal przybliżony, nie z wodowskazu.
