@@ -830,7 +830,7 @@ addEventListener('hashchange', () => ustaw(+location.hash.slice(1)));
 gl.setAnimationLoop(klatka); klatka(performance.now()); $('start').style.opacity = 0; setTimeout(() => $('start').remove(), 700);
 const powitanie = () => import('./intro.js').then(m => m.intro());
 $('mIntro').onclick = () => { menu(false); if (tryb === 'spacer') przelacz('lot'); powitanie(); };
-{ let byl = false; try { byl = !!localStorage.getItem('intro'); } catch { /* tryb prywatny */ } if (!['widok', 'wejdz', 'foto'].some(k => PAR.has(k))) setTimeout(() => import('./nowe.js').then(m => { if (byl) m.coNowego(true); else { m.widzial(); powitanie(); } }), 900); }
+{ let byl = false; try { byl = !!localStorage.getItem('intro'); } catch { /* tryb prywatny */ } if (!['widok', 'wejdz', 'foto'].some(k => PAR.has(k))) setTimeout(() => import('./nowe.js').then(m => { if (byl && !window.powitany) m.coNowego(true); else { m.widzial(); if (!window.powitany) powitanie(); } }), 900); }
 $('mNowe').onclick = () => { menu(false); if (tryb === 'spacer') przelacz('lot'); import('./nowe.js').then(m => m.coNowego(false)); };
 pokazMiniature(0);
 

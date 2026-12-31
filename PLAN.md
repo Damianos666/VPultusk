@@ -809,3 +809,8 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Zrobione**: suwak wody w 1979 r. idzie od zera (rzeka w korycie) do 0,6 m ponad poziom przyjęty w modelu; woda pojawia się tylko tam, dokąd może dopłynąć od koryta po terenie (`miasto/wylew.js`). Stragany na targowisku mają stałą wysokość.
 
 **Czego to nie liczy**: przepływu i czasu; wałów węższych niż siatka terenu (8 m); zmian terenu od 1979 r. Poziom powodzi jest nadal przybliżony, nie z wodowskazu.
+
+### 2026-12-31 (cd.) — przewodnik podczas ładowania
+**Zrobione**: przy pierwszej wizycie przewodnik startuje od razu nad ekranem ładowania, z postępem w procentach; najpierw kroki z samym tekstem, kroki wskazujące przyciski po zbudowaniu miasta.
+
+**Niesprawdzone**: prawdziwy telefon i wolne łącze. Podczas samego budowania miasta przyciski przewodnika mogą reagować z opóźnieniem.
