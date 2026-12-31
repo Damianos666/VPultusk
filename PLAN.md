@@ -727,3 +727,10 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Jak sprawdzić**: stuknąć ludzika po prawej, potem mapę.
 
 **Niesprawdzone**: prawdziwy telefon, iPhone bez pełnego ekranu.
+
+### 2026-12-31 (cd.) — Ikona strony
+**Zrobione**: ikona karty przeglądarki (`favicon.svg`, `favicon.png`) i ikona na ekran telefonu (`apple-touch-icon.png`) z wieżą z logo.
+
+**Jak sprawdzić**: odświeżyć stronę i spojrzeć na kartę.
+
+**Niesprawdzone**: wygląd w Safari i po dodaniu do ekranu głównego.
