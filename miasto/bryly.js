@@ -3,6 +3,7 @@ import * as T from './vendor/three.min.js';
 import { przystan } from './przystan.js';
 import { dzwonnicaDzis } from './dzwonnica-bryla.js';
 import { kolegiataDzis, KOL_BIEL, KOL_GZYMS, MIEDZ } from './kolegiata-bryla.js';
+import { ratuszDzis, wiezaDzis } from './ratusz-bryla.js';
 import { zamekDzis, frontonDzis, kaplicaDzis, ZAMEK_KREM } from './zamek-bryla.js';
 import { fronton, mostZamkowy, ozdobyWiezyczki, scena, ogrodzenie } from './zamek.js';
 export const h01 = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -183,6 +184,7 @@ export function zabytki(g, e, b, H) {
 
   { // wieża ratuszowa: proporcje ze zdjęć z lat 1929-2022: czworobok do 14 m, ośmiobok do 26,5 m, dach namiotowy
     const o = -.82, x = -.8, y = 69.2, z = min(prost(x, y, 8, 7, o)) - .3, q = prost(x, y, 7.9, 6.6, o), u = R === 1945 ? [.82, .78, .76] : CEG, MUR = [.78, .72, .64], OTW = [.05, .05, .05];
+    if (R > 2000) wiezaDzis(g, q, nkat(x, y, 3.72, 8, o + Math.PI / 8), z); else {
     g.mur('cegla', q, z, z + 14, { kol: u }); g.profil('cegla', q, [[1, z + 13.9], [1.02, z + 14.1], [.86, z + 15.4]], u);
     q.forEach((a, i) => { const b = q[(i + 1) % 4], L = dist(a, b); for (const h of [4.6, 9.6]) g.panel('tynk', a, b, L / 2, .5, z + h, z + h + 1.2, OTW, .25); });
     const k = nkat(x, y, 3.72, 8, o + Math.PI / 8); g.mur('cegla', k, z + 14, z + 26.4, { kol: u });
@@ -193,11 +195,12 @@ export function zabytki(g, e, b, H) {
       if (R !== 1945) for (let c = 0; c < 5; c++) g.panel('tynk', a, b, L * (c + .5) / 5, .36, z + 25.1, z + 26.1, MUR, .18); });
     if (R === 1945) g.ruina('cegla', k, z + 26, z + 27.6, { ziarno: 4, typ: -1, kol: u, kopiec: .1 });
     else { const hd = R < 1950 ? 4.1 : 5.9, D = R >= 1979 ? PATYNA : R > 1800 ? [.62, .62, .6] : DACH; g.profil('blacha', k, [[.98, z + 26.35], [1.13, z + 26.4], [1.13, z + 26.6], [.55, z + 26.6 + hd * .5], [.05, z + 26.5 + hd], [0, z + 26.6 + hd]], D); g.profil('blacha', nkat(x, y, .07, 5), [[1, z + 26.4 + hd], [1, z + 27.8 + hd], [0, z + 28.2 + hd]], CIEM); }
+    }
     // sąsiad wieży zmieniał się trzy razy
     const cx = -13.6, cy = 85.2, r = ring('ratusz'), zz = min(r) - .3, BI = R > 2000 ? [1.75, 1.72, 1.66] : BIEL;
     if (R >= 1950) {
       const ft = R > 2000 && b.ratusz.ft; // dziś: elewacje ze zdjęć, szczyty tylko od frontu i z tyłu
-      if (ft) r.forEach((a, i) => g.foto(a, r[(i + 1) % 4], zz, zz + 11.9, ft.s.find(q => q[0] === i)));
+      if (ft) ratuszDzis(g, r, zz, ft, g.atlas(ft.s[0][1]));
       else { g.mur('tynk', r, zz, zz + 4.2, { typ: OKNO.palac, kom: 2.9, pietro: 4.2, kol: ZOLTY, drzwi: 3 }); g.mur('tynk', r, zz + 4.2, zz + 11.6, { typ: OKNO.palac, kom: 2.9, pietro: 3.7, kol: BIEL }); }
       if (!ft && R >= 1979 && R < 2000) { // balkon nad wejściem i boniowany parter od frontu (zdjęcie z amfibiami)
         const d = i => Math.hypot((r[i][0] + r[(i + 1) % 4][0]) / 2 + 31.8, (r[i][1] + r[(i + 1) % 4][1]) / 2 - 74.3), i = [0, 1, 2, 3].sort((a, b) => d(a) - d(b))[0], A = r[i], B = r[(i + 1) % 4], L = dist(A, B), u2 = nor(sub(B, A)), Q = (t, e) => [A[0] + u2[0] * t + u2[1] * e, A[1] + u2[1] * t - u2[0] * e];
@@ -206,13 +209,14 @@ export function zabytki(g, e, b, H) {
         for (let t = -2.55; t <= 2.56; t += .3) g.mur('blacha', prost(...Q(L / 2 + t, 1.04), .06, .06), zz + 4.5, zz + 5.4, { kol: [.1, .1, .11] });
         g.sciana('blacha', Q(L / 2 - 2.6, 1.04), Q(L / 2 + 2.6, 1.04), zz + 5.38, zz + 5.48, { kol: [.1, .1, .11] });
       }
-      g.profil('tynk', r, [[1, zz + 4], [1.012, zz + 4.1], [1.012, zz + 4.35], [1, zz + 4.45]], BI); g.profil('tynk', r, [[1, zz + 11.2], [1.03, zz + 11.6], [1.03, zz + 11.9]], BI);
+      if (!ft) g.profil('tynk', r, [[1, zz + 4], [1.012, zz + 4.1], [1.012, zz + 4.35], [1, zz + 4.45]], BI); if (!ft) g.profil('tynk', r, [[1, zz + 11.2], [1.03, zz + 11.6], [1.03, zz + 11.9]], BI);
       g.dachF('dach', b.ratusz.v, b.ratusz.f, zz + 11.9, DACH, .52);
-      const s = ft ? prost(cx, cy, 10, 10, o) : prost(cx, cy, 11.6, 11.6, o); g.mur('tynk', s, zz + 12.6, zz + 18.6, { kol: BI }); g.profil('tynk', s, [[1, zz + 17.6], [1.03, zz + 17.8], [1.03, zz + 18], [1, zz + 18.1]], BI); g.profil('tynk', s, [[1, zz + 18.4], [1.07, zz + 18.9], [1.07, zz + 19.2]], BI); g.profil('blacha', s, [[1.07, zz + 19.2], [0, zz + 19.7]], [.7, .68, .62]);
+      const TB = ft ? 'wz_tynk' : 'tynk', KB = ft ? [.88, .87, .84] : BI;
+      const s = ft ? prost(cx, cy, 10, 10, o) : prost(cx, cy, 11.6, 11.6, o); g.mur(TB, s, zz + 12.6, zz + 18.6, { kol: KB }); g.profil(TB, s, [[1, zz + 17.6], [1.03, zz + 17.8], [1.03, zz + 18], [1, zz + 18.1]], KB); g.profil(TB, s, [[1, zz + 18.4], [1.07, zz + 18.9], [1.07, zz + 19.2]], KB); g.profil('blacha', s, [[1.07, zz + 19.2], [0, zz + 19.7]], [.7, .68, .62]);
       for (let i = 0; i < 4; i++) { // tympanony z zegarem
         if (ft && i % 2) continue;
         const A = r[i], B = r[(i + 1) % 4], u2 = nor(sub(B, A)), n = [u2[1], -u2[0]], M = mid(A, B), f = (t, d) => [M[0] + u2[0] * t + n[0] * d, M[1] + u2[1] * t + n[1] * d], P = (t, d, h) => { const p = f(t, d); return [p[0], h, -p[1]]; };
-        g.poly('tynk', [P(-5.6, .5, zz + 11.7), P(5.6, .5, zz + 11.7), P(0, .5, zz + 15.4)], [[0, 9], [11, 9], [5.5, 13]], null, BI);
+        g.poly(TB, [P(-5.6, .5, zz + 11.7), P(5.6, .5, zz + 11.7), P(0, .5, zz + 15.4)], [[0, 9], [11, 9], [5.5, 13]], null, KB);
         for (const s of [-1, 1]) g.poly('dach', s < 0 ? [P(-6, .7, zz + 11.5), P(0, .7, zz + 15.6), P(0, -7, zz + 15.6), P(-6, -7, zz + 11.5)].reverse() : [P(6, .7, zz + 11.5), P(0, .7, zz + 15.6), P(0, -7, zz + 15.6), P(6, -7, zz + 11.5)], null, null, DACH);
         if (ft) { const K = [.03, .03, .035], kr = (a, r0, r1, w) => { const c = Math.sin(a), d = Math.cos(a), q = (r, s) => P(c * r + d * s, .56, zz + 13.1 + d * r - c * s); g.poly('blacha', [q(r0, w), q(r0, -w), q(r1, -w), q(r1, w)], null, null, K); }; if (i === 2) { for (let h = 0; h < 12; h++) kr(h * Math.PI / 6, .84, 1.12, h % 3 ? .04 : .08); kr(1.7, -.12, .62, .05); kr(2.45, -.15, .95, .035); } continue; }
         const C = f(0, .55), t = 1.05; for (let a = 0; a < 16; a++) { const q0 = a / 16 * 6.2832, q1 = (a + 1) / 16 * 6.2832; g.poly('blacha', [P(0, .56, zz + 13), P(Math.cos(q0) * t, .56, zz + 13 + Math.sin(q0) * t), P(Math.cos(q1) * t, .56, zz + 13 + Math.sin(q1) * t)], null, null, [.95, .95, .92]); }

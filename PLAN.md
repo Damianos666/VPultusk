@@ -953,3 +953,14 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Przybliżone**: zdjęcia mają kilkanaście lat; rozstaw okien równy, na oko; boki i tył zamku przez analogię. Nie dodane: lukarny na dachu, ceglane fragmenty elewacji, łuk mostu z cegły w nowej formie. Scena, amfiteatr, port, ogrodzenie i park bez zmian.
 
 **Niesprawdzone**: telefon. Do zrobienia zdjęcia dzisiejsze: skrzydła od parku, dziedziniec, wieża, kaplica.
+
+### 2026-12-31 (cd.) — ratusz i wieża ratuszowa w bryle
+**Zrobione** (tylko 2026): elewacje ratusza zamiast płaskich zdjęć mają wnęki okienne, ramy, naczółki, gzymsy, pilastry, balkon, portal, rury i skrzynki z kwiatami (położenia z wyprostowanych wycinków; tablice to nadal wycinki zdjęć). Wieża: ciemniejsza cegła, białe wnęki i płyciny, fryzy, okienka, brama w białym obramieniu od południowego zachodu, hełm z zielonej blachy. Plik `miasto/ratusz-bryla.js`.
+
+**Jak sprawdzić**: 2026, spacer po Rynku wokół ratusza i wieży.
+
+**Przybliżone**: boki ratusza przez analogię z tyłem (przedtem były tam kopie frontu z drzwiami); strony wieży niewidoczne na zdjęciach przez analogię; głębokości na oko. Nie dodane: podjazd z barierką przy ratuszu, maszt z flagą, okna dachowe.
+
+**Rynek**: płyta i kamienice bez zmian. Kamienice można przerabiać jak dom nr 324, każdą z osobnym odczytem wymiarów.
+
+**Niesprawdzone**: telefon.

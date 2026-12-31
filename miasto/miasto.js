@@ -451,7 +451,7 @@ function buduj(e) {
       } if (stary && !dr && !b.g) g.cert = g.cert; if (b.c) g.plaski(dm, b.c.map(i => [b.v[i * 3] / 10, b.v[i * 3 + 1] / 10]), hh + b.v[b.c[0] * 3 + 2] / 10 * (b.k === 'house' ? .85 : 1), dk); }
     else { g.mur(mat, r, hh, hh + .55, { kol, od: hh - 9 }); g.plaski('papa', r, hh + .1, [.75, .76, .78]); }
   }
-  g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, H); if (R === 1979) stragany(g, H, dane.rynek + 1.4); mury(g, H, R);
+  g.H = H; g.atlas = i => fasady.s[i]; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, H); if (R === 1979) stragany(g, H, dane.rynek + 1.4); mury(g, H, R);
   // mosty
   const przeprawy = [];
   for (const r of grod ? [] : dane.roads) if (r.b && !(R >= 1989 && Math.hypot(r.p[0] / 10 - 220.7, r.p[1] / 10 + 60.5) < 1) && /* most zamkowy ma własną bryłę */ (r.o || R >= 1950) && !(r.n === 'Aleksandra Gajkowicza' && R < 2015) && !(R < 1950 && r.n !== 'Most Świętojański' && Math.hypot(r.p[0] / 10 + 240, r.p[1] / 10 + 53) < 26)) { // kładki po bokach mostu są dzisiejsze

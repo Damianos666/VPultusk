@@ -6,7 +6,8 @@ export const NOWE = [
     'Dzwonnica w 2026 roku wygląda jak dziś: boniowanie, wnęka z klińcami, białe gzymsy i galeryjka.',
     'Bazylika z zewnątrz (2026): ciemnozielony dach na rąbek, okna w obramieniach, gzymsy i ceglany cokół transeptu.',
     'Wnętrze bazyliki: błyszczące złocenia, słoje na ławkach, faktura tynku i polerowana posadzka.',
-    'Dom Polonii (2026): okna w opaskach, gzymsy, łukowa brama i bruk na moście; kaplica św. Marii Magdaleny w jasnym tynku.' ] },
+    'Dom Polonii (2026): okna w opaskach, gzymsy, łukowa brama i bruk na moście; kaplica św. Marii Magdaleny w jasnym tynku.',
+    'Ratusz (2026): okna, naczółki, balkon i portal w bryle. Wieża: ciemniejsza cegła, białe wnęki, brama i zielony hełm jak dziś.' ] },
   { id: '2026-12-31c', data: '31 grudnia 2026', lista: [
     'Pułtusk możesz dodać do ekranu telefonu jak aplikację: menu, „Zainstaluj jak aplikację”.',
     'Oś lat nie chowa się już pod paskiem przeglądarki na iPhonie.' ] },
