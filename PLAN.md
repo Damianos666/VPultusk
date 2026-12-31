@@ -992,7 +992,7 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Niesprawdzone**: prawdziwy telefon. Pominięte: galeria z kolumnami i sale z kina (nie wiadomo, gdzie są w budynku) oraz ceglana piwnica ze zdjęcia muzeum.
 
 ### 2026-12-31 (cd.) — opis technologii i asetów
-**Zrobione**: `TECHNOLOGIA.md` (wzorzec wnętrz i budynków, lista asetów z prawami, sprawdzanie) oraz `CLAUDE.md`, który Claude Code wczytuje na początku pracy. Same dokumenty, strona bez zmian.
+**Zrobione**: `TECHNOLOGIA.md` (standard grafiki ustalony z właścicielem, wzorzec wnętrz i budynków, lista asetów z prawami, sprawdzanie) oraz `CLAUDE.md`, który Claude Code wczytuje na początku pracy. Same dokumenty, strona bez zmian.
 **Jak sprawdzić**: otworzyć oba pliki w repozytorium.
 
 ## Stan prac na koniec 31.12.2026
@@ -1007,8 +1007,8 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 
 **Piwnice: co zrobić**
 - Jest: `miasto/wnetrze.js`, scena `piwnice`. Rzut, wysokości i poziomy podłogi z badań z 1996 r., płaskie materiały ze światłem zapisanym w kolorach, proste beczki i worki.
-- Zmienić: materiały reagujące na światło, prawdziwe lampy, faktura cegły i lessu, dokładniejsze wyposażenie według zdjęć.
-- Wzór: `miasto/sale.js`, opis techniki i asetów w [TECHNOLOGIA.md](TECHNOLOGIA.md). Nieruchome elementy łączone w jedną siatkę na materiał (w sali kina zmierzono 20 rysowań na klatkę), mało lamp punktowych, bez cieni.
+- Zmienić: materiały reagujące na światło, prawdziwe lampy, cegła i less z mapami wypukłości i chropowatości (`faktura()` z `miasto/dom.js`), dokładniejsze wyposażenie według zdjęć.
+- Wzór układu: `miasto/sale.js`; wzór materiałów: `miasto/dom.js` i `miasto/kolegiata-materialy.js`. Opis techniki i asetów w [TECHNOLOGIA.md](TECHNOLOGIA.md). Nieruchome elementy łączone w jedną siatkę na materiał (w sali kina zmierzono 20 rysowań na klatkę), mało lamp punktowych, bez cieni.
 - Zachować: rzut i wysokości, schody, wejście ze spaceru przez portal i wyjście drugim końcem, mały plan, różnice między latami (przed remontem zamurowane wyjście, bez stopni i tabliczki), kolizje.
 - Sprawdzić: przejście całej trasy w 1657, 1979, 1995 i 2026, porównanie ze zdjęciami muzeum, mały ekran.
 
