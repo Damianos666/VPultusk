@@ -7,6 +7,7 @@ import { amfiteatr, naAmfiteatrze } from './amfiteatr.js';
 import { portale, wPortalu, przyPortalu, uWejscia, WEJSCIA } from './portale.js';
 import { KARTY, SKALA } from './karty.js';
 import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
+import { rzeka } from './rzeka.js';
 import { kroki, przelaczKroki, wyciszone } from './kroki.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
@@ -454,17 +455,25 @@ function buduj(e) {
   }
   g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, H); if (R === 1979) stragany(g, H, dane.rynek + e.powodz); mury(g, H, R);
   // mosty
+  const przeprawy = [];
   for (const r of grod ? [] : dane.roads) if (r.b && (r.o || R >= 1950) && !(r.n === 'Aleksandra Gajkowicza' && R < 2015) && !(R < 1950 && r.n !== 'Most Świętojański' && Math.hypot(r.p[0] / 10 + 240, r.p[1] / 10 + 53) < 26)) { // kładki po bokach mostu są dzisiejsze
-    const p = r.p, n = p.length, dl = Math.hypot(p[n - 2] - p[0], p[n - 1] - p[1]) / 10, A = [p[0] / 10, p[1] / 10], B = [p[n - 2] / 10, p[n - 1] / 10], ha = Math.max(H(...A), 1.6) + .12, hb = Math.max(H(...B), 1.6) + .12, u = [(B[0] - A[0]) / dl, (B[1] - A[1]) / dl], N = Math.max(3, dl / 8 | 0), w = r.w / 2 + .5, dw = R < 1850; g.cert = R > 2000 ? .5 : 0;
+    const p = r.p, n = p.length, dl = Math.hypot(p[n - 2] - p[0], p[n - 1] - p[1]) / 10, A = [p[0] / 10, p[1] / 10], B = [p[n - 2] / 10, p[n - 1] / 10], ha = Math.max(H(...A), 1.6) + .12, hb = Math.max(H(...B), 1.6) + .12, u = [(B[0] - A[0]) / dl, (B[1] - A[1]) / dl], N = Math.max(3, dl / 8 | 0), w = r.w / 2 + .5, dw = R < 1850; g.cert = R > 2000 ? .5 : 0; przeprawy.push([A, B]);
     const P = (t, s, dh) => { const h = ha + (hb - ha) * t + Math.sin(t * Math.PI) * Math.min(1.6, dl * .03) + dh; return [A[0] + (B[0] - A[0]) * t - u[1] * s, h, -(A[1] + (B[1] - A[1]) * t + u[0] * s)]; }, k = dw ? [.8, .7, .6] : [.9, .9, .88], mt = dw ? 'drewno' : 'papa', ms = dw ? 'drewno' : 'tynk';
     if (r.n === 'Most Świętojański' && !dw && R < 1950) { // jeden murowany łuk między przyczółkami, jak na pocztówce
       const M = 24, luk = t => t < .27 || t > .73 ? -2 : .3 + Math.sqrt(1 - ((t - .5) / .23) ** 2) * (Math.min(ha, hb) - .3 - .75 + .6), kam2 = [.86, .82, .74];
       for (let i = 0; i < M; i++) { const a = i / M, b = (i + 1) / M, la = luk(a), lb = luk(b), Z = (t, s, h) => { const p = P(t, s, 0); return [p[0], h, p[2]]; }; g.poly('papa', [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, [.9, .9, .88]); g.poly('tynk', [Z(a, -w, la), Z(b, -w, lb), P(b, -w, .15), P(a, -w, .15)], null, null, kam2); g.poly('tynk', [Z(b, w, lb), Z(a, w, la), P(a, w, .15), P(b, w, .15)], null, null, kam2); g.poly('tynk', [Z(a, w, la), Z(b, w, lb), Z(b, -w, lb), Z(a, -w, la)], null, null, [.6, .57, .52]);
         for (const s of [-w + .1, w - .1]) { const c = P(a, s, 0), e = P(b, s, 0); if (i % 2 === 0) g.mur('blacha', prost(c[0], -c[2], .07, .07), c[1], c[1] + 1.05, { kol: [.2, .21, .21] }); for (const q of [.55, 1]) for (const f of [1, -1]) { const v = [[c[0], c[1] + q, c[2]], [e[0], e[1] + q, e[2]], [e[0], e[1] + q + .06, e[2]], [c[0], c[1] + q + .06, c[2]]]; g.poly('blacha', f > 0 ? v : v.reverse(), null, null, [.2, .21, .21]); } } }
       continue; }
-    for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
+    const kat = Math.atan2(u[1], u[0]), stal = dw ? k : [.34, .36, .37], mb = dw ? 'drewno' : 'blacha', listwa = (a, b, s, h0, h1, m, kl) => { const v = [P(a, s, h0), P(b, s, h0), P(b, s, h1), P(a, s, h1)]; g.poly(m, v, [[0, 9], [8, 9], [8, 9 + h1 - h0], [0, 9 + h1 - h0]], null, kl); if (m === 'blacha') g.poly(m, [...v].reverse(), null, null, kl); };
+    for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k);
+      for (const s of [-w, w]) { listwa(a, b, s, -.6, .12, ms, k); for (const h of [.55, 1]) listwa(a, b, s, h, h + .09, mb, stal); // pomost, poręcz i przeciąg
+        const ile = Math.max(2, Math.round(dl / N / 2)); for (let j = 0; j < ile; j++) { const c = P(a + (b - a) * j / ile, s, 0); g.mur(mb, prost(c[0], -c[2], .1, .1, kat), c[1], c[1] + 1.05, { kol: stal }); } }
+      if (i && i % 2 === 0) { const c = P(a, 0, 0);
+        if (dw) { for (const s of [-w + .5, 0, w - .5]) { const q = P(a, s, 0); g.mur('drewno', prost(q[0], -q[2], .45, .45, kat), -3, c[1] - .1, { kol: k, od: -9 }); } g.mur('drewno', prost(c[0], -c[2], .5, r.w + .6, kat), c[1] - .55, c[1] - .15, { kol: k }); }
+        else g.mur('tynk', prost(c[0], -c[2], .9, r.w, kat), -3, c[1] - .1, { kol: k, od: -9 }); } } }
+  const trzciny = grod ? null : rzeka(g, H, e, przeprawy);
   if (syn) wid.push({ p: SYN_OBRYS.flatMap(([x, y]) => [x * 10, y * 10]), x: SYN_OBRYS[0][0], yy: SYN_OBRYS[0][1], z: 's' }); // obrys dla cienia i spaceru
-  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (syn) gr.add(synagoga(H, R)); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) { const a = auta3d(auta); a.name = 'auta'; gr.add(a); } if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (syn) gr.add(synagoga(H, R)); if (trzciny) gr.add(trzciny); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) { const a = auta3d(auta); a.name = 'auta'; gr.add(a); } if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------
@@ -765,7 +774,7 @@ function naDzwonnice(m) {
 }
 function wyjdz() { if (!wn) return; clearTimeout(wn.czas); wn.zamknij(); wn = null; document.body.classList.remove('wn'); $('wn').hidden = true; kontr.enabled = tryb === 'lot'; $('galka').hidden = true; rusz.x = rusz.y = 0; }
 $('wnX').onclick = wyjdz; $('mWej').onclick = () => wejdz($('mWej').dataset.k); $('wnF').onclick = () => gOtworz($('wnF').dataset.k);
-{ const p = $('mKroki'), opis = () => p.textContent = wyciszone() ? '🔇 Dźwięk kroków: wyłączony' : '🔊 Dźwięk kroków: włączony'; p.onclick = () => { przelaczKroki(); opis(); }; opis(); }
+{ const p = $('mKroki'), opis = () => { p.classList.toggle('cicho', wyciszone()); p.querySelector('span').textContent = wyciszone() ? 'Dźwięk kroków: wyłączony' : 'Dźwięk kroków: włączony'; }; p.onclick = () => { przelaczKroki(); opis(); }; opis(); }
 $('wnL').onclick = () => { wn.blisko = !wn.blisko; wn.kam.aspect = 0; $('wnL').textContent = wn.blisko ? 'Oddal' : 'Z bliska'; }; // lornetka na polichromię
 addEventListener('keydown', e => { if (e.code === 'Escape' && $('galeria').hidden) wyjdz(); });
 

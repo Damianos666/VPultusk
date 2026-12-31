@@ -697,3 +697,12 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Otwarte pytania**: (1) na którym skrzydle stoi frontonik ze zdjęcia z 1945 r.; (2) zdjęcie podpisane „1945” pokazuje zamek z dachem, a w modelu 1945 jest spalony – przed pożarem czy po odbudowie dachu?
 
 **Niesprawdzone**: prawdziwy telefon. Zdjęcia z Wikimedia Commons nie pobrane (limit zapytań, 429).
+
+### 2026-12-31 (cd.) — Narew, mosty i ikonki w menu
+**Zrobione**: trzciny kępami przy brzegach (zimą suche), do 14 płaskodennych łodzi w płytkiej wodzie (bez zim), mosty z poręczami na słupkach zamiast pełnych ścian, drewniane mosty na palach. Nowy plik `miasto/rzeka.js`. Emoji w menu zastąpione jednolitymi ikonami SVG.
+
+**Jak sprawdzić**: widok Narwi przy zamku i Most Świętojański; otworzyć menu.
+
+**Uwaga**: trzciny i łodzie to dekoracja wyliczona z kształtu terenu, nie rekonstrukcja. Mostów nie porównano ze zdjęciami.
+
+**Niesprawdzone**: prawdziwy telefon.
