@@ -781,3 +781,5 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Uwaga**: praw do tych zdjęć nie potwierdzono. Zdjęć z dziećmi (1959, 1980) nie dodano.
 
 **Niesprawdzone**: prawdziwy telefon.
+
+**Decyzja właściciela (31.12.2026)**: zdjęcie popiersia fot. Tomasza Gajewskiego zostaje na stronie.
