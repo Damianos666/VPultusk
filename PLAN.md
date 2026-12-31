@@ -852,3 +852,6 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Poprawka po uwadze właściciela – wykop pod Rynkiem**: przeniesiony z północnej części Rynku (bliżej kolegiaty) w okolice fontanny z lat 70., ok. 230 m na południowy wschód. Zgadza się to z K. Wiśniewskim (za W. Pelą): nawarstwienia ok. 1,5–3 m w części południowo-wschodniej, ok. 0,5 m przy kolegiacie. Miejsce fontanny odczytane z dwóch zdjęć, dokładność kilku metrów. Dokładne miejsce prawdziwego wykopu – do wskazania.
 
 **Uwaga do nakładki**: według W. Peli wzgórze zamkowe jest dziś ok. 6 m wyższe niż przed osadnictwem, więc chaty leżały głębiej, niż pokazuje model.
+
+### 2026-12-31 (cd.) — przycisk „Co nowego”
+**Zrobione**: powracający widzą na głównym ekranie złoty przycisk z prezentem i liczbą nowości zamiast samoczynnego okna; znika po otwarciu listy, potem lista jest w menu. Poprawiono błąd: rzeczy dopisane tego samego dnia nie pokazywały się tym, którzy listę już widzieli (teraz nowe `id`: 2026-12-31b).
