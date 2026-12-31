@@ -213,3 +213,12 @@ body.intro #pomoc { display: none !important; }
 #menuL button.on .ik { stroke: var(--cegla); }
 #menuL .ik .off, #menuL .cicho .ik .on { display: none; } #menuL .cicho .ik .off { display: inline; }
 #intro ul { margin: 6px 0 0 18px; font-size: 15px; } #intro li { margin-top: 4px; }
+/* szybka zmiana widoku: pod pełnym ekranem */
+#widok { position: fixed; z-index: 2; right: 18px; top: calc(184px + var(--t)); width: 44px; height: 44px; border-radius: 50%; background: var(--dok); border: 1.5px solid var(--zloto); color: var(--zloto); box-shadow: 0 3px 12px #0006; display: grid; place-items: center; }
+#widok svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#widok .gora, .sp #widok .idz { display: none; } .sp #widok .gora { display: inline; }
+.sp #widok { top: calc(118px + var(--t)); }
+.bezPelnego #widok { top: calc(136px + var(--t)); } .bezPelnego.sp #widok { top: calc(70px + var(--t)); }
+@media (max-height: 500px) { #widok { top: calc(178px + var(--t)); } }
+.fo #widok, .kino #widok, body.wykop #widok, body.wn #widok { display: none; }
+#legenda { right: 72px; }

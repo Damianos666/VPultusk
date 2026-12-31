@@ -7,6 +7,7 @@ const KROKI = [
   { el: '#etykiety .et', t: 'Zabytki', o: 'Stuknij nazwę, żeby podlecieć i przeczytać o miejscu. Do kolegiaty, dzwonnicy, piwnic i dworca można wejść.' },
   { t: 'Stare zdjęcia', o: 'Okrągłe znaczki z aparatem pokazują miejsca, z których zrobiono dawne fotografie. Stuknij, żeby porównać je z modelem.' },
   { el: '#opis', t: 'Karta', o: 'Tu jest opis epoki lub miejsca. Krzyżyk ją zamyka, a stuknięcie w nazwę otwiera z powrotem.' },
+  { el: '#widok', t: 'Spacer i widok z góry', o: 'Jedno stuknięcie: schodzisz na ulicę albo wracasz nad miasto.' },
   { el: '#kompas', t: 'Kompas', o: 'Obraca widok na północ. Drugie stuknięcie wraca do widoku startowego.' },
   { el: '#menu', t: 'Menu', o: 'Spacer po mieście, lista miejsc, wydarzenia, dźwięk kroków i ten przewodnik.', dalej: 'Zaczynam' },
 ];

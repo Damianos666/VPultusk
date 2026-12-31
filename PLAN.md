@@ -720,3 +720,10 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Jak sprawdzić**: rok XIII w. → menu → „Spacer po mieście”.
 
 **Niesprawdzone**: prawdziwy telefon.
+
+### 2026-12-31 (cd.) — Szybka zmiana widoku
+**Zrobione**: okrągły przycisk pod pełnym ekranem przełącza widok z góry i spacer (ikona pokazuje, dokąd przełączy). Pozycje w menu zostały. Dopisany krok w przewodniku.
+
+**Jak sprawdzić**: stuknąć ludzika po prawej, potem mapę.
+
+**Niesprawdzone**: prawdziwy telefon, iPhone bez pełnego ekranu.

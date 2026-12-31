@@ -578,7 +578,7 @@ function gdzieStanac(x, y, od) { // od: kierunek ku kamerze, od niego zaczynamy 
   return [44, 17];
 }
 let zGory = null; // odsunięcie kamery sprzed spaceru, żeby wrócić nad to samo miejsce
-function przelacz(t) { const byl = tryb === 'spacer'; tryb = t; const s = t === 'spacer'; document.body.classList.toggle('sp', s); $('tLot').classList.toggle('on', !s); $('tSpacer').classList.toggle('on', s); kontr.enabled = !s; $('galka').hidden = true; $('etykiety').hidden = s; zwin(true); const skad = przelot ? przelot.d : kontr.target, kat = przelot ? Math.atan2(przelot.b.x - skad.x, przelot.b.z - skad.z) : kontr.getAzimuthalAngle(); if (s && !byl) zGory = (przelot ? przelot.b : kam.position).clone().sub(skad); const [sx, sy] = s ? gdzieStanac(skad.x, -skad.z, Math.atan2(-Math.cos(kat), Math.sin(kat))) : [0, 0]; przelot = null; st.cel = null; kam.fov = s ? 66 : 50; kam.near = s ? .15 : 1; rozm(); maLiscie();
+function przelacz(t) { const byl = tryb === 'spacer'; tryb = t; const s = t === 'spacer'; document.body.classList.toggle('sp', s); $('tLot').classList.toggle('on', !s); $('tSpacer').classList.toggle('on', s); $('widok').title = s ? 'Widok z góry' : 'Spacer po mieście'; $('widok').setAttribute('aria-label', $('widok').title); kontr.enabled = !s; $('galka').hidden = true; $('etykiety').hidden = s; zwin(true); const skad = przelot ? przelot.d : kontr.target, kat = przelot ? Math.atan2(przelot.b.x - skad.x, przelot.b.z - skad.z) : kontr.getAzimuthalAngle(); if (s && !byl) zGory = (przelot ? przelot.b : kam.position).clone().sub(skad); const [sx, sy] = s ? gdzieStanac(skad.x, -skad.z, Math.atan2(-Math.cos(kat), Math.sin(kat))) : [0, 0]; przelot = null; st.cel = null; kam.fov = s ? 66 : 50; kam.near = s ? .15 : 1; rozm(); maLiscie();
   if (s) { Object.assign(st, { x: sx, y: sy, yaw: Math.hypot(sx - skad.x, sy + skad.z) > 1 ? Math.atan2(sx - skad.x, -skad.z - sy) : kat, pit: .05 }); st.h = podloga(st.x, st.y); const p = $('pomoc'); p.textContent = epoka.powodz ? 'Woda sięga tu ponad pas. Patrzysz jak z łodzi.' : DOTYK ? 'Lewym kciukiem idziesz, prawym się rozglądasz. Stuknij w ziemię, żeby tam podejść.' : 'WASD lub kliknięcie w ziemię: idziesz. Shift: szybciej. Myszą się rozglądasz.'; p.hidden = false; setTimeout(() => p.hidden = true, 3800); } else if (byl && zGory) { const c = cel(st.x, st.y, 3); lec(c.clone().add(zGory), c, 0); } else widokOg(0); }
 const rusz = { x: 0, y: 0 };
 // gałka pojawia się tam, gdzie dotkniesz lewej połowy ekranu, i znika po puszczeniu; prawa połowa to rozglądanie
@@ -738,7 +738,8 @@ $('szukaj').oninput = listaMiejsc;
 $('lEpoki').append(...EPOKI.map(e => przycisk(`${e.n || e.rok} · ${e.tytul}`, () => ustaw(e.rok))));
 for (const b of $('menuL').querySelectorAll('[data-rok]')) b.onclick = async () => { menu(false); await ustaw(+b.dataset.rok); if (b.dataset.wejdz) wejdz(b.dataset.wejdz); };
 for (const id of ['tLot', 'tSpacer', 'tFoto']) $(id).addEventListener('click', () => menu(false));
-if (!document.documentElement.requestFullscreen) $('pelny').hidden = $('mPelny').hidden = true;
+if (!document.documentElement.requestFullscreen) { $('pelny').hidden = $('mPelny').hidden = true; document.body.classList.add('bezPelnego'); }
+$('widok').onclick = () => przelacz(tryb === 'lot' ? 'spacer' : 'lot');
 $('pelny').onclick = $('mPelny').onclick = () => { menu(false); document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); };
 $('rokB').onclick = () => { const o = document.body.classList.toggle('osOtw'); $('rokB').setAttribute('aria-expanded', o); if (o) naSrodek(false); };
 gl.domElement.addEventListener('pointerdown', () => { document.body.classList.remove('osOtw'); $('rokB').setAttribute('aria-expanded', false); });

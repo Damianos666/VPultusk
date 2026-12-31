@@ -6,6 +6,7 @@ export const NOWE = [
     'Targ na Rynku, detale kolegiaty, kominy na zamku.',
     'Narew z trzcinami i łodziami, mosty z poręczami.',
     'Przewodnik po aplikacji i nowe ikonki w menu.',
+    'Przycisk pod pełnym ekranem przełącza spacer i widok z góry.',
     'W średniowiecznym grodzie uważaj: mieszkańcy nie lubią obcych, a ktoś przy bramie ma do Ciebie prośbę.' ] },
 ];
 const zapisz = () => { try { localStorage.setItem('nowe', NOWE[0].id); } catch { /* tryb prywatny */ } };
