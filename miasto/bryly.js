@@ -307,7 +307,7 @@ export function zabytki(g, e, b, H) {
       if (R >= 1989 || R === 1657) { const c = R === 1657; g.mur(c ? 'cegla' : 'tynk', w, z, zg + 19, { typ: OKNO.szczelina, kom: 3.6, pietro: 4.7, od: zg, kol: c ? CEG : BIEL }); g.profil('tynk', w, [[1, zg + 18.4], [1.1, zg + 19], [1.1, zg + 19.6]], BIEL); g.profil('dach', w, [[1.22, zg + 19.3], [.5, zg + 23.6], [0, zg + 27.5]], DACH); }
       g.cert = 1; }
     for (const m of ['bramna1', 'bramna2']) { const q = ring(m), zz = min(q) - .5, c = q.reduce((s, p) => [s[0] + p[0] / q.length, s[1] + p[1] / q.length], [0, 0]), k = nkat(c[0], c[1], 1.9, 14); if (spal) g.ruina('cegla', k, zz, zz + 8, { ziarno: 5, min: .4, typ: -1 }); else { g.mur('cegla', k, zz, zz + 8, {}); g.profil('dach', k, [[1.18, zz + 7.8], [0, zz + 11.6]], DACH); if (R >= 1989) ozdobyWiezyczki(g, k, zz); } }
-    if (R >= 1989) { fronton(g, H, zg); mostZamkowy(g, H); } if (R >= 2000) { scena(g, H); ogrodzenie(g, H); przystan(g); }
+    if (R >= 1989) { fronton(g, H, zg); mostZamkowy(g, H); } if (R >= 2000) { scena(g, H); ogrodzenie(g, H); przystan(g, H); }
   }
   { // kaplica św. Marii Magdaleny
     const r = ring('kaplica'), z = min(r) - .3;

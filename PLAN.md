@@ -836,3 +836,8 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Zrobione** (od 2000 r.): pomosty i zacumowane łodzie w dwóch zatokach pod zamkiem, karta „Przystań nad Narwią”. Plik `miasto/przystan.js`.
 
 **Przykładowe**: układ pomostów i łodzie – nie ma zdjęć z bliska; miejsce według zdjęcia satelitarnego przysłanego przez właściciela. Od kiedy przystań istnieje – niesprawdzone.
+
+### 2026-12-31 (cd.) — port według zdjęcia satelitarnego
+**Zrobione**: łodzie i pomosty przestawione według zdjęcia właściciela, pawilon portu, parasole tarasu, dwa pola kortów.
+
+**Niesprawdzone**: wygląd z bliska (łodzie, pawilon, korty); brzeg w modelu różni się od zdjęcia o kilka metrów. Obiekt w kształcie podkowy na wschód od portu jest w mapie jako budynek – możliwe, że to amfiteatr; zapytać.

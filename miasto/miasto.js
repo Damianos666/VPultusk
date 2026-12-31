@@ -10,6 +10,7 @@ import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
 import { rzeka } from './rzeka.js';
 import { obcy } from './obcy.js';
 import { progiWylewu } from './wylew.js';
+import { naKortach } from './przystan.js';
 import { auta3d } from './auta.js';
 import { alejki, POPIERSIE } from './alejki.js';
 import { naMoscieZamku, murMostu, naScenie, naPlocie } from './zamek.js';
@@ -259,7 +260,7 @@ const lisc = (() => { const c = document.createElement('canvas'); c.width = c.he
 const lisM = new T.MeshStandardMaterial({ map: lisc, alphaTest: .42, side: T.DoubleSide, roughness: .8 }), koraM = new T.MeshStandardMaterial({ map: X.wood, color: 0x9a8c7c, roughness: 1 });
 lisM.onBeforeCompile = s => { s.uniforms.uT = wsp.uT; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat ph=instanceMatrix[3].x*.3+position.y;transformed.x+=sin(uT*1.1+ph)*.045*position.y*.25;'); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);'); };
 const drzewa = { l: new T.Group(), z: new T.Group() };
-{ const K = 3, pol = Array.from({ length: K }, () => []); dane.trees.filter(([x, y]) => Math.hypot(x - POPIERSIE[0] + 2, y - POPIERSIE[1]) > 9 && !naScenie(x, y)).forEach((t, i) => pol[i % K].push(t)); // bez drzew przed popiersiem
+{ const K = 3, pol = Array.from({ length: K }, () => []); dane.trees.filter(([x, y]) => Math.hypot(x - POPIERSIE[0] + 2, y - POPIERSIE[1]) > 9 && !naScenie(x, y) && !naKortach(x, y)).forEach((t, i) => pol[i % K].push(t)); // bez drzew przed popiersiem
   const galaz = (P, I, a, b, r0, r1) => { const D = new T.Vector3().subVectors(b, a).normalize(), s = new T.Vector3(D.y, -D.x + .1, D.z * .3).cross(D).normalize(), q = new T.Vector3().crossVectors(D, s), o = P.length / 3; for (const [c, r] of [[a, r0], [b, r1]]) for (let k = 0; k < 4; k++) { const w = k * Math.PI / 2; P.push(c.x + (s.x * Math.cos(w) + q.x * Math.sin(w)) * r, c.y + (s.y * Math.cos(w) + q.y * Math.sin(w)) * r, c.z + (s.z * Math.cos(w) + q.z * Math.sin(w)) * r); } for (let k = 0; k < 4; k++) { const n = (k + 1) % 4; I.push(o + k, o + n, o + 4 + n, o + k, o + 4 + n, o + 4 + k); } };
   pol.forEach((lista, w) => { const P = [], I = [], I2 = [], kon = []; let z = w * 100;
     const ros = (a, dir, len, r, g) => { const b = a.clone().addScaledVector(dir, len); const od = I.length; galaz(P, I, a, b, r, r * .66); if (g >= 2) I2.push(...I.slice(od)); if (g === 0) { kon.push(b); return; } const n = g > 3 ? 4 : 3 - (g < 2 ? 1 : 0); for (let i = 0; i < n; i++) { z++; const an = i / n * 6.283 + h01(z, 1) * 1.6, roz = .42 + h01(z, 2) * .4; const D = new T.Vector3(Math.cos(an) * roz, .85, Math.sin(an) * roz).multiplyScalar(.6).add(dir.clone().multiplyScalar(.62)).normalize(); ros(b, D, len * (.62 + h01(z, 3) * .22), r * .62, g - 1); } };
