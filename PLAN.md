@@ -688,3 +688,12 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 
 ### 2026-12-31 (cd.) — Wyostrzanie po zatrzymaniu wycofane
 Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przyczyną najpewniej była zmiana rozdzielczości płótna przy każdym przełączeniu, więc funkcję usunięto. Do sprawdzenia na telefonie, czy zanik ustąpił.
+
+### 2026-12-31 (cd.) — Zamek: kominy
+**Zrobione**: kominy wzdłuż kalenicy zamku dla epok 1806–1945, na podstawie zdjęcia `1945_archiwum-1945-25.jpg` z Dysku (rozmieszczenie przybliżone). Dzisiejszego zamku nie zmieniano – brak zdjęć.
+
+**Jak sprawdzić**: rok 1914, miejsce „Zamek biskupów płockich”.
+
+**Otwarte pytania**: (1) na którym skrzydle stoi frontonik ze zdjęcia z 1945 r.; (2) zdjęcie podpisane „1945” pokazuje zamek z dachem, a w modelu 1945 jest spalony – przed pożarem czy po odbudowie dachu?
+
+**Niesprawdzone**: prawdziwy telefon. Zdjęcia z Wikimedia Commons nie pobrane (limit zapytań, 429).
