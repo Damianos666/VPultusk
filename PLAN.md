@@ -826,3 +826,8 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Zrobione** (od 2000 r.): mur z daszkiem i słupkami od ulicy z furtą, drewniana krata po obu stronach wieżyczek, żelazna bramka.
 
 **Przybliżone**: przebieg muru i płotu ze zdjęć, bez mapy; boki i stronę od parku zostawiłem – trzeba zapytać właściciela.
+
+### 2026-12-31 (cd.) — ogrodzenie dookoła parku
+**Zrobione**: mur od mostu na Podzamczu przez róg przy kaplicy, wzdłuż Słowackiego i Gajkowicza aż do kładki przez Narew (według właściciela: „od Podzamcza mostku do kładki”, zdjęcie mapy). Przerwy na ścieżkach.
+
+**Niepotwierdzone**: strona, którą idzie (zachodnia i południowa granica parku), oraz wygląd na tym odcinku (przyjąłem taki sam mur jak od frontu).
