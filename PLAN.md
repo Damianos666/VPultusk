@@ -937,3 +937,10 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Przybliżone**: północną i wschodnią stronę przyjąłem przez analogię (nie ma zdjęć); rozstaw i wielkość okien na oko. Sygnaturki zostały, jak były – na zdjęciu mała wieżyczka wygląda na stojącą nad transeptem, do sprawdzenia.
 
 **Niesprawdzone**: telefon.
+
+### 2026-12-31 (cd.) — wnętrze bazyliki: materiały
+**Zrobione** (wszystkie lata, układ i malowidła bez zmian): złocenia i piszczałki z odbiciami, drewno ze słojami, faktura tynku i kamienia, polerowana posadzka, przyciemnienie przy podłodze, ciepłe światło przy ołtarzu i żyrandolu. Plik `miasto/kolegiata-materialy.js`.
+
+**Jak sprawdzić**: bazylika → „Wejdź do środka”, w 2026 i 1979.
+
+**Niesprawdzone**: płynność na prawdziwym telefonie (materiały są cięższe niż poprzednie i doszły dwa światła). Ambona i ołtarze nadal ze zdjęć o małej rozdzielczości – potrzebne zdjęcia na wprost.

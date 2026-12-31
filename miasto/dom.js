@@ -6,7 +6,7 @@ import * as T from './vendor/three.min.js';
 export const DOM_WZORCOWY = '324';
 
 // ---------- materiały: barwa, wypukłość i chropowatość liczone w przeglądarce ----------
-function faktura(ziarno, rozrzut, r0, r1, sila) {
+export function faktura(ziarno, rozrzut, r0, r1, sila) {
   const N = 256, h = new Float32Array(N * N);
   const los = (x, y, o) => { const s = Math.sin(x * 127.1 + y * 311.7 + o * 74.7 + ziarno) * 43758.5453; return s - Math.floor(s); };
   for (const [kom, waga] of [[4, .35], [16, .3], [64, .35]]) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { // szum, który się powtarza bez szwu

@@ -3,18 +3,20 @@
 // Wymiary w metrach są przybliżone. x – na wschód (0 = ściana zachodnia), y – na północ, z – w górę.
 import * as T from './vendor/three.min.js';
 import { h01 } from './bryly.js';
+import { materialyWnetrza } from './kolegiata-materialy.js';
 
 const HW = 4.2, ZEW = 5.4, BOK = 10, FIL = [0, 6, 12, 18.2, 24.8, 31.8, 39.3, 44, 48.4], PREZ = 39.3, APS = 51.6, SKL = 12.2, PI = Math.PI;
 const BIEL = 0xfbf7ee, SZARY = 0x6d6a66, CEGLA = 0xb4623c, ZLOTO = 0xd8a83e, DREWNO = 0x5a3a22;
 
 export function kolegiata(rok, zalanie = 0) { // zalanie: głębokość wody w metrach (powódź 1979)
   const scena = new T.Scene(), kam = new T.PerspectiveCamera(70, 1, .1, 160); scena.background = new T.Color(0x0b0908);
-  scena.add(new T.HemisphereLight(0xfff4e0, 0x5a4a3a, 2.1)); const sl = new T.DirectionalLight(0xfff1d8, .9); sl.position.set(.3, 1, .6); scena.add(sl);
+  scena.add(new T.HemisphereLight(0xfff4e0, 0x5a4a3a, 1.9)); const sl = new T.DirectionalLight(0xfff1d8, .9); sl.position.set(.3, 1, .6); scena.add(sl);
   const malowane = rok > 2000, czesc = rok >= 1987 && rok <= 2000, barok = rok >= 1721;
   let koniecLadowania; const gotowe = new Promise(r => koniecLadowania = r), kolejka = new T.LoadingManager(() => koniecLadowania());
   const ladowacz = new T.TextureLoader(kolejka), foto = n => Object.assign(ladowacz.load(new URL(`foto/kolegiata/${n}.webp`, import.meta.url).href), { colorSpace: T.SRGBColorSpace, anisotropy: 8, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping });
   const plotno = (w, h, f, powt) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; if (powt) t.wrapS = t.wrapT = T.RepeatWrapping; return t; };
-  const pamiec = {}, mat = (color, o) => pamiec[color + JSON.stringify(o || '')] ||= new T.MeshLambertMaterial({ color, emissive: color, emissiveIntensity: color === BIEL ? .24 : .12, ...o });
+  const pamiec = {}, materialy = materialyWnetrza(), mat = (color, o) => pamiec[color + JSON.stringify(o || '')] ||= materialy.zrob(color, { emissiveIntensity: color === BIEL ? .24 : .12, ...o });
+  for (const [x, y, z, ile, kolor] of [[44, 0, 6, 30, 0xffd9a0], [20, 0, 8.5, 35, 0xffe2b8]]) { const l = new T.PointLight(kolor, ile, 22, 1.8); l.position.set(x, z, -y); scena.add(l); } // blask przy ołtarzu i pod żyrandolem
   const obraz = (map, o) => new T.MeshBasicMaterial({ map, toneMapped: false, side: T.DoubleSide, ...o });
   const dodaj = (geo, m, x = 0, y = 0, z = 0) => { const q = new T.Mesh(geo, m); q.position.set(x, z, -y); scena.add(q); return q; };
   const pudlo = (x, y, z, dx, dy, dz, m) => dodaj(new T.BoxGeometry(dx, dz, dy), m, x, y, z); // x, y, z to środek
@@ -25,8 +27,7 @@ export function kolegiata(rok, zalanie = 0) { // zalanie: głębokość wody w m
   const przeszkody = [], stoj = (x, y, dx, dy) => przeszkody.push([x - dx / 2, y - dy / 2, x + dx / 2, y + dy / 2]);
 
   // ---------- posadzka i stopnie ----------
-  const kafle = plotno(256, 256, c => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.fillStyle = (i + j) % 2 ? '#3d3834' : '#57504a'; c.fillRect(i * 64, j * 64, 64, 64); c.fillStyle = `rgba(255,240,220,${h01(i, j + 3) * .08})`; c.fillRect(i * 64 + 2, j * 64 + 2, 60, 60); } }, true);
-  kafle.repeat.set(26, 12); plyta(52, 24, obraz(kafle), 26, 0, 0).rotation.x = -PI / 2;
+  plyta(52, 24, materialy.posadzka, 26, 0, 0).rotation.x = -PI / 2;
   for (let i = 0; i < 3; i++) pudlo((PREZ + i * .35 + APS) / 2, 0, .075 + i * .15, APS - PREZ - i * .35, HW * 2, .15, mat(0x8a8078));
 
   // ---------- ściany nawy: filary i arkady ----------
