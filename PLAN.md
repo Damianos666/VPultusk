@@ -620,3 +620,15 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 **Niesprawdzone**: telefon. Od kiedy jest data na szczycie – nie wiadomo.
 
 **Commons**: kategoria dzwonnicy ma 12 zdjęć na licencjach CC (J. Dyr, Januszk57, Bazie, M. Białek, K. Cieślik, Zala i in.); pobranie plików odrzucone kodem 429. Trzeba je ściągnąć ręcznie na Dysk albo spróbować kiedy indziej.
+
+### 2026-12-31 (cd.) — Rynek w dzień targowy
+**Zrobione** (według zdjęć z Dysku „Rynek i ratusz”: 1898–1915 i 1907)
+- Tłum na Rynku w dzień targowy (lata przed 1950 r., bez zimy i ruin): postacie z nogami, rękami, czapkami i chustami, część z koszykami; 260 na telefonie, 460 na komputerze.
+- Płócienne namioty obok kramów (po 1850 r.).
+- 1914 i 1939: drewniany płot wokół ratusza i fryz z laskowaniami pod gzymsem niskiej części.
+
+**Jak sprawdzić**: rok 1914, Rynek z góry i z poziomu pieszego.
+
+**Niesprawdzone**: płynność na telefonie. Stroje i rozmieszczenie ludzi są poglądowe.
+
+**Do wyjaśnienia**: opis wieży w 1939 r. mówi, że stary ratusz rozebrano po 1902 r. i dopiero wtedy postawiono neogotycką remizę. Pocztówka z datą 30.06.1902 pokazuje już ten neogotycki budynek i podpisuje go „Ratusz”. Tekstu nie zmieniałem.

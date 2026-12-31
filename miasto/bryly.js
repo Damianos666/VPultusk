@@ -213,7 +213,12 @@ export function zabytki(g, e, b, H) {
         const [A, B, C, D] = rem, wiez = (p, h, r = .62) => { const k = nkat(p[0], p[1], r, 8); g.mur('cegla', k, zr, zr + h, { kol: [1.05, .95, .88] }); g.profil('cegla', k, [[1, zr + h - .7], [1.3, zr + h - .35], [1.3, zr + h]], CEG); for (let i = 0; i < 8; i += 2) g.mur('cegla', prost(...lerp(k[i], k[(i + 1) % 8], .5), .3, .3), zr + h, zr + h + .4, {}); g.plaski('cegla', k.map(q => [p[0] + (q[0] - p[0]) * 1.3, p[1] + (q[1] - p[1]) * 1.3]), zr + h, CEG); };
         for (const p of [A, B, C, D]) wiez(p, 8.2); for (const [p, q] of [[A, B], [C, D]]) wiez(lerp(p, q, .5), 7.4, .5);
         for (const [p, q] of [[B, C], [D, A]]) { g.panel('drewno', p, q, 6.5, 2.9, zr, zr + 3.5, [.34, .26, .2], 1.3, .06); g.panel('tynk', p, q, 2.6, 1.2, zr + 1.2, zr + 3.4, [.72, .68, .6], .6); g.panel('tynk', p, q, 10.4, 1.2, zr + 1.2, zr + 3.4, [.72, .68, .6], .6); }
-        for (const [p, q] of [[A, B], [C, D]]) for (const t of [3, 6.5, 10, 16, 19.5, 23]) g.panel('tynk', p, q, t, 1.1, zr + 1.4, zr + 3.4, [.07, .08, .09], .5); }
+        for (const [p, q] of [[A, B], [C, D]]) for (const t of [3, 6.5, 10, 16, 19.5, 23]) g.panel('tynk', p, q, t, 1.1, zr + 1.4, zr + 3.4, [.07, .08, .09], .5);
+        // fryz z drobnych laskowań pod gzymsem i płot wokół budynku (pocztówki z lat 1898–1915)
+        rem.forEach((p, i) => { const q = rem[(i + 1) % 4], L = dist(p, q); g.panel('tynk', p, q, L / 2, L - 1.2, zr + 4, zr + 4.12, [1.15, 1.12, 1.05], 0, .12); for (let t = .9; t < L - .7; t += .62) g.panel('cegla', p, q, t, .24, zr + 4.12, zr + 5.05, [1.05, .95, .88], 0, .09); });
+        if (g.H) { const P = prost(-4.9, 73.6, 34, 21, 2.32), D = [.5, .4, .3];
+          P.forEach((p, i) => { const q = P[(i + 1) % 4], L = dist(p, q), n = Math.round(L / 2), u = Math.atan2(q[1] - p[1], q[0] - p[0]);
+            for (let j = 0; j < n; j++) { if (i === 1 && j > n / 2 - 2 && j < n / 2 + 1) continue; const a = lerp(p, q, j / n), m = lerp(p, q, (j + .5) / n), h = g.H(m[0], m[1]); g.mur('drewno', prost(a[0], a[1], .16, .16, u), g.H(a[0], a[1]) - .2, g.H(a[0], a[1]) + 1.1, { kol: D }); for (const v of [.55, .95]) g.mur('drewno', prost(m[0], m[1], L / n, .07, u), h + v, h + v + .09, { kol: D }); } }); } }
       else if (R === 1945) g.ruina('tynk', rem, zr, zr + 6, { ziarno: 3, min: .35, typ: OKNO.luk, pietro: 5.6, kom: 4, kol: [.8, .74, .66] });
       else { const t = R === 1875 ? [.72, .66, .58] : KREM; g.mur('tynk', s, z2, z2 + 8, { typ: OKNO.palac, kom: 2.9, pietro: 4, kol: t, drzwi: 2 }); g.profil('dach', s, [[1.05, z2 + 7.8], [.55, z2 + 11.8], [.42, z2 + 13]], DACH); g.profil('dach', s, [[.42, z2 + 13], [0, z2 + 13.4]], DACH); }
       g.cert = 1;
