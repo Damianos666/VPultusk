@@ -38,7 +38,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 7. Prawa do części zdjęć (powódź, muzeum, portale, archiwa, autorzy nieznani) – niepotwierdzone, a repozytorium jest publiczne.
 8. Czy ceglane pomieszczenie ze zdjęcia muzeum to podziemia pod wieżą ratuszową.
 9. Zamek: na którym skrzydle stoi frontonik ze zdjęcia z 1945 r. i czy to zdjęcie (zamek z dachem) jest sprzed pożaru.
-10. Które budynki przy Nowym Rynku nie istniały w latach 90.
+10. Które budynki przy Nowym Rynku nie istniały w latach 90. Dworzec: gdzie były drzwi na perony, gdzie stały latarnie i tablice reklamowe od ulicy, czy w 1979 r. płytki były już na ścianach; zdjęcia poczekalni z lat 90.
 11. Co stało w środku Ogródka Jordanowskiego.
 12. Powódź 1979: jaki poziom wody pasuje do którego zdjęcia oraz gdzie zrobiono zdjęcia 2, 4, 8, 11, 16–19, 21.
 13. Piwnice: za którym otworem sali w lessie (F) stoi niski ceglany murek z latarnią i ceglany łuk ze zdjęcia muzeum; w której części korytarzy zrobiono zdjęcia 01 i 09.
@@ -1075,6 +1075,17 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Jak sprawdzić**: `index.html?widok=synagoga#1939`, `?wejdz=synagoga#1914`; zdjęcie do porównania pod „Zobacz zdjęcia”.
 - **Sprawdzone** w przeglądarce: bok i front 1939, 1945, wnętrze. **Niesprawdzone**: prawdziwy telefon.
 
+**Dworzec PKS w latach 90. od nowa (31.12.2026, prośba właściciela).** `miasto/dworzec.js` napisany od nowa; poczekalnia w nowym pliku `miasto/poczekalnia.js`, stary `miasto/wnetrze.js` usunięty.
+- **Poprawione błędy**: front miał 26 m zamiast ok. 19,5 m; brakowało wysuniętego narożnika, skrzydła z dachem wznoszącym się na wschód, niskiego łącznika i kotłowni, a ściany od stanowisk były puste. Stanowiska stały co 10,5 m i za daleko na wschód; teraz co 6,5 m, numer 8 najdalej na zachód.
+- **Podstawa**: obrys z OpenStreetMap i zdjęcia 01–11 z galerii. Stanowiska, kotłownia i komin policzone z dwóch zdjęć z lotu ptaka (ok. 2 m), wysokości z proporcji (ok. 0,5 m).
+- **Na zewnątrz**: neon, zegar, płytki z napisami, okna w bryle, przedsionek, ławki, budka, tablica z planem, barierki, ażurowe wiaty. Na dawnym placu znikły podjazdy dzisiejszego parku handlowego (lata 1970–1999).
+- **W środku**: boazeria, zegarmistrz, trzy okienka kas, kiosk z kratą, słupy, żaluzja, ławki, przedsionek. „Zdjęcie stąd” w trzech miejscach (zdjęcia 09, 10, 11).
+- **Umowne**: wnętrze w latach 90. (zdjęcia są z ok. 2017 r.), głębokość hali, lampy w hali, towar w kiosku, liczba ławek po lewej, drzwi na perony, zasięg siatki, dokładne miejsca ławek i budki. Od kiedy stały ażurowe wiaty, nie wiadomo.
+- **Pominięte**: latarnie i tablica reklamowa od ulicy oraz pergola, bo ich miejsca lub wygląd w latach 90. nie są pewne.
+- **1979**: ta sama bryła, zadaszenia z 1974 r. Płytek nie widać na zdjęciach z początku lat 70.; zostawione jak dotąd. W czasie powodzi w poczekalni nadal nie ma wody.
+- **Jak sprawdzić**: `index.html?widok=dworzec#1995`, `?wejdz=dworzec#1995`, przycisk „Zobacz zdjęcia”.
+- **Sprawdzone** w przeglądarce bez karty graficznej: 1995 i 1979 z kilku stron, cała poczekalnia, ekran 390 × 700 (wnętrze: 16 rysowań na klatkę, ok. 10 tys. trójkątów). **Niesprawdzone**: prawdziwy telefon.
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**
@@ -1085,7 +1096,7 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - Kamienic na Rynku teraz nie przerabiać; robić kolejne atrakcje i zabytki.
 - Gotowe i sprawdzone zmiany zawsze włączać na `main`.
 
-**Zrobione 31.12, jest na `main`**: kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, piwnice pod Wzgórzem Abrahama od nowa, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
+**Zrobione 31.12, jest na `main`**: dworzec PKS w latach 90. od nowa (z zewnątrz i poczekalnia), kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, piwnice pod Wzgórzem Abrahama od nowa, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
 
 **Pytania do właściciela**: lista w rozdziale [Czeka na właściciela](#czeka-na-właściciela).
 

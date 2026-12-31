@@ -1,4 +1,4 @@
-// Rzut wnętrza z prostych kształtów (korytarze i komory) i wysokość sklepienia; używają go piwnice.js i wnetrze.js.
+// Rzut wnętrza z prostych kształtów (korytarze i komory) i wysokość sklepienia; używa go piwnice.js.
 // korytarz: odcinek a–b o szerokości 2w; kolo: komora; h – wysokość w kluczu, l – strzałka łuku, m – materiał
 export const kor = (a, b, w, h, o = {}) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), u = [dx / L, dy / L]; return { a, u, L, w, h, l: Math.min(w, .62), m: 'c', ...o }; };
 export const kolo = (c, r, h, o = {}) => ({ c, r, h, l: h * .6, m: 'z', ...o });

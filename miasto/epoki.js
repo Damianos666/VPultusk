@@ -94,7 +94,7 @@ export const MIEJSCA = {
   amfiteatr: { n: 'Amfiteatr', p: [-417, 236, 12], kam: [52, 24, 1.57], lata: [1970, 2100],
     t: 'Scena pod skarpą i ławki w półkolu na zboczu. Dziś po amfiteatrze została zarośnięta ruina.', r: {} },
   dworzec: { n: 'Dworzec PKS', p: [-357, -470, 14], kam: [62, 17, -.55], lata: [1970, 1999],
-    t: 'Hala ze skośnym dachem, przeszklona, ze ścianą z brązowych płytek i napisem „Pułtusk”. Za nią plac z ośmioma stanowiskami. Budynek otwarto w 1973 roku, stoi do dziś przy Nowym Rynku, przebudowany na sklepy.', r: {}, gal: 'dworzec', wejscie: 'dworzec' },
+    t: 'Przeszklona hala ze skośnym dachem, neonem „Pułtusk” i ścianą z ceramicznych płytek, za nią peron i plac z ośmioma stanowiskami. Wejdź do poczekalni i porównaj ją ze zdjęciami. Budynek otwarto w 1973 roku, stoi do dziś przy Nowym Rynku, przebudowany na sklepy.', r: { 1979: 'Zadaszenia stanowisk jak na zdjęciu z 1974 roku. Nie wiadomo, czy płytki były już wtedy na ścianach.', 1995: 'Front według kolorowego zdjęcia z lat 90. Wiaty i układ stanowisk według zdjęć zrobionych po zamknięciu dworca w 2017 roku.' }, gal: 'dworzec', wejscie: 'dworzec' },
   jozef: { n: 'Kościół św. Józefa', gal: 'stare:jozef', p: [-303, -210, 22], kam: [65, 20, .8],
     t: 'Poreformacki kościół z XVII wieku. W dawnym klasztorze w czasie zaborów było więzienie.', r: {} },
 };

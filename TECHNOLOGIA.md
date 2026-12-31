@@ -39,7 +39,7 @@ Ustalenie właściciela: tak robimy następne wnętrza.
 7. **Pewność**: co jest ze zdjęć, a co jest hipotezą, zapisać w nagłówku pliku, w opisie na ekranie i w `miasto/karty.js`.
 
 Wieża i dzwonnica działają inaczej: wnętrze jest dostawione do sceny miasta, bo przez okna widać prawdziwe miasto (`miasto/wieza.js`, `miasto/dzwonnica.js`).
-Poczekalnia dworca (`miasto/wnetrze.js`) jest jeszcze w starej technice: światło zapisane w kolorach, płaskie materiały.
+Nowa sala w osobnym pliku: `miasto/poczekalnia.js` (dworzec) podaje do `sala()` z `sale.js` własną funkcję budującą, więc chodzenie, plan i łączenie siatek są wspólne. `punkty` to żółte miejsca zdjęć na planie.
 
 ### Co zwraca moduł wnętrza
 
@@ -66,8 +66,8 @@ Ustalenie właściciela (31.12.2026): **przy każdym nowym lub przerabianym miej
 ## Budynki z zewnątrz
 
 - **Zwykłe domy**: obrysy z `miasto/data/city.json`, bryły składa `Zbior` z `miasto/bryly.js`, jeden bufor na materiał.
-- **Ważne budynki**: osobny plik z bryłą według zdjęć. Wzory: `kino.js`, `synagoga.js` (całe budynki), `mury.js` (baszta: półokrągłe lico z gładkim cieniowaniem, nisze i szczeliny na wylot, cegła gotycka `mur_cegla`), `ratusz-bryla.js`, `kolegiata-bryla.js` (detale na istniejącej bryle). Okna mają głębokość, ramy i parapety zamiast płaskiego zdjęcia.
-- **Materiały budynków z osobnych plików**: `miasto/faktury.js`. `material(rodzaj, kolor)` daje tynk, kamień, metal, granit, drewno albo szkło z mapami (także zacieki i śnieg), `deski()` liczy drewno ze słojami, a `zloz()` łączy kształty w jedną siatkę na kolor i układa faktury w metrach. Użyte w `synagoga.js` i `kotlarska.js` (pomnik).
+- **Ważne budynki**: osobny plik z bryłą według zdjęć. Wzory: `kino.js`, `synagoga.js`, `dworzec.js` (całe budynki; dworzec: skośne przeszklenia, płytki ceramiczne z wypukłościami, dach o zmiennym spadku), `mury.js` (baszta: półokrągłe lico z gładkim cieniowaniem, nisze i szczeliny na wylot, cegła gotycka `mur_cegla`), `ratusz-bryla.js`, `kolegiata-bryla.js` (detale na istniejącej bryle). Okna mają głębokość, ramy i parapety zamiast płaskiego zdjęcia.
+- **Materiały budynków z osobnych plików**: `miasto/faktury.js`. `material(rodzaj, kolor)` daje tynk, kamień, metal, granit, drewno albo szkło z mapami (także zacieki i śnieg), `deski()` liczy drewno ze słojami, a `zloz()` łączy kształty w jedną siatkę na kolor i układa faktury w metrach. Użyte w `synagoga.js`, `kotlarska.js` (pomnik) i `dworzec.js`.
 - Obrys budynku zostaje na liście `wid`, żeby działały kolizje w spacerze.
 - Punkt mapy (x, y) to w scenie (x, wysokość, −y); wysokość terenu daje `H(x, y)`.
 - Plik wczytywany od razu dopisać do `modulepreload` w `index.html`.

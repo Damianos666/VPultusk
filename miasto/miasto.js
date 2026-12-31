@@ -9,7 +9,7 @@ import { ogrodek, wOgrodku, OBWOD, DRZEWA as DRZ_OGR } from './ogrodek.js';
 import { amfiteatr, naAmfiteatrze } from './amfiteatr.js';
 import { portale, wPortalu, przyPortalu, uWejscia, WEJSCIA } from './portale.js';
 import { KARTY, SKALA } from './karty.js';
-import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
+import { dworzec, DWORZEC, naPlacu, PLAC, CHODNIKI, wDworcu } from './dworzec.js';
 import { rzeka } from './rzeka.js';
 import { obcy } from './obcy.js';
 import { progiWylewu } from './wylew.js';
@@ -191,20 +191,22 @@ const SK = DOTYK ? 1.25 : 2, mask = document.createElement('canvas'), cien = doc
 mask.width = (X1 - x0) * SK; mask.height = (Y1 - y0) * SK; cien.width = (X1 - x0) / 1.5; cien.height = (Y1 - y0) / 1.5;
 const maskT = new T.CanvasTexture(mask), cienT = new T.CanvasTexture(cien); maskT.anisotropy = 8;
 const linia = (c, p) => { c.beginPath(); for (let i = 0; i < p.length; i += 2) c[i ? 'lineTo' : 'moveTo'](p[i] / 10 - x0, Y1 - p[i + 1] / 10); };
+// podjazdy dzisiejszego parku handlowego (od 2019 r.): bez nazwy, w większości na dawnym placu dworca
+const handlowa = r => { if (r.n || r.w < 4) return false; let n = 0; for (let i = 0; i < r.p.length; i += 2) n += naPlacu(r.p[i] / 10, r.p[i + 1] / 10); return n * 2 >= r.p.length / 2; };
 function maluj(e, bud) {
   const c = mask.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#000'; c.fillRect(0, 0, mask.width, mask.height); c.setTransform(SK, 0, 0, SK, 0, 0); c.lineJoin = c.lineCap = 'round';
   c.strokeStyle = c.fillStyle = '#00f'; for (const b of bud) if (b.z === 'i' || b.z === 's' && e.rok < 1950) { linia(c, b.p); c.closePath(); c.lineWidth = b.z === 'i' ? (e.rok > 2000 ? 13 : 9) : 5; c.stroke(); c.fill(); }
   if (e.rok < 1400) { const q = OSADA.wal.flatMap(([x, y]) => [x * 10, y * 10]); linia(c, q); c.closePath(); c.fillStyle = '#00f'; c.fill(); maskT.needsUpdate = true; malujCien(bud); return; }
-  const nowe = e.rok > 2000 || e.rok === 1995, dzis = nowe && ulica.jez; // lata 90.: układ chodników jak dziś (wskazanie właściciela)
-  if (nowe) for (const r of dane.roads) if (r.s === 'c' && r.w >= 4) { c.lineWidth = r.w + 8; linia(c, r.p); c.stroke(); }
-  for (const pas of [0, 1]) for (const r of dane.roads) { if (e.rok < 1950 && (!r.o || !r.n && !r.b && r.w < 3.5)) continue; if (e.rok < 1990 && r.n === 'Aleksandra Gajkowicza') continue; if (dzis && r.s === 'c' && r.w >= 5) continue; const w = pas ? r.w : dzis ? r.w + 5 : r.w + 2.4;
+  const drogi = e.rok < 2000 ? dane.roads.filter(r => !handlowa(r)) : dane.roads, nowe = e.rok > 2000 || e.rok === 1995, dzis = nowe && ulica.jez; // lata 90.: układ chodników jak dziś (wskazanie właściciela)
+  if (nowe) for (const r of drogi) if (r.s === 'c' && r.w >= 4) { c.lineWidth = r.w + 8; linia(c, r.p); c.stroke(); }
+  for (const pas of [0, 1]) for (const r of drogi) { if (e.rok < 1950 && (!r.o || !r.n && !r.b && r.w < 3.5)) continue; if (e.rok < 1990 && r.n === 'Aleksandra Gajkowicza') continue; if (dzis && r.s === 'c' && r.w >= 5) continue; const w = pas ? r.w : dzis ? r.w + 5 : r.w + 2.4;
     if (!pas && (r.w < 4 || e.rok < 1950 || nowe && r.s === 'c')) continue; let s = r.s; if (nowe && s === 'a' && r.w < 3.5) s = 'p'; if (e.rok < 1950) s = s === 'c' && e.rok > 1700 ? 'c' : 'p'; c.strokeStyle = !pas ? (dzis ? '#00f' : '#f00') : s === 'c' ? '#f00' : s === 'a' ? '#0f0' : '#00f'; c.lineWidth = w; linia(c, r.p); c.stroke(); }
   linia(c, dane.square); c.closePath(); c.fillStyle = c.strokeStyle = dzis ? '#00f' : '#f00'; c.lineWidth = dzis ? 5 : 16; c.stroke(); c.fill();
   if (dzis) for (const [k, L] of [['#ff0', ulica.plac], ['#f00', ulica.jez]]) { c.fillStyle = k; c.beginPath(); for (const q of L) for (const r of q) { for (let i = 0; i < r.length; i += 2) c[i ? 'lineTo' : 'moveTo'](r[i] - x0, Y1 - r[i + 1]); c.closePath(); } c.fill('evenodd'); } // chodnik pod pierzejami, kocie łby na środku, jezdnie z kostki
   if (e.chodnik && ulica.plac) { // chodnik pod pierzejami rynku: to, co zostaje z placu poza dzisiejszym brukiem i jezdniami
     linia(c, dane.square); c.closePath(); c.fillStyle = c.strokeStyle = '#f0f'; c.lineWidth = 5; c.stroke(); c.fill(); c.fillStyle = '#f00';
     for (const L of [ulica.plac, ulica.jez]) { c.beginPath(); for (const q of L) for (const r of q) { for (let i = 0; i < r.length; i += 2) c[i ? 'lineTo' : 'moveTo'](r[i] - x0, Y1 - r[i + 1]); c.closePath(); } c.fill('evenodd'); } }
-  if (e.rok >= 1970) { const q = []; for (let a = 0; a < 360; a += 15) q.push((-419 + 16 * Math.cos(a * Math.PI / 180)) * 10, (236 + 16 * Math.sin(a * Math.PI / 180)) * 10); linia(c, q); c.closePath(); c.fillStyle = '#000'; c.fill(); if (e.rok < 2000) { c.beginPath(); linia(c, PLAC.flatMap(([x, y]) => [x * 10, y * 10])); c.closePath(); c.fillStyle = '#f00'; c.fill(); } } // na widowni trawa zamiast ścieżek, na placu dworca bruk
+  if (e.rok >= 1970) { const q = []; for (let a = 0; a < 360; a += 15) q.push((-419 + 16 * Math.cos(a * Math.PI / 180)) * 10, (236 + 16 * Math.sin(a * Math.PI / 180)) * 10); linia(c, q); c.closePath(); c.fillStyle = '#000'; c.fill(); if (e.rok < 2000) { c.beginPath(); linia(c, PLAC.flatMap(([x, y]) => [x * 10, y * 10])); c.closePath(); c.fillStyle = '#f00'; c.fill(); c.fillStyle = '#00f'; for (const q of CHODNIKI) { linia(c, q.flatMap(([x, y]) => [x * 10, y * 10])); c.closePath(); c.fill(); } } } // na widowni trawa zamiast ścieżek, na placu dworca bruk
   if (wOgrodku(e.rok)) { c.strokeStyle = '#00f'; c.lineWidth = 2.6; linia(c, OBWOD.flatMap(([x, y]) => [x * 10, y * 10])); c.closePath(); c.stroke(); } // alejka dookoła ogródka
   maskT.needsUpdate = true; malujCien(bud);
 }
@@ -774,10 +776,10 @@ const rozm = () => { const w = innerWidth, h = innerHeight; gl.setSize(w, h, fal
 let wn = null, wchodze = false;
 function przedPortalem(nazwa) { const w = WEJSCIA.find(q => q.nazwa === nazwa), a = w.kat * Math.PI / 180; Object.assign(st, { x: w.x + Math.cos(a) * 3, y: w.y + Math.sin(a) * 3, yaw: Math.atan2(-Math.cos(a), Math.sin(a)), pit: 0, cel: null }); st.h = podloga(st.x, st.y); }
 async function wejdz(n, skad) {
-  if (wn || wchodze) return; wchodze = true; const kol = n === 'kolegiata', dzw = n === 'dzwonnica', wrat = n === 'wieza', sal = n === 'kino' || n === 'synagoga'; if (!wpuszcza(n, epoka.rok)) return void (wchodze = false); let m; try { m = await import(kol ? './kolegiata.js' : dzw ? './dzwonnica.js' : wrat ? './wieza.js' : sal ? './sale.js' : n === 'piwnice' ? './piwnice.js' : './wnetrze.js'); } catch { wchodze = false; return; } // wnętrza i ich zdjęcia pobierają się dopiero przy wejściu
+  if (wn || wchodze) return; wchodze = true; const kol = n === 'kolegiata', dzw = n === 'dzwonnica', wrat = n === 'wieza', sal = n === 'kino' || n === 'synagoga'; if (!wpuszcza(n, epoka.rok)) return void (wchodze = false); let m; try { m = await import(kol ? './kolegiata.js' : dzw ? './dzwonnica.js' : wrat ? './wieza.js' : sal ? './sale.js' : n === 'piwnice' ? './piwnice.js' : './poczekalnia.js'); } catch { wchodze = false; return; } // wnętrza i ich zdjęcia pobierają się dopiero przy wejściu
   if (n === 'piwnice') { $('wn').hidden = false; $('wnT').textContent = 'Schodzimy do piwnic…'; $('wnP').hidden = $('wnO').hidden = $('wnF').hidden = $('wnL').hidden = true; await new Promise(r => setTimeout(r, 60)); } // mury liczą się chwilę: najpierw pokazujemy napis
   wchodze = false;
-  wn = kol ? m.kolegiata(epoka.rok, epoka.powodz ? woda.position.y - H(MIEJSCA.kolegiata.p[0], MIEJSCA.kolegiata.p[1]) : 0) : dzw ? naDzwonnice(m) : wrat ? naWieze(m) : sal ? m.sala(n, epoka.rok, p => U(`foto/${p}`), n === 'kino' && epoka.powodz ? Math.max(0, woda.position.y - H(KINO.x, KINO.y)) : 0) : n === 'piwnice' ? m.piwnice(skad, epoka.rok) : m.wnetrze(n); wn.nazwa = n; $('wnF').hidden = dzw || wrat; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = sal ? `stare:${n}` : n; $('wnL').hidden = n !== 'kolegiata' && !wn.przycisk; $('wnL').textContent = wn.przycisk?.opis || 'Z bliska';
+  wn = kol ? m.kolegiata(epoka.rok, epoka.powodz ? woda.position.y - H(MIEJSCA.kolegiata.p[0], MIEJSCA.kolegiata.p[1]) : 0) : dzw ? naDzwonnice(m) : wrat ? naWieze(m) : sal ? m.sala(n, epoka.rok, p => U(`foto/${p}`), n === 'kino' && epoka.powodz ? Math.max(0, woda.position.y - H(KINO.x, KINO.y)) : 0) : n === 'piwnice' ? m.piwnice(skad, epoka.rok) : m.poczekalnia(epoka.rok); wn.nazwa = n; $('wnF').hidden = dzw || wrat; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = sal ? `stare:${n}` : n; $('wnL').hidden = n !== 'kolegiata' && !wn.przycisk; $('wnL').textContent = wn.przycisk?.opis || 'Z bliska';
   $('wnP').textContent = DOTYK ? 'Gałką idziesz, palcem się rozglądasz.' : 'WASD lub strzałki: idziesz. Myszą się rozglądasz.'; $('wnP').hidden = false; $('wnO').hidden = false; clearTimeout(wn.czas); const w = wn, chowaj = () => { w.czas = setTimeout(() => { $('wnP').hidden = true; if (DOTYK) $('wnO').hidden = true; }, 7000); };
   if (w.gotowe) { const rada = $('wnP').textContent; $('wnP').textContent = 'Wczytuję malowidła…'; w.gotowe.then(() => { if (wn !== w) return; $('wnP').textContent = rada; chowaj(); }); } else chowaj();
 }

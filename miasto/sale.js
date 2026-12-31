@@ -17,7 +17,8 @@ const lamany = () => plotno(384, 384, c => { const n = 7, P = []; for (let i = 0
   for (let y = 0; y < 384; y++) for (let x = 0; x < 384; x++) { let a = 9, b = 9, k = 0; for (const [px, py, q] of P) { let dx = Math.abs(x / 384 - px), dy = Math.abs(y / 384 - py); if (dx > .5) dx = 1 - dx; if (dy > .5) dy = 1 - dy; const d = Math.hypot(dx, dy); if (d < a) { b = a; a = d; k = q; } else if (d < b) b = d; } const f = b - a < .012, s = .82 + k * .36 + (h01(x, y) - .5) * .06, o = (y * 384 + x) * 4; im.data.set(f ? [196, 184, 160, 255] : [132 * s, 104 * s, 82 * s, 255], o); } c.putImageData(im, 0, 0); });
 const okladzina = () => plotno(256, 256, c => { c.fillStyle = '#6e5638'; c.fillRect(0, 0, 256, 256); const K = ['#c4aa80', '#b59a70', '#cdb48c', '#ae9168']; for (let j = 0; j < 4; j++) for (let i = -1; i < 4; i++) { c.fillStyle = K[h01(i + 4, j + 20) * 4 | 0]; c.fillRect(i * 64 + (j % 2) * 30 + 1, j * 64 + 1, 62, 62); } plamki(c, 256, 256, 2600, .08); });
 
-export function sala(nazwa, rok, foto, zalanie = 0) {
+/** `budowa` – funkcja budująca salę z innego pliku (poczekalnia.js); bez niej kino albo synagoga. */
+export function sala(nazwa, rok, foto, zalanie = 0, budowa = null) {
   const scena = new T.Scene(), kam = new T.PerspectiveCamera(70, 1, .05, 80), blok = [], sprz = [], S = o => (sprz.push(o), o);
   const M = (o, rep) => { if (o.map) { S(o.map); if (rep) o.map.repeat.set(...rep); } return S(new T.MeshStandardMaterial({ roughness: .9, ...o })); }, swieci = o => S(new T.MeshBasicMaterial({ toneMapped: false, ...o }));
   const kw = S(new T.BoxGeometry(1, 1, 1)), siatka = (g, m, p = [0, 0, 0], o = scena) => { const q = new T.Mesh(g, m); q.position.set(...p); o.add(q); return q; };
@@ -27,7 +28,7 @@ export function sala(nazwa, rok, foto, zalanie = 0) {
   const kopie = (g, m, L, kolor) => { const q = new T.InstancedMesh(g, m, L.length), E = new T.Matrix4(); L.forEach((p, i) => q.setMatrixAt(i, E.makeRotationY(p[3] || 0).setPosition(p[0], p[1], p[2]))); scena.add(q); S(q); return q; };
   const ksztalt = (pts, gr, m, p, ry = 0, dziury = []) => { const s = new T.Shape(); pts.forEach((q, i) => s[i ? 'lineTo' : 'moveTo'](...q)); s.holes.push(...dziury); const q = siatka(S(new T.ExtrudeGeometry(s, { depth: gr, bevelEnabled: false, curveSegments: 20 })), m, p); q.rotation.y = ry; return q; };
   const swiatlo = (kol, moc, zas, p) => { const l = new T.PointLight(kol, moc, zas, 1.6); l.position.set(...p); scena.add(l); return l; };
-  const w = (nazwa === 'kino' ? salaKina : salaSynagogi)({ T, scena, M, S, swieci, siatka, box, stop, kopie, ksztalt, swiatlo, rok, foto, zalanie, kw });
+  const w = (budowa || (nazwa === 'kino' ? salaKina : salaSynagogi))({ T, scena, M, S, swieci, siatka, box, stop, kopie, ksztalt, swiatlo, rok, foto, zalanie, kw });
 
   // wszystko, co się nie rusza, łączymy w jedną siatkę na materiał: mniej pracy dla telefonu
   { scena.updateMatrixWorld(true); const K = new Map(); scena.traverse(o => { if (o.isMesh && !o.isInstancedMesh) (K.get(o.material) || K.set(o.material, []).get(o.material)).push(o); });
@@ -48,9 +49,11 @@ export function sala(nazwa, rok, foto, zalanie = 0) {
       st.h += (w.poziom(st.x, -st.y) - st.h) * Math.min(1, dt * 9); w.klatka?.(dt, st); ustaw(glowa && !st.siedzi); },
     plan(cv) { const c = cv.getContext('2d'), W = cv.width, [x0, x1, z0, z1] = w.rzut, k = Math.min((W - 16) / (x1 - x0), (W - 16) / (z1 - z0)), X = x => W / 2 + (x - (x0 + x1) / 2) * k, Y = z => W / 2 + (z - (z0 + z1) / 2) * k; c.clearRect(0, 0, W, W);
       c.fillStyle = 'rgba(176,138,82,.55)'; for (const [a, b, d, e] of blok) c.fillRect(X(a), Y(d), (b - a) * k, (e - d) * k); c.strokeStyle = '#e8d9b8'; c.lineWidth = 1.5; for (const [a, b, d, e] of w.obszar.filter(q => !q[4])) c.strokeRect(X(a), Y(d), (b - a) * k, (e - d) * k);
+      c.fillStyle = '#ffd34d'; for (const [x, z] of w.punkty || []) { c.beginPath(); c.arc(X(x), Y(z), 3, 0, 7); c.fill(); } // miejsca zdjęć
       c.save(); c.translate(X(st.x), Y(-st.y)); c.rotate(-st.yaw); c.fillStyle = '#ff7a50'; c.beginPath(); c.moveTo(0, -9); c.lineTo(6, 6); c.lineTo(-6, 6); c.fill(); c.restore(); },
     zamknij() { w.zamknij?.(); sprz.forEach(o => o.dispose()); },
   };
+  if (w.zdjecieTu) wyn.zdjecieTu = () => w.zdjecieTu(st);
   if (w.film) wyn.przycisk = { get opis() { return w.film.gra ? 'Zatrzymaj' : 'Puść film'; }, klik() { if (w.film.gra) { w.film.stop(); if (st.siedzi) { Object.assign(st, w.wstan); st.siedzi = false; } } else { w.film.start(); Object.assign(st, w.fotel, { siedzi: true }); } } };
   return wyn;
 }

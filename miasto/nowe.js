@@ -1,7 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2026-12-31m', data: 'Najnowsze, 31 grudnia 2026', lista: [
+  { id: '2026-12-31n', data: 'Najnowsze, 31 grudnia 2026', lista: [
+    'Dworzec PKS w latach 90. od nowa: załamany dach, neon z zegarem, ściana z ceramicznych płytek, kotłownia z kominem i osiem stanowisk w swoich miejscach. Wybierz „lata 90.”.',
+    'Poczekalnia dworca ma nowe wnętrze: kasy, zegarmistrz, kiosk i żółte ławki. Stuknij „Zdjęcie stąd” i porównaj z prawdziwym zdjęciem.' ] },
+  { id: '2026-12-31m', data: '31 grudnia 2026', lista: [
     'Pomnik Pamięci Społeczności Żydowskiej przy Kotlarskiej: granitowe tablice z napisami po polsku i hebrajsku oraz kute ogrodzenie. Wybierz rok 2026.',
     'Przy pomniku i synagodze stuknij „Zobacz zdjęcia”: doszły zdjęcia, rysunki i mapa z Księgi pamięci Pułtuska.',
     'Przy synagodze w 1939 roku przeczytasz, co stało obok: dom gminy, bejt midrasz, mykwa i szkoła.',

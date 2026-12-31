@@ -38,7 +38,7 @@ export const KARTY = {
   },
   dworzec: {
     os: [['1973', 'otwarcie'], ['później', 'przebudowa na sklepy']],
-    detale: [['A', 'Skośny dach, przeszklenie, płytki i napis (zdjęcia)'], ['D', 'Wymiary i układ poczekalni'], ['D', 'Które sąsiednie budynki stały w latach 90.']],
+    detale: [['A', 'Dach, przeszklenie, płytki i napisy (zdjęcia)'], ['B', 'Rzut budynku (dzisiejszy obrys) i stanowiska (zdjęcia z lotu ptaka, ok. 2 m)'], ['B', 'Okienka, słupy i ławki w poczekalni (zdjęcia z 2017 r.)'], ['D', 'Głębokość hali, wyjście na perony, wnętrze w latach 90.'], ['D', 'Które sąsiednie budynki stały w latach 90.']],
   },
   grod: {
     os: [['XIII w.', 'drewniane chaty, moszczone ulice, wał i most'], ['1976–1985', 'wykopaliska: 17 warstw, ponad 150 obiektów']],
