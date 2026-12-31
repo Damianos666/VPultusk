@@ -685,3 +685,6 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 **Zrobione**: przycisk usunięty z karty na prośbę właściciela; album otwiera się z menu → „Archiwalne fotografie”.
 
 **Jak sprawdzić**: otworzyć kartę dowolnego miejsca, potem menu.
+
+### 2026-12-31 (cd.) — Wyostrzanie po zatrzymaniu wycofane
+Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przyczyną najpewniej była zmiana rozdzielczości płótna przy każdym przełączeniu, więc funkcję usunięto. Do sprawdzenia na telefonie, czy zanik ustąpił.
