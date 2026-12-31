@@ -964,3 +964,29 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Rynek**: płyta i kamienice bez zmian. Kamienice można przerabiać jak dom nr 324, każdą z osobnym odczytem wymiarów.
 
 **Niesprawdzone**: telefon.
+
+---
+
+## Stan na 31.12.2026 (wieczór) — od tego zacząć następną pracę
+
+**Na `main`, lepsze bryły i materiały**: dom nr 324 przy Rynku, dzwonnica, bazylika (z zewnątrz i wewnątrz), Dom Polonii z kaplicą, ratusz z wieżą. Szczegóły w wpisach wyżej. Poza wnętrzem bazyliki zmiany dotyczą tylko roku 2026.
+
+**Ustalenie właściciela**: gotowe i sprawdzone zmiany zawsze włączać na `main`.
+
+**Czeka na decyzję właściciela**:
+- Czy przerabiać kamienice na Rynku w bryle, pierzeja po pierzei, zaczynając od tej naprzeciw frontu ratusza.
+
+**Nie sprawdzone**: płynność na prawdziwym telefonie (najpierw bazylika w środku) i strona po wdrożeniu.
+
+**Potrzebne zdjęcia (dzisiejsze)**:
+1. Zamek: front, skrzydła od parku, dziedziniec, wieża, kaplica.
+2. Bazylika od północy i od wschodu.
+3. Ambona i ołtarze w bazylice na wprost.
+4. Dzwonnica z dwóch pozostałych stron.
+5. Ratusz z boków oraz wieża od północy i wschodu.
+
+**Zrobione przez analogię, do poprawienia po zdjęciach**: północ i wschód bazyliki, boki i tył zamku, boki ratusza, niewidoczne strony wieży i dzwonnicy.
+
+**Pominięte, do dodania później**: podjazd z barierką przy ratuszu, maszt z flagą, okna dachowe ratusza, lukarny i ceglane fragmenty na zamku.
+
+**Jak sprawdzać lokalnie**: `python3 -m http.server`, strona `index.html#2026`; w konsoli `__m` daje dostęp do kamery (`kam`, `kontr`) i wysokości terenu (`H`). Współrzędne: punkt mapy (x, y) to w świecie (x, wysokość, −y).
