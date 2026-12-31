@@ -72,7 +72,8 @@ const SCENY = {
   },
 };
 
-export function wnetrze(nazwa, skad) {
+export function wnetrze(nazwa, skad, rok) {
+  const dzis = rok > 2000, zamurowane = rok >= 1945 && !dzis; // przed remontem: bez stopni i tabliczki, a 1945–1999 bez wyjścia
   const S = SCENY[nazwa], prym = S.prym(), scena = new T.Scene(), kam = new T.PerspectiveCamera(70, 1, .05, 80), dw = nazwa === 'dworzec';
   scena.background = new T.Color(S.tlo);
   const pz = S.pz || (() => 0), lampy = S.lampy.map(([x, y, z]) => [x, y, z + pz(x, y)]);
@@ -134,14 +135,15 @@ export function wnetrze(nazwa, skad) {
     // zasyp we wschodnim końcu korytarza B i zamurowane wyjście H
     { const [x, y] = P(466, 1114); for (let i = 0; i < 40; i++) stoi(new T.DodecahedronGeometry(.12 + h01(i, 61) * .2), 0x8c7350, x + (h01(i, 62) - .5) * .8, y + (h01(i, 63) - .5) * .8, h01(i, 64) * .6); przeszkody.push([x, y, .75]); }
     // stopnie, poręcze i rama drzwi na dole schodów
-    for (const s of S.schody) {
+    for (const s of dzis ? S.schody : []) {
       const ry = Math.atan2(s.u[1], s.u[0]), bok = [-s.u[1], s.u[0]], n = Math.round(s.h / .18);
       const listwa = (d, t, z, dl, gr, sz, kol, nach = 0) => { const m = pudlo(s.o[0] + s.u[0] * d + bok[0] * t, s.o[1] + s.u[1] * d + bok[1] * t, z, dl, gr, sz, kol); m.rotation.set(0, ry, nach, 'YZX'); return m; };
       for (let i = 0; i < n; i++) listwa(i * .34 + .03, 0, (i + 1) * .18, .07, .04, 1.72, 0xd6d0c4);
       const dl = n * .34; for (const t of [-.8, .8]) listwa(dl / 2, t, .95 + s.h / 2, Math.hypot(dl, s.h), .06, .05, 0x1d1d20, Math.atan2(s.h, dl));
       for (const t of [-.78, .78]) listwa(-.1, t, 1.0, .18, 2.0, .2, 0x9c968c); listwa(-.1, 0, 2.0, .18, .2, 1.76, 0x9c968c);
     }
-    { const [x, y] = naSchodach(S.schody[0], .02); kartka('UWAGA! NISKI STROP', .7, .12, x, y, 2.12, 0, '#e8c22a', '#111', 'sans-serif'); }
+    if (dzis) { const [x, y] = naSchodach(S.schody[0], .02); kartka('UWAGA! NISKI STROP', .7, .12, x, y, 2.12, 0, '#e8c22a', '#111', 'sans-serif'); }
+    if (zamurowane) { const s = S.schody[1], [x, y] = naSchodach(s, .1), o = pudlo(x, y, stopnie(x, y) + 1.1, .3, 2.4, 2, 0xc99a80, cegly(['#b98a66', '#a9744f', '#c29a74'], '#8d857a', 77)); o.rotation.y = Math.atan2(s.u[1], s.u[0]); przeszkody.push([x, y, .9], [x - s.u[1] * .6, y + s.u[0] * .6, .5], [x + s.u[1] * .6, y - s.u[0] * .6, .5]); }
     for (const [x, y] of lampy) pudlo(x, y, stopnie(x, y) + gdzie(x, y).h - .05, .09, .04, .09, 0xffffff).material = new T.MeshBasicMaterial({ color: 0xfff1cc, toneMapped: false });
   } else {
     // okienka i kiosk przy ścianie w głębi (y = 13), przeszklony front (y = 0)

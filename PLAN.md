@@ -551,6 +551,15 @@ Lata 90. mają ten sam układ chodników i krawężników co 2026 (wskazanie wł
 - Nie sprawdzone: szerokość jezdni wynika z jednego zdjęcia (dokładność rzędu 0,5–1 m); położenie mozaiki
   wzdłuż ulicy co do metra; widok na prawdziwym telefonie.
 
+**Wejścia do piwnic w dawnych latach (31.12.2026, prośba właściciela).** `miasto/portale.js`, trzy stany:
+1657–1939 – trzy wejścia (środkowe, przy dzisiejszym wyjściu i trzecie, korytarz B) z drewnianymi drzwiami;
+wygląd domyślny, bo nie ma rycin. 1945–1999 – jak w badaniach z 1996 r.: tylko środkowe (otwór w sklepieniu,
+rampa, drzwi z betonowym nadprożem), wyjście zamurowane, trzecie zasypane gruzem. 2026 – bez zmian.
+W latach przed 2026 we wnętrzu nie ma tabliczki „Uwaga! Niski strop” ani stopni i poręczy z remontu.
+- Jak sprawdzić: rok 1657 lub 1979 → „Piwnice we wzgórzu” → „Spacer”, obejść zbocze i wejść w drzwi.
+- Nie sprawdzone: wygląd przed 1945 r. (brak źródeł); położenie trzeciego wejścia wyliczone z planu (kilka metrów);
+  wejście spacerem w dawnych latach na telefonie. Beczki i worki we wnętrzu są takie same we wszystkich latach.
+
 ## Plan na noc 30/31.12.2026
 
 Kolejność według ważności. Każdy etap po sprawdzeniu trafia do `main`, z wpisem w dzienniku.
