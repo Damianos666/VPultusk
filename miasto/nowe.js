@@ -10,7 +10,7 @@ export const NOWE = [
     'Dźwięk wyłączysz przyciskiem z głośnikiem na głównym ekranie.',
     'W 1979 roku woda stoi także w kolegiacie.',
     'Stan wody w 1979 roku ustawisz suwakiem na głównym ekranie.',
-    'Alejki Gomulickiego są deptakiem, z popiersiem pisarza przy baszcie.',
+    'Alejki Gomulickiego są deptakiem, z popiersiem pisarza przy baszcie. Są też jego zdjęcia.',
     'W średniowiecznym grodzie uważaj: mieszkańcy nie lubią obcych, a ktoś przy bramie ma do Ciebie prośbę.' ] },
 ];
 const zapisz = () => { try { localStorage.setItem('nowe', NOWE[0].id); } catch { /* tryb prywatny */ } };

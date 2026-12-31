@@ -774,3 +774,10 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Zrobione**: w roku 1979 na dole ekranu jest suwak „Woda” z poziomem przy kolegiacie (ten sam co w karcie).
 
 **Niesprawdzone**: prawdziwy telefon.
+
+### 2026-12-31 (cd.) — Zdjęcia popiersia
+**Zrobione**: w karcie „Alejki i popiersie Gomulickiego” przycisk „Zobacz zdjęcia”: M08 (fot. Tomasz Gajewski), popiersie z publikacji, powódź 1979, dom przy Rynku 37.
+
+**Uwaga**: praw do tych zdjęć nie potwierdzono. Zdjęć z dziećmi (1959, 1980) nie dodano.
+
+**Niesprawdzone**: prawdziwy telefon.
