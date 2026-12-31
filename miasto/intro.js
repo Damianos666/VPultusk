@@ -5,7 +5,7 @@ const KROKI = [
   { t: 'Poruszanie się', o: DOTYK ? 'Jednym palcem przesuwasz mapę, dwoma obracasz i przybliżasz. Dwa szybkie stuknięcia: podlot.' : 'Lewy przycisk myszy przesuwa, prawy obraca, kółko przybliża. Dwuklik: podlot.' },
   { t: 'Stare zdjęcia', o: 'Okrągłe znaczki z aparatem pokazują miejsca, z których zrobiono dawne fotografie. Stuknij, żeby porównać je z modelem.' },
   { el: '#dol', t: 'Podróż w czasie', o: 'Strzałkami albo stuknięciem w rok wybierasz epokę. Miejsce zostaje to samo, zmienia się miasto.' },
-  { el: '#etykiety .et', t: 'Zabytki', o: 'Stuknij nazwę, żeby podlecieć i przeczytać o miejscu. Do kolegiaty, dzwonnicy, piwnic i dworca można wejść.' },
+  { el: '#etykiety .et', t: 'Zabytki', o: 'Stuknij nazwę, żeby podlecieć i przeczytać o miejscu. Do kolegiaty, dzwonnicy, wieży ratuszowej, piwnic i dworca można wejść.' },
   { el: '#opis', t: 'Karta', o: 'Tu jest opis epoki lub miejsca. Krzyżyk ją zamyka, a stuknięcie w nazwę otwiera z powrotem.' },
   { el: '#widok', t: 'Spacer i widok z góry', o: 'Jedno stuknięcie: schodzisz na ulicę albo wracasz nad miasto.' },
   { el: '#kompas', t: 'Kompas', o: 'Obraca widok na północ. Drugie stuknięcie wraca do widoku startowego.' },

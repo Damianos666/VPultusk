@@ -52,8 +52,8 @@ export const EPOKI = [
 // [mapa x, mapa y, wysokość etykiety]
 export const MIEJSCA = {
   grod: { n: 'Osada na wzgórzu', p: [222, -143, 5], kam: [78, 52, 2.2], t: 'Drewniane chaty, moszczone ulice i wał nad Narwią. Wykopaliska z lat 1976–1985 wyróżniły 17 warstw z około 140 lat i ponad 150 obiektów. Model pokazuje jeden poziom.', r: {} },
-  wieza: { n: 'Wieża ratuszowa', gal: 'stare:wieza', p: [-1, 69, 38], kam: [48, 8, 1.0],
-    t: 'Dolna, czworoboczna część (7,9 × 6,6 m) powstała w XV wieku. Na przełomie XV i XVI wieku dobudowano ośmioboczne piętra i wieża przekroczyła 30 m.',
+  wieza: { n: 'Wieża ratuszowa', wejscie: 'wieza', gal: 'stare:wieza', p: [-1, 69, 38], kam: [48, 8, 1.0],
+    t: 'Dolna, czworoboczna część (7,9 × 6,6 m) powstała w XV wieku. Na przełomie XV i XVI wieku dobudowano ośmioboczne piętra i wieża przekroczyła 30 m. Wejdź schodami na siódmy poziom i popatrz na miasto.',
     r: { 1657: 'Obok stoi renesansowy ratusz.', 1806: 'Wieża jest po pożarze z 1782 roku. Obok stoi ratusz odbudowany w 1728.', 1875: 'Obok stoi stary, coraz bardziej zaniedbany ratusz.', 1939: 'Przy wieży stoi neogotycki budynek z wieżyczkami. Widać go już na pocztówce z 1902 roku, podpisanej „Ratusz”; później służył jako remiza. Jego wygląd i dach wieży odtworzono z pocztówek.', 1945: 'Wieża jest uszkodzona, remizę po wojnie rozebrano.', 1979: 'Od 1964 roku mieści się tu Muzeum Regionalne.', 2026: 'Siedziba Muzeum Regionalnego.' } },
   dzwonnica: { n: 'Dzwonnica', wejscie: 'dzwonnica', lata: [1806, 2100], p: [-153, 262, 34], kam: [70, 16, .8],
     t: 'Klasycystyczna dzwonnica kolegiaty z końca XVIII wieku. Wejdź na górę i popatrz na miasto z okien przy dzwonach.', r: {} },

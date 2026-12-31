@@ -1,7 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2026-12-31d', data: 'Najnowsze, 31 grudnia 2026', lista: [
+  { id: '2026-12-31e', data: 'Najnowsze, 31 grudnia 2026', lista: [
+    'Wieża ratuszowa od środka: stuknij „Wieża ratuszowa” i „Wejdź do środka”. Siedem poziomów, makiety grodu i chaty, stare zdjęcia.',
+    'Na szczycie wieży czekają lunety. Miasto obejrzysz z góry w różnych latach, od 1657 do dziś.' ] },
+  { id: '2026-12-31d', data: '31 grudnia 2026', lista: [
     'Biały dom z balkonem przy Rynku ma teraz wnęki okienne, gzymsy, balkon i schody w bryle (rok 2026).',
     'Dzwonnica w 2026 roku wygląda jak dziś: boniowanie, wnęka z klińcami, białe gzymsy i galeryjka.',
     'Bazylika z zewnątrz (2026): ciemnozielony dach na rąbek, okna w obramieniach, gzymsy i ceglany cokół transeptu.',

@@ -10,7 +10,7 @@ export const KARTY = {
   },
   wieza: {
     os: [['XV w.', 'czworoboczna dolna część'], ['XV/XVI w.', 'ośmioboczne piętra, ponad 30 m'], ['1782', 'pożar'], ['1964', 'Muzeum Regionalne']],
-    detale: [['A', 'Widok wieży i remizy w 1939 r. (pocztówki z lat 1915–1936)'], ['B', 'Daty budowy i wymiary dolnej części 7,9 × 6,6 m']],
+    detale: [['A', 'Widok wieży i remizy w 1939 r. (pocztówki z lat 1915–1936)'], ['B', 'Daty budowy i wymiary dolnej części 7,9 × 6,6 m'], ['B', 'Wnętrze: siedem kondygnacji, makiety, wąskie drewniane schody i lunety (opisy muzeum i portali)'], ['E', 'Rozstawienie eksponatów, bieg schodów i wielkość okien; całe wnętrze sprzed 1964 r.']],
   },
   cerkiew: {
     os: [['1903', 'kamień węgielny'], ['1905', 'poświęcenie'], ['1925', 'rozbiórka; cegła na rzeźnię']],

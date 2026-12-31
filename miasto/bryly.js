@@ -184,6 +184,7 @@ export function zabytki(g, e, b, H) {
 
   { // wieża ratuszowa: proporcje ze zdjęć z lat 1929-2022: czworobok do 14 m, ośmiobok do 26,5 m, dach namiotowy
     const o = -.82, x = -.8, y = 69.2, z = min(prost(x, y, 8, 7, o)) - .3, q = prost(x, y, 7.9, 6.6, o), u = R === 1945 ? [.82, .78, .76] : CEG, MUR = [.78, .72, .64], OTW = [.05, .05, .05];
+    const WZ = g.wieza = new Zbior(); WZ.cert = g.cert; (g => { // osobna siatka: znika, gdy patrzymy z wnętrza wieży
     if (R > 2000) wiezaDzis(g, q, nkat(x, y, 3.72, 8, o + Math.PI / 8), z); else {
     g.mur('cegla', q, z, z + 14, { kol: u }); g.profil('cegla', q, [[1, z + 13.9], [1.02, z + 14.1], [.86, z + 15.4]], u);
     q.forEach((a, i) => { const b = q[(i + 1) % 4], L = dist(a, b); for (const h of [4.6, 9.6]) g.panel('tynk', a, b, L / 2, .5, z + h, z + h + 1.2, OTW, .25); });
@@ -196,6 +197,7 @@ export function zabytki(g, e, b, H) {
     if (R === 1945) g.ruina('cegla', k, z + 26, z + 27.6, { ziarno: 4, typ: -1, kol: u, kopiec: .1 });
     else { const hd = R < 1950 ? 4.1 : 5.9, D = R >= 1979 ? PATYNA : R > 1800 ? [.62, .62, .6] : DACH; g.profil('blacha', k, [[.98, z + 26.35], [1.13, z + 26.4], [1.13, z + 26.6], [.55, z + 26.6 + hd * .5], [.05, z + 26.5 + hd], [0, z + 26.6 + hd]], D); g.profil('blacha', nkat(x, y, .07, 5), [[1, z + 26.4 + hd], [1, z + 27.8 + hd], [0, z + 28.2 + hd]], CIEM); }
     }
+    })(WZ);
     // sąsiad wieży zmieniał się trzy razy
     const cx = -13.6, cy = 85.2, r = ring('ratusz'), zz = min(r) - .3, BI = R > 2000 ? [1.75, 1.72, 1.66] : BIEL;
     if (R >= 1950) {
@@ -224,7 +226,7 @@ export function zabytki(g, e, b, H) {
     } else {
       g.cert = .5; const s = prost(-10.5, 79.8, 17, 13, 2.32), z2 = min(s) - .3;
       const rem = prost(-4.9, 73.6, 26, 13, 2.32), zr = min(rem) - .3; // remiza obejmuje wieżę z dwóch stron (pocztówki z lat 1915-1936)
-      if (R === 1939 || R === 1914) { const W = [1.02, .97, .86]; g.mur('tynk', rem, zr, zr + 5.6, { kol: W }); g.profil('tynk', rem, [[1, zr + 5.1], [1.012, zr + 5.25], [1.012, zr + 5.6], [.97, zr + 5.6], [.97, zr + 5]], W); g.profil('blacha', prost(-4.9, 73.6, 25, 12, 2.32), [[1, zr + 5], [.42, zr + 8.2], [0, zr + 9]], [.62, .62, .6]);
+      if (R === 1939 || R === 1914) { const W = [1.02, .97, .86]; g.mur('tynk', rem, zr, zr + 5.6, { kol: W }); g.profil('tynk', rem, [[1, zr + 5.1], [1.012, zr + 5.25], [1.012, zr + 5.6], [.97, zr + 5.6], [.97, zr + 5]], W); const DR = g.dachRemizy = new Zbior(); DR.cert = g.cert; DR.profil('blacha', prost(-4.9, 73.6, 25, 12, 2.32), [[1, zr + 5], [.42, zr + 8.2], [0, zr + 9]], [.62, .62, .6]);
         const [A, B, C, D] = rem, wiez = (p, h, r = .62) => { const k = nkat(p[0], p[1], r, 8); g.mur('cegla', k, zr, zr + h, { kol: [1.05, .95, .88] }); g.profil('cegla', k, [[1, zr + h - .7], [1.3, zr + h - .35], [1.3, zr + h]], CEG); for (let i = 0; i < 8; i += 2) g.mur('cegla', prost(...lerp(k[i], k[(i + 1) % 8], .5), .3, .3), zr + h, zr + h + .4, {}); g.plaski('cegla', k.map(q => [p[0] + (q[0] - p[0]) * 1.3, p[1] + (q[1] - p[1]) * 1.3]), zr + h, CEG); };
         for (const p of [A, B, C, D]) wiez(p, 8.2); for (const [p, q] of [[A, B], [C, D]]) wiez(lerp(p, q, .5), 7.4, .5);
         for (const [p, q] of [[B, C], [D, A]]) { g.panel('drewno', p, q, 6.5, 2.9, zr, zr + 3.5, [.34, .26, .2], 1.3, .06); g.panel('tynk', p, q, 2.6, 1.2, zr + 1.2, zr + 3.4, [.72, .68, .6], .6); g.panel('tynk', p, q, 10.4, 1.2, zr + 1.2, zr + 3.4, [.72, .68, .6], .6); }

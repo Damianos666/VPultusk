@@ -17,7 +17,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 |---|---|
 | Lata | Oś od XIII w. do dziś, m.in. meteoryt 1868 (scena filmowa), pożar 1875, powódź 1979, lata 90. |
 | Osada XIII w. | Chaty, ulice, wał i most; „Co jest pewne?”; nałożenie na dzisiejszy zamek z suwakiem |
-| Rynek | Ratusz z wieżą, targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie |
+| Rynek | Ratusz z wieżą (wejście do środka, lunety), targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie |
 | Kolegiata i dzwonnica | Wnętrze z polichromią, amboną i ołtarzami, album zdjęć, wejście na dzwonnicę |
 | Zamek i okolica | Dom Polonii z frontonem i mostem, ogrodzenie parku, amfiteatr, scena, Port Pułtusk, korty |
 | Inne miejsca | Cerkiew, synagoga, Ogródek Jordanowski, mur obronny z reliktami w jezdni, piwnice pod Wzgórzem Abrahama, dworzec PKS, Dom Rzemiosła, św. Jan Nepomucen, Alejki Gomulickiego z popiersiem i muralem |
@@ -965,6 +965,17 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 
 **Niesprawdzone**: telefon.
 
+### 2026-12-31 (cd.) — wieża ratuszowa od środka
+**Zrobione**: przycisk „Wejdź do środka” przy wieży (od 1657 r., bez 1945). Siedem poziomów połączonych schodami, każde piętro z planem i podpisem. Od 1964 r. makiety chaty i grodu, naczynia, drewno, stare zdjęcia z albumu, na górze lunety (przycisk „Luneta” przybliża). W oknach prawdziwy model miasta w wybranym roku. Plik `miasto/wieza.js`.
+
+**Źródła** (tylko streszczenia z wyszukiwarki, stron nie dało się otworzyć): romanmirowski.org (kondygnacje, stropy z XVIII w.), Muzeum Regionalne i museumsatlas.com (siedem kondygnacji ekspozycji, makiety grodu i chaty, wąskie drewniane schody), fotopolska.eu (lunety na siódmej). O więzieniu w wieży nic nie potwierdzono, więc go nie ma.
+
+**Umowne**: rozstawienie i wygląd eksponatów, bieg schodów, wysokości pięter, okna większe niż na elewacji, całe wnętrze sprzed 1964 r. Piwnicy brak.
+
+**Jak sprawdzić**: `index.html?wejdz=wieza`, także z `#1914`. Sprawdzone skryptem: droga na górę i z powrotem (1657, 1914, 2026), brak brył miasta w pokojach we wszystkich latach.
+
+**Niesprawdzone**: telefon. **Przydadzą się**: zdjęcia pięter muzeum, schodów i lunet.
+
 ---
 
 ## Stan na 31.12.2026 (wieczór) — od tego zacząć następną pracę
@@ -973,8 +984,9 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 
 **Ustalenie właściciela**: gotowe i sprawdzone zmiany zawsze włączać na `main`.
 
-**Czeka na decyzję właściciela**:
-- Czy przerabiać kamienice na Rynku w bryle, pierzeja po pierzei, zaczynając od tej naprzeciw frontu ratusza.
+**Decyzja właściciela**: kamienic na Rynku teraz nie przerabiać; robić kolejne atrakcje i zabytki, takie jak piwnice i synagoga.
+
+**Następne propozycje**: kino „Narew” (potrzebne zdjęcia fasady i sali), wnętrze synagogi (potrzebny opis lub zdjęcia), klasztor przy św. Józefie, droga zboża ok. 1570 r.
 
 **Nie sprawdzone**: płynność na prawdziwym telefonie (najpierw bazylika w środku) i strona po wdrożeniu.
 
