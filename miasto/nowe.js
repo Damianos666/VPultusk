@@ -1,6 +1,8 @@
 // „Co nowego”: pokazywane raz powracającym. Po większej zmianie dopisz wpis NA POCZĄTKU listy z nowym `id`.
 export const NOWE = [
   { id: '2026-12-31', data: '31 grudnia 2026', lista: [
+    'Osada z XIII w. nałożona na dzisiejszy zamek: menu albo karta zamku, z suwakiem.',
+    'Wykop pod Rynkiem przeniesiony bliżej dawnej fontanny.',
     'Wejście do dzwonnicy i widok na miasto z okien przy dzwonach.',
     'Odgłos kroków i płynniejszy spacer.',
     'Targ na Rynku, detale kolegiaty, kominy na zamku.',

@@ -841,3 +841,14 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Zrobione**: łodzie i pomosty przestawione według zdjęcia właściciela, pawilon portu, parasole tarasu, dwa pola kortów.
 
 **Niesprawdzone**: wygląd z bliska (łodzie, pawilon, korty); brzeg w modelu różni się od zdjęcia o kilka metrów. Obiekt w kształcie podkowy na wschód od portu jest w mapie jako budynek – możliwe, że to amfiteatr; zapytać.
+
+### 2026-12-31 (cd.) — osada nałożona na dzisiejsze miasto
+**Zrobione**: w 2026 r. z menu („Osada pod dzisiejszym zamkiem”) albo z karty zamku można nałożyć osadę z XIII w.; suwak „Dziś – XIII w.”, kolory: z wykopalisk / domyślne. Pliki `miasto/nakladka.js`, `miasto/miasto.js`.
+
+**Dokładność**: położenie do kilku metrów (rysunek z artykułu 2017 dopasowany do obrysu zamku). Z 32 odkrytych chat 24 wypadają na dziedzińcu, 6 pod murami zamku, 2 tuż obok.
+
+**Uwaga**: chaty stoją na dzisiejszym poziomie gruntu, a warstwy osady leżały niżej. Wał, most i wysokości są hipotezą.
+
+**Poprawka po uwadze właściciela – wykop pod Rynkiem**: przeniesiony z północnej części Rynku (bliżej kolegiaty) w okolice fontanny z lat 70., ok. 230 m na południowy wschód. Zgadza się to z K. Wiśniewskim (za W. Pelą): nawarstwienia ok. 1,5–3 m w części południowo-wschodniej, ok. 0,5 m przy kolegiacie. Miejsce fontanny odczytane z dwóch zdjęć, dokładność kilku metrów. Dokładne miejsce prawdziwego wykopu – do wskazania.
+
+**Uwaga do nakładki**: według W. Peli wzgórze zamkowe jest dziś ok. 6 m wyższe niż przed osadnictwem, więc chaty leżały głębiej, niż pokazuje model.

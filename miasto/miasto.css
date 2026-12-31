@@ -238,3 +238,17 @@ body.intro #pomoc { display: none !important; }
 #woda0 { position: fixed; z-index: 1; left: 50%; transform: translateX(-50%); bottom: calc(112px + var(--b)); width: min(360px, calc(100vw - 24px)); box-sizing: border-box; margin: 0; padding: 4px 14px; background: var(--dok); border: 1.5px solid var(--zloto); border-radius: 22px; color: #f1f4f2; box-shadow: 0 3px 12px #0006; }
 .sp #woda0 { bottom: calc(190px + var(--b)); }
 .fo #woda0, .kino #woda0, body.wykop #woda0, body.intro #woda0, body.osOtw #woda0 { display: none; }
+
+/* osada z XIII w. nałożona na dzisiejsze miasto */
+#osN { display: flex; margin-top: 10px; } #osN[hidden] { display: none; }
+#osN button { padding: 9px 14px; border-radius: 9px; background: #e0653f; color: #fff; font-weight: 600; font-size: 15px; }
+#opis.zKarta #osN { display: none; }
+#osada0 { position: fixed; z-index: 1; left: 50%; transform: translateX(-50%); bottom: calc(112px + var(--b)); width: min(360px, calc(100vw - 24px)); box-sizing: border-box; padding: 6px 44px 8px 14px; background: var(--dok); border: 1.5px solid var(--zloto); border-radius: 18px; color: #f1f4f2; font-size: 14px; box-shadow: 0 3px 12px #0006; }
+#osada0[hidden] { display: none; }
+#osada0 label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+#osada0 input { flex: 1; min-width: 60px; height: 32px; accent-color: var(--cegla); }
+#osada0 p { font-size: 12.5px; margin: 0; }
+#osada0 i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; background: #e59a4a; } #osada0 i.d { margin-left: 12px; background: #8fb4e0; }
+#osX { position: absolute; right: 4px; top: 4px; width: 38px; height: 38px; color: inherit; font-size: 16px; }
+.sp #osada0 { bottom: calc(190px + var(--b)); }
+.fo #osada0, .kino #osada0, body.wykop #osada0, body.intro #osada0, body.osOtw #osada0 { display: none; }

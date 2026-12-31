@@ -1,9 +1,10 @@
-// „Zajrzyj pod Rynek”: poglądowy wykop w płycie rynku. Miejsce, głębokość i układ warstw są umowne.
+// „Zajrzyj pod Rynek”: poglądowy wykop w płycie rynku. Stoi przy fontannie z lat 70. (wskazanie właściciela;
+// fontanna ok. x 87, y -28, odczytana ze zdjęć), dokładne miejsce, głębokość i układ warstw są umowne.
 import * as T from './vendor/three.min.js';
 import { h01 } from './bryly.js';
 
-export const DOL = { x: -78, y: 170, dl: 12, sz: 5.5, gl: 2.8 };
-const AX = -.53, AY = .85; // oś rynku (mapa)
+export const DOL = { x: 69, y: -14, dl: 12, sz: 5.5, gl: 2.8 };
+const AX = -.63, AY = .777; // oś rynku (mapa)
 
 export function uniformDolu() { return { uDol: { value: new T.Vector4(DOL.x, -DOL.y, DOL.dl, DOL.sz) }, uDolO: { value: new T.Vector3(AX, -AY, 0) } }; }
 export const DOL_GLSL = `uniform vec4 uDol;uniform vec3 uDolO;
