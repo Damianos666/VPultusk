@@ -268,19 +268,24 @@ export function zabytki(g, e, b, H) {
       for (const [px, py] of N(1.95)) g.mur('blacha', prost(px, py, .09, .09, o), z + 25, z + 25.9, { kol: CIEM }); g.profil('blacha', N(1), [[1.98, z + 25.85], [1.98, z + 25.95]], CIEM);
       pietro(1.15, 25, 28.6); g.profil('blacha', N(1), [[1.5, z + 28.6], [1.5, z + 28.85], [1.15, z + 29]], CIEM); iglica(s[0], s[1], z + 28.9, 1.2, 8.5); }
     const s2 = P(40, 0); iglica(s2[0], s2[1], z + 21.2, .8, 5.5);
-    // dzwonnica
+    // dzwonnica – w osobnej siatce, żeby można ją było ukryć, gdy patrzymy z jej wnętrza
+    const DZ = g.dzw = new Zbior(); DZ.cert = g.cert;
     const d0 = ring('dzwonnica'), zd = min(d0) - .3, cx = d0.reduce((q, p) => q + p[0], 0) / 4, cy = d0.reduce((q, p) => q + p[1], 0) / 4, d = d0.map(p => [cx + (p[0] - cx) * .85, cy + (p[1] - cy) * .85]), // obrys OSM jest szerszy niż na zdjęciach
       dd = R < 1700 ? KREM : [1, .95, .8], sc = k => d.map(p => [cx + (p[0] - cx) * k, cy + (p[1] - cy) * k]);
     // proporcje ze zdjęcia sprzed 1932: zbieżny trzon z naczółkami, półkoliste okna, węższe piętro z zegarem i obelisk
     const bok = (k, f) => sc(k).forEach((a, i, r) => f(a, r[(i + 1) % 4], dist(a, r[(i + 1) % 4]))), OTW = [.05, .045, .04], GZ = [1, .96, .86];
-    g.profil('tynk', d, [[1, zd], [.95, zd + 8.6]], dd); g.profil('tynk', d, [[.95, zd + 8.4], [1.02, zd + 8.8], [1.02, zd + 9.1], [.9, zd + 9.3]], GZ); g.profil('tynk', d, [[.9, zd + 9.2], [.87, zd + 21.2]], dd);
-    for (const h of [11, 12.8, 14.6, 16.4]) g.profil('tynk', sc(.894 - (h - 11) * .0025), [[1, zd + h], [1.006, zd + h + .06], [1, zd + h + .12]], [.86, .8, .68]);
-    g.profil('tynk', d, [[.87, zd + 16.9], [.9, zd + 17.05], [.9, zd + 17.3], [.87, zd + 17.4]], GZ); g.profil('tynk', d, [[.87, zd + 21], [.89, zd + 21.3], [1, zd + 22.2], [1, zd + 22.7], [.3, zd + 22.9]], GZ);
-    bok(.95, (a, b, L) => { const u = nor(sub(b, a)), P = (t, h, e) => [a[0] + u[0] * t + u[1] * e, zd + h, -(a[1] + u[1] * t - u[0] * e)]; g.poly('tynk', [P(-.3, 9.1, .4), P(L + .3, 9.1, .4), P(L / 2, 11.3, .4)], null, null, GZ); g.poly('blacha', [P(L + .4, 9.1, .5), P(L + .4, 9.1, -.6), P(L / 2, 11.5, -.6), P(L / 2, 11.5, .5)], null, null, CIEM); g.poly('blacha', [P(-.4, 9.1, -.6), P(-.4, 9.1, .5), P(L / 2, 11.5, .5), P(L / 2, 11.5, -.6)], null, null, CIEM); g.panel('tynk', a, b, L / 2, 4.4, zd, zd + 4.6, GZ, 2.2, .3); g.panel('drewno', a, b, L / 2, 3, zd, zd + 3.6, [.4, .32, .25], 1.5, .33); g.panel('tynk', a, b, L / 2, 1.6, zd + 6, zd + 7.1, OTW, 0, .3); });
-    bok(.9, (a, b, L) => { g.panel('tynk', a, b, L / 2, 1.5, zd + 13, zd + 14, OTW, 0, .06); g.panel('tynk', a, b, L / 2, 5.6, zd + 17.3, zd + 20.6, GZ, 2.8, .02); g.panel('tynk', a, b, L / 2, 4.3, zd + 17.5, zd + 19.7, OTW, 2.15, .06); });
-    if (R === 1945) { g.cert = .5; g.ruina('cegla', sc(.42), zd + 22.7, zd + 25.6, { ziarno: 8, typ: -1, kopiec: .1 }); g.cert = 1; }
-    else { g.profil('tynk', sc(.42), [[1, zd + 22.7], [.96, zd + 28.2]], dd); g.profil('tynk', sc(.42), [[.96, zd + 28], [1.22, zd + 28.7], [1.22, zd + 29.1], [.3, zd + 29.3]], GZ); bok(.42, (a, b, L) => { g.panel('tynk', a, b, L / 2, 1.7, zd + 24.6, zd + 26.3, R > 1950 ? BIEL : OTW, 0, .06); });
-      g.profil('blacha', sc(.17), [[1.1, zd + 29.2], [1.1, zd + 29.5], [.85, zd + 29.6], [.45, zd + 35.2], [0, zd + 35.4]], CIEM); g.profil('blacha', nkat(cx, cy, .32, 8), [[.2, zd + 35.2], [1, zd + 35.5], [.2, zd + 35.9], [.15, zd + 37.2], [0, zd + 37.2]], CIEM); }
+    DZ.profil('tynk', d, [[1, zd], [.95, zd + 8.6]], dd); DZ.profil('tynk', d, [[.95, zd + 8.4], [1.02, zd + 8.8], [1.02, zd + 9.1], [.9, zd + 9.3]], GZ); DZ.profil('tynk', d, [[.9, zd + 9.2], [.87, zd + 21.2]], dd);
+    for (const h of [11, 12.8, 14.6, 16.4]) DZ.profil('tynk', sc(.894 - (h - 11) * .0025), [[1, zd + h], [1.006, zd + h + .06], [1, zd + h + .12]], [.86, .8, .68]);
+    DZ.profil('tynk', d, [[.87, zd + 16.9], [.9, zd + 17.05], [.9, zd + 17.3], [.87, zd + 17.4]], GZ); DZ.profil('tynk', d, [[.87, zd + 21], [.89, zd + 21.3], [1, zd + 22.2], [1, zd + 22.7], [.3, zd + 22.9]], GZ);
+    bok(.95, (a, b, L) => { const u = nor(sub(b, a)), P = (t, h, e) => [a[0] + u[0] * t + u[1] * e, zd + h, -(a[1] + u[1] * t - u[0] * e)]; DZ.poly('tynk', [P(-.3, 9.1, .4), P(L + .3, 9.1, .4), P(L / 2, 11.3, .4)], null, null, GZ); DZ.poly('blacha', [P(L + .4, 9.1, .5), P(L + .4, 9.1, -.6), P(L / 2, 11.5, -.6), P(L / 2, 11.5, .5)], null, null, CIEM); DZ.poly('blacha', [P(-.4, 9.1, -.6), P(-.4, 9.1, .5), P(L / 2, 11.5, .5), P(L / 2, 11.5, -.6)], null, null, CIEM); DZ.panel('tynk', a, b, L / 2, 4.4, zd, zd + 4.6, GZ, 2.2, .3); DZ.panel('drewno', a, b, L / 2, 3, zd, zd + 3.6, [.4, .32, .25], 1.5, .33); DZ.panel('tynk', a, b, L / 2, 1.6, zd + 6, zd + 7.1, OTW, 0, .3); });
+    bok(.9, (a, b, L) => { DZ.panel('tynk', a, b, L / 2, 1.5, zd + 13, zd + 14, OTW, 0, .06); DZ.panel('tynk', a, b, L / 2, 5.6, zd + 17.3, zd + 20.6, GZ, 2.8, .02); DZ.panel('tynk', a, b, L / 2, 4.3, zd + 17.5, zd + 19.7, OTW, 2.15, .06); });
+    if (R === 1945) { DZ.cert = .5; DZ.ruina('cegla', sc(.42), zd + 22.7, zd + 25.6, { ziarno: 8, typ: -1, kopiec: .1 }); DZ.cert = 1; }
+    else { DZ.profil('tynk', sc(.42), [[1, zd + 22.7], [.96, zd + 28.2]], dd); DZ.profil('tynk', sc(.42), [[.96, zd + 28], [1.22, zd + 28.7], [1.22, zd + 29.1], [.3, zd + 29.3]], GZ); bok(.42, (a, b, L) => { DZ.panel('tynk', a, b, L / 2, 1.7, zd + 24.6, zd + 26.3, R > 1950 ? BIEL : OTW, 0, .06); });
+      DZ.profil('blacha', sc(.17), [[1.1, zd + 29.2], [1.1, zd + 29.5], [.85, zd + 29.6], [.45, zd + 35.2], [0, zd + 35.4]], CIEM); DZ.profil('blacha', nkat(cx, cy, .32, 8), [[.2, zd + 35.2], [1, zd + 35.5], [.2, zd + 35.9], [.15, zd + 37.2], [0, zd + 37.2]], CIEM); }
+    // według zdjęć: żaluzje w oknach, pasy boniowania, krzyż na iglicy i znak wody z 1958 r.
+    if (R > 1700) bok(.9, (a, b, L) => { for (let h = 17.62; h < 19.55; h += .26) DZ.panel('drewno', a, b, L / 2, 2 * Math.sqrt(2.15 ** 2 - (h - 17.55) ** 2), zd + h, zd + h + .12, [.62, .34, .24], 0, .09); });
+    if (R > 1700) bok(.945, (a, b, L) => { for (let h = .9; h < 8.2; h += .75) DZ.panel('tynk', a, b, L / 2, L - .5, zd + h, zd + h + .06, [.78, .72, .6], 0, .02 + (8.6 - h) * .02); });
+    if (R !== 1945) { DZ.mur('blacha', prost(cx, cy, .09, .09, .8), zd + 37.1, zd + 38.4, { kol: CIEM }); DZ.mur('blacha', prost(cx, cy, .09, .65, .8), zd + 37.85, zd + 37.96, { kol: CIEM }); }
   }
   { // zamek
     const r = ring('zamek'), z = min(r) - .6, zg = avg(r), w = prost(190.2, -149, 7.2, 7.2, 1.42);

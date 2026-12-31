@@ -632,3 +632,16 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 **Niesprawdzone**: płynność na telefonie. Stroje i rozmieszczenie ludzi są poglądowe.
 
 **Do wyjaśnienia**: opis wieży w 1939 r. mówi, że stary ratusz rozebrano po 1902 r. i dopiero wtedy postawiono neogotycką remizę. Pocztówka z datą 30.06.1902 pokazuje już ten neogotycki budynek i podpisuje go „Ratusz”. Tekstu nie zmieniałem.
+
+### 2026-12-31 (cd.) — Dzwonnica: wejście na górę i widok na miasto
+**Zrobione** (według folderu „Dzwonnica kolegiaty” na Dysku)
+- Nowe miejsce „Dzwonnica” (lata 1806–2026) z przyciskiem „Wejdź do środka”: izba dzwonów ok. 18 m nad placem, cztery okna na prawdziwy model miasta w wybranym roku, chodzenie i rozglądanie, plan z kierunkami na Rynek i bazylikę.
+- Wnętrze: cegła, belki, konstrukcja i dwa dzwony (napis „A 1957 D” od 1957 r., wcześniej bez napisu i drewniana konstrukcja), zejście ze schodami (po 2019 r. metalowe).
+- Bryła z zewnątrz: żaluzje w oknach, pasy boniowania, krzyż na iglicy.
+- Opis wieży ratuszowej (1914 i 1939) poprawiony: neogotycki budynek widać już na pocztówce z 1902 r.
+
+**Jak sprawdzić**: `index.html?wejdz=dzwonnica`, także z `#1914`.
+
+**Niesprawdzone**: prawdziwy telefon. Układ i liczba dzwonów, wymiary izby i barierki są poglądowe. W oknach pominięto żaluzje, żeby było widać miasto.
+
+**Prawa do zdjęć**: zdjęcia wnętrza z pultusk24.pl służyły tylko za wzór, nie są na stronie.

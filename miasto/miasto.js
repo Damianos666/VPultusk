@@ -452,7 +452,7 @@ function buduj(e) {
       continue; }
     for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
   if (syn) wid.push({ p: SYN_OBRYS.flatMap(([x, y]) => [x * 10, y * 10]), x: SYN_OBRYS[0][0], yy: SYN_OBRYS[0][1], z: 's' }); // obrys dla cienia i spaceru
-  const gr = g.siatki(MAT); if (syn) gr.add(synagoga(H, R)); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (syn) gr.add(synagoga(H, R)); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------
@@ -736,10 +736,20 @@ const rozm = () => { const w = innerWidth, h = innerHeight; gl.setSize(w, h, fal
 let wn = null, wchodze = false;
 function przedPortalem(nazwa) { const w = WEJSCIA.find(q => q.nazwa === nazwa), a = w.kat * Math.PI / 180; Object.assign(st, { x: w.x + Math.cos(a) * 3, y: w.y + Math.sin(a) * 3, yaw: Math.atan2(-Math.cos(a), Math.sin(a)), pit: 0, cel: null }); st.h = podloga(st.x, st.y); }
 async function wejdz(n, skad) {
-  if (wn || wchodze) return; wchodze = true; const kol = n === 'kolegiata'; let m; try { m = await import(kol ? './kolegiata.js' : './wnetrze.js'); } catch { return; } finally { wchodze = false; } // wnętrza i ich zdjęcia pobierają się dopiero przy wejściu
-  wn = kol ? m.kolegiata(epoka.rok) : m.wnetrze(n, skad, epoka.rok); wn.nazwa = n; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n; $('wnL').hidden = n !== 'kolegiata'; $('wnL').textContent = 'Z bliska';
+  if (wn || wchodze) return; wchodze = true; const kol = n === 'kolegiata', dzw = n === 'dzwonnica'; let m; try { m = await import(kol ? './kolegiata.js' : dzw ? './dzwonnica.js' : './wnetrze.js'); } catch { return; } finally { wchodze = false; } // wnętrza i ich zdjęcia pobierają się dopiero przy wejściu
+  wn = kol ? m.kolegiata(epoka.rok) : dzw ? naDzwonnice(m) : m.wnetrze(n, skad, epoka.rok); wn.nazwa = n; $('wnF').hidden = dzw; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n; $('wnL').hidden = n !== 'kolegiata'; $('wnL').textContent = 'Z bliska';
   $('wnP').textContent = DOTYK ? 'Gałką idziesz, palcem się rozglądasz.' : 'WASD lub strzałki: idziesz. Myszą się rozglądasz.'; $('wnP').hidden = false; $('wnO').hidden = false; clearTimeout(wn.czas); const w = wn, chowaj = () => { w.czas = setTimeout(() => { $('wnP').hidden = true; if (DOTYK) $('wnO').hidden = true; }, 7000); };
   if (w.gotowe) { const rada = $('wnP').textContent; $('wnP').textContent = 'Wczytuję malowidła…'; w.gotowe.then(() => { if (wn !== w) return; $('wnP').textContent = rada; chowaj(); }); } else chowaj();
+}
+// z dzwonnicy widać prawdziwe miasto: chowamy bryłę wieży i pinezki, a w ich miejsce wstawiamy izbę dzwonów
+function naDzwonnice(m) {
+  const b = LM.dzwonnica, r = []; for (let i = 0; i < b.p.length; i += 2) r.push([b.p[i] / 10, b.p[i + 1] / 10]);
+  const cx = r.reduce((s, p) => s + p[0], 0) / 4, cy = r.reduce((s, p) => s + p[1], 0) / 4, sciana = r.map((p, i) => [(p[0] + r[(i + 1) % 4][0]) / 2 - cx, (p[1] + r[(i + 1) % 4][1]) / 2 - cy]);
+  const poRynku = sciana.reduce((a, q) => q[0] - q[1] > a[0] - a[1] ? q : a); // zaczynamy przy oknie od strony Rynku
+  const w = m.dzwonnica(scena, { x: cx, y: cy, z: Math.min(...r.map(p => H(...p))) - .3, kat: Math.atan2(poRynku[1], poRynku[0]) }, epoka.rok), zam = w.zamknij, wieza = () => scena.getObjectByName('dzwonnica'), bylo = piny.visible;
+  if (wieza()) wieza().visible = false; piny.visible = false; cienOk = 0;
+  w.zamknij = () => { zam(); if (wieza()) wieza().visible = true; piny.visible = bylo; cienOk = 0; };
+  return w;
 }
 function wyjdz() { if (!wn) return; clearTimeout(wn.czas); wn.zamknij(); wn = null; document.body.classList.remove('wn'); $('wn').hidden = true; kontr.enabled = tryb === 'lot'; $('galka').hidden = true; rusz.x = rusz.y = 0; }
 $('wnX').onclick = wyjdz; $('mWej').onclick = () => wejdz($('mWej').dataset.k); $('wnF').onclick = () => gOtworz($('wnF').dataset.k);
@@ -749,7 +759,7 @@ addEventListener('keydown', e => { if (e.code === 'Escape' && $('galeria').hidde
 // ---------- pętla ----------
 let cienOk = 0, pop = performance.now(), kl = 0, suma = 0; const sc = new T.Vector3(1e9, 0, 0), vv = new T.Vector3(); let zas = 0;
 gl.shadowMap.autoUpdate = false;
-function cienie() { const naz = tryb === 'spacer' || foto ? new T.Vector3(st.x - Math.sin(st.yaw) * 60, 6, -(st.y + Math.cos(st.yaw) * 60)) : kontr.target.clone(), z = tryb === 'spacer' || foto ? 110 : Math.min(620, Math.max(110, kam.position.distanceTo(kontr.target) * 1.15)); if (cienOk && naz.distanceTo(sc) < z * .12 && Math.abs(z / zas - 1) < .15) return; sc.copy(naz); zas = z; cienOk = 1; const c = slonce.shadow.camera; c.left = c.bottom = -z; c.right = c.top = z; c.near = 10; c.far = 2600; c.updateProjectionMatrix(); slonce.target.position.copy(naz); slonce.position.copy(naz).addScaledVector(slonce.userData.k, 1200); slonce.shadow.normalBias = z / 700; gl.shadowMap.needsUpdate = true; }
+function cienie() { const naz = wn?.naz ? wn.naz : tryb === 'spacer' || foto ? new T.Vector3(st.x - Math.sin(st.yaw) * 60, 6, -(st.y + Math.cos(st.yaw) * 60)) : kontr.target.clone(), z = wn?.naz || tryb === 'spacer' || foto ? 110 : Math.min(620, Math.max(110, kam.position.distanceTo(kontr.target) * 1.15)); if (cienOk && naz.distanceTo(sc) < z * .12 && Math.abs(z / zas - 1) < .15) return; sc.copy(naz); zas = z; cienOk = 1; const c = slonce.shadow.camera; c.left = c.bottom = -z; c.right = c.top = z; c.near = 10; c.far = 2600; c.updateProjectionMatrix(); slonce.target.position.copy(naz); slonce.position.copy(naz).addScaledVector(slonce.userData.k, 1200); slonce.shadow.normalBias = z / 700; gl.shadowMap.needsUpdate = true; }
 function klatka(t) {
   const dt = Math.min(.05, (t - pop) / 1000), surowe = t - pop; pop = t; wsp.uT.value = t / 1000; if (!epoka) return;
   if (wn) {
@@ -757,7 +767,7 @@ function klatka(t) {
     if (wn.kam.aspect !== innerWidth / innerHeight) { wn.kam.aspect = innerWidth / innerHeight; wn.kam.fov = wn.blisko ? 30 : wn.kam.aspect < 1 ? 82 : 68; wn.kam.updateProjectionMatrix(); }
     wn.ruch(dt, f, b, RUCH);
     const k = wn.koniec(); if (k) { const szedl = tryb === 'spacer'; wyjdz(); if (szedl) przedPortalem(k); return; }
-    wn.plan($('wnM')); gl.render(wn.scena, wn.kam); return;
+    wn.plan($('wnM')); if (wn.naz) cienie(); gl.render(wn.scena, wn.kam); return;
   }
   if (wsp.uWzrost.value < 1) { wsp.uWzrost.value = Math.min(1, wsp.uWzrost.value + dt / 1.1); cienOk = 0; }
   if (film) { const c = (performance.now() - film.t0) / 1000; if (c >= CZAS.koniec) koniecFilmu(true); else klatkaFilmu(c); } else if (foto) ; else if (tryb === 'spacer') idz(dt); else { klawiszeLotu(dt); if (przelot) { przelot.t = Math.min(1, przelot.t + dt * 1000 / przelot.ms); const k = przelot.t, s = k * k * (3 - 2 * k); kam.position.lerpVectors(przelot.a, przelot.b, s); kontr.target.lerpVectors(przelot.c, przelot.d, s); if (k === 1) przelot = null; } kontr.update(); wObszarze(); $('kompas').firstElementChild.style.transform = `rotate(${kontr.getAzimuthalAngle()}rad)`; const m = Math.max(H(kam.position.x, -kam.position.z), woda.position.y) + 2; if (kam.position.y < m) kam.position.y = m; }
@@ -773,7 +783,7 @@ function klatka(t) {
 await ustaw(+location.hash.slice(1) || 2026, true); if (!epoka.widok) widokOg(0); poZaladowaniu = true;
 { const p = $('pomoc'); p.textContent = DOTYK ? 'Jednym palcem przesuwasz, dwoma obracasz i przybliżasz. Dwa stuknięcia: podlot.' : 'Lewy przycisk przesuwa, prawy obraca, kółko przybliża. Dwuklik: podlot.'; p.hidden = false; setTimeout(() => { if (tryb === 'lot') p.hidden = true; }, 6000); }
 if (PAR.get('widok') === 'spacer') przelacz('spacer'); else if (PAR.get('widok')?.startsWith('foto')) otworz(+PAR.get('widok').slice(4) || 0); else if (MIEJSCA[PAR.get('widok')]) { miejsce(PAR.get('widok')); if (przelot) { przelot.ms = 1; } }
-if (['piwnice', 'dworzec', 'kolegiata'].includes(PAR.get('wejdz'))) wejdz(PAR.get('wejdz'));
+if (['piwnice', 'dworzec', 'kolegiata', 'dzwonnica'].includes(PAR.get('wejdz'))) wejdz(PAR.get('wejdz'));
 addEventListener('hashchange', () => ustaw(+location.hash.slice(1)));
 gl.setAnimationLoop(klatka); klatka(performance.now()); $('start').style.opacity = 0; setTimeout(() => $('start').remove(), 700);
 pokazMiniature(0);
