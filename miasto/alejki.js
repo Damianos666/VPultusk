@@ -1,6 +1,7 @@
 // Alejki Wiktora Gomulickiego: popiersie pisarza (1974) i deptak nad kanałem. Wygląd ze zdjęć (fot. T. Gajewski,
 // Ciechanowskie Zeszyty Literackie XXI); położenie popiersia odczytane z ujęcia z basztą w tle – do potwierdzenia.
 import * as T from './vendor/three.min.js';
+import { iglaki } from './iglaki.js';
 import { popiersie, blok, piaskowiecT, herby } from './pomnik.js';
 
 export const POPIERSIE = [-267.1, 34.8];
@@ -15,7 +16,7 @@ function tablica(wiersze, w, h, px) { // litery ryte w kamieniu, tło przezroczy
 export function alejki(H, R, aleja) {
   const gr = new T.Group(); gr.name = 'alejki';
   const mat = (color, roughness = .9, metalness = 0) => new T.MeshStandardMaterial({ color, roughness, metalness });
-  const plyty = mat(0xbdb9b0), zelazo = mat(0x1d2022, .6, .4), szklo = mat(0xe8ecdf, .3), drewno = mat(0x7a5433), lisc = mat(0x2f4a2c, 1), pien = mat(0x5a4332, 1), roza = mat(0x9c2f3a);
+  const plyty = mat(0xbdb9b0), zelazo = mat(0x1d2022, .6, .4), szklo = mat(0xe8ecdf, .3), drewno = mat(0x7a5433), lisc = mat(0x2f4a2c, 1), roza = mat(0x9c2f3a);
   const dodaj = (geo, m, x, y, z, do_ = gr) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; do_.add(o); return o; };
   const pudlo = (w, h, d, m, y, do_) => dodaj(new T.BoxGeometry(w, h, d), m, 0, y + h / 2, 0, do_);
 
@@ -30,10 +31,9 @@ export function alejki(H, R, aleja) {
     const fryz = herby(), h = new T.Mesh(new T.PlaneGeometry(.92, .268), new T.MeshStandardMaterial({ map: fryz, bumpMap: fryz, bumpScale: 3, roughness: .9 })); h.position.set(0, 2.69, .424); p.add(h);
     const b = popiersie(); b.position.y = 2.92; p.add(b);
   }
-  // świerki za pomnikiem
-  for (const [dx, dy, s] of [[3.5, -4, 1], [5, 3.5, .85], [1.5, -7.5, .75]]) { const x = POPIERSIE[0] + dx, y = POPIERSIE[1] + dy, z = H(x, y);
-    dodaj(new T.CylinderGeometry(.14, .2, 2.2 * s, 7), pien, x, z + 1.1 * s, -y);
-    for (let i = 0; i < 6; i++) dodaj(new T.ConeGeometry((2.1 - i * .3) * s, 1.7 * s, 9), lisc, x, z + (2.2 + i * .9) * s, -y).rotation.y = i; }
+  // modrzewie za pomnikiem i cis po prawej; w kwietniu 1979 modrzewie są jeszcze gołe
+  const [px, py] = POPIERSIE, drzewo = (dx, dy, h, typ) => [px + dx, py + dy, H(px + dx, py + dy), h, typ];
+  gr.add(iglaki([drzewo(3.5, -4, 11, 'modrzew'), drzewo(5, 3.5, 9.5, 'modrzew'), drzewo(1.5, -7.5, 7.5, 'modrzew'), drzewo(2.6, -2.4, 2.6, 'cis'), drzewo(3.4, -1.2, 1.9, 'cis')], R === 1979));
   if (R < 2019) return gr;
   // po modernizacji z 2019 r.: latarnie i ławki po stronie zieleni, róże przy pomniku, żelazne ogrodzenie przed basztą
   let s = 0, n = 0;

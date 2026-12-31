@@ -783,3 +783,8 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Niesprawdzone**: prawdziwy telefon.
 
 **Decyzja właściciela (31.12.2026)**: zdjęcie popiersia fot. Tomasza Gajewskiego zostaje na stronie.
+
+### 2026-12-31 (cd.) — Drzewa przy pomniku
+**Zrobione**: zamiast stożków modrzewie z gałązkami i igłami oraz cis przy popiersiu (`miasto/iglaki.js`); w roku 1979 (kwiecień) modrzewie są gołe.
+
+**Niesprawdzone**: prawdziwy telefon (płynność).
