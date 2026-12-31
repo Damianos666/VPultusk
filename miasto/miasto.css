@@ -223,9 +223,15 @@ body.intro #pomoc { display: none !important; }
 .fo #widok, .kino #widok, body.wykop #widok, body.wn #widok { display: none; }
 #legenda { right: 72px; }
 /* wyciszenie kroków: tylko tam, gdzie je słychać (spacer i wnętrza) */
-#dzwiek { display: none; position: fixed; z-index: 4; right: 18px; top: calc(170px + var(--t)); width: 44px; height: 44px; border-radius: 50%; background: var(--dok); border: 1.5px solid var(--zloto); color: var(--zloto); box-shadow: 0 3px 12px #0006; place-items: center; }
+#dzwiek { display: grid; position: fixed; z-index: 4; right: 18px; top: calc(236px + var(--t)); width: 44px; height: 44px; border-radius: 50%; background: var(--dok); border: 1.5px solid var(--zloto); color: var(--zloto); box-shadow: 0 3px 12px #0006; place-items: center; }
 #dzwiek svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 #dzwiek .off, #dzwiek.cicho .on { display: none; } #dzwiek.cicho .off { display: inline; }
-.sp #dzwiek, body.wn #dzwiek { display: grid; } body.wn #dzwiek { right: auto; left: 12px; top: calc(62px + var(--t)); }
+.sp #dzwiek { top: calc(170px + var(--t)); } body.wn #dzwiek { right: auto; left: 12px; top: calc(62px + var(--t)); }
+.bezPelnego #dzwiek { top: calc(188px + var(--t)); }
+@media (max-height: 500px) { #dzwiek { top: calc(230px + var(--t)); } }
 .bezPelnego.sp #dzwiek { top: calc(122px + var(--t)); }
 .fo #dzwiek, .kino #dzwiek, body.wykop #dzwiek, body.intro #dzwiek { display: none; }
+/* stan wody 1979 na głównym ekranie */
+#woda0 { position: fixed; z-index: 1; left: 50%; transform: translateX(-50%); bottom: calc(112px + var(--b)); width: min(360px, calc(100vw - 24px)); box-sizing: border-box; margin: 0; padding: 4px 14px; background: var(--dok); border: 1.5px solid var(--zloto); border-radius: 22px; color: #f1f4f2; box-shadow: 0 3px 12px #0006; }
+.sp #woda0 { bottom: calc(190px + var(--b)); }
+.fo #woda0, .kino #woda0, body.wykop #woda0, body.intro #woda0, body.osOtw #woda0 { display: none; }

@@ -764,3 +764,13 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Uwaga**: to rzeźba na wzór zdjęć, nie skan – podobieństwo przybliżone, herby uproszczone. Lepszy efekt dałby skan telefonem (Scaniverse/Polycam, plik GLB).
 
 **Niesprawdzone**: prawdziwy telefon.
+
+### 2026-12-31 (cd.) — Przycisk dźwięku na głównym ekranie
+**Zrobione**: głośnik widać także w widoku z lotu (pod przyciskiem zmiany widoku); po wyłączeniu jest przekreślony. Wycisza kroki i film o meteorycie; wybór zapamiętany w przeglądarce.
+
+**Niesprawdzone**: prawdziwy telefon.
+
+### 2026-12-31 (cd.) — Suwak wody na głównym ekranie
+**Zrobione**: w roku 1979 na dole ekranu jest suwak „Woda” z poziomem przy kolegiacie (ten sam co w karcie).
+
+**Niesprawdzone**: prawdziwy telefon.

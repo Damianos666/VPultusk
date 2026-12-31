@@ -7,8 +7,9 @@ export const NOWE = [
     'Narew z trzcinami i łodziami, mosty z poręczami.',
     'Przewodnik po aplikacji i nowe ikonki w menu.',
     'Przycisk pod pełnym ekranem przełącza spacer i widok z góry.',
-    'W spacerze i we wnętrzach jest przycisk wyciszający kroki.',
+    'Dźwięk wyłączysz przyciskiem z głośnikiem na głównym ekranie.',
     'W 1979 roku woda stoi także w kolegiacie.',
+    'Stan wody w 1979 roku ustawisz suwakiem na głównym ekranie.',
     'Alejki Gomulickiego są deptakiem, z popiersiem pisarza przy baszcie.',
     'W średniowiecznym grodzie uważaj: mieszkańcy nie lubią obcych, a ktoś przy bramie ma do Ciebie prośbę.' ] },
 ];
