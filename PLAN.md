@@ -665,4 +665,11 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 
 **Jak sprawdzić**: otworzyć stronę w oknie prywatnym.
 
-**Niesprawdzone**: prawdziwy telefon. Tekst o mieście do akceptacji właściciela. Stan: na gałęzi roboczej, jeszcze nie w `main`.
+**Niesprawdzone**: prawdziwy telefon. Tekst o mieście do akceptacji właściciela. Włączone do `main` za zgodą właściciela.
+
+### 2026-12-31 (cd.) — Wyostrzanie po zatrzymaniu
+**Zrobione**: gdy widok stoi ok. sekundy, obraz rysowany jest w wyższej rozdzielczości (do 2,5× zamiast 2×, także po obniżeniu na słabym telefonie); przy ruchu wraca poprzednia. Jeśli ostra klatka trwa ponad 120 ms, wyostrzanie się wyłącza.
+
+**Jak sprawdzić**: na telefonie zatrzymać się przed kolegiatą i porównać krawędzie po sekundzie.
+
+**Niesprawdzone**: prawdziwy telefon. Przełączenie sprawdzone w przeglądarce bez karty graficznej z wyłączonym zabezpieczeniem.

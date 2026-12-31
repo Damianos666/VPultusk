@@ -22,6 +22,8 @@ let gl;
 try { gl = new T.WebGLRenderer({ canvas: $('scena'), antialias: true, powerPreference: 'high-performance' }); }
 catch { $('postep').textContent = 'Ta przeglądarka nie obsługuje grafiki 3D (WebGL 2).'; throw new Error('brak WebGL'); }
 let dpr = Math.min(devicePixelRatio, 2); gl.setPixelRatio(dpr);
+// w ruchu rysujemy w rozdzielczości `dpr` (na słabym telefonie obniżanej), po zatrzymaniu – w ostrzejszej
+let ostry = Math.min(devicePixelRatio, 2.5), postoj = 0, wyostrzony = false; const bylo = new Float32Array(7);
 gl.toneMapping = T.NeutralToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap;
 const scena = new T.Scene(), kam = new T.PerspectiveCamera(50, 1, .3, 9000);
 const slonce = new T.DirectionalLight(0xffffff, 3); slonce.castShadow = true; const odbite = new T.HemisphereLight(0xf3efe6, 0xcdbb9f, 0);
@@ -773,6 +775,15 @@ addEventListener('keydown', e => { if (e.code === 'Escape' && $('galeria').hidde
 let cienOk = 0, pop = performance.now(), kl = 0, suma = 0; const sc = new T.Vector3(1e9, 0, 0), vv = new T.Vector3(); let zas = 0;
 gl.shadowMap.autoUpdate = false;
 function cienie() { const naz = wn?.naz ? wn.naz : tryb === 'spacer' || foto ? new T.Vector3(st.x - Math.sin(st.yaw) * 60, 6, -(st.y + Math.cos(st.yaw) * 60)) : kontr.target.clone(), z = wn?.naz || tryb === 'spacer' || foto ? 110 : Math.min(620, Math.max(110, kam.position.distanceTo(kontr.target) * 1.15)); if (cienOk && naz.distanceTo(sc) < z * (tryb === 'spacer' ? .3 : .12) && Math.abs(z / zas - 1) < .15) return; sc.copy(naz); zas = z; cienOk = 1; const c = slonce.shadow.camera; c.left = c.bottom = -z; c.right = c.top = z; c.near = 10; c.far = 2600; c.updateProjectionMatrix(); slonce.target.position.copy(naz); slonce.position.copy(naz).addScaledVector(slonce.userData.k, 1200); slonce.shadow.normalBias = z / 700; gl.shadowMap.needsUpdate = true; }
+function ostrosc(c, czas) {
+  const s = [c.position.x, c.position.y, c.position.z, c.quaternion.x, c.quaternion.y, c.quaternion.z, c.quaternion.w];
+  const stoi = s.every((v, i) => Math.abs(v - bylo[i]) < (i < 3 ? .02 : .0008)); bylo.set(s);
+  postoj = stoi ? postoj + czas : 0;
+  // gdyby ostra klatka okazała się dla urządzenia za ciężka, przestajemy wyostrzać
+  if (wyostrzony && stoi && czas > 120 && czas < 2000) ostry = dpr;
+  const chce = postoj > 800 && ostry > dpr + .05; if (chce === wyostrzony) return;
+  wyostrzony = chce; gl.setPixelRatio(chce ? ostry : dpr);
+}
 function klatka(t) {
   const dt = Math.min(.05, (t - pop) / 1000), surowe = t - pop; pop = t; wsp.uT.value = t / 1000; if (!epoka) return;
   if (wn) {
@@ -780,7 +791,7 @@ function klatka(t) {
     if (wn.kam.aspect !== innerWidth / innerHeight) { wn.kam.aspect = innerWidth / innerHeight; wn.kam.fov = wn.blisko ? 30 : wn.kam.aspect < 1 ? 82 : 68; wn.kam.updateProjectionMatrix(); }
     wn.ruch(dt, f, b, RUCH); kroki(wn.st.x, wn.st.y, { kolegiata: 'kamien', dworzec: 'kamien', piwnice: 'ziemia', dzwonnica: 'drewno' }[wn.nazwa] || 'kamien', wn.nazwa !== 'dzwonnica');
     const k = wn.koniec(); if (k) { const szedl = tryb === 'spacer'; wyjdz(); if (szedl) przedPortalem(k); return; }
-    wn.plan($('wnM')); if (wn.naz) cienie(); gl.render(wn.scena, wn.kam); return;
+    wn.plan($('wnM')); if (wn.naz) cienie(); ostrosc(wn.kam, surowe); gl.render(wn.scena, wn.kam); return;
   }
   if (wsp.uWzrost.value < 1) { wsp.uWzrost.value = Math.min(1, wsp.uWzrost.value + dt / 1.1); cienOk = 0; }
   if (film) { const c = (performance.now() - film.t0) / 1000; if (c >= CZAS.koniec) koniecFilmu(true); else klatkaFilmu(c); } else if (foto) ; else if (tryb === 'spacer') idz(dt); else { klawiszeLotu(dt); if (przelot) { przelot.t = Math.min(1, przelot.t + dt * 1000 / przelot.ms); const k = przelot.t, s = k * k * (3 - 2 * k); kam.position.lerpVectors(przelot.a, przelot.b, s); kontr.target.lerpVectors(przelot.c, przelot.d, s); if (k === 1) przelot = null; } kontr.update(); wObszarze(); $('kompas').firstElementChild.style.transform = `rotate(${kontr.getAzimuthalAngle()}rad)`; const m = Math.max(H(kam.position.x, -kam.position.z), woda.position.y) + 2; if (kam.position.y < m) kam.position.y = m; }
@@ -790,9 +801,10 @@ function klatka(t) {
   if (tryb === 'lot' && !foto) { const w = innerWidth, h = innerHeight, zaj = []; etyk.map(e => ({ e, d: vv.copy(e.v).distanceTo(kam.position), p: vv.project(kam).clone() })).sort((a, b) => a.d - b.d).forEach(({ e, p }) => { const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, s = (e.w ||= e.b.offsetWidth) / 2 + 4, ok = p.z < 1 && x > s && x < w - s && y > (x + s > w - 80 ? 190 : x - s < 200 ? 170 : 140) && y < h - 130 && (e.k === 'grod') === (epoka.rok < 1400) && !(MIEJSCA[e.k].lata && (epoka.rok < MIEJSCA[e.k].lata[0] || epoka.rok > MIEJSCA[e.k].lata[1])) && !(epoka.rok < 1700 && e.k === 'jozef') && !(e.k === 'cerkiew' && (epoka.rok < 1905 || epoka.rok >= 1925)) && !zaj.some(q => Math.abs(q[0] - x) < q[2] + s && Math.abs(q[1] - y) < 34); if (ok) zaj.push([x, y, s]); e.b.style.visibility = ok ? '' : 'hidden'; e.b.style.transform = `translate(${x}px,${y}px) translate(-50%,calc(-100% - 20px))`; }); }
   scena.getObjectByName('auta')?.userData.lod(kam.position);
   cienie();
+  ostrosc(kam, surowe);
   gl.render(scena, kam);
   // dopasowanie ostrości do wydajności telefonu
-  if (surowe < 200) { suma += surowe; if (++kl === 50) { const s = suma / kl; if (s > 30 && dpr > .8 && !PAR.has('foto')) { dpr = Math.max(.8, dpr * .82); gl.setPixelRatio(dpr); rozm(); } kl = suma = 0; } }
+  if (surowe < 200 && !wyostrzony) { suma += surowe; if (++kl === 50) { const s = suma / kl; if (s > 30 && dpr > .8 && !PAR.has('foto')) { dpr = Math.max(.8, dpr * .82); gl.setPixelRatio(dpr); rozm(); } kl = suma = 0; } }
 }
 await ustaw(+location.hash.slice(1) || 2026, true); if (!epoka.widok) widokOg(0); poZaladowaniu = true;
 { const p = $('pomoc'); p.textContent = DOTYK ? 'Jednym palcem przesuwasz, dwoma obracasz i przybliżasz. Dwa stuknięcia: podlot.' : 'Lewy przycisk przesuwa, prawy obraca, kółko przybliża. Dwuklik: podlot.'; p.hidden = false; setTimeout(() => { if (tryb === 'lot') p.hidden = true; }, 6000); }
