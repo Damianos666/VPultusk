@@ -541,6 +541,16 @@ ulicy, a pasy biegną prawie wzdłuż niej. Kąt ustawiony według wskazania, ni
 - Nie zrobione: samochody, „Pamiętam to miejsce”, zgłoszenia, dodawanie zdjęć (brak serwera), dzień/noc i dźwięki,
   autorzy i wsparcie (brak danych).
 
+**Mozaika i szerokość jezdni (31.12.2026).** Po kolejnej uwadze właściciela (kąt i zbyt szeroki chodnik) zdjęcie
+M06 jest zrzutowane na płaszczyznę jezdni w metrach (ogniskowa i kąty z linii zbiegu), a mozaika leży w modelu
+w tych samych proporcjach: pasy wzdłuż ulicy, pas reliktów w skos ok. 20°. Zastępuje to wcześniejsze obroty na oko.
+Jezdnia Świętojańskiej na odcinku przy bramie i dalej ku rynkowi jest poszerzona z ok. 6 m do ok. 9,2 m
+(`poszerz()` w `miasto/miasto.js`), chodniki, słupki, latarnie i auta przesunięte razem z krawężnikami.
+Lata 90. mają ten sam układ chodników i krawężników co 2026 (wskazanie właściciela).
+- Jak sprawdzić: 2026 i lata 90., spacer Świętojańską od strony mostu ku rynkowi.
+- Nie sprawdzone: szerokość jezdni wynika z jednego zdjęcia (dokładność rzędu 0,5–1 m); położenie mozaiki
+  wzdłuż ulicy co do metra; widok na prawdziwym telefonie.
+
 ## Plan na noc 30/31.12.2026
 
 Kolejność według ważności. Każdy etap po sprawdzeniu trafia do `main`, z wpisem w dzienniku.

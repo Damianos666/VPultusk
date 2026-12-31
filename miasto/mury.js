@@ -108,13 +108,14 @@ function parkan(g, H, p, q) {
   for (let s = 1.5; s < l - 1; s += 2.9) g.panel('tynk', p, q, s, 2.2, z + .25, z + 1.8, [.78, .76, .72], .55, .27);
 }
 
-/** Relikty w jezdni (2020): mozaika wyprostowana ze zdjęć i położona na osi Świętojańskiej. */
+/** Relikty w jezdni (2020): mozaika zrzutowana ze zdjęć M06 i M05 (fot. T. Gajewski) i położona na Świętojańskiej. */
 let mozTex;
 export function mozaika(H) {
   mozTex ??= Object.assign(new T.TextureLoader().load(new URL('foto/mozaika.webp', import.meta.url).href), { colorSpace: T.SRGBColorSpace, anisotropy: 8 });
-  const S = 3.2, u0 = -1.45, u1 = 1.1, w0 = -3.3, w1 = 1.02; // w bokach prostokąta; obraz: góra ku mostowi (SW), prawo na NW
-  const q = new T.PlaneGeometry(1, 1, 4, 24), p = q.attributes.position, t = [.819, .574], n = [-.574, .819]; // relikty ok. 15° w skos do jezdni (wskazanie właściciela), prostokąt od strony miasta
-  for (let i = 0; i < p.count; i++) { const u = (u0 + (p.getX(i) + .5) * (u1 - u0) - .24) * S, w = (w0 + (.5 - p.getY(i)) * (w1 - w0) + 1.1) * S, x = BRAMA[0] + n[0] * u + t[0] * w, y = BRAMA[1] + n[1] * u + t[1] * w; p.setXYZ(i, x, H(x, y) + .09, -y); }
+  // Obraz jest zrzutowany ze zdjęcia na płaszczyznę jezdni w metrach: góra ku miastu (wzdłuż ulicy), prawo to prawa strona.
+  const b0 = -1.714, b1 = 6.214, a0 = 1.5, a1 = 14.857, t = [.644, .764], n = [.764, -.644];
+  const q = new T.PlaneGeometry(1, 1, 6, 24), p = q.attributes.position;
+  for (let i = 0; i < p.count; i++) { const u = b0 + (p.getX(i) + .5) * (b1 - b0) - 1.9, w = a0 + (p.getY(i) + .5) * (a1 - a0) - 10, x = BRAMA[0] + n[0] * u + t[0] * w, y = BRAMA[1] + n[1] * u + t[1] * w; p.setXYZ(i, x, H(x, y) + .09, -y); }
   q.computeVertexNormals();
   const m = new T.Mesh(q, new T.MeshStandardMaterial({ map: mozTex, color: 0xd2d0cc, transparent: true, alphaTest: .5, roughness: .9, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
   m.receiveShadow = true; return m;
