@@ -8,5 +8,6 @@ Zasady właściciela:
 - Pisz do niego po polsku, prosto i krótko.
 - Nie zgaduj położenia obiektów; jeśli nie wiadomo, gdzie coś stoi, zapytaj.
 - Gotowe i sprawdzone zmiany włączaj na `main` bez pytania, potem powiedz, co weszło.
-- Po każdej pracy dopisz wpis w dzienniku `PLAN.md`: co zrobiono, jak sprawdzić, czego nie sprawdzono.
+- Po każdej pracy dopisz wpis na końcu dziennika w `PLAN.md` (przed „Stan prac na koniec…”): co zrobiono, jak sprawdzić, czego nie sprawdzono. Popraw też „Stan na dziś”, jeśli się zmienił.
+- Po większej zmianie widocznej na stronie dopisz wpis z nowym `id` na początku listy w `miasto/nowe.js`.
 - Po zmianie techniki albo dodaniu zasobu popraw `TECHNOLOGIA.md`.

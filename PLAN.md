@@ -1,6 +1,6 @@
 # Wirtualny Pułtusk | Plan rekonstrukcji miasta przez wieki
 
-Propozycja rozszerzenia obecnej osi 1657–2026. Aktualne funkcje opisuje [README](README.md). Materiały fotograficzne projektu pozostają na Dysku Google.
+Plan, stan i dziennik projektu. Oś lat w modelu: od XIII w. do 2026 r. Funkcje opisuje [README](README.md). Materiały fotograficzne projektu pozostają na Dysku Google.
 
 **Tysiąc lat historii jednego miasta** to robocze hasło projektu. Celem jest historyczny model 3D Pułtuska, w którym można prześledzić losy miejsc i mieszkańców.
 
@@ -19,9 +19,9 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 | Osada XIII w. | Chaty, ulice, wał i most; „Co jest pewne?”; nałożenie na dzisiejszy zamek z suwakiem |
 | Rynek | Ratusz z wieżą (wejście do środka, lunety), targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie |
 | Kolegiata i dzwonnica | Wnętrze z polichromią, amboną i ołtarzami, album zdjęć, wejście na dzwonnicę |
-| Zamek i okolica | Dom Polonii z frontonem i mostem, ogrodzenie parku, amfiteatr, scena, Port Pułtusk, korty |
+| Zamek i okolica | Dom Polonii z frontonem i mostem, ogrodzenie parku, scena, Port Pułtusk, korty |
 | Kino „Narew” i synagoga | Kino: fasada (dziś i 1979), foyer i sala, film ze starych zdjęć, woda w 1979; synagoga: wnętrze 1875–1939 |
-| Inne miejsca | Cerkiew, synagoga, Ogródek Jordanowski, mur obronny z reliktami w jezdni, piwnice pod Wzgórzem Abrahama, dworzec PKS, Dom Rzemiosła, św. Jan Nepomucen, Alejki Gomulickiego z popiersiem i muralem |
+| Inne miejsca | Cerkiew, amfiteatr przy Wzgórzu Abrahama, Ogródek Jordanowski, mur obronny z reliktami w jezdni, piwnice pod Wzgórzem Abrahama, dworzec PKS, Dom Rzemiosła, św. Jan Nepomucen, Alejki Gomulickiego z popiersiem i muralem |
 | Powódź 1979 | Suwak: Narew wylewa z koryta po terenie; woda także w kolegiacie; galeria zdjęć |
 | Zdjęcia | „Wtedy / Dziś” pod tym samym kadrem, album miasta, zdjęcia w kartach miejsc |
 | Aplikacja | Spacer i widok z góry, przewodnik podczas ładowania, „Co nowego”, dźwięk, karty obiektów, instalacja na telefonie (PWA), działanie bez sieci po wcześniejszym wczytaniu |
@@ -36,11 +36,20 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 5. Zdjęcia z poziomu ziemi: port i łodzie, mural przy baszcie.
 6. Położenie popiersia Gomulickiego i przedwojennego Nepomucena.
 7. Prawa do części zdjęć (powódź, muzeum, portale, archiwa, autorzy nieznani) – niepotwierdzone, a repozytorium jest publiczne.
+8. Czy ceglane pomieszczenie ze zdjęcia muzeum to podziemia pod wieżą ratuszową.
+9. Zamek: na którym skrzydle stoi frontonik ze zdjęcia z 1945 r. i czy to zdjęcie (zamek z dachem) jest sprzed pożaru.
+10. Które budynki przy Nowym Rynku nie istniały w latach 90.
+11. Co stało w środku Ogródka Jordanowskiego.
+12. Powódź 1979: jaki poziom wody pasuje do którego zdjęcia oraz gdzie zrobiono zdjęcia 2, 4, 8, 11, 16–19, 21.
+13. Przejrzeć litery A–E i daty w kartach obiektów (nadał je Claude).
+
+Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
 
 ### Do zrobienia
 
 - **Następne: piwnice pod Wzgórzem Abrahama** w tej samej technologii co kino i synagoga (decyzja właściciela; szczegóły w [stanie na koniec dnia](#stan-prac-na-koniec-31122026)).
 - Przegląd na prawdziwych telefonach: płynność, wnętrza, przewodnik, aplikacja z ikony. Prawie nic nie było tam sprawdzane.
+- Karty obiektów dla dzwonnicy, Portu Pułtusk, Ogródka Jordanowskiego, Alejek Gomulickiego i św. Jana Nepomucena.
 - Domek Ogrodnika, schody od parku i alejki parkowe przy zamku.
 - Osada do oceny muzealnej: datowanie poziomu, wymiary chat z sieniami (potrzebne materiały z muzeum).
 - Kolejne moduły 01–17 z planu poniżej, potem AR.
@@ -49,8 +58,8 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 
 - Gotowe i sprawdzone zmiany wypychać na stronę bez pytania, potem powiedzieć, co weszło.
 - Nie zgadywać położenia obiektów – pytać właściciela. Modele robić do zdjęć.
-- Po każdej pracy wpis w dzienniku: co zrobiono, jak sprawdzić, czego nie sprawdzono.
-- Po większej zmianie nowy wpis z nowym `id` w `miasto/nowe.js`; nowy moduł dopisać do listy `modulepreload` w `index.html`.
+- Po każdej pracy wpis na końcu dziennika (przed rozdziałem „Stan prac na koniec…”): co zrobiono, jak sprawdzić, czego nie sprawdzono.
+- Po większej zmianie nowy wpis z nowym `id` w `miasto/nowe.js`; nowy moduł wczytywany od razu dopisać do listy `modulepreload` w `index.html` (wnętrz pobieranych przy wejściu nie dopisywać).
 
 ## Pięć docelowych trybów
 
@@ -260,14 +269,15 @@ Przy zmianie skali sprawdzić dotychczasowe oceny ręcznie. Dawna kategoria C ob
 | 3 | Szybkie ładowanie, pamięć przeglądarki, opowieść przy ładowaniu | na stronie |
 | 4 | Przegląd na telefonie, decyzja o prawach do zdjęć, włączenie do `main` | włączone do `main`; zostaje przegląd na telefonie i prawa do zdjęć |
 | 5 | Osada do oceny muzealnej: faza, datowanie, wymiary chat z sieniami, trzy ujęcia i spacer | potrzebne materiały z muzeum |
-| 6 | Meteoryt 30.01.1868: zimowy wieczór sprzed pożaru, bolid, mapa spadku | pierwsza wersja na gałęzi; relacje i mapa znalezisk do weryfikacji |
-| 7 | Powódź 1979: porównania zdjęć z modelem | trzy porównania na gałęzi; do rozstrzygnięcia prawa do zdjęć |
-| 8 | Karty obiektów, skala A–E, stałe identyfikatory | karty wszystkich 11 miejsc (5 na stronie, 6 na gałęzi); oceny do przeglądu, „Co jest pewne?” jeszcze w starej skali |
+| 6 | Meteoryt 30.01.1868: zimowy wieczór sprzed pożaru, bolid, mapa spadku | pierwsza wersja na stronie; relacje i mapa znalezisk do weryfikacji |
+| 7 | Powódź 1979: porównania zdjęć z modelem | trzy porównania i suwak wody na stronie; do rozstrzygnięcia prawa do zdjęć |
+| 8 | Karty obiektów, skala A–E, stałe identyfikatory | 14 z 19 miejsc ma kartę, wszystkie na stronie; oceny do przeglądu, „Co jest pewne?” jeszcze w starej skali |
 | 9 | Kolejne moduły 01–17 według dostępnych źródeł, potem AR | do zrobienia |
 
 ## Dziennik prac
 
-Gałąź robocza: `claude/lucid-hypatia-qxue5m`. `main` zmienia się tylko na prośbę właściciela.
+Od 30.12.2026 gotowe i sprawdzone zmiany idą na `main` bez pytania (decyzja właściciela).
+Wpisy opisują stan z chwili zapisania: dopiski „tylko na gałęzi” są nieaktualne, wszystko jest na `main`.
 
 ### 30.12.2026
 
@@ -461,7 +471,8 @@ przycisk „Karta obiektu” w opisie miejsca. Treść wzięta z tego, co już b
 Identyfikator karty = klucz z `MIEJSCA`. Litery A–E nadał Claude na podstawie źródeł modelu.
 - Jak sprawdzić: `index.html#2026` → etykieta „Amfiteatr” → „Karta obiektu”.
 - [ ] Właściciel lub muzeum: przejrzeć litery i daty.
-- [ ] Brakuje kart chaty i synagogi (nie ma ich jeszcze w modelu); widok „Co jest pewne?” nadal w starej skali.
+- [x] Karty osady i synagogi: zrobione później.
+- [ ] Widok „Co jest pewne?” nadal w starej skali.
 
 **Włączenie do `main` (30.12.2026, czwarte).** Na zgodę właściciela: schody w piwnicach i pięć kart obiektów.
 Dopiski „tylko na gałęzi” powyżej są już nieaktualne.
@@ -508,7 +519,7 @@ podobnie jak dziś, a model miał tam sam bruk. Dodany chodnik z płyt przy pier
 wzięte z dzisiejszego układu (dane 2026), nie z pomiaru zdjęć z lat 90.; środek Rynku bez zmian.
 - Jak sprawdzić: `index.html#1995`, popatrzeć na Rynek z bliska.
 - Sprawdzone na zrzutach z przeglądarki, bez błędów na stronie.
-- [ ] Ten sam chodnik w 1979 r.? (pocztówka KAW z lat 1977–1980 wygląda, jakby już był).
+- [x] Ten sam chodnik w 1979 r.: tak, na polecenie właściciela (niżej).
 
 **Chodnik także w 1979 r. (30.12.2026).** Na polecenie właściciela ten sam chodnik co w latach 90.; sprawdzony na zrzucie
 przy obniżonym suwaku wody, bez błędów.
@@ -526,7 +537,8 @@ Do albumu doszło 6 zdjęć synagogi (razem 55).
 - Założenia: front równolegle do Kotlarskiej; wymiary 16 × 22 m, wysokość ścian 9 m (z oszacowania ze zdjęć);
   barwy przypuszczalne; liczba okien w bocznej ścianie (6) i wygląd tyłu przybliżone.
 - Kolorowego obrazka z portykiem i trzema oknami (poz. 34, rekonstrukcja SI) nie użyłem: nie zgadza się ze zdjęciami.
-- [ ] Właściciel: potwierdzić ustawienie (front do ulicy) i czy po prawej stał przylegający dom.
+- [x] Właściciel: ustawienie frontem do ulicy potwierdzone (niżej).
+- [ ] Właściciel: czy po prawej stał przylegający dom.
 - [ ] Prawa do zdjęć z mediów społecznościowych niepotwierdzone.
 - [ ] Data 1825 (plan) dotyczy wcześniejszej synagogi przy Waliszewie; tej nie ma w modelu.
 
@@ -606,11 +618,11 @@ W latach przed 2026 we wnętrzu nie ma tabliczki „Uwaga! Niski strop” ani st
 - Nie sprawdzone: wygląd przed 1945 r. (brak źródeł); położenie trzeciego wejścia wyliczone z planu (kilka metrów);
   wejście spacerem w dawnych latach na telefonie. Beczki i worki we wnętrzu są takie same we wszystkich latach.
 
-## Plan na noc 30/31.12.2026
+### Plan na noc 30/31.12.2026 (wykonany)
 
-Kolejność według ważności. Każdy etap po sprawdzeniu trafia do `main`, z wpisem w dzienniku.
+Punkty 1–6 są zrobione. Kolejność według ważności. Każdy etap po sprawdzeniu trafia do `main`, z wpisem w dzienniku.
 
-1. **Mur obronny (w toku).** Przebieg tylko od zachodu (ok. 450 m), wnęki z łukami, baszta według zdjęć, brama
+1. **Mur obronny.** Przebieg tylko od zachodu (ok. 450 m), wnęki z łukami, baszta według zdjęć, brama
    na Świętojańskiej, mozaika reliktów w jezdni, album i karta.
 2. **Ekran „90% to miasto”.** Mniejsze logo (w spacerze jeszcze mniejsze), mała kapsułka ‹ rok › zamiast dolnych
    paneli, pełna oś czasu po dotknięciu roku, karta miejsca zwijana gestem w dół.
@@ -978,8 +990,6 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 
 **Niesprawdzone**: telefon. **Przydadzą się**: zdjęcia pięter muzeum, schodów i lunet.
 
----
-
 ### 2026-12-31 (cd.) — kino „Narew”, synagoga od środka, wieża według zdjęć
 **Zrobione**:
 - Kino „Narew” z zewnątrz (od 1979): bryła według zdjęć z 2015 r.; w 1979 r. ciemne drzwi, neon z falami, drugi napis na dachu i jadłodajnia „Jutrzenka” ze zdjęcia z powodzi. Plik `miasto/kino.js`.
@@ -994,6 +1004,11 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 ### 2026-12-31 (cd.) — opis technologii i asetów
 **Zrobione**: `TECHNOLOGIA.md` (standard grafiki ustalony z właścicielem, wzorzec wnętrz i budynków, lista asetów z prawami, sprawdzanie) oraz `CLAUDE.md`, który Claude Code wczytuje na początku pracy. Same dokumenty, strona bez zmian.
 **Jak sprawdzić**: otworzyć oba pliki w repozytorium.
+
+### 2026-12-31 (cd.) — porządek w PLAN.md i CLAUDE.md
+**Zrobione**: poprawione nieaktualne i sprzeczne zapisy: stara zasada o `main` i nazwa gałęzi, etapy 6–8 „na gałęzi”, liczba kart obiektów, amfiteatr przypisany do zamku, pytania już rozstrzygnięte. Otwarte pytania zebrane w jednym miejscu. Plan na noc oznaczony jako wykonany i włączony do dziennika. Strona bez zmian.
+**Jak sprawdzić**: przeczytać „Stan na dziś” i „Etapy wdrożenia”.
+**Niesprawdzone**: samej strony nie uruchamiano; stan porównano z kodem, a nie z wyglądem.
 
 ## Stan prac na koniec 31.12.2026
 
@@ -1014,7 +1029,7 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 
 **Zrobione 31.12, jest na `main`**: kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
 
-**Pytanie do właściciela**: czy ceglane pomieszczenie ze zdjęcia muzeum to podziemia pod wieżą ratuszową.
+**Pytania do właściciela**: lista w rozdziale [Czeka na właściciela](#czeka-na-właściciela).
 
 **Później**: klasztor przy św. Józefie, droga zboża ok. 1570 r.
 
