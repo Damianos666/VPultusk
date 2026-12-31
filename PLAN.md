@@ -53,6 +53,7 @@ Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
 
 - Następne miejsce do wyboru przez właściciela (kolejne atrakcje i zabytki, nie kamienice Rynku).
 - Przegląd na prawdziwych telefonach: płynność, wnętrza, przewodnik, aplikacja z ikony. Prawie nic nie było tam sprawdzane.
+- Zdjęcia do miejsc, które ich jeszcze nie mają: osada, dzwonnica, Port Pułtusk, cerkiew, Ogródek Jordanowski, amfiteatr.
 - Karty obiektów dla dzwonnicy, Portu Pułtusk, Ogródka Jordanowskiego, Alejek Gomulickiego i św. Jana Nepomucena.
 - Domek Ogrodnika, schody od parku i alejki parkowe przy zamku.
 - Osada do oceny muzealnej: datowanie poziomu, wymiary chat z sieniami (potrzebne materiały z muzeum).
@@ -63,6 +64,7 @@ Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
 - Gotowe i sprawdzone zmiany wypychać na stronę bez pytania, potem powiedzieć, co weszło.
 - Nie zgadywać położenia obiektów – pytać właściciela. Modele robić do zdjęć.
 - Po każdej pracy wpis na końcu dziennika (przed rozdziałem „Stan prac na koniec…”): co zrobiono, jak sprawdzić, czego nie sprawdzono.
+- Każde nowe lub przerabiane miejsce ma przycisk „Zobacz zdjęcia” (sposób w `TECHNOLOGIA.md`, „Zdjęcia przy miejscach”).
 - Po większej zmianie nowy wpis z nowym `id` w `miasto/nowe.js`; nowy moduł wczytywany od razu dopisać do listy `modulepreload` w `index.html` (wnętrz pobieranych przy wejściu nie dopisywać).
 
 ## Pięć docelowych trybów
@@ -1056,6 +1058,12 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Do sprawdzenia**: rysunki podają na synagodze daty 1864 i 1924, w modelu budowa w 1875 r.
 - **Jak sprawdzić**: `index.html?widok=pomnikzyd#2026`, `?widok=synagoga#1939`, `?wejdz=synagoga#1914`.
 - **Sprawdzone** w przeglądarce: pomnik 2026, synagoga 1939 i 1945, wnętrze 1914 i 1939 (13 rysowań na klatkę). **Niesprawdzone**: prawdziwy telefon.
+
+**Zdjęcia przy miejscach jako stała zasada (31.12.2026, ustalenie właściciela).** Zapisane w `TECHNOLOGIA.md`, `CLAUDE.md` i w zasadach pracy wyżej.
+- **Dodane**: 2 zdjęcia pomnika przy Kotlarskiej i 4 do synagogi (boczna ściana ok. 1960, dwa rysunki M. Srebro, Kotlarska 12 i 14 w 2022). Album ma 82 pozycje.
+- **Prawa** do tych zdjęć niepotwierdzone; autor lub źródło jest w podpisie.
+- **Jak sprawdzić**: `index.html?widok=pomnikzyd#2026` i `?widok=synagoga#1939`, przycisk „Zobacz zdjęcia”.
+- **Sprawdzone** w przeglądarce, także 390 × 700. **Niesprawdzone**: prawdziwy telefon.
 
 ## Stan prac na koniec 31.12.2026
 

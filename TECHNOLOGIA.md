@@ -52,6 +52,17 @@ Dodatkowo, gdy potrzebne: `gdzie` (tytuł zależny od miejsca), `przycisk` (`{ o
 - `miasto/epoki.js`: miejsce w `MIEJSCA` z polem `wejscie`.
 - `miasto/karty.js` (daty i pewność), `miasto/nowe.js` (wpis „Co nowego”), `PLAN.md` (dziennik).
 
+## Zdjęcia przy miejscach (obowiązkowe)
+
+Ustalenie właściciela (31.12.2026): **przy każdym nowym lub przerabianym miejscu można obejrzeć zdjęcia**. Nie trzeba o tym przypominać; bez tego praca nie jest skończona.
+
+1. Wybrać z Dysku zdjęcia, na których wzorowany jest model (dawne i dzisiejsze, także rysunki). Bez prywatnych zdjęć z rozpoznawalnymi osobami, zwłaszcza dziećmi.
+2. Zapisać je jako `miasto/foto/stare/<nazwa>.jpg`, najwyżej 1400 px.
+3. Dopisać w `miasto/data/stare.json`: `i` (plik), `t` (podpis z rokiem), `a` (autor lub źródło), `k` (klucz miejsca), `o` (odnośnik, jeśli znany). Gdy autor nieznany, napisać to wprost.
+4. W `MIEJSCA` (`miasto/epoki.js`) dodać `gal: 'stare:<klucz>'`. Pojawi się przycisk „Zobacz zdjęcia”, a zdjęcia trafią też do albumu miasta.
+5. We wnętrzu działa przycisk „Zdjęcia”; gdy znane jest miejsce aparatu, dodać `zdjecieTu()`.
+6. Gdy zdjęć brak, zapisać to w `PLAN.md` i poprosić o nie właściciela.
+
 ## Budynki z zewnątrz
 
 - **Zwykłe domy**: obrysy z `miasto/data/city.json`, bryły składa `Zbior` z `miasto/bryly.js`, jeden bufor na materiał.
