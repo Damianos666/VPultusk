@@ -1128,6 +1128,13 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 
 **Niesprawdzone**: prawdziwy telefon.
 
+### 2026-12-31 (cd.) — dworzec: tablica i toalety przy wejściu
+**Zrobione** (uwaga właściciela): tablica odjazdów i drzwi toalet przesunięte ze środka hali na ok. 1 m od szyb wejścia, po lewej.
+
+**Jak sprawdzić**: `index.html?wejdz=dworzec#1995`, po wejściu spojrzeć w lewo.
+
+**Niesprawdzone**: prawdziwy telefon.
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**
