@@ -1,5 +1,6 @@
 // Zbieracz geometrii (jeden bufor na materiał) i bryły zabytków.
 import * as T from './vendor/three.min.js';
+import { fronton, mostZamkowy, ozdobyWiezyczki, scena } from './zamek.js';
 export const h01 = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 export const OKNO = { brak: -1, stare: 0, drzwi: 1, nowe: 2, sklep: 3, luk: 4, male: 5, szczelina: 6, palac: 7 };
 
@@ -304,7 +305,8 @@ export function zabytki(g, e, b, H) {
       if (R === 1657) g.cert = .5;
       if (R >= 1989 || R === 1657) { const c = R === 1657; g.mur(c ? 'cegla' : 'tynk', w, z, zg + 19, { typ: OKNO.szczelina, kom: 3.6, pietro: 4.7, od: zg, kol: c ? CEG : BIEL }); g.profil('tynk', w, [[1, zg + 18.4], [1.1, zg + 19], [1.1, zg + 19.6]], BIEL); g.profil('dach', w, [[1.22, zg + 19.3], [.5, zg + 23.6], [0, zg + 27.5]], DACH); }
       g.cert = 1; }
-    for (const m of ['bramna1', 'bramna2']) { const q = ring(m), zz = min(q) - .5, c = q.reduce((s, p) => [s[0] + p[0] / q.length, s[1] + p[1] / q.length], [0, 0]), k = nkat(c[0], c[1], 1.9, 14); if (spal) g.ruina('cegla', k, zz, zz + 8, { ziarno: 5, min: .4, typ: -1 }); else { g.mur('cegla', k, zz, zz + 8, {}); g.profil('dach', k, [[1.18, zz + 7.8], [0, zz + 11.6]], DACH); } }
+    for (const m of ['bramna1', 'bramna2']) { const q = ring(m), zz = min(q) - .5, c = q.reduce((s, p) => [s[0] + p[0] / q.length, s[1] + p[1] / q.length], [0, 0]), k = nkat(c[0], c[1], 1.9, 14); if (spal) g.ruina('cegla', k, zz, zz + 8, { ziarno: 5, min: .4, typ: -1 }); else { g.mur('cegla', k, zz, zz + 8, {}); g.profil('dach', k, [[1.18, zz + 7.8], [0, zz + 11.6]], DACH); if (R >= 1989) ozdobyWiezyczki(g, k, zz); } }
+    if (R >= 1989) { fronton(g, H, zg); mostZamkowy(g, H); } if (R >= 2000) scena(g, H);
   }
   { // kaplica św. Marii Magdaleny
     const r = ring('kaplica'), z = min(r) - .3;

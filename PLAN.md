@@ -795,3 +795,12 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Uwaga**: malowidło muralu to ilustracja, układ prawdziwego muralu nie jest znany; miejsce według artykułu („w alejkach, przy baszcie”). Kładek nad kanałem poza mostami nie ustalono. Przedwojennego miejsca Nepomucena nie wstawiono – brak dokładnego położenia.
 
 **Niesprawdzone**: prawdziwy telefon.
+
+### 2026-12-31 (cd.) — Dom Polonii
+**Zrobione**: ryzalit z bramą i frontonem, most bramny z łukiem, balustradami i latarniami (można po nim przejść), strzelnice i chorągiewki na wieżyczkach (od 1989 r.); scena z pasiastym dachem i ławki (od 2000 r.); cztery zdjęcia z Wikimedia Commons w karcie zamku. Plik `miasto/zamek.js`.
+
+**Uwaga**: wymiary dobrane na oko ze zdjęć 2007–2009; dzisiejszy wygląd sceny niepotwierdzony. Domek Ogrodnika, schody od parku i alejki parkowe (DP40, DP94–96) – jeszcze nie.
+
+**Następne**: przystań wodna (zapowiedziana przez właściciela).
+
+**Niesprawdzone**: prawdziwy telefon; przejście po moście w spacerze.

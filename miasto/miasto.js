@@ -10,6 +10,7 @@ import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
 import { rzeka } from './rzeka.js';
 import { obcy } from './obcy.js';
 import { alejki, POPIERSIE } from './alejki.js';
+import { naMoscieZamku, murMostu, naScenie } from './zamek.js';
 import { kroki, przelaczKroki, wyciszone } from './kroki.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
@@ -246,7 +247,7 @@ const lisc = (() => { const c = document.createElement('canvas'); c.width = c.he
 const lisM = new T.MeshStandardMaterial({ map: lisc, alphaTest: .42, side: T.DoubleSide, roughness: .8 }), koraM = new T.MeshStandardMaterial({ map: X.wood, color: 0x9a8c7c, roughness: 1 });
 lisM.onBeforeCompile = s => { s.uniforms.uT = wsp.uT; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat ph=instanceMatrix[3].x*.3+position.y;transformed.x+=sin(uT*1.1+ph)*.045*position.y*.25;'); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);'); };
 const drzewa = { l: new T.Group(), z: new T.Group() };
-{ const K = 3, pol = Array.from({ length: K }, () => []); dane.trees.filter(([x, y]) => Math.hypot(x - POPIERSIE[0] + 2, y - POPIERSIE[1]) > 9).forEach((t, i) => pol[i % K].push(t)); // bez drzew przed popiersiem
+{ const K = 3, pol = Array.from({ length: K }, () => []); dane.trees.filter(([x, y]) => Math.hypot(x - POPIERSIE[0] + 2, y - POPIERSIE[1]) > 9 && !naScenie(x, y)).forEach((t, i) => pol[i % K].push(t)); // bez drzew przed popiersiem
   const galaz = (P, I, a, b, r0, r1) => { const D = new T.Vector3().subVectors(b, a).normalize(), s = new T.Vector3(D.y, -D.x + .1, D.z * .3).cross(D).normalize(), q = new T.Vector3().crossVectors(D, s), o = P.length / 3; for (const [c, r] of [[a, r0], [b, r1]]) for (let k = 0; k < 4; k++) { const w = k * Math.PI / 2; P.push(c.x + (s.x * Math.cos(w) + q.x * Math.sin(w)) * r, c.y + (s.y * Math.cos(w) + q.y * Math.sin(w)) * r, c.z + (s.z * Math.cos(w) + q.z * Math.sin(w)) * r); } for (let k = 0; k < 4; k++) { const n = (k + 1) % 4; I.push(o + k, o + n, o + 4 + n, o + k, o + 4 + n, o + 4 + k); } };
   pol.forEach((lista, w) => { const P = [], I = [], I2 = [], kon = []; let z = w * 100;
     const ros = (a, dir, len, r, g) => { const b = a.clone().addScaledVector(dir, len); const od = I.length; galaz(P, I, a, b, r, r * .66); if (g >= 2) I2.push(...I.slice(od)); if (g === 0) { kon.push(b); return; } const n = g > 3 ? 4 : 3 - (g < 2 ? 1 : 0); for (let i = 0; i < n; i++) { z++; const an = i / n * 6.283 + h01(z, 1) * 1.6, roz = .42 + h01(z, 2) * .4; const D = new T.Vector3(Math.cos(an) * roz, .85, Math.sin(an) * roz).multiplyScalar(.6).add(dir.clone().multiplyScalar(.62)).normalize(); ros(b, D, len * (.62 + h01(z, 3) * .22), r * .62, g - 1); } };
@@ -272,7 +273,7 @@ function szpaler(stare) {
   const [sr, wy, od] = stare ? [3.9, 3.9, 1.5] : [4.1, 2.5, 2.3], li2 = li.clone().translate(0, -B.min.y, 0).scale(sr / (B.max.x - B.min.x), wy / hh, sr / (B.max.z - B.min.z)).translate(0, od, 0), pien = new T.CylinderGeometry(.07, .1, 3, 7).translate(0, 1.5, 0);
   if (L.length) for (const [geo, mat] of [[pien, koraM], [li2, lisM]]) { const m = new T.InstancedMesh(geo, mat, L.length); L.forEach(([x, y], i) => { q.setFromAxisAngle(new T.Vector3(0, 1, 0), i * 1.7); const s = stare ? .8 + h01(i, 2) * .5 : .88 + h01(i, 2) * .25; M.compose(new T.Vector3(x, H(x, y), -y), q, new T.Vector3(s, stare ? s * 1.2 : s, s)); m.setMatrixAt(i, M); m.setColorAt(i, mat === lisM ? c.setHSL(.2, .22, (stare ? .34 : .22) + h01(i, 3) * .1) : c.set(0xffffff)); }); m.castShadow = m.receiveShadow = true; g.add(m); }
   if (!stare && ulica.drz.length) { // drzewa przyuliczne: miejsca i wysokości z chmury punktów Mapillary
-    const [ko, ls] = [drzewa.l.children[0].geometry, li], W = ulica.drz.filter(d => d[2] >= 6.8), N = ulica.drz.filter(d => d[2] < 6.8 && !L.some(l => Math.hypot(l[0] - d[0], l[1] - d[1]) < 4));
+    const [ko, ls] = [drzewa.l.children[0].geometry, li], W = ulica.drz.filter(d => d[2] >= 6.8 && !naScenie(d[0], d[1])), N = ulica.drz.filter(d => d[2] < 6.8 && !naScenie(d[0], d[1]) && !L.some(l => Math.hypot(l[0] - d[0], l[1] - d[1]) < 4));
     const sad = (geo, mat, Z, sk, dy = 0) => { const m = new T.InstancedMesh(geo, mat, Z.length); Z.forEach(([x, y, h], i) => { const [a, b] = sk(h, i); q.setFromAxisAngle(new T.Vector3(0, 1, 0), i * 2.3); M.compose(new T.Vector3(x, H(x, y) - dy * h, -y), q, new T.Vector3(a, b, a)); m.setMatrixAt(i, M); m.setColorAt(i, mat === lisM ? c.setHSL(.2 + h01(i, 3) * .05, .2, .2 + h01(i, 4) * .12) : c.set(0xffffff)); }); m.castShadow = m.receiveShadow = true; g.add(m); };
     const du = h => [h / B.max.y * .92, h / B.max.y], ma = h => [Math.min(1.1, h / 5.2), h / 4.9]; if (W.length) { sad(ko, koraM, W, du); sad(ls, lisM, W, h => [h / B.max.y * 1.12, h / B.max.y]); if (!DOTYK) sad(ls, lisM, W, h => [h / B.max.y * 1.2, h / B.max.y * .92], .13); } if (N.length) { sad(pien, koraM, N, ma); sad(li2, lisM, N, ma); } }
   return g; }
@@ -433,6 +434,7 @@ function buduj(e) {
     const zF = fo && R > 2000; const pal = b.k === 'block' ? PAL.blok : R > 2000 ? PAL.dzis : PAL.stare, kol = ft_ ? lin(ft_.k).map(v => Math.min(1.4, v * 1.2 + .06)) : zF ? lin(fo.g) : dr ? (w2 < .15 ? [.7, .62, .55] : [.95, .85, .75]) : pal[(h01(s * 53, 9) * pal.length) | 0];
     const mat = dr ? 'drewno' : (stary && !zF && !ft_ && h01(s * 31, 2) < (R < 1700 ? .3 : .1)) ? 'cegla' : 'tynk', L = Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]);
     const typ = b.k === 'block' || b.k === 'hall' || b.k === 'mod' || b.k === 'house' ? OKNO.nowe : dr ? (w2 < .3 ? OKNO.male : OKNO.stare) : s > .8 && lv > 1 && R > 1780 && !zF ? OKNO.palac : OKNO.stare;
+    if (R >= 2000 && Math.hypot(b.x - 214.8, b.yy - (-75.4)) < 2) continue; // w tym obrysie mapy stoi scena pod zamkiem
     const rz = R >= 1948 && R < 2000 && Math.hypot(b.x - (-225.83), b.yy - (-12.85)) < 2; // Dom Rzemiosła, róg Świętojańskiej przy moście
     g.cert = zF ? 1 : R >= 2000 ? .5 : 0; const od = sr + .15, sciany = { typ, kom: typ === OKNO.nowe ? 3.4 : 2.5, pietro: ph, kol: mat === 'cegla' ? [1.02, .98, .95] : kol, od, kolP: zF && fo.p && !ft_ ? lin(fo.p) : null };
     if (rz) { hh = sr + 8.4; Object.assign(sciany, { typ: -1, kol: [1.12, 1.12, 1.04] }); }
@@ -461,7 +463,7 @@ function buduj(e) {
   g.H = H; g.foto = (a, b, z0, z1, q) => scianaFoto(g, a, b, z0, z1, q); const auta = grod ? (g.cert = .5, osada(g, H), null) : rekwizyty(g, e, wid); zabytki(g, e, LM, H); if (R === 1979) stragany(g, H, dane.rynek + e.powodz); mury(g, H, R);
   // mosty
   const przeprawy = [];
-  for (const r of grod ? [] : dane.roads) if (r.b && (r.o || R >= 1950) && !(r.n === 'Aleksandra Gajkowicza' && R < 2015) && !(R < 1950 && r.n !== 'Most Świętojański' && Math.hypot(r.p[0] / 10 + 240, r.p[1] / 10 + 53) < 26)) { // kładki po bokach mostu są dzisiejsze
+  for (const r of grod ? [] : dane.roads) if (r.b && !(R >= 1989 && Math.hypot(r.p[0] / 10 - 220.7, r.p[1] / 10 + 60.5) < 1) && /* most zamkowy ma własną bryłę */ (r.o || R >= 1950) && !(r.n === 'Aleksandra Gajkowicza' && R < 2015) && !(R < 1950 && r.n !== 'Most Świętojański' && Math.hypot(r.p[0] / 10 + 240, r.p[1] / 10 + 53) < 26)) { // kładki po bokach mostu są dzisiejsze
     const p = r.p, n = p.length, dl = Math.hypot(p[n - 2] - p[0], p[n - 1] - p[1]) / 10, A = [p[0] / 10, p[1] / 10], B = [p[n - 2] / 10, p[n - 1] / 10], ha = Math.max(H(...A), 1.6) + .12, hb = Math.max(H(...B), 1.6) + .12, u = [(B[0] - A[0]) / dl, (B[1] - A[1]) / dl], N = Math.max(3, dl / 8 | 0), w = r.w / 2 + .5, dw = R < 1850; g.cert = R > 2000 ? .5 : 0; przeprawy.push([A, B]);
     const P = (t, s, dh) => { const h = ha + (hb - ha) * t + Math.sin(t * Math.PI) * Math.min(1.6, dl * .03) + dh; return [A[0] + (B[0] - A[0]) * t - u[1] * s, h, -(A[1] + (B[1] - A[1]) * t + u[0] * s)]; }, k = dw ? [.8, .7, .6] : [.9, .9, .88], mt = dw ? 'drewno' : 'papa', ms = dw ? 'drewno' : 'tynk';
     if (r.n === 'Most Świętojański' && !dw && R < 1950) { // jeden murowany łuk między przyczółkami, jak na pocztówce
@@ -572,9 +574,9 @@ function ustawWode(dz) {
   for (const id of ['woda0', 'woda1', 'woda2']) { const [we, wy] = [$(id).querySelector('input'), $(id).querySelector('output')]; we.value = dz; wy.textContent = `${g} m przy kolegiacie`; }
 }
 for (const id of ['woda0', 'woda1', 'woda2']) $(id).querySelector('input').oninput = e => ustawWode(+e.target.value);
-const podloga = (x, y) => Math.max(H(x, y), epoka?.powodz ? woda.position.y - .55 : -9) + 1.72;
+const podloga = (x, y) => Math.max(H(x, y), epoka?.rok >= 1989 ? naMoscieZamku(H, x, y) ?? -9 : -9, epoka?.powodz ? woda.position.y - .55 : -9) + 1.72;
 const naMoscie = (x, y) => dane.roads.some(r => { if (!r.b) return false; for (let i = 0; i + 3 < r.p.length; i += 2) { const ax = r.p[i] / 10, ay = r.p[i + 1] / 10, dx = r.p[i + 2] / 10 - ax, dy = r.p[i + 3] / 10 - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(x - ax - dx * t, y - ay - dy * t) < r.w / 2 + 1) return true; } return false; });
-const wolne = (x, y) => x > x0 + 20 && x < X1 - 20 && y > y0 + 20 && y < Y1 - 20 && !kolizja(x, y) && !(epoka.rok >= 1970 && epoka.rok < 2000 && wDworcu(x, y)) && !(epoka.rok >= 1600 && wPortalu(x, y, epoka.rok)) && (epoka.powodz || H(x, y) > .35 || naMoscie(x, y));
+const wolne = (x, y) => !(epoka.rok >= 1989 && murMostu(x, y)) && x > x0 + 20 && x < X1 - 20 && y > y0 + 20 && y < Y1 - 20 && !kolizja(x, y) && !(epoka.rok >= 1970 && epoka.rok < 2000 && wDworcu(x, y)) && !(epoka.rok >= 1600 && wPortalu(x, y, epoka.rok)) && (epoka.powodz || H(x, y) > .35 || naMoscie(x, y));
 // najbliższe miejsce, na którym da się stanąć; jeśli pod środkiem widoku stoi budynek, to kawałek od niego, żeby nie patrzeć nosem w ścianę
 function gdzieStanac(x, y, od) { // od: kierunek ku kamerze, od niego zaczynamy szukać
   if (wolne(x, y)) return [x, y];
