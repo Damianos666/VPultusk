@@ -68,4 +68,24 @@ export const KARTY = {
     os: [['XVII w.', 'kościół poreformacki'], ['zabory', 'więzienie w dawnym klasztorze']],
     detale: [['B', 'Czas budowy i funkcje']],
   },
+  dzwonnica: {
+    os: [['koniec XVIII w.', 'klasycystyczna dzwonnica'], ['1958', 'powódź: na dzwonnicy jest znak poziomu wody'], ['2019', 'remont, metalowe schody']],
+    detale: [['A', 'Bryła z zewnątrz (zdjęcia dawne i z ostatnich lat)'], ['A', 'Napis „A 1957 D” na dzwonie'], ['D', 'Układ i liczba dzwonów, wymiary izby i barierki'], ['D', 'Niewidoczne na zdjęciach strony wieży']],
+  },
+  przystan: {
+    os: [['lata 70.', 'przystań i nabrzeże znane ze zdjęć'], ['dziś', 'Port Pułtusk przy Domu Polonii']],
+    detale: [['B', 'Miejsce pomostów i łodzi (zdjęcie satelitarne)'], ['D', 'Od kiedy przystań ma dzisiejszy układ'], ['E', 'Wygląd łodzi, pomostów i pawilonu']],
+  },
+  ogrodek: {
+    os: [['1939', 'stoi naprzeciw synagogi'], ['lata 60.', 'płot, drzewa i alejki na zdjęciach']],
+    detale: [['A', 'Ogródek naprzeciw synagogi (potwierdził właściciel strony)'], ['A', 'Płot, drzewa i ławki (zdjęcia z lat 60.)'], ['B', 'Granica według dzisiejszych alejek'], ['D', 'Rozstawienie ławek i drzew'], ['E', 'Co stało w środku']],
+  },
+  gomulicki: {
+    os: [['1959', 'aleja dostaje imię Gomulickiego'], ['1974', 'odsłonięcie popiersia'], ['2019', 'modernizacja bulwarów']],
+    detale: [['A', 'Popiersie, cokół i napisy (zdjęcia)'], ['B', 'Miejsce popiersia (ze zdjęcia, ok. 2 m)'], ['D', 'Rozstawienie latarni i ławek'], ['E', 'Podobieństwo rzeźby i herbów: to nie skan']],
+  },
+  nepomucen: {
+    os: [['II wojna światowa', 'przedwojenna figura zniszczona'], ['2000', 'pomnik przywrócony jako wotum']],
+    detale: [['A', 'Figura i cokół (zdjęcia)'], ['A', 'Przed wojną po drugiej stronie kanału (pocztówka)'], ['D', 'Dokładne dawne miejsce (nie wstawione)']],
+  },
 };

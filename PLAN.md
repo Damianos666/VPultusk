@@ -51,8 +51,6 @@ Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
 
 - Następne miejsce do wyboru przez właściciela (kolejne atrakcje i zabytki, nie kamienice Rynku).
 - Przegląd na prawdziwych telefonach: płynność, wnętrza, przewodnik, aplikacja z ikony. Prawie nic nie było tam sprawdzane.
-- Zdjęcia do miejsc, które ich jeszcze nie mają: osada, dzwonnica, Port Pułtusk, cerkiew, Ogródek Jordanowski, amfiteatr.
-- Karty obiektów dla dzwonnicy, Portu Pułtusk, Ogródka Jordanowskiego, Alejek Gomulickiego i św. Jana Nepomucena.
 - Domek Ogrodnika, schody od parku i alejki parkowe przy zamku.
 - Osada do oceny muzealnej: datowanie poziomu, wymiary chat z sieniami (potrzebne materiały z muzeum).
 - Kolejne moduły 01–17 z planu poniżej, potem AR.
@@ -1120,6 +1118,15 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Praca prosto na `main` (31.12.2026).** Właściciel: nie tworzyć nowych gałęzi, wypychać na `main` (limit budowania na Vercelu). Zapisane w `CLAUDE.md`.
 - **Jak sprawdzić**: na GitHubie przy następnych pracach nie przybywa gałęzi `claude/*`.
 - **Niesprawdzone**: czy nowa sesja nie założy gałęzi sama, przed przeczytaniem tej zasady.
+
+### 2026-12-31 (cd.) — zdjęcia i karty dla brakujących miejsc
+**Zrobione**: „Zobacz zdjęcia” przy osadzie, dzwonnicy, Porcie Pułtusk, cerkwi, Ogródku i amfiteatrze; karty obiektów dla dzwonnicy, portu, Ogródka, Alejek Gomulickiego i Nepomucena. Na zdjęciach rodzinnych z amfiteatru, portu i Ogródka wycięto osoby.
+
+**Prawa niepotwierdzone**: zdjęcia z mediów społecznościowych (amfiteatr, port, Ogródek, dwa cerkwi), publikacja z 1936 r.; ryciny z artykułu Koszewskiego i in. (artykuł w otwartym dostępie, licencji nie sprawdzono). Pominięto kolorowe obrazy cerkwi (fasada i wnętrze), bo wyglądają na przeróbki komputerowe.
+
+**Jak sprawdzić**: `index.html#2026`, dotknąć miejsca → „Zobacz zdjęcia” i karta; cerkiew w 1914, Ogródek i amfiteatr w 1995, osada w XIII w.
+
+**Niesprawdzone**: prawdziwy telefon.
 
 ## Stan prac na koniec 31.12.2026
 

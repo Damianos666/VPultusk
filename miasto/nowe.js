@@ -1,7 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2026-12-31p', data: 'Najnowsze, 31 grudnia 2026', lista: [
+  { id: '2026-12-31s', data: 'Najnowsze, 31 grudnia 2026', lista: [
+    '„Zobacz zdjęcia” jest teraz także przy osadzie, dzwonnicy, Porcie Pułtusk, cerkwi, Ogródku Jordanowskim i amfiteatrze.',
+    'Dzwonnica, Port Pułtusk, Ogródek Jordanowski, popiersie Gomulickiego i św. Jan Nepomucen mają karty: co kiedy się działo i skąd wiemy, jak to wyglądało.' ] },
+  { id: '2026-12-31p', data: '31 grudnia 2026', lista: [
     'Poczekalnia pod pergolą przy dworcu PKS: kamienne filary, żółte ławki i dach z pnączy. Wybierz „lata 90.” i stuknij „Poczekalnia pod pergolą”.',
     'Dworzec od strony stanowisk według nowych zdjęć: drzwi na perony, zegar, napis „Pułtusk”, żółte ławki i latarnie.',
     'Hala dworca ma teraz prawdziwy układ: tablica odjazdów i toalety po lewej, bar i fryzjer na końcu. Schodami wejdziesz do dyspozytorni z tablicami kierunków i widokiem na perony.',
