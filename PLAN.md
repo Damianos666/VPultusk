@@ -821,3 +821,8 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Zrobione**: shadery przygotowywane razem przed pierwszą klatką; pełne niebo HDR po starcie; pliki pobierane równolegle (lista `preload` w `index.html` – po dodaniu modułu warto go dopisać); tekstury i niebo w WebP. Samochody: nowy `miasto/auta.js` (sedan, hatchback, SUV), około połowy mniej.
 
 **Niesprawdzone**: prawdziwy telefon – tam czasy będą inne; serwer Vercel (pomiar na lokalnym z gzip).
+
+### 2026-12-31 (cd.) — ogrodzenie Domu Polonii
+**Zrobione** (od 2000 r.): mur z daszkiem i słupkami od ulicy z furtą, drewniana krata po obu stronach wieżyczek, żelazna bramka.
+
+**Przybliżone**: przebieg muru i płotu ze zdjęć, bez mapy; boki i stronę od parku zostawiłem – trzeba zapytać właściciela.

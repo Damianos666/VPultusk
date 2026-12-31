@@ -87,3 +87,39 @@ export function scena(g, H) {
 }
 /** Widownia i scena: tu nie rosną drzewa z mapy. */
 export const naScenie = (x, y) => x > 199 && x < 229 && y > -95 && y < -60; // razem z mostem
+
+// ogrodzenia od frontu (zdjęcia DP11, DP14, DP15, DP48 z lat 2008–2015); przebieg przybliżony
+const MUR = [[[219.6, -62.3], [215, -60.4], [187.2, -60.2]], [[182.8, -60.2], [166, -60], [150, -57.5], [136, -51]], [[224.1, -62.3], [231, -62.3]]]; // przerwa przy x=185: furta nad ścieżką
+const PLOT = [[[216.2, -92.6], [208, -98], [199.5, -105.5]], [[227.3, -92.6], [236, -97], [245.5, -106]]];
+const odcinki = L => L.flatMap(l => l.slice(1).map((b, i) => [l[i], b]));
+/** Czy punkt leży na murze lub płocie (w spacerze nie da się przez nie przejść). */
+export const naPlocie = (x, y) => odcinki([...MUR, ...PLOT]).some(([[ax, ay], [bx, by]]) => { const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy))); return Math.hypot(x - ax - dx * t, y - ay - dy * t) < .45; });
+
+/** Sztacheta, słupek lub przęsło: ściana grubości 2g między a i b, idąca po terenie od h0 do h1 nad gruntem. */
+function przeslo(g, H, mat, a, b, gr, h0, h1, kol) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / l * gr, ny = (b[0] - a[0]) / l * gr, za = H(a[0], a[1]), zb = H(b[0], b[1]);
+  const P = (p, z, s) => [p[0] + nx * s, z, -(p[1] + ny * s)], q = v => { g.poly(mat, v, null, null, kol); g.poly(mat, [v[3], v[2], v[1], v[0]], null, null, kol); };
+  for (const s of [1, -1]) q([P(a, za + h0, s), P(b, zb + h0, s), P(b, zb + h1, s), P(a, za + h1, s)]);
+  q([P(a, za + h1, 1), P(b, zb + h1, 1), P(b, zb + h1, -1), P(a, za + h1, -1)]);
+}
+const slup = (g, H, [x, y], a, h, mat, kol) => g.mur(mat, prostokat(x - a, x + a, y - a, y + a), H(x, y) - .3, H(x, y) + h, { kol });
+const czapka = (g, H, [x, y], a, h) => g.profil('dach', prostokat(x - a, x + a, y - a, y + a), [[1, H(x, y) + h], [0, H(x, y) + h + a * .9]], [.75, .36, .26]);
+const po = ([a, b], krok, f) => { const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / krok)), P = i => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]; for (let i = 0; i < n; i++) f(P(i), P(i + 1)); };
+
+export function ogrodzenie(g, H) {
+  g.cert = .5;
+  for (const s of odcinki(MUR)) po(s, 2.5, (a, b) => { przeslo(g, H, 'tynk', a, b, .18, -.3, 1.15, [.92, .88, .76]); przeslo(g, H, 'dach', a, b, .26, 1.15, 1.3, [.72, .34, .24]); });
+  for (const p of [[219.6, -62.3], [224.1, -62.3], [231, -62.3], [187.2, -60.2], [182.8, -60.2], [166, -60], [150, -57.5], [136, -51]]) { slup(g, H, p, .36, 1.75, 'tynk', [.95, .9, .78]); czapka(g, H, p, .48, 1.75); }
+  for (let x = 183.3; x < 187; x += .28) przeslo(g, H, 'blacha', [x, -60.2], [x + .06, -60.2], .03, .1, 1.35, CIEM); // furta
+  for (const h of [.25, 1.15]) przeslo(g, H, 'blacha', [183.2, -60.2], [186.8, -60.2], .03, h, h + .06, CIEM);
+  for (const s of odcinki(PLOT)) po(s, 1.3, (a, b) => { // drewniana krata
+    slup(g, H, a, .07, 1.3, 'drewno', CIEM);
+    for (const h of [.12, 1.08]) przeslo(g, H, 'drewno', a, b, .04, h, h + .12, DREWNO);
+    for (let i = 0; i < 4; i++) for (const [u, v] of [[i, i + 1], [i + 1, i]]) { const P = t => [a[0] + (b[0] - a[0]) * t / 4, a[1] + (b[1] - a[1]) * t / 4], A = P(u), B = P(v), za = H(A[0], A[1]), zb = H(B[0], B[1]);
+      const w = [[A[0], za + .24, -A[1]], [B[0], zb + 1.08, -B[1]], [B[0], zb + .99, -B[1]], [A[0], za + .15, -A[1]]]; g.poly('drewno', w, null, null, DREWNO); g.poly('drewno', [w[3], w[2], w[1], w[0]], null, null, DREWNO); }
+  });
+  // żelazna bramka między wieżyczkami: jedno skrzydło otwarte, drugie zamknięte
+  const zb = pomost(H, -91), pret = (x, y, h) => g.mur('blacha', prostokat(x - .025, x + .025, y - .025, y + .025), zb, zb + h, { kol: CIEM });
+  for (let t = 0; t <= 1.7; t += .21) { pret(222 + t, -91, 1.45); pret(220.05, -91 - t, 1.45); }
+  for (const h of [.2, 1.3]) { g.mur('blacha', prostokat(222, 223.75, -91.03, -90.97), zb + h, zb + h + .06, { kol: CIEM }); g.mur('blacha', prostokat(220.02, 220.08, -92.7, -91), zb + h, zb + h + .06, { kol: CIEM }); }
+}

@@ -17,6 +17,7 @@ export const NOWE = [
     'Przy pierwszej wizycie przewodnik czytasz już w trakcie ładowania miasta.',
     'Strona wczytuje się wyraźnie szybciej.',
     'Samochodów jest mniej i wyglądają porządniej.',
+    'Przy Domu Polonii stoją mur od ulicy, drewniany płot i żelazna bramka.',
     'W średniowiecznym grodzie uważaj: mieszkańcy nie lubią obcych, a ktoś przy bramie ma do Ciebie prośbę.' ] },
 ];
 const zapisz = () => { try { localStorage.setItem('nowe', NOWE[0].id); } catch { /* tryb prywatny */ } };

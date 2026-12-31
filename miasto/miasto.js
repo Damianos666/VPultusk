@@ -12,7 +12,7 @@ import { obcy } from './obcy.js';
 import { progiWylewu } from './wylew.js';
 import { auta3d } from './auta.js';
 import { alejki, POPIERSIE } from './alejki.js';
-import { naMoscieZamku, murMostu, naScenie } from './zamek.js';
+import { naMoscieZamku, murMostu, naScenie, naPlocie } from './zamek.js';
 import { kroki, przelaczKroki, wyciszone } from './kroki.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
@@ -563,7 +563,7 @@ function ustawWode(stan) {
 for (const id of ['woda0', 'woda1', 'woda2']) $(id).querySelector('input').oninput = e => ustawWode(+e.target.value);
 const podloga = (x, y) => Math.max(H(x, y), epoka?.rok >= 1989 ? naMoscieZamku(H, x, y) ?? -9 : -9, epoka?.powodz && zalane(x, y, woda.position.y) ? woda.position.y - .55 : -9) + 1.72;
 const naMoscie = (x, y) => dane.roads.some(r => { if (!r.b) return false; for (let i = 0; i + 3 < r.p.length; i += 2) { const ax = r.p[i] / 10, ay = r.p[i + 1] / 10, dx = r.p[i + 2] / 10 - ax, dy = r.p[i + 3] / 10 - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(x - ax - dx * t, y - ay - dy * t) < r.w / 2 + 1) return true; } return false; });
-const wolne = (x, y) => !(epoka.rok >= 1989 && murMostu(x, y)) && x > x0 + 20 && x < X1 - 20 && y > y0 + 20 && y < Y1 - 20 && !kolizja(x, y) && !(epoka.rok >= 1970 && epoka.rok < 2000 && wDworcu(x, y)) && !(epoka.rok >= 1600 && wPortalu(x, y, epoka.rok)) && (epoka.powodz || H(x, y) > .35 || naMoscie(x, y));
+const wolne = (x, y) => !(epoka.rok >= 1989 && murMostu(x, y)) && !(epoka.rok >= 2000 && naPlocie(x, y)) && x > x0 + 20 && x < X1 - 20 && y > y0 + 20 && y < Y1 - 20 && !kolizja(x, y) && !(epoka.rok >= 1970 && epoka.rok < 2000 && wDworcu(x, y)) && !(epoka.rok >= 1600 && wPortalu(x, y, epoka.rok)) && (epoka.powodz || H(x, y) > .35 || naMoscie(x, y));
 // najbliższe miejsce, na którym da się stanąć; jeśli pod środkiem widoku stoi budynek, to kawałek od niego, żeby nie patrzeć nosem w ścianę
 function gdzieStanac(x, y, od) { // od: kierunek ku kamerze, od niego zaczynamy szukać
   if (wolne(x, y)) return [x, y];
