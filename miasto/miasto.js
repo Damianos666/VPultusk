@@ -760,7 +760,7 @@ let wn = null, wchodze = false;
 function przedPortalem(nazwa) { const w = WEJSCIA.find(q => q.nazwa === nazwa), a = w.kat * Math.PI / 180; Object.assign(st, { x: w.x + Math.cos(a) * 3, y: w.y + Math.sin(a) * 3, yaw: Math.atan2(-Math.cos(a), Math.sin(a)), pit: 0, cel: null }); st.h = podloga(st.x, st.y); }
 async function wejdz(n, skad) {
   if (wn || wchodze) return; wchodze = true; const kol = n === 'kolegiata', dzw = n === 'dzwonnica'; let m; try { m = await import(kol ? './kolegiata.js' : dzw ? './dzwonnica.js' : './wnetrze.js'); } catch { return; } finally { wchodze = false; } // wnętrza i ich zdjęcia pobierają się dopiero przy wejściu
-  wn = kol ? m.kolegiata(epoka.rok) : dzw ? naDzwonnice(m) : m.wnetrze(n, skad, epoka.rok); wn.nazwa = n; $('wnF').hidden = dzw; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n; $('wnL').hidden = n !== 'kolegiata'; $('wnL').textContent = 'Z bliska';
+  wn = kol ? m.kolegiata(epoka.rok, epoka.powodz ? woda.position.y - H(MIEJSCA.kolegiata.p[0], MIEJSCA.kolegiata.p[1]) : 0) : dzw ? naDzwonnice(m) : m.wnetrze(n, skad, epoka.rok); wn.nazwa = n; $('wnF').hidden = dzw; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n; $('wnL').hidden = n !== 'kolegiata'; $('wnL').textContent = 'Z bliska';
   $('wnP').textContent = DOTYK ? 'Gałką idziesz, palcem się rozglądasz.' : 'WASD lub strzałki: idziesz. Myszą się rozglądasz.'; $('wnP').hidden = false; $('wnO').hidden = false; clearTimeout(wn.czas); const w = wn, chowaj = () => { w.czas = setTimeout(() => { $('wnP').hidden = true; if (DOTYK) $('wnO').hidden = true; }, 7000); };
   if (w.gotowe) { const rada = $('wnP').textContent; $('wnP').textContent = 'Wczytuję malowidła…'; w.gotowe.then(() => { if (wn !== w) return; $('wnP').textContent = rada; chowaj(); }); } else chowaj();
 }
@@ -789,7 +789,7 @@ function klatka(t) {
   if (wn) {
     if (!$('galeria').hidden) return; const f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x;
     if (wn.kam.aspect !== innerWidth / innerHeight) { wn.kam.aspect = innerWidth / innerHeight; wn.kam.fov = wn.blisko ? 30 : wn.kam.aspect < 1 ? 82 : 68; wn.kam.updateProjectionMatrix(); }
-    wn.ruch(dt, f, b, RUCH); kroki(wn.st.x, wn.st.y, { kolegiata: 'kamien', dworzec: 'kamien', piwnice: 'ziemia', dzwonnica: 'drewno' }[wn.nazwa] || 'kamien', wn.nazwa !== 'dzwonnica');
+    wn.ruch(dt, f, b, RUCH); kroki(wn.st.x, wn.st.y, { kolegiata: epoka.powodz ? 'woda' : 'kamien', dworzec: 'kamien', piwnice: 'ziemia', dzwonnica: 'drewno' }[wn.nazwa] || 'kamien', wn.nazwa !== 'dzwonnica');
     const k = wn.koniec(); if (k) { const szedl = tryb === 'spacer'; wyjdz(); if (szedl) przedPortalem(k); return; }
     wn.plan($('wnM')); if (wn.naz) cienie(); gl.render(wn.scena, wn.kam); return;
   }

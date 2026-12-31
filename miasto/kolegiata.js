@@ -7,7 +7,7 @@ import { h01 } from './bryly.js';
 const HW = 4.2, ZEW = 5.4, BOK = 10, FIL = [0, 6, 12, 18.2, 24.8, 31.8, 39.3, 44, 48.4], PREZ = 39.3, APS = 51.6, SKL = 12.2, PI = Math.PI;
 const BIEL = 0xfbf7ee, SZARY = 0x6d6a66, CEGLA = 0xb4623c, ZLOTO = 0xd8a83e, DREWNO = 0x5a3a22;
 
-export function kolegiata(rok) {
+export function kolegiata(rok, zalanie = 0) { // zalanie: głębokość wody w metrach (powódź 1979)
   const scena = new T.Scene(), kam = new T.PerspectiveCamera(70, 1, .1, 160); scena.background = new T.Color(0x0b0908);
   scena.add(new T.HemisphereLight(0xfff4e0, 0x5a4a3a, 2.1)); const sl = new T.DirectionalLight(0xfff1d8, .9); sl.position.set(.3, 1, .6); scena.add(sl);
   const malowane = rok > 2000, czesc = rok >= 1987 && rok <= 2000, barok = rok >= 1721;
@@ -174,11 +174,21 @@ export function kolegiata(rok) {
     if (a > BOK - .35) return false;
     return !FIL.slice(1, 5).some(f => Math.abs(x - f) < .65 && (a < 6.6 || a > 8.8)); };
   const wolne = (x, y) => teren(x, y) && !przeszkody.some(([a, b, c, d]) => x > a - .2 && x < c + .2 && y > b - .2 && y < d + .2);
-  const st = { x: 4.5, y: 0, yaw: -PI / 2, pit: .22, krok: 0 }; st.z = 1.65;
+  // powódź: tafla wody i łódź w nawie; kto stoi głębiej niż po pas, patrzy z wysokości łodzi
+  const oczy = x => Math.max(pz(x) + 1.65, zalanie + 1); let fale = null;
+  if (zalanie > 0) {
+    fale = plotno(256, 256, c => { c.fillStyle = '#6b6248'; c.fillRect(0, 0, 256, 256); c.lineWidth = 1.5; for (let i = 0; i < 90; i++) { c.strokeStyle = i % 2 ? '#736a4d' : '#625a43'; c.beginPath(); c.ellipse(h01(i, 1) * 256, h01(i, 2) * 256, 8 + h01(i, 3) * 26, 2 + h01(i, 4) * 4, 0, 0, PI * 2); c.stroke(); } });
+    fale.wrapS = fale.wrapT = T.RepeatWrapping; fale.repeat.set(12, 6);
+    const tafla = new T.Mesh(new T.PlaneGeometry(APS, 2 * ZEW).rotateX(-PI / 2), new T.MeshStandardMaterial({ map: fale, roughness: .1, metalness: .1, transparent: true, opacity: .9 })); tafla.position.set(APS / 2, zalanie, 0); scena.add(tafla);
+    const burty = new T.Shape([[-2.3, 0], [-1.4, .65], [1.2, .65], [2.4, 0], [1.2, -.65], [-1.4, -.65]].map(([a, b]) => new T.Vector2(a, b))), otwor = new T.Path([[-1.9, 0], [-1.25, .48], [1.1, .48], [1.95, 0], [1.1, -.48], [-1.25, -.48]].map(([a, b]) => new T.Vector2(a, b))); burty.holes.push(otwor);
+    const lodz = new T.Mesh(new T.ExtrudeGeometry(burty, { depth: .42, bevelEnabled: false }).rotateX(-PI / 2), new T.MeshStandardMaterial({ color: 0x5a4330, roughness: .8 })); lodz.position.set(10.5, zalanie - .16, -1.6); lodz.rotation.y = .25; scena.add(lodz);
+    const dno = new T.Mesh(new T.ShapeGeometry(new T.Shape(otwor.getPoints())).rotateX(-PI / 2), new T.MeshStandardMaterial({ color: 0x3f2e20, roughness: .9 })); dno.position.set(10.5, zalanie + .06, -1.6); dno.rotation.y = .25; scena.add(dno);
+  }
+  const st = { x: 4.5, y: 0, yaw: -PI / 2, pit: zalanie > 0 ? 0 : .22, krok: 0 }; st.z = oczy(st.x);
   function ruch(dt, f, b, ruchGlowy) {
     let l = Math.hypot(f, b); if (l > 1) { f /= l; b /= l; l = 1; } const v = 3 * dt, s = Math.sin(st.yaw), c = Math.cos(st.yaw), dx = (-s * f + c * b) * v, dy = (c * f + s * b) * v;
     if (l > .02) { if (wolne(st.x + dx, st.y + dy)) { st.x += dx; st.y += dy; } else if (wolne(st.x + dx, st.y)) st.x += dx; else if (wolne(st.x, st.y + dy)) st.y += dy; }
-    st.z += (pz(st.x) + 1.65 - st.z) * Math.min(1, dt * 8); st.krok += l * dt * 8;
+    st.z += (oczy(st.x) - st.z) * Math.min(1, dt * 8); st.krok += l * dt * 8; if (fale) fale.offset.x = (fale.offset.x + dt * .012) % 1;
     kam.position.set(st.x, st.z + (ruchGlowy ? Math.sin(st.krok) * .016 : 0), -st.y); const cp = Math.cos(st.pit); kam.lookAt(st.x - s * cp, st.z + Math.sin(st.pit), -(st.y + c * cp));
   }
   const RZUT = [[0, -BOK], [24.8, -BOK], [25, -11.4], [31.6, -11.4], [31.8, -ZEW], [48.4, -ZEW], [48.4, -HW], [APS, -2.2], [APS, 2.2], [48.4, HW], [48.4, ZEW], [31.8, ZEW], [31.8, BOK], [0, BOK]];
@@ -190,8 +200,9 @@ export function kolegiata(rok) {
     c.fillStyle = '#e8d9b8'; c.font = '700 13px sans-serif'; c.fillText('N ↑', w - 34, 18);
   }
   const zamknij = () => scena.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
-  const tekst = malowane ? 'Sklepienie pokrywa polichromia z połowy XVI wieku, odsłonięta i odnowiona w latach 1987–2009. Malowidła w modelu pochodzą ze zdjęć (katalog UKSW, fot. MW 2019); wymiary i wyposażenie są przybliżone.'
+  const opisWody = zalanie > 0 ? `Powódź 1979: woda w świątyni, w modelu ok. ${zalanie.toFixed(1).replace('.', ',')} m (poziom przybliżony, jak na zewnątrz). ` : '';
+  const tekst = opisWody + (malowane ? 'Sklepienie pokrywa polichromia z połowy XVI wieku, odsłonięta i odnowiona w latach 1987–2009. Malowidła w modelu pochodzą ze zdjęć (katalog UKSW, fot. MW 2019); wymiary i wyposażenie są przybliżone.'
     : czesc ? 'W latach 90. polichromię dopiero odsłaniano: najpierw na sklepieniu prezbiterium. Zasięg prac w modelu jest przybliżony.'
-    : 'Po pożarze z 1613 r. malowidła zatynkowano (1615–1617). Sklepienie z siecią żeber jest białe. Wyposażenie pokazane w przybliżeniu.';
+    : 'Po pożarze z 1613 r. malowidła zatynkowano (1615–1617). Sklepienie z siecią żeber jest białe. Wyposażenie pokazane w przybliżeniu.');
   return { gotowe, scena, kam, st, ruch, plan, zamknij, wolne, koniec: () => null, tytul: 'Bazylika kolegiacka', tekst };
 }

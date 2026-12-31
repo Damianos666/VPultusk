@@ -739,3 +739,10 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Zrobione**: okrągły przycisk głośnika w spacerze (pod przyciskiem widoku) i we wnętrzach (z lewej u góry). Ustawienie pamięta przeglądarka.
 
 **Niesprawdzone**: prawdziwy telefon.
+
+### 2026-12-31 (cd.) — Powódź w kolegiacie
+**Zrobione**: w roku 1979 w środku stoi woda (tyle, ile na zewnątrz przy kolegiacie, z suwakiem), jest łódź, a widok jest z wysokości łodzi. Kroki brzmią jak w wodzie. Podstawa: zdjęcia „Kolegiata w wodzie” i „Łodzie we wnętrzu kościoła” z albumu powodzi.
+
+**Uwaga**: poziom wody we wnętrzu przybliżony (nie mierzono progu ani posadzki).
+
+**Niesprawdzone**: prawdziwy telefon.
