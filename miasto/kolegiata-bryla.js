@@ -8,7 +8,7 @@ const SZYBA = [.3, .33, .37], OLOW = [.16, .17, .17], RURA = [.07, .09, .085], C
 
 const ccw = r => r.reduce((s, a, i) => { const b = r[(i + 1) % r.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0) < 0 ? [...r].reverse() : r;
 // ściana od a do b (wnętrze po lewej): t wzdłuż niej, e na zewnątrz
-function sciana(g, a, b) {
+export function sciana(g, a, b) {
   const L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
   const P = (t, h, e) => [a[0] + u[0] * t + u[1] * e, h, -(a[1] + u[1] * t - u[0] * e)];
   const wachlarz = n => Array.from({ length: n - 2 }, (_, i) => [0, i + 1, i + 2]).flat(); // wielokąt wypukły
@@ -19,16 +19,26 @@ function sciana(g, a, b) {
 }
 
 // okno łukowe (albo okrągłe, gdy wys = 0): szyba w ołowiane pola i wystające obramienie
-function okno(S, t, h0, wys, w, kratka = true) {
+// o: barwa obramienia i szprosów, płaskie nadproże zamiast łuku, e: wysunięcie szyby
+export function okno(S, t, h0, wys, w, kratka = true, o = {}) {
+  const { opaska = OPASKA, kraty = OLOW, m = 'wz_metal', plaskie = false, e = .025 } = o;
+  if (plaskie) {
+    S.pole('wz_szklo', [[t - w / 2, h0], [t + w / 2, h0], [t + w / 2, h0 + wys], [t - w / 2, h0 + wys]], e, SZYBA);
+    for (const s of [-1, 1]) S.pas('wz_tynk', t + s * w / 2 - (s < 0 ? .16 : 0), t + s * w / 2 + (s > 0 ? .16 : 0), h0, h0 + wys, .15, opaska);
+    S.pas('wz_tynk', t - w / 2 - .16, t + w / 2 + .16, h0 + wys, h0 + wys + .2, .17, opaska); S.pas('wz_tynk', t - w / 2 - .22, t + w / 2 + .22, h0 - .12, h0, .22, opaska);
+    for (const x of [-w / 2 + .04, 0, w / 2 - .04]) S.pas(m, t + x - .035, t + x + .035, h0, h0 + wys, e + .03, kraty);
+    for (const h of [h0 + .04, h0 + wys * .64, h0 + wys - .04]) S.pas(m, t - w / 2, t + w / 2, h - .035, h + .035, e + .03, kraty);
+    return;
+  }
   const R = w / 2, okragle = wys === 0, hs = okragle ? h0 + R : h0 + wys - R, N = okragle ? 20 : 12, kat = okragle ? Math.PI * 2 : Math.PI;
   const p = (r, i) => { const a = i / N * kat; return [t + Math.cos(a) * r, hs + Math.sin(a) * r]; };
   const obrys = okragle ? Array.from({ length: N }, (_, i) => p(R, i)) : [[t - R, h0], [t + R, h0], ...Array.from({ length: N + 1 }, (_, i) => p(R, i))];
-  S.pole('wz_szklo', obrys, .025, SZYBA);
-  for (let i = 0; i < N; i++) S.plyta('wz_tynk', [p(R, i), p(R + .2, i), p(R + .2, i + 1), p(R, i + 1)], .17, OPASKA);
-  if (!okragle) { for (const s of [-1, 1]) S.pas('wz_tynk', t + s * R + (s < 0 ? -.2 : 0), t + s * R + (s < 0 ? 0 : .2), h0, hs, .17, OPASKA); S.pas('wz_metal', t - R - .24, t + R + .24, h0 - .12, h0, .2, MIEDZ); }
+  S.pole('wz_szklo', obrys, e, SZYBA);
+  for (let i = 0; i < N; i++) S.plyta('wz_tynk', [p(R, i), p(R + .2, i), p(R + .2, i + 1), p(R, i + 1)], .17, opaska);
+  if (!okragle) { for (const s of [-1, 1]) S.pas('wz_tynk', t + s * R + (s < 0 ? -.2 : 0), t + s * R + (s < 0 ? 0 : .2), h0, hs, .17, opaska); S.pas('wz_metal', t - R - .24, t + R + .24, h0 - .12, h0, .2, MIEDZ); }
   if (!kratka) return;
-  for (let x = -R + w / 4; x < R - .05; x += w / 4) S.pas('wz_metal', t + x - .018, t + x + .018, okragle ? hs - Math.sqrt(R * R - x * x) : h0, hs + Math.sqrt(R * R - x * x), .045, OLOW);
-  for (let h = (okragle ? hs - R : h0) + .42; h < (okragle ? hs + R : hs) - .1; h += .42) { const r = okragle || h > hs ? Math.sqrt(Math.max(0, R * R - (h - hs) ** 2)) : R; S.pas('wz_metal', t - r, t + r, h - .018, h + .018, .045, OLOW); }
+  for (let x = -R + w / 4; x < R - .05; x += w / 4) S.pas(m, t + x - .018, t + x + .018, okragle ? hs - Math.sqrt(R * R - x * x) : h0, hs + Math.sqrt(R * R - x * x), e + .02, kraty);
+  for (let h = (okragle ? hs - R : h0) + .42; h < (okragle ? hs + R : hs) - .1; h += .42) { const r = okragle || h > hs ? Math.sqrt(Math.max(0, R * R - (h - hs) ** 2)) : R; S.pas(m, t - r, t + r, h - .018, h + .018, e + .02, kraty); }
 }
 
 /** Okna i detale bazyliki. r: obrys naw bocznych, n: nawa główna, pr: prezbiterium, kaplice: ośmiokąty przy fasadzie, P(s, t): punkt w osi kościoła. */

@@ -39,6 +39,7 @@ np. `python3 -m http.server`, potem `http://localhost:8000/index.html`.
 - `miasto/dzwonnica-bryla.js`: dzwonnica z zewnątrz w 2026 r.
 - `miasto/kolegiata-bryla.js`: okna i detale bazyliki z zewnątrz w 2026 r.
 - `miasto/kolegiata-materialy.js`: materiały wnętrza bazyliki.
+- `miasto/zamek-bryla.js`: Dom Polonii i kaplica w 2026 r.
 - `miasto/dom.js`: wzorcowy dom przy Rynku (ściany w bryle i ich materiały zamiast płaskiego zdjęcia).
 - `miasto/data/elewacje.json`: domy odczytane ze zdjęć (tabela źródłowa: `tools/elewacje.txt`).
 - `miasto/data/fasady.json`, `miasto/tex/fasady*.jpg`: elewacje ze zdjęć (wersja `m` jest dla telefonów).

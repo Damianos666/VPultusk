@@ -944,3 +944,12 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Jak sprawdzić**: bazylika → „Wejdź do środka”, w 2026 i 1979.
 
 **Niesprawdzone**: płynność na prawdziwym telefonie (materiały są cięższe niż poprzednie i doszły dwa światła). Ambona i ołtarze nadal ze zdjęć o małej rozdzielczości – potrzebne zdjęcia na wprost.
+
+### 2026-12-31 (cd.) — Dom Polonii i kaplica, jak na zdjęciach
+**Zrobione** (tylko 2026): okna skrzydeł w bryle (prostokątne na dole, łukowe na piętrze), cokół i gzymsy, łukowa brama w ryzalicie, okrągłe okienko we frontonie, tuje, bruk i kamienne nakrycie balustrad na moście, kaplica św. Marii Magdaleny w kremowym tynku w pasy z wieżyczką. Plik `miasto/zamek-bryla.js`. Wzór: `miasto/foto/stare/z1–z4` (2008–2009).
+
+**Jak sprawdzić**: 2026, spacer od mostu; kaplica od ulicy.
+
+**Przybliżone**: zdjęcia mają kilkanaście lat; rozstaw okien równy, na oko; boki i tył zamku przez analogię. Nie dodane: lukarny na dachu, ceglane fragmenty elewacji, łuk mostu z cegły w nowej formie. Scena, amfiteatr, port, ogrodzenie i park bez zmian.
+
+**Niesprawdzone**: telefon. Do zrobienia zdjęcia dzisiejsze: skrzydła od parku, dziedziniec, wieża, kaplica.

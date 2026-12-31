@@ -11,20 +11,21 @@ export const murMostu = (x, y) => y < -64 && y > -89 && Math.abs(x - OSN) > SZ -
 
 const prostokat = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
-export function mostZamkowy(g, H) {
+export function mostZamkowy(g, H, dzis) {
   g.cert = .5;
+  const TYNK = dzis ? 'wz_tynk' : 'tynk', K = dzis ? [.7, .65, .5] : KREM, KA = dzis ? 'wz_kamien' : 'tynk';
   const N = 17;
   for (let i = 0; i < N; i++) {
     const ya = POCZ + (KON - POCZ) * i / N, yb = POCZ + (KON - POCZ) * (i + 1) / N, za = pomost(H, ya), zb = pomost(H, yb);
-    g.poly('gruz', [[OSN - SZ, za, -ya], [OSN + SZ, za, -ya], [OSN + SZ, zb, -yb], [OSN - SZ, zb, -yb]], null, null, [.6, .58, .55]); // bruk
+    g.poly(dzis ? 'wz_bruk' : 'gruz', [[OSN - SZ, za, -ya], [OSN + SZ, za, -ya], [OSN + SZ, zb, -yb], [OSN - SZ, zb, -yb]], null, null, dzis ? [.85, .83, .8] : [.6, .58, .55]); // bruk
     if (ya < -88) continue; // dalej pomost biegnie między wieżyczkami
     for (const s of [-1, 1]) {
       const xw = OSN + s * SZ, xz = OSN + s * (SZ + .35), dol = Math.min(H(xz, ya), H(xz, yb)) - .4;
       const sciana = (x, z0a, z0b, z1a, z1b, mat, kol) => { const v = [[x, z0a, -ya], [x, z0b, -yb], [x, z1b, -yb], [x, z1a, -ya]]; g.poly(mat, v, null, null, kol); g.poly(mat, [v[3], v[2], v[1], v[0]], null, null, kol); };
       sciana(xz, dol, dol, za, zb, 'cegla', CEGLA); // mur pod pomostem
-      sciana(xz, za, zb, za + .95, zb + .95, 'tynk', KREM); sciana(xw, za, zb, za + .95, zb + .95, 'tynk', KREM); // balustrada
-      g.poly('tynk', [[xw - s * .06, za + .97, -ya], [xz + s * .06, za + .97, -ya], [xz + s * .06, zb + .97, -yb], [xw - s * .06, zb + .97, -yb]].map(v => v), null, null, KAM);
-      g.poly('tynk', [[xw - s * .06, zb + .97, -yb], [xz + s * .06, zb + .97, -yb], [xz + s * .06, za + .97, -ya], [xw - s * .06, za + .97, -ya]], null, null, KAM);
+      sciana(xz, za, zb, za + .95, zb + .95, TYNK, K); sciana(xw, za, zb, za + .95, zb + .95, TYNK, K); // balustrada
+      g.poly(KA, [[xw - s * .06, za + .97, -ya], [xz + s * .06, za + .97, -ya], [xz + s * .06, zb + .97, -yb], [xw - s * .06, zb + .97, -yb]].map(v => v), null, null, KAM);
+      g.poly(KA, [[xw - s * .06, zb + .97, -yb], [xz + s * .06, zb + .97, -yb], [xz + s * .06, za + .97, -ya], [xw - s * .06, za + .97, -ya]], null, null, KAM);
     }
   }
   // łuk w murze mostu, widoczny z obu stron
@@ -40,23 +41,24 @@ export function mostZamkowy(g, H) {
 }
 
 /** Ryzalit z bramą i trójkątnym frontonem od północy; zg to poziom przyziemia zamku. */
-export function fronton(g, H, zg) {
+export function fronton(g, H, zg, dzis) {
   g.cert = 1;
+  const T_ = dzis ? 'wz_tynk' : 'tynk', BIEL_ = dzis ? [.84, .83, .77] : BIEL, BEZ_ = dzis ? [.7, .66, .55] : BEZ;
   const Y = -99.75, a = [228.2, Y], b = [214.8, Y], L = 13.4, m = L / 2, dol = Math.min(H(215, Y), H(228, Y)) - .4;
-  g.mur('tynk', prostokat(214.8, 228.2, -100.7, Y), dol, zg + 8, { kol: BEZ });
-  for (let h = .55; h < 7.4; h += .55) g.panel('tynk', a, b, m, L - .1, zg + h, zg + h + .05, [.84, .76, .58], 0, .012); // boniowanie
-  g.panel('tynk', a, b, m, 3.1, zg, zg + 3.45, BIEL, 1.45, .03); g.panel('drewno', a, b, m, 2.5, zg, zg + 3.15, DREWNO, 1.2, .05); g.panel('drewno', a, b, m, .06, zg, zg + 3.1, CIEM, 0, .07);
-  g.panel('tynk', a, b, m, .95, zg + 3.65, zg + 4.45, [.72, .72, .7], .2, .05); // kartusz z orłem
-  for (const t of [m - 4.3, m, m + 4.3]) {
-    g.panel('tynk', a, b, t, 2, zg + 4.6, zg + 7.3, BIEL, .9, .03); g.panel('tynk', a, b, t, 1.25, zg + 4.85, zg + 6.95, CIEM, 0, .05);
-    g.panel('tynk', a, b, t, .08, zg + 4.85, zg + 6.95, BIEL, 0, .07); g.panel('tynk', a, b, t, 1.25, zg + 6.2, zg + 6.27, BIEL, 0, .07);
-    if (t !== m) { g.panel('tynk', a, b, t, 1.55, zg + 1.15, zg + 3.1, BIEL, 0, .03); g.panel('tynk', a, b, t, 1.2, zg + 1.3, zg + 2.95, CIEM, 0, .05); g.panel('tynk', a, b, t, .08, zg + 1.3, zg + 2.95, BIEL, 0, .07); }
+  g.mur(T_, prostokat(214.8, 228.2, -100.7, Y), dol, zg + 8, { kol: BEZ_ });
+  for (let h = .55; h < 7.4; h += .55) g.panel(T_, a, b, m, L - .1, zg + h, zg + h + .05, [.84, .76, .58], 0, .012); // boniowanie
+  if (!dzis) { g.panel(T_, a, b, m, 3.1, zg, zg + 3.45, BIEL_, 1.45, .03); g.panel('drewno', a, b, m, 2.5, zg, zg + 3.15, DREWNO, 1.2, .05); g.panel('drewno', a, b, m, .06, zg, zg + 3.1, CIEM, 0, .07); }
+  g.panel(T_, a, b, m, .95, zg + 3.65, zg + 4.45, [.72, .72, .7], .2, .05); // kartusz z orłem
+  for (const t of dzis ? [] : [m - 4.3, m, m + 4.3]) {
+    g.panel(T_, a, b, t, 2, zg + 4.6, zg + 7.3, BIEL_, .9, .03); g.panel(T_, a, b, t, 1.25, zg + 4.85, zg + 6.95, CIEM, 0, .05);
+    g.panel(T_, a, b, t, .08, zg + 4.85, zg + 6.95, BIEL_, 0, .07); g.panel(T_, a, b, t, 1.25, zg + 6.2, zg + 6.27, BIEL_, 0, .07);
+    if (t !== m) { g.panel(T_, a, b, t, 1.55, zg + 1.15, zg + 3.1, BIEL_, 0, .03); g.panel(T_, a, b, t, 1.2, zg + 1.3, zg + 2.95, CIEM, 0, .05); g.panel(T_, a, b, t, .08, zg + 1.3, zg + 2.95, BIEL_, 0, .07); }
   }
-  g.panel('tynk', a, b, m, L + .5, zg + 7.65, zg + 8.1, BIEL, 0, .22); for (let t = .3; t < L; t += .42) g.panel('tynk', a, b, t, .18, zg + 7.45, zg + 7.65, BIEL, 0, .16); // gzyms z ząbkami
-  const P = (t, h, d) => [a[0] - t, h, -(a[1] + d)], tr = (p, q, r, kol, mat = 'tynk') => g.poly(mat, [p, q, r], null, null, kol);
-  tr(P(-.25, zg + 8.1, .15), P(L + .25, zg + 8.1, .15), P(m, zg + 11.4, .15), BIEL);
-  tr(P(.55, zg + 8.35, .17), P(L - .55, zg + 8.35, .17), P(m, zg + 11.05, .17), BEZ);
-  g.panel('tynk', a, b, m, 1.6, zg + 8.8, zg + 9.55, BIEL, .7, .19); g.panel('tynk', a, b, m, 1.3, zg + 8.92, zg + 9.52, [.8, .78, .7], .58, .21);
+  g.panel(T_, a, b, m, L + .5, zg + 7.65, zg + 8.1, BIEL_, 0, .22); for (let t = .3; t < L; t += .42) g.panel(T_, a, b, t, .18, zg + 7.45, zg + 7.65, BIEL_, 0, .16); // gzyms z ząbkami
+  const P = (t, h, d) => [a[0] - t, h, -(a[1] + d)], tr = (p, q, r, kol, mat = T_) => g.poly(mat, [p, q, r], null, null, kol);
+  tr(P(-.25, zg + 8.1, .15), P(L + .25, zg + 8.1, .15), P(m, zg + 11.4, .15), BIEL_);
+  tr(P(.55, zg + 8.35, .17), P(L - .55, zg + 8.35, .17), P(m, zg + 11.05, .17), BEZ_);
+  g.panel(T_, a, b, m, 1.6, zg + 8.8, zg + 9.55, BIEL_, .7, .19); g.panel(T_, a, b, m, 1.3, zg + 8.92, zg + 9.52, [.8, .78, .7], .58, .21);
   for (const s of [-1, 1]) g.poly('dach', s < 0 ? [P(-.3, zg + 8.15, .25), P(m, zg + 11.5, .25), P(m, zg + 11.5, -4), P(-.3, zg + 8.15, -4)] : [P(m, zg + 11.5, .25), P(L + .3, zg + 8.15, .25), P(L + .3, zg + 8.15, -4), P(m, zg + 11.5, -4)], null, null, [.6, .28, .2]);
 }
 
