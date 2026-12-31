@@ -673,3 +673,10 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 **Jak sprawdzić**: na telefonie zatrzymać się przed kolegiatą i porównać krawędzie po sekundzie.
 
 **Niesprawdzone**: prawdziwy telefon. Przełączenie sprawdzone w przeglądarce bez karty graficznej z wyłączonym zabezpieczeniem.
+
+### 2026-12-31 (cd.) — Czysty ekran ładowania i znacznik przewodnika
+**Zrobione**: ekran ładowania zakrywa cały interfejs (wcześniej przebijała karta z „Album miasta” i przyciski). Znacznik `intro` w pamięci przeglądarki zapisuje się już przy pokazaniu przewodnika, więc odświeżenie go nie powtarza.
+
+**Jak sprawdzić**: okno prywatne – przewodnik raz, po odświeżeniu już nie.
+
+**Niesprawdzone**: prawdziwy telefon.

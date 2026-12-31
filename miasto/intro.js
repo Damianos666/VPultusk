@@ -16,6 +16,7 @@ export function intro() {
   const w = document.createElement('div'); w.id = 'intro'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'iT');
   w.innerHTML = '<div id="iR" hidden></div><section><button id="iX" aria-label="Zamknij przewodnik">✕</button><h2 id="iT"></h2><p id="iO"></p><nav><small id="iN"></small><button id="iW">Wstecz</button><button id="iD"></button></nav></section>';
   document.body.append(w); document.body.classList.add('intro');
+  try { localStorage.setItem('intro', '1'); } catch { /* tryb prywatny */ } // znacznik: przewodnik już był pokazany
   const $ = id => document.getElementById(id); let i = 0;
   const cel = k => { const e = k.el && [...document.querySelectorAll(k.el)].find(e => { const r = e.getBoundingClientRect(); return r.width && getComputedStyle(e).visibility !== 'hidden'; }); return e?.getBoundingClientRect(); };
   const pokaz = () => { const k = KROKI[i], r = cel(k), s = w.querySelector('section');
@@ -23,7 +24,7 @@ export function intro() {
     w.classList.toggle('cel', !!r); $('iR').hidden = !r; s.style.top = s.style.bottom = '';
     if (r) { Object.assign($('iR').style, { left: r.left - 6 + 'px', top: r.top - 6 + 'px', width: r.width + 12 + 'px', height: r.height + 12 + 'px' });
       if (r.top + r.height / 2 > innerHeight / 2) s.style.bottom = innerHeight - r.top + 18 + 'px'; else s.style.top = r.bottom + 18 + 'px'; } };
-  const koniec = () => { w.remove(); document.body.classList.remove('intro'); removeEventListener('resize', pokaz); removeEventListener('keydown', klawisz, true); try { localStorage.setItem('intro', '1'); } catch { /* tryb prywatny */ } };
+  const koniec = () => { w.remove(); document.body.classList.remove('intro'); removeEventListener('resize', pokaz); removeEventListener('keydown', klawisz, true); };
   const klawisz = e => { e.stopPropagation(); if (e.key === 'Escape') koniec(); };
   $('iX').onclick = koniec; $('iW').onclick = () => { i--; pokaz(); }; $('iD').onclick = () => { if (++i === KROKI.length) koniec(); else pokaz(); };
   addEventListener('resize', pokaz); addEventListener('keydown', klawisz, true);
