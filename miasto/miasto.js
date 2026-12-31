@@ -829,7 +829,7 @@ function klatka(t) {
     if (!$('galeria').hidden) return; const f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x;
     if (wn.kam.aspect !== innerWidth / innerHeight) { wn.kam.aspect = innerWidth / innerHeight; wn.kam.fov = wn.blisko ? wn.zblizenie || 30 : wn.kam.aspect < 1 ? 82 : 68; wn.kam.updateProjectionMatrix(); }
     wn.ruch(dt, f, b, RUCH); kroki(wn.st.x, wn.st.y, { kolegiata: epoka.powodz && woda.position.y > H(MIEJSCA.kolegiata.p[0], MIEJSCA.kolegiata.p[1]) + .1 ? 'woda' : 'kamien', dworzec: 'kamien', piwnice: 'ziemia', dzwonnica: 'drewno', wieza: 'drewno', synagoga: 'drewno' }[wn.nazwa] || 'kamien', wn.nazwa !== 'dzwonnica');
-    if (wn.zdjecieTu) { const z = wn.zdjecieTu(); if (z !== wn.zdj) { wn.zdj = z; $('wnL').hidden = !z; $('wnL').textContent = 'Zdjęcie stąd'; } }
+    if (wn.zdjecieTu) { const z = wn.zdjecieTu(); if (z !== wn.zdj) { wn.zdj = z; $('wnL').hidden = !z; $('wnL').textContent = 'Zdjęcie stąd'; } if (wn.gdzie && $('wnT').textContent !== wn.gdzie) $('wnT').textContent = wn.gdzie; }
     else if (wn.przycisk) { const o = wn.przycisk.opis; if ($('wnL').textContent !== o) $('wnL').textContent = o; if ($('wnT').textContent !== wn.gdzie) $('wnT').textContent = wn.gdzie; }
     else if (wn.gdzie && $('wnT').textContent !== wn.gdzie) { $('wnT').textContent = wn.gdzie; $('wnL').hidden = !wn.luneta; if (!wn.luneta && wn.blisko) wn.kam.aspect = 0; if (!wn.luneta) wn.blisko = false; $('wnL').textContent = 'Luneta'; }
     const k = wn.koniec(); if (k) { const szedl = tryb === 'spacer'; wyjdz(); if (szedl) przedPortalem(k); return; }

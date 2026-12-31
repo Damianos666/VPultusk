@@ -35,8 +35,8 @@ export function sala(nazwa, rok, foto, zalanie = 0, budowa = null) {
     for (const [m, L] of K) { if (L.length < 2) continue; const G = L.map(o => { const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(o.matrixWorld); o.removeFromParent(); return g; }), n = G.reduce((a, g) => a + g.attributes.position.count, 0), b = S(new T.BufferGeometry());
       for (const [k, i] of [['position', 3], ['normal', 3], ['uv', 2]]) { const t = new Float32Array(n * i); let d = 0; for (const g of G) { t.set(g.attributes[k].array, d); d += g.attributes[k].array.length; } b.setAttribute(k, new T.BufferAttribute(t, i)); } G.forEach(g => g.dispose()); scena.add(new T.Mesh(b, m)); } }
 
-  const st = { ...w.start, krok: 0, siedzi: false }; st.h = w.poziom(st.x, -st.y);
-  const wolne = (x, y) => { const z = -y; return w.obszar.some(([a, b, c, d]) => x > a + .3 && x < b - .3 && z > c + .3 && z < d - .3) && !blok.some(([a, b, c, d]) => x > a - .25 && x < b + .25 && z > c - .25 && z < d + .25); };
+  const st = { ...w.start, krok: 0, siedzi: false }; st.h = w.poziom(st.x, -st.y, 0);
+  const wolne = (x, y) => { const z = -y; return (!w.dostep || w.dostep(x, z, st.h)) && w.obszar.some(([a, b, c, d]) => x > a + .3 && x < b - .3 && z > c + .3 && z < d - .3) && !blok.some(([a, b, c, d]) => x > a - .25 && x < b + .25 && z > c - .25 && z < d + .25); };
   if (zalanie > 0) siatka(S(new T.PlaneGeometry(40, 60)), S(new T.MeshStandardMaterial({ color: 0x5a5a48, roughness: .12, metalness: .2, transparent: true, opacity: .82 })), [0, zalanie, -10]).rotation.x = -Math.PI / 2;
   const ustaw = glowa => { kam.position.set(st.x, st.h + (st.siedzi ? 1.22 : 1.62) + (glowa ? Math.sin(st.krok) * .016 : 0), -st.y); kam.rotation.set(st.pit, st.yaw, 0, 'YXZ'); };
   ustaw();
@@ -46,7 +46,7 @@ export function sala(nazwa, rok, foto, zalanie = 0, budowa = null) {
     ruch(dt, f, b, glowa) {
       let l = Math.hypot(f, b); if (st.siedzi && l > .35) { Object.assign(st, w.wstan); st.siedzi = false; }
       if (!st.siedzi && l > .02) { if (l > 1) { f /= l; b /= l; l = 1; } const v = 2.4 * dt, s = Math.sin(st.yaw), c = Math.cos(st.yaw), dx = (-s * f + c * b) * v, dy = (c * f + s * b) * v; if (wolne(st.x + dx, st.y + dy)) { st.x += dx; st.y += dy; } else if (wolne(st.x + dx, st.y)) st.x += dx; else if (wolne(st.x, st.y + dy)) st.y += dy; st.krok += l * dt * 8; }
-      st.h += (w.poziom(st.x, -st.y) - st.h) * Math.min(1, dt * 9); w.klatka?.(dt, st); ustaw(glowa && !st.siedzi); },
+      st.h += (w.poziom(st.x, -st.y, st.h) - st.h) * Math.min(1, dt * 9); w.klatka?.(dt, st); ustaw(glowa && !st.siedzi); },
     plan(cv) { const c = cv.getContext('2d'), W = cv.width, [x0, x1, z0, z1] = w.rzut, k = Math.min((W - 16) / (x1 - x0), (W - 16) / (z1 - z0)), X = x => W / 2 + (x - (x0 + x1) / 2) * k, Y = z => W / 2 + (z - (z0 + z1) / 2) * k; c.clearRect(0, 0, W, W);
       c.fillStyle = 'rgba(176,138,82,.55)'; for (const [a, b, d, e] of blok) c.fillRect(X(a), Y(d), (b - a) * k, (e - d) * k); c.strokeStyle = '#e8d9b8'; c.lineWidth = 1.5; for (const [a, b, d, e] of w.obszar.filter(q => !q[4])) c.strokeRect(X(a), Y(d), (b - a) * k, (e - d) * k);
       c.fillStyle = '#ffd34d'; for (const [x, z] of w.punkty || []) { c.beginPath(); c.arc(X(x), Y(z), 3, 0, 7); c.fill(); } // miejsca zdjęć

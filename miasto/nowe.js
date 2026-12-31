@@ -1,9 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2026-12-31o', data: 'Najnowsze, 31 grudnia 2026', lista: [
+  { id: '2026-12-31p', data: 'Najnowsze, 31 grudnia 2026', lista: [
     'Poczekalnia pod pergolą przy dworcu PKS: kamienne filary, żółte ławki i dach z pnączy. Wybierz „lata 90.” i stuknij „Poczekalnia pod pergolą”.',
-    'Dworzec od strony stanowisk według nowych zdjęć: drzwi na perony, zegar, napis „Pułtusk”, żółte ławki i latarnie. W hali stanęła tablica „Rozkład odjazdów”.',
+    'Dworzec od strony stanowisk według nowych zdjęć: drzwi na perony, zegar, napis „Pułtusk”, żółte ławki i latarnie.',
+    'Hala dworca ma teraz prawdziwy układ: tablica odjazdów i toalety po lewej, bar i fryzjer na końcu. Schodami wejdziesz do dyspozytorni z tablicami kierunków i widokiem na perony.',
     'W „Zobacz zdjęcia” przy dworcu jest siedem nowych zdjęć.',
     'Kliknij budynek z opisem: w pasku przeglądarki pojawi się link do niego i do wybranego roku. Skopiuj go i wyślij znajomym.' ] },
   { id: '2026-12-31n', data: '31 grudnia 2026', lista: [

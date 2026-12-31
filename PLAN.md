@@ -38,7 +38,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 7. Prawa do części zdjęć (powódź, muzeum, portale, archiwa, autorzy nieznani) – niepotwierdzone, a repozytorium jest publiczne.
 8. Czy ceglane pomieszczenie ze zdjęcia muzeum to podziemia pod wieżą ratuszową.
 9. Zamek: na którym skrzydle stoi frontonik ze zdjęcia z 1945 r. i czy to zdjęcie (zamek z dachem) jest sprzed pożaru.
-10. Które budynki przy Nowym Rynku nie istniały w latach 90. Dworzec: gdzie stały latarnie i tablice reklamowe od ulicy, czy w 1979 r. płytki i pergola już były; gdzie w budynku stał stojak z tablicami kierunków, gdzie była klatka schodowa i toaleta (zdjęcia 15–18).
+10. Które budynki przy Nowym Rynku nie istniały w latach 90. Dworzec: gdzie stały latarnie i tablice reklamowe od ulicy, czy w 1979 r. płytki i pergola już były; zdjęcia baru i fryzjera; która toaleta była bliżej wejścia.
 11. Co stało w środku Ogródka Jordanowskiego.
 12. Powódź 1979: jaki poziom wody pasuje do którego zdjęcia oraz gdzie zrobiono zdjęcia 2, 4, 8, 11, 16–19, 21.
 13. Piwnice: za którym otworem sali w lessie (F) stoi niski ceglany murek z latarnią i ceglany łuk ze zdjęcia muzeum; w której części korytarzy zrobiono zdjęcia 01 i 09.
@@ -1101,6 +1101,15 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Ograniczenia**: zwykłe domy bez opisu nie mają linku. Pojedyncze kliknięcie czeka 0,4 s, bo dwuklik to nadal podlot.
 - **Sprawdzone**: klik w bryłę dworca i wieży, klik w trawę i zwykły dom (nic się nie otwiera), zmiana roku, wejście do kina i wyjście, otwarcie strony z linku. **Niesprawdzone**: prawdziwy telefon.
 
+**Dworzec PKS: hala według relacji właściciela i dyspozytornia na piętrze (31.12.2026).** Zastępuje wcześniejszy, błędny układ, w którym okienka zamykały halę w poprzek.
+- **Relacja właściciela**, wchodząc od ulicy: „stojak” po lewej wzdłuż, za nim łazienki damska i męska; na końcu po lewej bar; po prawej wejście na górę, trochę odsunięte, bo zaraz przy ścianie był fryzjer; tablica z kierunkami stała na górze, w miejscu dowodzenia z widokiem na perony.
+- **Jak to zrozumiano**: „stojak” po lewej to tablica „Rozkład odjazdów” (zdjęcie 14: obok i za nią są drzwi), a tablice kierunków to stojak ze zdjęcia 15.
+- **Wniosek z relacji**: hala idzie na wylot od ulicy do peronów (ok. 24 m), a okienka stoją wzdłuż prawej ściany. Pasuje do ściany z płytek, okien i drzwi na perony. Żółta ścianka ze zdjęcia 14 to w modelu ściana baru (domysł).
+- **Zrobione**: `miasto/poczekalnia.js` przebudowany; schody w dwóch biegach (zdjęcia 16, 17) i dyspozytornia, po których się chodzi. W `sale.js` nowa, nieobowiązkowa funkcja sali `dostep(x, z, h)`, a `poziom` dostaje też wysokość. „Zdjęcie stąd” w sześciu miejscach.
+- **Umowne**: wymiary baru, fryzjera, toalet i schodów, szyldy, biurko, która toaleta była bliżej, liczba ławek. Bar, fryzjer i toalety zamknięte, bo nie ma zdjęć ze środka.
+- **Jak sprawdzić**: `?wejdz=dworzec#1995`, prosto do końca hali i schodami po prawej.
+- **Sprawdzone** w przeglądarce bez karty graficznej: przejście od wejścia przez halę do dyspozytorni i z powrotem, cały dostępny obszar, ekran 390 × 700, 43 rysowania na klatkę i ok. 17 tys. trójkątów w widoku całej hali; kino, synagoga i piwnice (wspólny kod) nadal działają. **Niesprawdzone**: prawdziwy telefon.
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**
@@ -1111,7 +1120,7 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - Kamienic na Rynku teraz nie przerabiać; robić kolejne atrakcje i zabytki.
 - Gotowe i sprawdzone zmiany zawsze włączać na `main`.
 
-**Zrobione 31.12, jest na `main`**: link do obiektu i roku w pasku przeglądarki, dworzec PKS w latach 90. od nowa (z zewnątrz, hala i poczekalnia pod pergolą), kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, piwnice pod Wzgórzem Abrahama od nowa, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
+**Zrobione 31.12, jest na `main`**: link do obiektu i roku w pasku przeglądarki, dworzec PKS w latach 90. od nowa (z zewnątrz, hala, dyspozytornia i poczekalnia pod pergolą), kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, piwnice pod Wzgórzem Abrahama od nowa, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
 
 **Pytania do właściciela**: lista w rozdziale [Czeka na właściciela](#czeka-na-właściciela).
 

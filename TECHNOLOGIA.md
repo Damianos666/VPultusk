@@ -39,7 +39,7 @@ Ustalenie właściciela: tak robimy następne wnętrza.
 7. **Pewność**: co jest ze zdjęć, a co jest hipotezą, zapisać w nagłówku pliku, w opisie na ekranie i w `miasto/karty.js`.
 
 Wieża i dzwonnica działają inaczej: wnętrze jest dostawione do sceny miasta, bo przez okna widać prawdziwe miasto (`miasto/wieza.js`, `miasto/dzwonnica.js`).
-Nowa sala w osobnym pliku: `miasto/poczekalnia.js` (dworzec) podaje do `sala()` z `sale.js` własną funkcję budującą, więc chodzenie, plan i łączenie siatek są wspólne. `punkty` to żółte miejsca zdjęć na planie.
+Nowa sala w osobnym pliku: `miasto/poczekalnia.js` (dworzec) podaje do `sala()` z `sale.js` własną funkcję budującą, więc chodzenie, plan i łączenie siatek są wspólne. `punkty` to żółte miejsca zdjęć na planie. Gdy sala ma piętro, `poziom(x, z, h)` i `dostep(x, z, h)` dostają też wysokość, na której się stoi (wzór: schody i dyspozytornia dworca).
 
 ### Co zwraca moduł wnętrza
 
