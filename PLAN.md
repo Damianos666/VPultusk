@@ -652,3 +652,10 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 **Jak sprawdzić**: „Spacer po mieście” albo wejście do wnętrza i ruch.
 
 **Niesprawdzone**: brzmienie na słuch i prawdziwy telefon (iPhone może wyciszać dźwięk przełącznikiem z boku).
+
+### 2026-12-31 (cd.) — Płynność chodzenia
+**Zrobione**: dalekie auta rysowane prostszym modelem (z bliska, do 40 m, bez zmian), duże siatki miasta podzielone na kwartały 160 m, w spacerze cienie przeliczane rzadziej (co ok. 33 m zamiast 13 m).
+
+**Pomiar** (przeglądarka bez karty graficznej, ekran telefonu, spacer, średnia z 4 kierunków): 2026: 1,33 → 0,73 mln trójkątów na klatkę, cienie 1,16 → 0,61 mln; 1914: 0,32 → 0,27 mln. Wywołań rysowania więcej (2026: 99 → 158).
+
+**Niesprawdzone**: liczba klatek na prawdziwym telefonie.

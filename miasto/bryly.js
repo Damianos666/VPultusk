@@ -94,10 +94,16 @@ export class Zbior {
     else this.plaski('gruz', inn, z0 + .5, gruz);
   }
   siatki(mats, cien = true) {
+    const KWARTAL = 160;
     const g = new T.Group();
     for (const n in this.m) { const b = this.m[n], q = new T.BufferGeometry(), F = (k, a, s) => q.setAttribute(k, new T.Float32BufferAttribute(a, s));
-      F('position', b.p, 3); F('normal', b.n, 3); F('uv', b.u, 2); F('aw', b.w, 4); F('color', b.c, 3); F('ak', b.k, 1); q.setIndex(b.i.length > 65535 || b.p.length > 196605 ? new T.Uint32BufferAttribute(b.i, 1) : new T.Uint16BufferAttribute(b.i, 1));
-      const m = new T.Mesh(q, mats[n]); m.castShadow = m.receiveShadow = cien; m.name = n; g.add(m); }
+      F('position', b.p, 3); F('normal', b.n, 3); F('uv', b.u, 2); F('aw', b.w, 4); F('color', b.c, 3); F('ak', b.k, 1);
+      // duże siatki dzielimy na kwartały, żeby karta graficzna pomijała to, co poza kadrem; wierzchołki są wspólne
+      const kw = new Map(); if (b.i.length < 9000) kw.set(0, b.i); else for (let t = 0; t < b.i.length; t += 3) { const o = b.i[t] * 3, k = Math.floor(b.p[o] / KWARTAL) * 1000 + Math.floor(b.p[o + 2] / KWARTAL); let L = kw.get(k); if (!L) kw.set(k, L = []); L.push(b.i[t], b.i[t + 1], b.i[t + 2]); }
+      for (const I of kw.values()) { const czesc = new T.BufferGeometry(); for (const a in q.attributes) czesc.setAttribute(a, q.attributes[a]);
+        czesc.setIndex(b.p.length > 196605 ? new T.Uint32BufferAttribute(I, 1) : new T.Uint16BufferAttribute(I, 1));
+        const box = new T.Box3(), v = new T.Vector3(); for (const i of I) box.expandByPoint(v.fromArray(b.p, i * 3)); czesc.boundingBox = box; czesc.boundingSphere = box.getBoundingSphere(new T.Sphere());
+        const m = new T.Mesh(czesc, mats[n]); m.castShadow = m.receiveShadow = cien; m.name = n; g.add(m); } }
     return g;
   }
 }

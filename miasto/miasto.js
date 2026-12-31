@@ -159,7 +159,7 @@ const wczytajFasady = () => fasadyP ||= (async () => {
 function dograjFasady() {
   return wczytajFasady().then(() => { const p = pamiec[2026]; if (!fasady || !p || p.zdjecia) return; delete pamiec[2026];
     if (epoka?.rok === 2026) { const e = epoka; bieg = pamiec[2026] = buduj(e); scena.remove(p.gr); scena.add(bieg.gr); siatkaKol = null; gl.shadowMap.needsUpdate = true; cienOk = 0; if (foto) odslon(); }
-    p.gr.traverse(o => o.geometry && o.geometry !== autoG && o.geometry.dispose()); });
+    p.gr.traverse(o => o.geometry && o.geometry !== autoG && o.geometry !== autoG2 && o.geometry.dispose()); });
 }
 const cienM = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide });
 
@@ -290,20 +290,31 @@ const wys2 = L => L.map(c => c.map(v => v ** 1.9)); const PAL = { stare: [[.93, 
 PAL.stare = wys2(PAL.stare); PAL.dzis = wys2(PAL.dzis); PAL.blok = wys2(PAL.blok);
 const DACHY = [[.62, .7, .74], [.48, .56, .62], [.7, .74, .74], [.42, .44, .48], [.56, .6, .62]];
 // ---------- samochody (2026) ----------
-const autoG = (() => {
-  const A = 34, B = 22, P = [], C = [], I = [], kl = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+// auto w dwóch wersjach: dokładne z bliska, uproszczone z daleka (połowa trójkątów w klatce szła na parkingi)
+const autoBryla = (A, B, N) => {
+  const P = [], C = [], I = [], kl = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const dach = x => .74 + .2 * kl(x, 2.16, 1.75) + .08 * kl(x, 1.7, .9) + .46 * kl(x, 1.02, .2) * kl(x, -2.12, -1.35) - .1 * kl(x, -1.9, -2.16), pas = x => .93 + .06 * kl(x, .8, -1.4) - .2 * kl(x, 1.4, 2.16);
   for (let i = 0; i <= A; i++) { const x = -2.16 + 4.32 * i / A, top = dach(x), pb = Math.min(top - .02, pas(x)), W = .9 * (1 - .3 * kl(Math.abs(x), 1.5, 2.3) ** 1.6), dol = .2 + .16 * kl(Math.abs(x), 1.8, 2.16);
     for (let j = 0; j <= B; j++) { const t = j / B * 2 - 1, a = Math.abs(t), zn = Math.sign(t); let y, z; if (a > .62) { const q = (1 - a) / .38; z = dol + (pb - dol) * q; y = W * (.95 + .05 * Math.sin(q * 3.14)); } else if (a > .3) { const q = (.62 - a) / .32; z = pb + (top - .05 - pb) * q; y = W * (.95 - .24 * q * Math.min(1, (top - pb) / .4)); } else { const q = a / .3; z = top - .05 * q * q; y = W * (.95 - .24 * Math.min(1, (top - pb) / .4)) * q; }
       P.push(x, z, y * zn); const bok = a > .33 && a < .6 && x > -1.75 && x < .72 && Math.abs(x + .42) > .07 && top - pb > .22, sz = a <= .28 && (x > .28 && x < .98 || x > -2 && x < -1.5), lam = x > 2.02 && a > .5 && a < .74, tyl = x < -2.02 && a > .5 && a < .72, listwa = a > .9; const c = bok || sz ? [.03, .035, .04] : lam ? [1.6, 1.6, 1.5] : tyl ? [.5, .02, .02] : listwa ? [.06, .06, .06] : [1, 1, 1]; C.push(...c); } }
   const M = B + 1; for (let i = 0; i < A; i++) for (let j = 0; j < B; j++) { const k = i * M + j; I.push(k, k + 1, k + M + 1, k, k + M + 1, k + M); }
   for (const e of [0, A]) { const o = P.length / 3; for (let j = 0; j <= B; j++) { P.push(...P.slice((e * M + j) * 3, (e * M + j) * 3 + 3)); const yy = P[P.length - 2]; C.push(...(yy > .5 ? [.95, .95, .95] : yy > .36 ? [.12, .12, .12] : [.05, .05, .05])); } for (let j = 1; j < B; j++) e ? I.push(o, o + j, o + j + 1) : I.push(o, o + j + 1, o + j); }
-  for (const x of [-1.32, 1.36]) for (const s of [-1, 1]) { const N = 14, kr = (r, z, c) => { const o = P.length / 3; for (let q = 0; q < N; q++) { const t = q / N * 6.2832; P.push(x + Math.cos(t) * r, .33 + Math.sin(t) * r, z * s); C.push(...c); } return o; }, a = kr(.33, .7, [.02, .02, .02]), b = kr(.33, .92, [.02, .02, .02]), c = kr(.31, .925, [.03, .03, .03]), d = kr(.21, .925, [.03, .03, .03]), f = kr(.2, .915, [.42, .42, .44]), g = kr(.01, .9, [.25, .25, .26]);
+  for (const x of [-1.32, 1.36]) for (const s of [-1, 1]) { const kr = (r, z, c) => { const o = P.length / 3; for (let q = 0; q < N; q++) { const t = q / N * 6.2832; P.push(x + Math.cos(t) * r, .33 + Math.sin(t) * r, z * s); C.push(...c); } return o; }, a = kr(.33, .7, [.02, .02, .02]), b = kr(.33, .92, [.02, .02, .02]), c = kr(.31, .925, [.03, .03, .03]), d = kr(.21, .925, [.03, .03, .03]), f = kr(.2, .915, [.42, .42, .44]), g = kr(.01, .9, [.25, .25, .26]);
     for (const [u, v] of [[a, b], [b, c], [c, d], [d, f], [f, g]]) for (let q = 0; q < N; q++) { const n = (q + 1) % N, T2 = [u + q, v + n, u + n, u + q, v + q, v + n]; I.push(...(s > 0 ? [T2[0], T2[2], T2[1], T2[3], T2[5], T2[4]] : T2)); } }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g; })();
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+const autoG = autoBryla(34, 22, 14), autoG2 = autoBryla(12, 10, 7);
 const autoM = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .34, metalness: .15, clearcoat: 1, clearcoatRoughness: .06, side: T.DoubleSide });
 const LAKIER = [0xb9bcc0, 0x16181b, 0xd9d9d6, 0x5b6066, 0x7e1512, 0x1d3557, 0x33383d, 0x6b6f5e];
-function auta3d(L) { const m = new T.InstancedMesh(autoG, autoM, L.length), M = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color(); L.forEach(([x, y, a, k, s], i) => { q.setFromAxisAngle(new T.Vector3(0, 1, 0), a); M.compose(new T.Vector3(x, H(x, y) + .02, -y), q, new T.Vector3(s, s * 1.02, s)); m.setMatrixAt(i, M); m.setColorAt(i, c.set(LAKIER[k])); }); m.castShadow = m.receiveShadow = true; return m; }
+function auta3d(L) {
+  const g = new T.Group(), M = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color();
+  const dane = L.map(([x, y, a, k, s]) => { q.setFromAxisAngle(new T.Vector3(0, 1, 0), a); return { x, y, k, m: new T.Matrix4().compose(new T.Vector3(x, H(x, y) + .02, -y), q, new T.Vector3(s, s * 1.02, s)) }; });
+  const [blisko, daleko] = [autoG, autoG2].map(geo => { const m = new T.InstancedMesh(geo, autoM, L.length); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; dane.forEach((d, i) => { m.setMatrixAt(i, d.m); m.setColorAt(i, c.set(LAKIER[d.k])); }); g.add(m); return m; });
+  blisko.count = 0;
+  let px = 1e9, py = 1e9;
+  g.userData.lod = p => { if (Math.hypot(p.x - px, -p.z - py) < 4) return; px = p.x; py = -p.z; let a = 0, b = 0;
+    for (const d of dane) { const m = Math.hypot(d.x - px, d.y - py, p.y - d.m.elements[13]) < 40 ? blisko : daleko, i = m === blisko ? a++ : b++; m.setMatrixAt(i, d.m); m.setColorAt(i, c.set(LAKIER[d.k])); }
+    blisko.count = a; daleko.count = b; for (const m of [blisko, daleko]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; } };
+  return g; }
 // ---------- to, co stoi na rynku ----------
 // krawężniki 2026: wysokie między jezdnią a chodnikiem (z ciemnym pasem kostki), zatopione wokół kocich łbów
 // linie osiowe i przejścia dla pieszych: pozycje z obiektów rozpoznanych przez Mapillary, rysunek umowny
@@ -453,7 +464,7 @@ function buduj(e) {
       continue; }
     for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k); for (const s of [-w, w]) { g.poly(ms, [P(a, s, -.6), P(b, s, -.6), P(b, s, 1), P(a, s, 1)], [[0, 9], [8, 9], [8, 10.6], [0, 10.6]], null, k); } if (i && i % 2 === 0) { const c = P(a, 0, 0); g.mur(ms, prost(c[0], -c[2], .9, r.w, Math.atan2(u[1], u[0])), -3, c[1] - .1, { kol: k, od: -9 }); } } }
   if (syn) wid.push({ p: SYN_OBRYS.flatMap(([x, y]) => [x * 10, y * 10]), x: SYN_OBRYS[0][0], yy: SYN_OBRYS[0][1], z: 's' }); // obrys dla cienia i spaceru
-  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (syn) gr.add(synagoga(H, R)); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) gr.add(auta3d(auta)); if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (syn) gr.add(synagoga(H, R)); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) { const a = auta3d(auta); a.name = 'auta'; gr.add(a); } if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------
@@ -761,7 +772,7 @@ addEventListener('keydown', e => { if (e.code === 'Escape' && $('galeria').hidde
 // ---------- pętla ----------
 let cienOk = 0, pop = performance.now(), kl = 0, suma = 0; const sc = new T.Vector3(1e9, 0, 0), vv = new T.Vector3(); let zas = 0;
 gl.shadowMap.autoUpdate = false;
-function cienie() { const naz = wn?.naz ? wn.naz : tryb === 'spacer' || foto ? new T.Vector3(st.x - Math.sin(st.yaw) * 60, 6, -(st.y + Math.cos(st.yaw) * 60)) : kontr.target.clone(), z = wn?.naz || tryb === 'spacer' || foto ? 110 : Math.min(620, Math.max(110, kam.position.distanceTo(kontr.target) * 1.15)); if (cienOk && naz.distanceTo(sc) < z * .12 && Math.abs(z / zas - 1) < .15) return; sc.copy(naz); zas = z; cienOk = 1; const c = slonce.shadow.camera; c.left = c.bottom = -z; c.right = c.top = z; c.near = 10; c.far = 2600; c.updateProjectionMatrix(); slonce.target.position.copy(naz); slonce.position.copy(naz).addScaledVector(slonce.userData.k, 1200); slonce.shadow.normalBias = z / 700; gl.shadowMap.needsUpdate = true; }
+function cienie() { const naz = wn?.naz ? wn.naz : tryb === 'spacer' || foto ? new T.Vector3(st.x - Math.sin(st.yaw) * 60, 6, -(st.y + Math.cos(st.yaw) * 60)) : kontr.target.clone(), z = wn?.naz || tryb === 'spacer' || foto ? 110 : Math.min(620, Math.max(110, kam.position.distanceTo(kontr.target) * 1.15)); if (cienOk && naz.distanceTo(sc) < z * (tryb === 'spacer' ? .3 : .12) && Math.abs(z / zas - 1) < .15) return; sc.copy(naz); zas = z; cienOk = 1; const c = slonce.shadow.camera; c.left = c.bottom = -z; c.right = c.top = z; c.near = 10; c.far = 2600; c.updateProjectionMatrix(); slonce.target.position.copy(naz); slonce.position.copy(naz).addScaledVector(slonce.userData.k, 1200); slonce.shadow.normalBias = z / 700; gl.shadowMap.needsUpdate = true; }
 function klatka(t) {
   const dt = Math.min(.05, (t - pop) / 1000), surowe = t - pop; pop = t; wsp.uT.value = t / 1000; if (!epoka) return;
   if (wn) {
@@ -777,6 +788,7 @@ function klatka(t) {
   if (dym.visible) for (const s of dym.children) { const { k, f } = s.userData, [x, y] = KOMINY[k], q = (t / 1000 * .045 + f + k * .13) % 1; s.position.set(x + q * 60 + Math.sin(q * 6 + k) * 5, H(x, y) + 5 + q * 85, -y - q * 22); s.scale.setScalar(9 + q * 58); s.material.opacity = Math.sin(Math.min(1, q * 1.1) * Math.PI) * (epoka.ogien ? .8 : .45); s.material.color.set(epoka.ogien && q < .14 ? 0x8a4a28 : 0x4a4542); }
   if (!foto) for (const s of piny.children) { const q = s.position.distanceTo(kam.position); s.visible = !film && !dziura && epoka.rok > 1400 && q > 4 && q < (tryb === 'spacer' ? 90 : 420); }
   if (tryb === 'lot' && !foto) { const w = innerWidth, h = innerHeight, zaj = []; etyk.map(e => ({ e, d: vv.copy(e.v).distanceTo(kam.position), p: vv.project(kam).clone() })).sort((a, b) => a.d - b.d).forEach(({ e, p }) => { const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, s = (e.w ||= e.b.offsetWidth) / 2 + 4, ok = p.z < 1 && x > s && x < w - s && y > (x + s > w - 80 ? 190 : x - s < 200 ? 170 : 140) && y < h - 130 && (e.k === 'grod') === (epoka.rok < 1400) && !(MIEJSCA[e.k].lata && (epoka.rok < MIEJSCA[e.k].lata[0] || epoka.rok > MIEJSCA[e.k].lata[1])) && !(epoka.rok < 1700 && e.k === 'jozef') && !(e.k === 'cerkiew' && (epoka.rok < 1905 || epoka.rok >= 1925)) && !zaj.some(q => Math.abs(q[0] - x) < q[2] + s && Math.abs(q[1] - y) < 34); if (ok) zaj.push([x, y, s]); e.b.style.visibility = ok ? '' : 'hidden'; e.b.style.transform = `translate(${x}px,${y}px) translate(-50%,calc(-100% - 20px))`; }); }
+  scena.getObjectByName('auta')?.userData.lod(kam.position);
   cienie();
   gl.render(scena, kam);
   // dopasowanie ostrości do wydajności telefonu
