@@ -42,7 +42,8 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 11. Co stało w środku Ogródka Jordanowskiego.
 12. Powódź 1979: jaki poziom wody pasuje do którego zdjęcia oraz gdzie zrobiono zdjęcia 2, 4, 8, 11, 16–19, 21.
 13. Piwnice: za którym otworem sali w lessie (F) stoi niski ceglany murek z latarnią i ceglany łuk ze zdjęcia muzeum; w której części korytarzy zrobiono zdjęcia 01 i 09.
-14. Przejrzeć litery A–E i daty w kartach obiektów (nadał je Claude).
+14. Mur przy baszcie: czy biegnie na wschód do narożnika sąsiedniego domu i czy mural jest właśnie na nim; dokąd idzie żelazny płot.
+15. Przejrzeć litery A–E i daty w kartach obiektów (nadał je Claude).
 
 Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
 
@@ -1025,6 +1026,16 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Sprawdzone** w przeglądarce bez karty graficznej: automatyczne przejście całej trasy w 1657, 1979, 1995 i 2026 z oboma wyjściami, przyciski zdjęć, ekran 390 × 700, dworzec i bazylika
   nadal się otwierają; ok. 82–108 tys. trójkątów, 5–8 rysowań na klatkę, przygotowanie ok. 1,7 s (w tym czasie napis „Schodzimy do piwnic…”).
 - **Niesprawdzone**: prawdziwy telefon (płynność i czas wejścia).
+
+**Mury miejskie i baszta w nowym standardzie (31.12.2026, wybór właściciela).** `miasto/mury.js`, cegła gotycka z `mur()` w `miasto/dom.js` (przeniesiona z `piwnice.js`).
+- **Baszta przesunięta o ok. 6 m**: obrys z OpenStreetMap (obiekt „baszta” w `city.json`), promień 3,85 m. Współrzędne z karty zabytku przeliczone względem cerkwi wypadają ok. 115 m dalej, w innym miejscu niż obrys, więc ich nie użyto.
+- **Baszta w bryle**: nisze ze szczelinami na wylot, pas cegieł na rąb, spadek pod przedpiersiem, blanki z okapnikami, otwory po rusztowaniach, wnęka schodów, schodkowe resztki muru (karta z 2013 r., zdjęcia M01–M03). W latach 1700–1874 dach bez blanków jak na akwareli.
+- **Mur z XVI w.**: nowa cegła, łuki nad wnękami z cegieł na rąb. Przebieg, wysokości i kształt bramy bez zmian. Nadal tylko od zachodu, bo źródła nie potwierdzają pierścienia wokół miasta.
+- **Od 1960 r.**: usunięta resztka muru na północ od baszty (nie ma jej na zdjęciach); mur graniczny z łukowymi wnękami biegnie na wschód (kierunek ze zdjęć, przybliżony); mural i płot przesunięte razem z basztą.
+- **Umowne**: liczba i rozstaw nisz i blanków, wymiary uskoków, brama, baszta południowa.
+- **Jak sprawdzić**: „Mury i baszta” w latach 1657, 1806, 1914 i 2026.
+- **Sprawdzone** w przeglądarce: 1657, 1806, 1868, 1914, 1979, 2026, piwnice po przeniesieniu funkcji. **Niesprawdzone**: prawdziwy telefon.
+- **Unreal Engine (pytanie właściciela)**: odpowiedź i uzasadnienie w tabeli w `TECHNOLOGIA.md`.
 
 ## Stan prac na koniec 31.12.2026
 

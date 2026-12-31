@@ -81,7 +81,7 @@ export const MIEJSCA = {
   nepomucen: { n: 'Św. Jan Nepomucen', gal: 'stare:nepomucen', p: [-235.5, -26.4, 6], kam: [13, 6, 4.05], lata: [2000, 2100],
     t: 'Figura świętego stoi między kanałem a Domem Rzemiosła. Przed wojną stała po drugiej stronie kanału, przy krawędzi brukowanej Świętojańskiej, bliżej mostu; według albumu powiatu zniszczyli ją Niemcy w czasie II wojny światowej. 24 września 2000 r. mieszkańcy ziemi pułtuskiej przywrócili pomnik jako wotum.',
     r: { 2026: 'Cokół i figura w modelu na wzór zdjęć; to nie jest skan.' } },
-  mury: { n: 'Mury i baszta', gal: 'stare:mury', p: [-246, 41, 16], kam: [46, 16, 2.75], lata: [1657, 2100],
+  mury: { n: 'Mury i baszta', gal: 'stare:mury', p: [-244, 35, 16], kam: [46, 16, 2.75], lata: [1657, 2100],
     t: 'Mur z bramami i basztami zaczęto wznosić w 1508 roku z inicjatywy biskupa Erazma Ciołka, a budowa trwała co najmniej do lat 40. XVI wieku. Miał około 450 m i stał tylko od zachodu. Cegła na kamiennym fundamencie, od strony miasta wnęki z łukami. Rozebrano go częściowo w XVIII wieku, a ostatecznie w 1818 roku. Do dziś stoi półokrągła baszta, otwarta od miasta.',
     r: { 1657: 'Brama główna stała przy dzisiejszej Świętojańskiej; jej wygląd jest domyślny. Brama na Benedyktyńskiej i baszta przy kościele już nie istniały.', 1806: 'Mury są częściowo rozebrane.', 1868: 'Baszta pod dachem, jak na dawnej akwareli.', 1875: 'Basztę przebudowano na dom ogrodnika.', 1979: 'Basztę zrekonstruowano w latach 1960–1961.', 2026: 'Relikty odsłonięte w 2020 roku przy Świętojańskiej oznaczono w jezdni; ich obraz w modelu pochodzi ze zdjęć, a dokładne położenie jest przybliżone.' } },
   synagoga: { n: 'Synagoga', gal: 'stare:synagoga', p: [-78, -90, 14], kam: [34, 9, -.62], lata: [1875, 1945],

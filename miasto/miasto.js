@@ -3,7 +3,7 @@ import { domWzorcowy, materialyDomu, DOM_WZORCOWY } from './dom.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
 import { kino, KINO } from './kino.js';
 import { synagoga, wSynagodze, OBRYS as SYN_OBRYS } from './synagoga.js';
-import { mury, wMurze, mozaika, BRAMA } from './mury.js';
+import { mury, materialyMurow, wMurze, mozaika, BRAMA } from './mury.js';
 import { ogrodek, wOgrodku, OBWOD, DRZEWA as DRZ_OGR } from './ogrodek.js';
 import { amfiteatr, naAmfiteatrze } from './amfiteatr.js';
 import { portale, wPortalu, przyPortalu, uWejscia, WEJSCIA } from './portale.js';
@@ -150,7 +150,7 @@ if(vW.z>-.5) totalEmissiveRadiance+=vec3(1.,.52,.18)*gSz*uNoc*step(.62,fract(sin
   return m;
 }
 const MAT = {
-  ...materialyDomu(material),
+  ...materialyDomu(material), ...materialyMurow(material),
   wz_bruk: material(X.cobble, X.cobbleN, 2.6, 1.5, { ds: 1 }),
   tynk: material(X.plaster, X.plasterN, 3.2, 1.75, { sciana: 1, ds: 1, ns: .7 }), cegla: material(X.brick, X.brickN, 1.9, 1.85, { sciana: 1, ds: 1 }), drewno: material(X.wood, X.woodN, 2.2, 1.7, { sciana: 1, ds: 1 }),
   dach: material(X.roof, X.roofN, 2.9, 1.25, { r: .85 }), gont: material(X.shingle, null, 2.6, 1.0), blacha: material(X.plaster, null, 2, 1.7, { r: .55, me: .25, ds: 1 }), papa: material(X.asphalt, X.asphaltN, 4, 1.7), plotno: material(X.plaster, X.plasterN, 1.4, 1.6, { ds: 1 }), gruz: material(X.rubble, null, 2.4, 1.0, { zar: 1, r: 1 }),

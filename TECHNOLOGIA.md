@@ -16,6 +16,7 @@ Pracujemy na wzorcu: jeden obiekt dopracowany, porównanie wyglądu i szybkości
 | Gęstość 5,12–10,24 px/cm na elewacjach | **Nie** | Jedna elewacja 10 × 8 m to ponad 100 MB pamięci grafiki. Zamiast tego powtarzalna faktura. |
 | Prostsze wersje dalekich obiektów (LOD) | **Może** | Dziś mają je tylko samochody (`auta.js`). Dla domów najpierw zmierzyć, co spowalnia. |
 | Clustered deferred, visibility buffer | **Nie** | Za duża przebudowa; mamy mało świateł. |
+| Unreal Engine | **Nie do tej strony** | Strona ma działać z linku na telefonie. Unreal wymaga osobnego programu albo płatnego serwera przesyłającego obraz. Ewentualnie osobno: film lub stanowisko w muzeum. |
 | WebGPU | **Na razie nie** | Ryzyko na starszych telefonach, zysk niezmierzony. |
 | Latarnie i inne drobne obiekty | **Według zdjęć z Pułtuska** | Bez wymyślonych wzorów. |
 
@@ -27,7 +28,7 @@ Płynność na prawdziwych telefonach nadal niesprawdzona; potrzebna osoba z tel
 Ustalenie właściciela: tak robimy następne wnętrza.
 
 **Wzór układu i łączenia siatek: `miasto/sale.js`** (kino „Narew” i synagoga). **Wzór materiałów: `miasto/dom.js` i `miasto/kolegiata-materialy.js`**; `sale.js` ma prostsze materiały, bez map wypukłości i chropowatości.
-**Wzór podziemi i nieregularnych wnętrz: `miasto/piwnice.js`**: rzut z prostych kształtów (`miasto/rzut.js`), nierówne mury, cegła z funkcji `mur()`, wszystko w 7–8 rysowaniach na klatkę.
+**Wzór podziemi i nieregularnych wnętrz: `miasto/piwnice.js`**: rzut z prostych kształtów (`miasto/rzut.js`), nierówne mury, cegła z funkcji `mur()` (w `miasto/dom.js`), wszystko w 7–8 rysowaniach na klatkę.
 
 1. **Bez gotowych modeli 3D.** Kształty powstają w kodzie (three.js: pudła, walce, bryły z obrysu z wyciętymi otworami). Wzorem są zdjęcia i plany z Dysku.
 2. **Tekstury rysowane w kodzie** (canvas): drewno, tynk, kamień łamany, okładzina. Układane w metrach, więc skala wszędzie się zgadza. Bez pobierania plików. W nowych wnętrzach dodać mapy wypukłości i chropowatości z `faktura()`.
@@ -54,7 +55,7 @@ Dodatkowo, gdy potrzebne: `gdzie` (tytuł zależny od miejsca), `przycisk` (`{ o
 ## Budynki z zewnątrz
 
 - **Zwykłe domy**: obrysy z `miasto/data/city.json`, bryły składa `Zbior` z `miasto/bryly.js`, jeden bufor na materiał.
-- **Ważne budynki**: osobny plik z bryłą według zdjęć. Wzory: `kino.js`, `synagoga.js` (całe budynki), `ratusz-bryla.js`, `kolegiata-bryla.js` (detale na istniejącej bryle). Okna mają głębokość, ramy i parapety zamiast płaskiego zdjęcia.
+- **Ważne budynki**: osobny plik z bryłą według zdjęć. Wzory: `kino.js`, `synagoga.js` (całe budynki), `mury.js` (baszta: półokrągłe lico z gładkim cieniowaniem, nisze i szczeliny na wylot, cegła gotycka `mur_cegla`), `ratusz-bryla.js`, `kolegiata-bryla.js` (detale na istniejącej bryle). Okna mają głębokość, ramy i parapety zamiast płaskiego zdjęcia.
 - Obrys budynku zostaje na liście `wid`, żeby działały kolizje w spacerze.
 - Punkt mapy (x, y) to w scenie (x, wysokość, −y); wysokość terenu daje `H(x, y)`.
 - Plik wczytywany od razu dopisać do `modulepreload` w `index.html`.

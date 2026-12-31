@@ -1,7 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2026-12-31g', data: 'Najnowsze, 31 grudnia 2026', lista: [
+  { id: '2026-12-31h', data: 'Najnowsze, 31 grudnia 2026', lista: [
+    'Baszta miejska od nowa: stoi dokładnie tam, gdzie na mapie, ma nisze ze szczelinami strzelniczymi, blanki i resztki muru po bokach.',
+    'Mury z 1657 roku mają nową gotycką cegłę i łuki nad wnękami. Stuknij „Mury i baszta”.' ] },
+  { id: '2026-12-31g', data: '31 grudnia 2026', lista: [
     'Piwnice pod Wzgórzem Abrahama od nowa: nierówna cegła, less ze śladami ognia, lampy na ścianach, skrzynia, beczki i worki jak na zdjęciach muzeum.',
     'W piwnicach podejdź do skrzyni, beczki, niszy albo schodów i stuknij „Zdjęcie stąd”. Miejsca zdjęć są zaznaczone na małym planie.' ] },
   { id: '2026-12-31f', data: '31 grudnia 2026', lista: [

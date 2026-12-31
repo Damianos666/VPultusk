@@ -2,6 +2,7 @@
 // Położenia i wielkości elementów odczytano z wycinków elewacji w miasto/tex/fasady0.jpg;
 // głębokości (wnęki, ryzalit, gzymsy, balkon, schody) są przyjęte na oko. Szyldy i tablice to dalej wycinki zdjęcia.
 import * as T from './vendor/three.min.js';
+import { h01 } from './bryly.js';
 
 export const DOM_WZORCOWY = '324';
 
@@ -29,6 +30,24 @@ export function mapy(n, m, h, sila, barwa, szorstkosc) {
     wypukla: tex((i, j) => { const nx = (H(i - 1, j) - H(i + 1, j)) * sila, ny = (H(i, j + 1) - H(i, j - 1)) * sila, l = Math.hypot(nx, ny, 1); return [(nx / l + 1) * 127.5, (ny / l + 1) * 127.5, (1 / l + 1) * 127.5]; }),
     szorstka: tex((i, j, v, k) => { const g = 255 * szorstkosc(k, v); return [g, g, g]; }),
   };
+}
+
+export const gladko = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+// mur: n cegieł w rzędzie, r rzędów; krzywizna – jak bardzo cegły są nierówne, fuga – szerokość spoiny,
+// gotyk – w każdym rzędzie na przemian wozówka (długi bok) i główka (krótki)
+export function mur(w, h, n, r, kolory, zaprawa, ziarno, krzywizna, fuga, sila, gotyk = false) {
+  const N = 128, sz = new Float32Array(N * N), wys = new Float32Array(w * h), rgb = new Uint8Array(w * h * 3), cw = w / n, ch = h / r; let k = 0;
+  for (let i = 0; i < N * N; i++) sz[i] = h01(i, ziarno + 90);
+  const szum = (x, y, kom) => { const fx = x / w * kom * (w / h), fy = y / h * kom, px = kom * (w / h), i = fx | 0, j = fy | 0, a = gladko(0, 1, fx - i), b = gladko(0, 1, fy - j), L = (p, q) => sz[(q % kom) * N + (p % px)]; return (L(i, j) * (1 - a) + L(i + 1, j) * a) * (1 - b) + (L(i, j + 1) * (1 - a) + L(i + 1, j + 1) * a) * b; };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++, k++) {
+    const g = szum(x, y, 8), d = szum(x, y, 64), s = szum(x, y, 24), yy = (y + (g - .5) * krzywizna * 14 + h) % h, xx0 = x + (s - .5) * krzywizna * 8;
+    const j = yy / ch | 0, xx = (xx0 + (j % 2) * cw / 2 + w) % w, i = xx / cw | 0, wx = xx - i * cw, gl = gotyk && wx > cw * .66, id = (j * n + i) * (gotyk ? 2 : 1) + gl, x0 = gl ? cw * .66 : 0, x1 = gotyk && !gl ? cw * .66 : cw;
+    const lx = wx - x0, ly = yy - j * ch, m = fuga * (.7 + h01(id, ziarno) * krzywizna), brz = Math.min(lx, x1 - x0 - lx, ly, ch - ly) + (d - .5) * krzywizna * 5;
+    const c = gladko(m * .5, m * .5 + 2 + krzywizna * 3, brz), wyst = .72 + (h01(id, ziarno + 1) - .3) * .4 * krzywizna, kol = kolory[h01(id, ziarno + 2) * kolory.length | 0], j2 = (.84 + h01(id, ziarno + 3) * .26) * (.8 + .22 * s + .18 * d);
+    wys[k] = c * (wyst + (d - .5) * .2 * (.4 + krzywizna) + (s - .5) * .2 * krzywizna) + (1 - c) * d * .2;
+    for (let q = 0; q < 3; q++) rgb[k * 3 + q] = Math.min(255, (kol[q] * j2 * c + zaprawa[q] * (.72 + .36 * d) * (1 - c)) * (.86 + .2 * g));
+  }
+  return mapy(w, h, wys, sila, q => [rgb[q * 3], rgb[q * 3 + 1], rgb[q * 3 + 2]], (q, v) => .78 + .2 * v);
 }
 
 /** Materiały domu; `material` to fabryka materiałów miasta (śnieg, „co jest pewne?”, animacja wzrostu). */

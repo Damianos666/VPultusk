@@ -59,7 +59,7 @@ export function alejki(H, R, aleja) {
     }
     s -= l;
   }
-  for (let y = 33; y <= 50; y += .3) { const x = -253.5 + Math.abs(y - 41) * .12, z = H(x, y); dodaj(new T.CylinderGeometry(.022, .022, 1.35, 5), zelazo, x, z + .68, -y);
-    if (Math.round((y - 33) / .3) % 6 === 0) for (const h of [.3, 1.2]) dodaj(new T.BoxGeometry(.05, .05, 1.8), zelazo, x, z + h, -y - .9); }
+  for (let y = 37.2; y <= 55; y += .3) { const x = -247.4 - (y - 37.2) * .1, z = H(x, y); dodaj(new T.CylinderGeometry(.022, .022, 1.35, 5), zelazo, x, z + .68, -y);
+    if (Math.round((y - 37.2) / .3) % 6 === 0) for (const h of [.3, 1.2]) dodaj(new T.BoxGeometry(.05, .05, 1.8), zelazo, x, z + h, -y - .9); }
   return gr;
 }

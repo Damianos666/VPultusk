@@ -30,7 +30,7 @@ function plac(H) {
 }
 
 function mural(H) {
-  const p = [-244.4, 37.1], q = [-241.2, 29], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = [-.928, -.371]; // lico parkanu przy baszcie, od strony alei
+  const p = [-238.9, 32.95], q = [-230.6, 33.17], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = [.027, -1]; // lico parkanu przy baszcie, od strony alei
   const t = plotno(1024, 304, x => {
     const niebo = x.createLinearGradient(0, 0, 0, 170); niebo.addColorStop(0, '#5f9fd0'); niebo.addColorStop(1, '#f3d9a4'); x.fillStyle = niebo; x.fillRect(0, 0, 1024, 304);
     x.fillStyle = '#fbe7a0'; x.beginPath(); x.arc(790, 70, 34, 0, 7); x.fill();
@@ -42,7 +42,7 @@ function mural(H) {
     for (const wx of [60, 930]) { x.strokeStyle = '#4b3526'; x.lineWidth = 16; x.beginPath(); x.moveTo(wx, 250); x.quadraticCurveTo(wx - 8, 150, wx + 6, 70); x.stroke(); x.lineWidth = 3; for (let i = 0; i < 60; i++) { const a = wx + (los(i, wx) - .5) * 170; x.strokeStyle = i % 2 ? '#7fa04c' : '#5f8540'; x.beginPath(); x.moveTo(wx + (a - wx) * .3, 50 + los(i, 5) * 40); x.quadraticCurveTo(a, 70, a + 6, 130 + los(i, 6) * 90); x.stroke(); } }
     x.fillStyle = '#fff'; x.font = 'italic 700 46px Georgia, serif'; x.textAlign = 'center'; x.fillText('Moja rzeka', 512, 292);
   });
-  const o = new T.Mesh(new T.PlaneGeometry(l - .2, 2.4), new T.MeshStandardMaterial({ map: t, roughness: .95 })), x = (p[0] + q[0]) / 2 + n[0] * .36, y = (p[1] + q[1]) / 2 + n[1] * .36;
+  const o = new T.Mesh(new T.PlaneGeometry(l - .2, 2.4), new T.MeshStandardMaterial({ map: t, roughness: .95 })), x = (p[0] + q[0]) / 2 + n[0] * .27, y = (p[1] + q[1]) / 2 + n[1] * .27;
   o.position.set(x, Math.min(H(...p), H(...q)) - .2 + 1.45, -y); o.rotation.y = Math.atan2(n[0], -n[1]); o.receiveShadow = true; return o;
 }
 

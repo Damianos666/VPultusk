@@ -4,7 +4,7 @@
 // (zapasy i latarnie do 1939 r. to hipoteza; w latach 1945–1999 korytarze są puste).
 import * as T from './vendor/three.min.js';
 import { h01 } from './bryly.js';
-import { faktura, mapy } from './dom.js';
+import { faktura, gladko, mapy, mur } from './dom.js';
 import { kor, kolo, lamana, sdf, sklep } from './rzut.js';
 
 // plan z ryc. 1 w pikselach skanu; 30 px = 1 m
@@ -49,22 +49,6 @@ const ZDJECIA = [['08', [948, 1195], [948, 1140], 2.4, 1], ['07', [948, 1165], [
 const POLNOC = [.96, -.29], OKO = 1.6, V = 1.9, ZAPAS = 5; // tyle prawdziwych lamp świeci naraz, zawsze te najbliżej patrzącego
 
 // ---------- materiały ----------
-const gladko = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-// mur: n cegieł w rzędzie, r rzędów; krzywizna – jak bardzo cegły są nierówne, spoina – jak głęboko cofnięta
-function mur(w, h, n, r, kolory, zaprawa, ziarno, krzywizna, fuga, sila) {
-  const N = 128, sz = new Float32Array(N * N), wys = new Float32Array(w * h), rgb = new Uint8Array(w * h * 3), cw = w / n, ch = h / r; let k = 0;
-  for (let i = 0; i < N * N; i++) sz[i] = h01(i, ziarno + 90);
-  const szum = (x, y, kom) => { const fx = x / w * kom * (w / h), fy = y / h * kom, px = kom * (w / h), i = fx | 0, j = fy | 0, a = gladko(0, 1, fx - i), b = gladko(0, 1, fy - j), L = (p, q) => sz[(q % kom) * N + (p % px)]; return (L(i, j) * (1 - a) + L(i + 1, j) * a) * (1 - b) + (L(i, j + 1) * (1 - a) + L(i + 1, j + 1) * a) * b; };
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++, k++) {
-    const g = szum(x, y, 8), d = szum(x, y, 64), s = szum(x, y, 24), yy = (y + (g - .5) * krzywizna * 14 + h) % h, xx0 = x + (s - .5) * krzywizna * 8;
-    const j = yy / ch | 0, xx = (xx0 + (j % 2) * cw / 2 + w) % w, i = xx / cw | 0, id = j * n + i;
-    const lx = xx - i * cw, ly = yy - j * ch, m = fuga * (.7 + h01(id, ziarno) * krzywizna), brz = Math.min(lx, cw - lx, ly, ch - ly) + (d - .5) * krzywizna * 5;
-    const c = gladko(m * .5, m * .5 + 2 + krzywizna * 3, brz), wyst = .72 + (h01(id, ziarno + 1) - .3) * .4 * krzywizna, kol = kolory[h01(id, ziarno + 2) * kolory.length | 0], j2 = (.84 + h01(id, ziarno + 3) * .26) * (.8 + .22 * s + .18 * d);
-    wys[k] = c * (wyst + (d - .5) * .2 * (.4 + krzywizna) + (s - .5) * .2 * krzywizna) + (1 - c) * d * .2;
-    for (let q = 0; q < 3; q++) rgb[k * 3 + q] = Math.min(255, (kol[q] * j2 * c + zaprawa[q] * (.72 + .36 * d) * (1 - c)) * (.86 + .2 * g));
-  }
-  return mapy(w, h, wys, sila, q => [rgb[q * 3], rgb[q * 3 + 1], rgb[q * 3 + 2]], (q, v) => .78 + .2 * v);
-}
 const plotno = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; };
 
 function materialy() {
