@@ -919,3 +919,12 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Przybliżone**: głębokości (wnęki, ryzalit, gzymsy, balkon), wzór balustrady, liczba stopni. Łuk przy lewej krawędzi frontu i boczne schody z poręczami ze zdjęcia pominięte. Szczyt i dach bez zmian.
 
 **Niesprawdzone**: prawdziwy telefon i płynność na nim (tylko emulacja). Przed przeniesieniem na inne domy ocena właściciela.
+
+### 2026-12-31 (cd.) — dzwonnica z zewnątrz, jak dziś
+**Zrobione** (tylko 2026): boniowanie, wnęki z klińcami i białym zwornikiem, naczółki z białymi gzymsami, żaluzje, archiwolty, ząbki, galeryjka z balustradą, hełm z krzyżem. Plik `miasto/dzwonnica-bryla.js`. Wzór: klatki Mapillary `162496079695937` i `475979677228418`. Poprawiony błąd: przy wejściu z odnośnika `?wejdz=dzwonnica` wieża zasłaniała okno.
+
+**Jak sprawdzić**: 2026, widok na dzwonnicę od Rynku; wejście do środka.
+
+**Przybliżone**: wysokości brył zostały z modelu (na zdjęciach dolny naczółek wydaje się o 1–3 m niżej – do sprawdzenia lepszym zdjęciem); głębokości detali. Na dwóch bokach bez zdjęć zostawiłem bramy.
+
+**Niesprawdzone**: telefon.

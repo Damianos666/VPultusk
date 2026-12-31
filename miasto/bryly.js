@@ -1,6 +1,7 @@
 // Zbieracz geometrii (jeden bufor na materiał) i bryły zabytków.
 import * as T from './vendor/three.min.js';
 import { przystan } from './przystan.js';
+import { dzwonnicaDzis } from './dzwonnica-bryla.js';
 import { fronton, mostZamkowy, ozdobyWiezyczki, scena, ogrodzenie } from './zamek.js';
 export const h01 = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 export const OKNO = { brak: -1, stare: 0, drzwi: 1, nowe: 2, sklep: 3, luk: 4, male: 5, szczelina: 6, palac: 7 };
@@ -280,6 +281,7 @@ export function zabytki(g, e, b, H) {
     const DZ = g.dzw = new Zbior(); DZ.cert = g.cert;
     const d0 = ring('dzwonnica'), zd = min(d0) - .3, cx = d0.reduce((q, p) => q + p[0], 0) / 4, cy = d0.reduce((q, p) => q + p[1], 0) / 4, d = d0.map(p => [cx + (p[0] - cx) * .85, cy + (p[1] - cy) * .85]), // obrys OSM jest szerszy niż na zdjęciach
       dd = R < 1700 ? KREM : [1, .95, .8], sc = k => d.map(p => [cx + (p[0] - cx) * k, cy + (p[1] - cy) * k]);
+    if (R > 2000) dzwonnicaDzis(DZ, d, cx, cy, zd); else { // dziś: detale według współczesnych zdjęć
     // proporcje ze zdjęcia sprzed 1932: zbieżny trzon z naczółkami, półkoliste okna, węższe piętro z zegarem i obelisk
     const bok = (k, f) => sc(k).forEach((a, i, r) => f(a, r[(i + 1) % 4], dist(a, r[(i + 1) % 4]))), OTW = [.05, .045, .04], GZ = [1, .96, .86];
     DZ.profil('tynk', d, [[1, zd], [.95, zd + 8.6]], dd); DZ.profil('tynk', d, [[.95, zd + 8.4], [1.02, zd + 8.8], [1.02, zd + 9.1], [.9, zd + 9.3]], GZ); DZ.profil('tynk', d, [[.9, zd + 9.2], [.87, zd + 21.2]], dd);
@@ -294,6 +296,7 @@ export function zabytki(g, e, b, H) {
     if (R > 1700) bok(.9, (a, b, L) => { for (let h = 17.62; h < 19.55; h += .26) DZ.panel('drewno', a, b, L / 2, 2 * Math.sqrt(2.15 ** 2 - (h - 17.55) ** 2), zd + h, zd + h + .12, [.62, .34, .24], 0, .09); });
     if (R > 1700) bok(.945, (a, b, L) => { for (let h = .9; h < 8.2; h += .75) DZ.panel('tynk', a, b, L / 2, L - .5, zd + h, zd + h + .06, [.78, .72, .6], 0, .02 + (8.6 - h) * .02); });
     if (R !== 1945) { DZ.mur('blacha', prost(cx, cy, .09, .09, .8), zd + 37.1, zd + 38.4, { kol: CIEM }); DZ.mur('blacha', prost(cx, cy, .09, .65, .8), zd + 37.85, zd + 37.96, { kol: CIEM }); }
+    }
   }
   { // zamek
     const r = ring('zamek'), z = min(r) - .6, zg = avg(r), w = prost(190.2, -149, 7.2, 7.2, 1.42);

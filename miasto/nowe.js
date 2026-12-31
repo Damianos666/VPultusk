@@ -2,7 +2,8 @@
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
   { id: '2026-12-31d', data: 'Najnowsze, 31 grudnia 2026', lista: [
-    'Biały dom z balkonem przy Rynku ma teraz wnęki okienne, gzymsy, balkon i schody w bryle (rok 2026).' ] },
+    'Biały dom z balkonem przy Rynku ma teraz wnęki okienne, gzymsy, balkon i schody w bryle (rok 2026).',
+    'Dzwonnica w 2026 roku wygląda jak dziś: boniowanie, wnęka z klińcami, białe gzymsy i galeryjka.' ] },
   { id: '2026-12-31c', data: '31 grudnia 2026', lista: [
     'Pułtusk możesz dodać do ekranu telefonu jak aplikację: menu, „Zainstaluj jak aplikację”.',
     'Oś lat nie chowa się już pod paskiem przeglądarki na iPhonie.' ] },

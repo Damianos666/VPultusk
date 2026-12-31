@@ -178,7 +178,7 @@ const wczytajFasady = () => fasadyP ||= (async () => {
 // dzisiejsze miasto staje od razu z elewacjami rysowanymi; po pobraniu zdjęć jest budowane jeszcze raz i podmieniane
 function dograjFasady() {
   return wczytajFasady().then(() => { const p = pamiec[2026]; if (!fasady || !p || p.zdjecia) return; delete pamiec[2026];
-    if (epoka?.rok === 2026) { const e = epoka; bieg = pamiec[2026] = buduj(e); scena.remove(p.gr); scena.add(bieg.gr); siatkaKol = null; gl.shadowMap.needsUpdate = true; cienOk = 0; if (foto) odslon(); }
+    if (epoka?.rok === 2026) { const e = epoka; bieg = pamiec[2026] = buduj(e); scena.remove(p.gr); scena.add(bieg.gr); siatkaKol = null; gl.shadowMap.needsUpdate = true; cienOk = 0; if (foto) odslon(); if (wn?.zWiezy) bieg.gr.getObjectByName('dzwonnica').visible = false; }
     p.gr.traverse(o => o.geometry && !o.geometry.userData.wspolna && o.geometry.dispose() /* nadwozia aut są wspólne dla epok */); });
 }
 const cienM = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide });
@@ -784,7 +784,7 @@ function naDzwonnice(m) {
   const w = m.dzwonnica(scena, { x: cx, y: cy, z: Math.min(...r.map(p => H(...p))) - .3, kat: Math.atan2(poRynku[1], poRynku[0]) }, epoka.rok), zam = w.zamknij, wieza = () => scena.getObjectByName('dzwonnica'), bylo = piny.visible;
   if (wieza()) wieza().visible = false; piny.visible = false; cienOk = 0;
   w.zamknij = () => { zam(); if (wieza()) wieza().visible = true; piny.visible = bylo; cienOk = 0; };
-  return w;
+  w.zWiezy = true; return w;
 }
 function wyjdz() { if (!wn) return; clearTimeout(wn.czas); wn.zamknij(); wn = null; document.body.classList.remove('wn'); $('wn').hidden = true; kontr.enabled = tryb === 'lot'; $('galka').hidden = true; rusz.x = rusz.y = 0; }
 $('wnX').onclick = wyjdz; $('mWej').onclick = () => wejdz($('mWej').dataset.k); $('wnF').onclick = () => gOtworz($('wnF').dataset.k);
