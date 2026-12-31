@@ -862,3 +862,5 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Sprawdzić na iPhonie**: czy oś lat jest cała nad paskiem Safari; „Udostępnij” → „Do ekranu początkowego”; otwarcie z ikony. Na prawdziwym telefonie niesprawdzone.
 
 **Uwaga**: iPhone trzyma dane aplikacji osobno, więc po dodaniu do ekranu przewodnik pokaże się jeszcze raz.
+
+**Poprawka po zgłoszeniu właściciela**: pasek na iPhonie był nadal ucięty, bo pomiar wyszedł zero. Teraz w przeglądarce na iPhonie dolne przyciski mają stały zapas co najmniej 44 px, a w okienku „Zainstaluj jak aplikację” na dole są wymiary ekranu i informacja, czy strona działa w ramce domeny (`swiderskidamian.pl`). Ramka uniemożliwiłaby też instalację jako aplikacji. Przyczyna nieustalona.
