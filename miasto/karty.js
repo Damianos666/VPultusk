@@ -38,7 +38,7 @@ export const KARTY = {
   },
   dworzec: {
     os: [['1973', 'otwarcie'], ['później', 'przebudowa na sklepy']],
-    detale: [['A', 'Dach, przeszklenie, płytki i napisy (zdjęcia)'], ['B', 'Rzut budynku (dzisiejszy obrys) i stanowiska (zdjęcia z lotu ptaka, ok. 2 m)'], ['B', 'Okienka, słupy i ławki w poczekalni (zdjęcia z 2017 r.)'], ['A', 'Drzwi na perony, zegar i ławki od strony stanowisk (zdjęcie)'], ['B', 'Układ hali: tablica, toalety, bar, fryzjer, schody, dyspozytornia (relacja właściciela strony)'], ['A', 'Wygląd tablicy „Rozkład odjazdów” i stojaka z tablicami kierunków (zdjęcia)'], ['D', 'Wymiary pomieszczeń, szyldy, biurko, godziny na tablicy, wnętrze w latach 90.'], ['D', 'Które sąsiednie budynki stały w latach 90.']],
+    detale: [['A', 'Dach, przeszklenie, płytki i napisy (zdjęcia)'], ['B', 'Rzut budynku (dzisiejszy obrys) i stanowiska (zdjęcia z lotu ptaka, ok. 2 m)'], ['B', 'Okienka, słupy i ławki w poczekalni (zdjęcia z 2017 r.)'], ['A', 'Drzwi na perony, zegar i ławki od strony stanowisk (zdjęcie)'], ['B', 'Układ hali: tablica, toalety, bar, fryzjer, schody, dyspozytornia (relacja właściciela strony); okienka po prawej (zdjęcie hali)'], ['A', 'Wygląd tablicy „Rozkład odjazdów” i stojaka z tablicami kierunków (zdjęcia)'], ['D', 'Wymiary pomieszczeń, szyldy, biurko, godziny na tablicy, wnętrze w latach 90.'], ['D', 'Które sąsiednie budynki stały w latach 90.']],
   },
   pergola: {
     os: [['do 2017', 'poczekalnia przy dworcu']],

@@ -5,7 +5,7 @@ export const NOWE = [
     'Poczekalnia pod pergolą przy dworcu PKS: kamienne filary, żółte ławki i dach z pnączy. Wybierz „lata 90.” i stuknij „Poczekalnia pod pergolą”.',
     'Dworzec od strony stanowisk według nowych zdjęć: drzwi na perony, zegar, napis „Pułtusk”, żółte ławki i latarnie.',
     'Hala dworca ma teraz prawdziwy układ: tablica odjazdów i toalety po lewej, bar i fryzjer na końcu. Schodami wejdziesz do dyspozytorni z tablicami kierunków i widokiem na perony.',
-    'W „Zobacz zdjęcia” przy dworcu jest siedem nowych zdjęć.',
+    'W „Zobacz zdjęcia” przy dworcu jest osiem nowych zdjęć, w tym cała hala z ławkami. Układ kas, słupów i ławek w modelu jest według niego.',
     'Kliknij budynek z opisem: w pasku przeglądarki pojawi się link do niego i do wybranego roku. Skopiuj go i wyślij znajomym.' ] },
   { id: '2026-12-31n', data: '31 grudnia 2026', lista: [
     'Dworzec PKS w latach 90. od nowa: załamany dach, neon z zegarem, ściana z ceramicznych płytek, kotłownia z kominem i osiem stanowisk w swoich miejscach. Wybierz „lata 90.”.',

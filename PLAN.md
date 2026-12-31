@@ -38,7 +38,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 7. Prawa do części zdjęć (powódź, muzeum, portale, archiwa, autorzy nieznani) – niepotwierdzone, a repozytorium jest publiczne.
 8. Czy ceglane pomieszczenie ze zdjęcia muzeum to podziemia pod wieżą ratuszową.
 9. Zamek: na którym skrzydle stoi frontonik ze zdjęcia z 1945 r. i czy to zdjęcie (zamek z dachem) jest sprzed pożaru.
-10. Które budynki przy Nowym Rynku nie istniały w latach 90. Dworzec: gdzie stały latarnie i tablice reklamowe od ulicy, czy w 1979 r. płytki i pergola już były; zdjęcia baru i fryzjera; która toaleta była bliżej wejścia.
+10. Które budynki przy Nowym Rynku nie istniały w latach 90. Dworzec: gdzie stały latarnie i tablice reklamowe od ulicy, czy w 1979 r. płytki i pergola już były.
 11. Co stało w środku Ogródka Jordanowskiego.
 12. Powódź 1979: jaki poziom wody pasuje do którego zdjęcia oraz gdzie zrobiono zdjęcia 2, 4, 8, 11, 16–19, 21.
 13. Piwnice: za którym otworem sali w lessie (F) stoi niski ceglany murek z latarnią i ceglany łuk ze zdjęcia muzeum; w której części korytarzy zrobiono zdjęcia 01 i 09.
@@ -1109,6 +1109,13 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Umowne**: wymiary baru, fryzjera, toalet i schodów, szyldy, biurko, która toaleta była bliżej, liczba ławek. Bar, fryzjer i toalety zamknięte, bo nie ma zdjęć ze środka.
 - **Jak sprawdzić**: `?wejdz=dworzec#1995`, prosto do końca hali i schodami po prawej.
 - **Sprawdzone** w przeglądarce bez karty graficznej: przejście od wejścia przez halę do dyspozytorni i z powrotem, cały dostępny obszar, ekran 390 × 700, 43 rysowania na klatkę i ok. 17 tys. trójkątów w widoku całej hali; kino, synagoga i piwnice (wspólny kod) nadal działają. **Niesprawdzone**: prawdziwy telefon.
+
+**Hala dworca: poprawki według zdjęcia całej hali (31.12.2026).** Właściciel przysłał zdjęcie (`foto/dworzec/19.jpg`, autor nieznany) i potwierdził: „stojak” po lewej to tablica odjazdów, bliżej wejścia od ulicy była toaleta damska. Zdjęć baru i fryzjera nie ma.
+- **Potwierdzone zdjęciem**: okienka wzdłuż prawej ściany (zegarmistrz bliżej peronów, kiosk od ulicy), hala na wylot.
+- **Poprawione**: słupy do samego stropu, żaluzja ażurowa z widokiem na piętro, sześć długich rzędów ławek, lampy pod stropem, ciemny pas na szybach od ulicy. Bar cofnięty o 3 m, bo z tego miejsca zrobiono zdjęcie.
+- **Umowne**: dokładna liczba rzędów ławek, szerokość baru, okna piętra za żaluzją.
+- **Jak sprawdzić**: `?wejdz=dworzec#1995`, stanąć przy barze i nacisnąć „Zdjęcie stąd”.
+- **Sprawdzone** w przeglądarce bez karty graficznej: ten sam kadr, całe przejście ze schodami, ekran 390 × 700, ok. 53 rysowań i 26 tys. trójkątów. **Niesprawdzone**: prawdziwy telefon.
 
 ## Stan prac na koniec 31.12.2026
 
