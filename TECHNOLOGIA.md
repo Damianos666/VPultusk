@@ -50,6 +50,7 @@ Dodatkowo, gdy potrzebne: `gdzie` (tytuł zależny od miejsca), `przycisk` (`{ o
 
 - `miasto/miasto.js`: `wejdz` (wybór pliku), `wpuszcza` (w których latach można wejść), lista `?wejdz=`, odgłos kroków.
 - `miasto/epoki.js`: miejsce w `MIEJSCA` z polem `wejscie`.
+- Link do miejsca powstaje sam (`adres` w `miasto/miasto.js`): `?widok=<klucz>#<rok>` i `?wejdz=<klucz>#<rok>`. Pole `zdj` w `MIEJSCA` wskazuje zdjęcie, od którego zacząć galerię.
 - `miasto/karty.js` (daty i pewność), `miasto/nowe.js` (wpis „Co nowego”), `PLAN.md` (dziennik).
 
 ## Zdjęcia przy miejscach (obowiązkowe)
@@ -67,7 +68,8 @@ Ustalenie właściciela (31.12.2026): **przy każdym nowym lub przerabianym miej
 
 - **Zwykłe domy**: obrysy z `miasto/data/city.json`, bryły składa `Zbior` z `miasto/bryly.js`, jeden bufor na materiał.
 - **Ważne budynki**: osobny plik z bryłą według zdjęć. Wzory: `kino.js`, `synagoga.js`, `dworzec.js` (całe budynki; dworzec: skośne przeszklenia, płytki ceramiczne z wypukłościami, dach o zmiennym spadku), `mury.js` (baszta: półokrągłe lico z gładkim cieniowaniem, nisze i szczeliny na wylot, cegła gotycka `mur_cegla`), `ratusz-bryla.js`, `kolegiata-bryla.js` (detale na istniejącej bryle). Okna mają głębokość, ramy i parapety zamiast płaskiego zdjęcia.
-- **Materiały budynków z osobnych plików**: `miasto/faktury.js`. `material(rodzaj, kolor)` daje tynk, kamień, metal, granit, drewno albo szkło z mapami (także zacieki i śnieg), `deski()` liczy drewno ze słojami, a `zloz()` łączy kształty w jedną siatkę na kolor i układa faktury w metrach. Użyte w `synagoga.js`, `kotlarska.js` (pomnik) i `dworzec.js`.
+- **Materiały budynków z osobnych plików**: `miasto/faktury.js`. `material(rodzaj, kolor)` daje tynk, kamień, metal, granit, drewno albo szkło z mapami (także zacieki i śnieg), `deski()` liczy drewno ze słojami, a `zloz()` łączy kształty w jedną siatkę na kolor i układa faktury w metrach. Użyte w `synagoga.js`, `kotlarska.js` (pomnik), `dworzec.js` i `pergola.js`.
+- **Pergola, murki, pnącza**: wzór w `miasto/pergola.js`. Oś z prostej i łuku (`punkt(t, d)`), łamany kamień jako pudła z nierówno wypchniętymi wierzchołkami, liście to płaszczyzny z wycinaną teksturą rysowaną w kodzie, w jednej siatce. Filary, murek i ławki zatrzymują pieszego (`wPergoli`).
 - Obrys budynku zostaje na liście `wid`, żeby działały kolizje w spacerze.
 - Punkt mapy (x, y) to w scenie (x, wysokość, −y); wysokość terenu daje `H(x, y)`.
 - Plik wczytywany od razu dopisać do `modulepreload` w `index.html`.
@@ -100,3 +102,4 @@ Ustalenie właściciela (31.12.2026): **przy każdym nowym lub przerabianym miej
 1. Granica działki z Geoportalu (konektor) przeliczona na model: x = (dł. − 21,0915) · 111320 · cos 52,705°, y = (szer. − 52,705) · 111270.
 2. Na zdjęciu znaleźć 3–4 punkty o znanym miejscu (krawędzie baszty, narożnik płotu, koniec muru), policzyć kamerę metodą najmniejszych kwadratów, a z wysokości obiektu jego odległość.
 3. Sprawdzić widok modelu z policzonej kamery obok zdjęcia. Tak ustalono popiersie Gomulickiego.
+4. Gdy widać dużo punktów na płaskim ziemi (zdjęcie z lotu ptaka), wystarczy przekształcenie płaszczyzny (homografia) z kilkunastu znanych punktów. Tak ustalono pergolę i latarnie przy dworcu; błąd na punktach znanych ok. 0,5 m.

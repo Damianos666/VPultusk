@@ -38,7 +38,11 @@ export const KARTY = {
   },
   dworzec: {
     os: [['1973', 'otwarcie'], ['później', 'przebudowa na sklepy']],
-    detale: [['A', 'Dach, przeszklenie, płytki i napisy (zdjęcia)'], ['B', 'Rzut budynku (dzisiejszy obrys) i stanowiska (zdjęcia z lotu ptaka, ok. 2 m)'], ['B', 'Okienka, słupy i ławki w poczekalni (zdjęcia z 2017 r.)'], ['D', 'Głębokość hali, wyjście na perony, wnętrze w latach 90.'], ['D', 'Które sąsiednie budynki stały w latach 90.']],
+    detale: [['A', 'Dach, przeszklenie, płytki i napisy (zdjęcia)'], ['B', 'Rzut budynku (dzisiejszy obrys) i stanowiska (zdjęcia z lotu ptaka, ok. 2 m)'], ['B', 'Okienka, słupy i ławki w poczekalni (zdjęcia z 2017 r.)'], ['A', 'Drzwi na perony, zegar i ławki od strony stanowisk (zdjęcie)'], ['B', 'Tablica „Rozkład odjazdów”: wygląd ze zdjęcia, miejsce w hali przybliżone, godziny zmyślone'], ['D', 'Głębokość hali, wnętrze w latach 90.'], ['D', 'Które sąsiednie budynki stały w latach 90.']],
+  },
+  pergola: {
+    os: [['do 2017', 'poczekalnia przy dworcu']],
+    detale: [['A', 'Filary, murek, belki i ławki (zdjęcie)'], ['B', 'Miejsce i kształt łuku (zdjęcie z lotu ptaka, ok. 1 m)'], ['D', 'Od kiedy stała, początek przy skrzydle dworca'], ['D', 'Ilość pnączy i miejsca ławek w latach 90.']],
   },
   grod: {
     os: [['XIII w.', 'drewniane chaty, moszczone ulice, wał i most'], ['1976–1985', 'wykopaliska: 17 warstw, ponad 150 obiektów']],

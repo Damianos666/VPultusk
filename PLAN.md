@@ -21,7 +21,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 | Kolegiata i dzwonnica | Wnętrze z polichromią, amboną i ołtarzami, album zdjęć, wejście na dzwonnicę |
 | Zamek i okolica | Dom Polonii z frontonem i mostem, ogrodzenie parku, scena, Port Pułtusk, korty |
 | Kino „Narew” i synagoga | Kino: fasada (dziś i 1979), foyer i sala, film ze starych zdjęć, woda w 1979; synagoga: wnętrze 1875–1939 |
-| Inne miejsca | Cerkiew, amfiteatr przy Wzgórzu Abrahama, Ogródek Jordanowski, mur obronny z reliktami w jezdni, piwnice pod Wzgórzem Abrahama, dworzec PKS, Dom Rzemiosła, św. Jan Nepomucen, Alejki Gomulickiego z popiersiem i muralem, Pomnik Pamięci Społeczności Żydowskiej |
+| Inne miejsca | Cerkiew, amfiteatr przy Wzgórzu Abrahama, Ogródek Jordanowski, mur obronny z reliktami w jezdni, piwnice pod Wzgórzem Abrahama, dworzec PKS z pergolą, Dom Rzemiosła, św. Jan Nepomucen, Alejki Gomulickiego z popiersiem i muralem, Pomnik Pamięci Społeczności Żydowskiej |
 | Powódź 1979 | Suwak: Narew wylewa z koryta po terenie; woda także w kolegiacie; galeria zdjęć |
 | Zdjęcia | „Wtedy / Dziś” pod tym samym kadrem, album miasta, zdjęcia w kartach miejsc |
 | Aplikacja | Spacer i widok z góry, przewodnik podczas ładowania, „Co nowego”, dźwięk, karty obiektów, instalacja na telefonie (PWA), działanie bez sieci po wcześniejszym wczytaniu |
@@ -38,7 +38,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 7. Prawa do części zdjęć (powódź, muzeum, portale, archiwa, autorzy nieznani) – niepotwierdzone, a repozytorium jest publiczne.
 8. Czy ceglane pomieszczenie ze zdjęcia muzeum to podziemia pod wieżą ratuszową.
 9. Zamek: na którym skrzydle stoi frontonik ze zdjęcia z 1945 r. i czy to zdjęcie (zamek z dachem) jest sprzed pożaru.
-10. Które budynki przy Nowym Rynku nie istniały w latach 90. Dworzec: gdzie były drzwi na perony, gdzie stały latarnie i tablice reklamowe od ulicy, czy w 1979 r. płytki były już na ścianach; zdjęcia poczekalni z lat 90.
+10. Które budynki przy Nowym Rynku nie istniały w latach 90. Dworzec: gdzie stały latarnie i tablice reklamowe od ulicy, czy w 1979 r. płytki i pergola już były; gdzie w budynku stał stojak z tablicami kierunków, gdzie była klatka schodowa i toaleta (zdjęcia 15–18).
 11. Co stało w środku Ogródka Jordanowskiego.
 12. Powódź 1979: jaki poziom wody pasuje do którego zdjęcia oraz gdzie zrobiono zdjęcia 2, 4, 8, 11, 16–19, 21.
 13. Piwnice: za którym otworem sali w lessie (F) stoi niski ceglany murek z latarnią i ceglany łuk ze zdjęcia muzeum; w której części korytarzy zrobiono zdjęcia 01 i 09.
@@ -1086,6 +1086,21 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Jak sprawdzić**: `index.html?widok=dworzec#1995`, `?wejdz=dworzec#1995`, przycisk „Zobacz zdjęcia”.
 - **Sprawdzone** w przeglądarce bez karty graficznej: 1995 i 1979 z kilku stron, cała poczekalnia, ekran 390 × 700 (wnętrze: 16 rysowań na klatkę, ok. 10 tys. trójkątów). **Niesprawdzone**: prawdziwy telefon.
 
+**Dworzec PKS: poczekalnia pod pergolą i nowe zdjęcia (31.12.2026, prośba właściciela).** Właściciel dorzucił na Dysk 7 zdjęć i wyjaśnił: „zdjecie z murami lawkami i pergola to byla poczekalnia”.
+- **Pergola**: nowy plik `miasto/pergola.js`, lata 90. Kamienne filary, niski murek, belki, pnącza, pięć żółtych ławek, kosze. Osobne miejsce na mapie z kartą i zdjęciami. Miejsce policzone ze zdjęcia z lotu ptaka 04 (błąd na znanych punktach ok. 0,5 m; zdjęcie 05 z drugiej strony daje koniec łuku nawet kilka metrów dalej, ale samo jest mniej dokładne).
+- **Od strony stanowisk** (zdjęcie 13): drzwi na perony zaraz za kamiennym filarem (wcześniej w miejscu umownym), zegar i głośnik, napis „PUŁTUSK”, biały pas, żółte ławki, siatka w barierkach, barierki aż do pergoli, trzy latarnie peronu.
+- **W hali** (zdjęcie 14): tablica „Rozkład odjazdów”, górne okna i boazeria na ścianie wschodniej, „Zdjęcie stąd” przy tablicy.
+- **Zdjęcia**: galeria dworca ma 18 zdjęć (nowe 12–18, autor nieznany, prawa niepotwierdzone).
+- **Umowne**: ściana, przy której stała tablica (wywnioskowana z górnych okien), numery stanowisk i godziny na niej; miejsca ławek pod pergolą, początek pergoli przy skrzydle, ilość liści. Nowe zdjęcia są późniejsze niż lata 90.
+- **Pominięte**: żółta ścianka przy tablicy, stojak z tablicami kierunków, klatka schodowa, toaleta (nie wiadomo, gdzie były), napisy BAR, „Kwiaty” i reklamy w oknach (nie wiadomo, czy z lat 90.). W 1979 r. pergoli nie ma, bo nie widać jej na zdjęciu z 1974 r. Mały budynek na północny wschód od łuku pergoli jest z dzisiejszej mapy; na zdjęciach z lotu ptaka to miejsce zasłaniają drzewa.
+- **Jak sprawdzić**: `index.html?widok=pergola#1995`, `?widok=dworzec#1995`, `?wejdz=dworzec#1995`.
+- **Sprawdzone** w przeglądarce bez karty graficznej: pergola, strona od stanowisk, hala, 1979, galeria, ekran 390 × 700, przejście pod pergolą (filary zatrzymują). Szybkość tego samego widoku przed i po: 567 → 588 rysowań, 1,10 → 1,13 mln trójkątów, klatka 962 → 1067 ms (rysuje procesor, więc liczy się tylko różnica). **Niesprawdzone**: prawdziwy telefon.
+
+**Link do obiektu i roku w pasku przeglądarki (31.12.2026, prośba właściciela).** `miasto/miasto.js`: funkcje `adres` i `obiektPod`.
+- **Działanie**: kliknięcie w obiekt z listy miejsc (w bryłę albo w etykietę) otwiera opis i wpisuje do paska np. `?widok=dworzec#1995`. Wejście do środka daje `?wejdz=dworzec#1995`. Zmiana roku zmienia rok w linku; gdy obiektu w danym roku nie ma, zostaje sam rok. Przycisk widoku z góry czyści obiekt.
+- **Ograniczenia**: zwykłe domy bez opisu nie mają linku. Pojedyncze kliknięcie czeka 0,4 s, bo dwuklik to nadal podlot.
+- **Sprawdzone**: klik w bryłę dworca i wieży, klik w trawę i zwykły dom (nic się nie otwiera), zmiana roku, wejście do kina i wyjście, otwarcie strony z linku. **Niesprawdzone**: prawdziwy telefon.
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**
@@ -1096,7 +1111,7 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - Kamienic na Rynku teraz nie przerabiać; robić kolejne atrakcje i zabytki.
 - Gotowe i sprawdzone zmiany zawsze włączać na `main`.
 
-**Zrobione 31.12, jest na `main`**: dworzec PKS w latach 90. od nowa (z zewnątrz i poczekalnia), kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, piwnice pod Wzgórzem Abrahama od nowa, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
+**Zrobione 31.12, jest na `main`**: link do obiektu i roku w pasku przeglądarki, dworzec PKS w latach 90. od nowa (z zewnątrz, hala i poczekalnia pod pergolą), kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, piwnice pod Wzgórzem Abrahama od nowa, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
 
 **Pytania do właściciela**: lista w rozdziale [Czeka na właściciela](#czeka-na-właściciela).
 
