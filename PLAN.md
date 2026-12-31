@@ -1117,6 +1117,10 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Jak sprawdzić**: `?wejdz=dworzec#1995`, stanąć przy barze i nacisnąć „Zdjęcie stąd”.
 - **Sprawdzone** w przeglądarce bez karty graficznej: ten sam kadr, całe przejście ze schodami, ekran 390 × 700, ok. 53 rysowań i 26 tys. trójkątów. **Niesprawdzone**: prawdziwy telefon.
 
+**Praca prosto na `main` (31.12.2026).** Właściciel: nie tworzyć nowych gałęzi, wypychać na `main` (limit budowania na Vercelu). Zapisane w `CLAUDE.md`.
+- **Jak sprawdzić**: na GitHubie przy następnych pracach nie przybywa gałęzi `claude/*`.
+- **Niesprawdzone**: czy nowa sesja nie założy gałęzi sama, przed przeczytaniem tej zasady.
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**
@@ -1125,7 +1129,7 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - Środek kina „Narew” pomijamy: dalej go nie rozbudowujemy. To, co jest, zostaje na stronie; pytania o salę z kolumnami i o wnętrze z 1979 r. są zamknięte.
 - Piwnice pod Wzgórzem Abrahama: zrobione w nowym standardzie. Następne miejsce wskaże właściciel.
 - Kamienic na Rynku teraz nie przerabiać; robić kolejne atrakcje i zabytki.
-- Gotowe i sprawdzone zmiany zawsze włączać na `main`.
+- Gotowe i sprawdzone zmiany zawsze włączać na `main`, bez nowych gałęzi.
 
 **Zrobione 31.12, jest na `main`**: link do obiektu i roku w pasku przeglądarki, dworzec PKS w latach 90. od nowa (z zewnątrz, hala, dyspozytornia i poczekalnia pod pergolą), kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, piwnice pod Wzgórzem Abrahama od nowa, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
 
