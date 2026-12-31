@@ -1,0 +1,25 @@
+// „Co nowego”: pokazywane raz powracającym. Po większej zmianie dopisz wpis NA POCZĄTKU listy z nowym `id`.
+export const NOWE = [
+  { id: '2026-12-31', data: '31 grudnia 2026', lista: [
+    'Wejście do dzwonnicy i widok na miasto z okien przy dzwonach.',
+    'Odgłos kroków i płynniejszy spacer.',
+    'Targ na Rynku, detale kolegiaty, kominy na zamku.',
+    'Narew z trzcinami i łodziami, mosty z poręczami.',
+    'Przewodnik po aplikacji i nowe ikonki w menu.' ] },
+];
+const zapisz = () => { try { localStorage.setItem('nowe', NOWE[0].id); } catch { /* tryb prywatny */ } };
+export const widzial = zapisz; // nowy odwiedzający dostaje przewodnik, więc nowości ma już za sobą
+
+export function coNowego(tylkoNowe) {
+  if (document.getElementById('intro')) return;
+  let od = ''; try { od = localStorage.getItem('nowe') || ''; } catch { if (tylkoNowe) return; }
+  const wpisy = tylkoNowe ? NOWE.filter(w => w.id > od) : NOWE.slice(0, 3); if (!wpisy.length) return;
+  const w = document.createElement('div'); w.id = 'intro'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'iT');
+  w.innerHTML = '<section><button id="iX" aria-label="Zamknij">✕</button><h2 id="iT">Co nowego</h2><div></div><nav><small></small><button id="iD">Zamknij</button></nav></section>';
+  const t = w.querySelector('div');
+  for (const e of wpisy) { const d = document.createElement('p'), ul = document.createElement('ul'); d.textContent = e.data; for (const x of e.lista) ul.append(Object.assign(document.createElement('li'), { textContent: x })); t.append(d, ul); }
+  document.body.append(w); document.body.classList.add('intro'); zapisz();
+  const koniec = () => { w.remove(); document.body.classList.remove('intro'); removeEventListener('keydown', klawisz, true); };
+  const klawisz = e => { e.stopPropagation(); if (e.key === 'Escape') koniec(); };
+  w.querySelector('#iX').onclick = w.querySelector('#iD').onclick = koniec; addEventListener('keydown', klawisz, true); w.querySelector('#iD').focus();
+}

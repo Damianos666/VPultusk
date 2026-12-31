@@ -706,3 +706,10 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Uwaga**: trzciny i łodzie to dekoracja wyliczona z kształtu terenu, nie rekonstrukcja. Mostów nie porównano ze zdjęciami.
 
 **Niesprawdzone**: prawdziwy telefon.
+
+### 2026-12-31 (cd.) — Okienko „Co nowego”
+**Zrobione**: powracający widzą raz listę zmian; nowi dostają tylko przewodnik. Lista jest też w menu → „Co nowego”. Treść w `miasto/nowe.js`: po większej zmianie dopisać wpis na początku listy z nowym `id` (data).
+
+**Jak sprawdzić**: menu → „Co nowego”.
+
+**Niesprawdzone**: prawdziwy telefon.
