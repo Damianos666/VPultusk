@@ -4,7 +4,9 @@ import * as T from './vendor/three.min.js';
 import { material, zloz } from './faktury.js';
 
 // środek lica frontu i kierunek wzdłuż ulicy (mapa: x na wschód, y na północ)
-export const SYNAGOGA = { x: -77.7, y: -89.3, u: [.775, -.631], W: 16, D: 22, H: 9 };
+export const SYNAGOGA = { x: -77.7, y: -89.3, u: [.775, -.631], W: 16, D: 30, H: 9 };
+// okna boczne w dwóch grupach po trzy (zdjęcie bocznej ściany z ok. 1960 r.): odległość od środka ściany, plus = ku ulicy
+export const OKNA_BOK = [-11.65, -7.8, -3.95, 3.7, 7.6, 11.5];
 const { x: X0, y: Y0, u: U, W, D, H: HW } = SYNAGOGA, N = [U[1], -U[0]]; // w głąb działki (od ulicy na południowy zachód)
 // punkt mapy -> [wzdłuż frontu, w głąb]
 const lok = (x, y) => [(x - X0) * U[0] + (y - Y0) * U[1], (x - X0) * N[0] + (y - Y0) * N[1]];
@@ -81,8 +83,8 @@ export function synagoga(H, R) {
   front.pudlo(0, 4.98, .16, 3, .18, .38, GZYMS); front.pudlo(0, 5.12, .2, 3.14, .1, .46, GZYMS);
   for (const [i, da] of [[0, 2.3], [1, 2.7]]) front.pudlo(0, .14 - i * .1, .25 + i * .3, da, .12, .45, COKOL); // schodki
 
-  // ściany boczne: rząd wysokich okien łukowych na piętrze; tył: dwa okna
-  for (const s of [lewa, prawa]) { const a = Array.from({ length: 6 }, (_, i) => -D / 2 + 4.6 + i * 2.95); mur(s, a.map(q => luk(q, 1.2, 4.9, 7.6))); a.forEach(q => oknoLuk(s, q, 1.2, 4.9, 7.6)); }
+  // ściany boczne: dwie grupy po trzy wysokie okna łukowe na piętrze; tył: dwa okna
+  for (const s of [lewa, prawa]) { const a = OKNA_BOK.map(q => s === lewa ? q : -q); mur(s, a.map(q => luk(q, 1.5, 4.9, 7.6))); a.forEach(q => oknoLuk(s, q, 1.5, 4.9, 7.6)); }
   mur(tyl, [-3.6, 3.6].map(a => luk(a, 1.3, 4.9, 7.6))); for (const a of [-3.6, 3.6]) oknoLuk(tyl, a, 1.3, 4.9, 7.6);
   lewa.pudlo(4.2, 1.15, .06, 1.1, 2.3, .08, DRZWI); lewa.pudlo(4.2, 2.42, .14, 1.5, .14, .3, GZYMS); // boczne wejście
 
@@ -99,7 +101,6 @@ export function synagoga(H, R) {
     s.pudlo(a, 6.65, wys / 2, sz, 3.5, wys, TYNK); s.pudlo(a, 4.92, wys / 2 + .02, sz + .14, .2, wys + .06, GZYMS); s.pudlo(a, 8.26, wys / 2 + .02, sz + .18, .2, wys + .08, GZYMS);
   };
   for (const a of [-1, 1]) { pilaster(front, a * (W / 2 - .45), .9); pilaster(front, a * 2.35, .62); pilaster(front, a * 6.75, .42, .1); for (const s of [lewa, prawa]) pilaster(s, a * (D / 2 - .45), .9); pilaster(tyl, a * (W / 2 - .45), .9); }
-  for (const s of [lewa, prawa]) pilaster(s, -D / 2 + 3.1, .5, .1);
 
   // trójkątny szczyt nad częścią środkową
   const SZ = 2.75, H0 = 9.03, H1 = 10.75;

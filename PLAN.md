@@ -44,7 +44,6 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 13. Piwnice: za którym otworem sali w lessie (F) stoi niski ceglany murek z latarnią i ceglany łuk ze zdjęcia muzeum; w której części korytarzy zrobiono zdjęcia 01 i 09.
 14. Mural „Moja rzeka”: co jest we wnękach zasłoniętych na zdjęciu z malowania; jak daleko na północ idzie żelazny płot przy alei.
 15. Przejrzeć litery A–E i daty w kartach obiektów (nadał je Claude).
-16. Synagoga: czy wydłużyć ją z 22 do ok. 30 m i ułożyć okna boczne w dwie grupy po trzy, jak na zdjęciu z ok. 1960 r.
 
 Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
 
@@ -1068,6 +1067,13 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Powód**: źródło mówi, że stała w miejscu dzisiejszych numerów 12 i 14, a w modelu stoi na działce numeru 14. Mapa M. Srebro potwierdza kolejność od al. Polonii: narożnik (1), synagoga (2), mykwa (4), za nimi bejt midrasz (3); nie ma skali.
 - **Zrobione**: dom gminy, bejt midrasz, mykwa i szkoła przy Kotlarskiej 4 opisane w tekście synagogi (1939), bez brył. Mapa dodana do zdjęć synagogi (11 pozycji).
 - **Jak sprawdzić**: `index.html?widok=synagoga#1939`. **Sprawdzone** w przeglądarce na 390 × 700. **Niesprawdzone**: prawdziwy telefon.
+
+**Synagoga wydłużona do 30 m (31.12.2026, decyzja właściciela).**
+- **Zrobione**: długość 22 → 30 m w głąb działki, front się nie ruszył. Okna boczne w dwóch grupach po trzy, szerokość 1,5 m; bez pilastra przy tylnym narożniku, bo zdjęcie go nie pokazuje. Podstawa: zdjęcie bocznej ściany z ok. 1960 r. (`y3` w albumie). Długość policzona z proporcji do wysokości 9 m, błąd do kilku metrów.
+- **Wnętrze** wydłużone tak samo (okna i długość z `synagoga.js`): bima na środku, 15 rzędów ławek, 7 świeczników. Sprzęty nadal hipotetyczne.
+- **Skutek**: w latach 1875–1945 znika mały dom z dzisiejszej mapy za synagogą, bo wchodził w jej obrys. Boczne drzwi zostały, choć na zdjęciu z ok. 1960 r. ich nie widać.
+- **Jak sprawdzić**: `index.html?widok=synagoga#1939`, `?wejdz=synagoga#1914`; zdjęcie do porównania pod „Zobacz zdjęcia”.
+- **Sprawdzone** w przeglądarce: bok i front 1939, 1945, wnętrze. **Niesprawdzone**: prawdziwy telefon.
 
 ## Stan prac na koniec 31.12.2026
 

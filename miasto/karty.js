@@ -30,7 +30,7 @@ export const KARTY = {
   },
   synagoga: {
     os: [['1875', 'budowa'], ['II wojna światowa', 'zniszczona'], ['ok. 1970', 'rozbiórka']],
-    detale: [['A', 'Front i okna (zdjęcia)'], ['A', 'Układ okien i drzwi od środka (zdjęcie ruiny zimą)'], ['B', 'Prosta sala bez malowideł; ławki, pulpity, stoły i szafa na zwoje (Księga pamięci Pułtuska)'], ['C', 'Babiniec nad wejściem (ślad stropu na zdjęciu ruiny)'], ['C', 'Bima pośrodku sali (jak w podobnych synagogach)'], ['B', 'Dom gminy, bejt midrasz i mykwa obok: tylko w opisie (rysunki i mapa z Księgi pamięci)'], ['D', 'Wymiary, strop i barwy'], ['E', 'Kształt sprzętów i świeczników']],
+    detale: [['A', 'Front i okna (zdjęcia)'], ['A', 'Układ okien i drzwi od środka (zdjęcie ruiny zimą)'], ['A', 'Okna boczne w dwóch grupach po trzy (zdjęcie z ok. 1960)'], ['C', 'Długość ok. 30 m (szacunek z tego samego zdjęcia)'], ['B', 'Prosta sala bez malowideł; ławki, pulpity, stoły i szafa na zwoje (Księga pamięci Pułtuska)'], ['C', 'Babiniec nad wejściem (ślad stropu na zdjęciu ruiny)'], ['C', 'Bima pośrodku sali (jak w podobnych synagogach)'], ['B', 'Dom gminy, bejt midrasz i mykwa obok: tylko w opisie (rysunki i mapa z Księgi pamięci)'], ['D', 'Wymiary, strop i barwy'], ['E', 'Kształt sprzętów i świeczników']],
   },
   pomnikzyd: {
     os: [['1939', 'wypędzenie Żydów z Pułtuska'], ['2004', 'odsłonięcie pomnika']],

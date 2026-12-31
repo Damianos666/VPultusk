@@ -2,6 +2,7 @@
 // kino – według zdjęć Mazovia Warsaw Film Commission i pultusk.pl (2021): okładziny foyer, sala, fotele, balkon, scena. Wymiary i układ foyer przybliżone.
 // synagoga – układ okien i drzwi ze zdjęcia ruiny od środka, wyposażenie z opisu w Księdze pamięci Pułtuska (JewishGen, s. 88–92):
 //   prosta sala bez malowideł, pulpity, ławki, stoły i szafa ołtarzowa. Zdjęcia z wyposażeniem nie znaleziono: kształt sprzętów, bima, babiniec i strop są hipotezą.
+import { SYNAGOGA, OKNA_BOK } from './synagoga.js';
 import * as T from './vendor/three.min.js';
 import { h01 } from './bryly.js';
 import { faktura } from './dom.js';
@@ -142,7 +143,7 @@ function salaKina({ scena, M, S, swieci, siatka, box, stop, kopie, ksztalt, swia
 // ---------- synagoga ----------
 // Układ: x w prawo dla wchodzącego, z ku ulicy; drzwi przy z = 0, ściana wschodnia modelu z aron ha-kodesz przy z = -D.
 function salaSynagogi({ scena, M, S, swieci, siatka, box, stop, ksztalt, swiatlo }) {
-  const B = 7.45, D = 20.9, WYS = 8.5, BAB = 4.35, GL = 4.4; // pół szerokości, głębokość, wysokość, poziom i głębokość babińca
+  const B = 7.45, D = SYNAGOGA.D - 1.1, WYS = 8.5, BAB = 4.35, GL = 4.4; // pół szerokości, głębokość, wysokość, poziom i głębokość babińca
   scena.background = new T.Color(0x9fb4c4);
   // materiały z mapami barwy, wypukłości i chropowatości; mosiądz i lakierowane drewno odbijają uproszczone wnętrze
   const env = S(plotno(256, 128, c => { const g = c.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#8a7250'); g.addColorStop(.42, '#e6dcc6'); g.addColorStop(.62, '#8b7658'); g.addColorStop(1, '#2c1f15'); c.fillStyle = g; c.fillRect(0, 0, 256, 128); c.fillStyle = '#fff'; for (let i = 0; i < 8; i++) c.fillRect(10 + i * 32, 34, 8, 24); })); env.mapping = T.EquirectangularReflectionMapping;
@@ -161,12 +162,12 @@ function salaSynagogi({ scena, M, S, swieci, siatka, box, stop, ksztalt, swiatlo
   const front = sciana(2 * B, [0, 0, 0], Math.PI, [...[-4.55, 4.55].flatMap(a => [{ a, w: 1.6, y0: 1.55, y1: 3.3 }, { a, w: 1.5, y0: 4.95, y1: 7.45, luk: 1 }]), { a: 0, kolo: .8, y: 6.75 }, { a: 0, w: 1.96, y0: .02, y1: 3.4, drzwi: 1 }]);
   box(-.98, .98, 0, 3.4, -.38, -.3, drewno, front); for (const a of [-.49, .49]) for (const [y, h] of [[.3, .8], [1.3, 1.1], [2.55, .7]]) box(a - .33, a + .33, y, y + h, -.3, -.25, ciemne, front); box(-.02, .02, 0, 3.4, -.3, -.23, ciemne, front);
   sciana(2 * B, [0, 0, -D], 0, [-3.6, 3.6].map(a => ({ a, w: 1.3, y0: 4.9, y1: 7.6, luk: 1 }))); // okna boczne jak na elewacji
-  const bok = Array.from({ length: 6 }, (_, i) => -11 + 4.6 + i * 2.95 + .55); sciana(D, [-B, 0, -D / 2], Math.PI / 2, bok.map(a => ({ a: -a + .0, w: 1.2, y0: 4.9, y1: 7.6, luk: 1 })).filter(q => Math.abs(q.a) < D / 2 - .7)); sciana(D, [B, 0, -D / 2], -Math.PI / 2, bok.map(a => ({ a, w: 1.2, y0: 4.9, y1: 7.6, luk: 1 })).filter(q => Math.abs(q.a) < D / 2 - .7));
+  for (const s of [-1, 1]) sciana(D, [s * B, 0, -D / 2], -s * Math.PI / 2, OKNA_BOK.map(a => ({ a: s * a, w: 1.5, y0: 4.9, y1: 7.6, luk: 1 })));
   // babiniec nad wejściem: na zdjęciu ruiny widać ślad stropu między rzędami okien
   box(-B, B, BAB - .25, BAB, -GL, 0, drewno); box(-B, B, BAB - .3, BAB + .1, -GL - .12, -GL, ciemne); box(-B, B, BAB + 1.02, BAB + 1.12, -GL - .1, -GL + .02, ciemne); for (let x = -B + .15; x < B; x += .19) box(x - .025, x + .025, BAB, BAB + 1.05, -GL - .07, -GL - .02, drewno);
   for (const x of [-4.4, -1.6, 1.6, 4.4]) { siatka(S(new T.CylinderGeometry(.11, .13, BAB - .25, 14)), drewno, [x, (BAB - .25) / 2, -GL + .12]); box(x - .2, x + .2, 0, .25, -GL - .08, -GL + .32, ciemne); stop(x - .16, x + .16, -GL - .05, -GL + .28); }
   // bima pośrodku: podest, balustrada, stół do czytania
-  const ZB = -10.6, R = 1.75; box(-R, R, 0, .22, ZB - R, ZB + R, ciemne); box(-R + .22, R - .22, .22, .42, ZB - R + .22, ZB + R - .22, drewno); stop(-R, R, ZB - R, ZB + R);
+  const ZB = -14.6, R = 1.75; box(-R, R, 0, .22, ZB - R, ZB + R, ciemne); box(-R + .22, R - .22, .22, .42, ZB - R + .22, ZB + R - .22, drewno); stop(-R, R, ZB - R, ZB + R);
   for (const s of [-1, 1]) { for (const z of [-1, 1]) { const x = s * (R - .32), q = ZB + z * (R - .32); box(x - .07, x + .07, .42, 1.62, q - .07, q + .07, ciemne); siatka(S(new T.SphereGeometry(.1, 12, 8)), mosiadz, [x, 1.71, q]); }
     const x = s * (R - .32); box(x - .04, x + .04, 1.36, 1.44, ZB - R + .32, ZB + R - .32, ciemne); for (let i = 0; i < 12; i++) box(x - .02, x + .02, .42, 1.38, ZB - 1.3 + i * .236 - .02, ZB - 1.3 + i * .236 + .02, drewno);
     for (const a of [-1, 1]) { const z = ZB + s * (R - .32); box(a < 0 ? -R + .32 : .5, a < 0 ? -.5 : R - .32, 1.36, 1.44, z - .04, z + .04, ciemne); for (let i = 0; i < 4; i++) { const t = a * (.55 + i * .25); box(t - .02, t + .02, .42, 1.38, z - .02, z + .02, drewno); } } }
@@ -180,12 +181,12 @@ function salaSynagogi({ scena, M, S, swieci, siatka, box, stop, ksztalt, swiatlo
   siatka(S(new T.CylinderGeometry(.012, .012, 2.9, 6)), mosiadz, [0, 6.95, Z + 1.7]); siatka(S(new T.CylinderGeometry(.14, .07, .22, 14)), mosiadz, [0, 5.45, Z + 1.7]); siatka(S(new T.SphereGeometry(.07, 10, 8)), swieci({ color: 0xff9a5a }), [0, 5.62, Z + 1.7]);
   // ławki z pulpitami, twarzą do aronu; stoły pod ścianami
   const lawka = (x0, x1, z) => { box(x0, x1, .42, .48, z - .2, z + .2, drewno); box(x0, x1, .48, 1, z + .18, z + .23, drewno); for (const x of [x0 + .04, (x0 + x1) / 2, x1 - .04]) box(x - .035, x + .035, 0, .98, z - .2, z + .2, ciemne); const p = box(x0, x1, .98, 1.02, z - .82, z - .48, drewno); p.rotation.x = .28; box(x0, x1, .15, .95, z - .8, z - .77, drewno); for (const x of [x0 + .04, x1 - .04]) box(x - .03, x + .03, 0, .95, z - .8, z - .5, ciemne); };
-  for (const s of [-1, 1]) { const a = s < 0 ? -5.9 : 2.5, b = a + 3.4; for (let i = 0; i < 9; i++) lawka(a, b, -6 - i * 1.3); stop(a, b, -6 - 8 * 1.3 - .85, -5.75);
+  for (const s of [-1, 1]) { const a = s < 0 ? -5.9 : 2.5, b = a + 3.4; for (let i = 0; i < 15; i++) lawka(a, b, -6 - i * 1.3); stop(a, b, -6 - 14 * 1.3 - .85, -5.75);
     const x0 = s < 0 ? -B + .35 : B - 1.75; box(x0, x0 + 1.4, .74, .8, -3.6, -1, drewno); for (const x of [x0 + .1, x0 + 1.3]) for (const z of [-3.5, -1.1]) box(x - .05, x + .05, 0, .74, z - .05, z + .05, ciemne); stop(x0, x0 + 1.4, -3.6, -1); for (let i = 0; i < 3; i++) { const k = box(x0 + .35, x0 + .75, .8, .83 + i * .02, -3.1 + i * .8, -2.82 + i * .8, i % 2 ? zaslona : ciemne); k.rotation.y = i * .3 - .2; } }
   // świeczniki wiszące
   const swiecznik = (x, z, y, sw = 1) => { siatka(S(new T.CylinderGeometry(.015, .015, WYS - y, 6)), mosiadz, [x, (WYS + y) / 2, z]); siatka(S(new T.SphereGeometry(.15, 14, 10)), mosiadz, [x, y - .2, z]); const t = siatka(S(new T.TorusGeometry(.55, .022, 6, 28)), mosiadz, [x, y, z]); t.rotation.x = Math.PI / 2; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, X = x + Math.cos(a) * .55, Q = z + Math.sin(a) * .55; siatka(S(new T.CylinderGeometry(.02, .02, .2, 6)), papier, [X, y + .12, Q]); siatka(S(new T.SphereGeometry(.03, 8, 6)), plomien, [X, y + .26, Q]).scale.y = 1.7; const r = box(x, x + 1, y - .13, y - .1, z - .012, z + .012, mosiadz); r.scale.x = .55; r.position.set(x + Math.cos(a) * .275, y - .08, z + Math.sin(a) * .275); r.rotation.y = -a; } if (sw) swiatlo(0xffcf90, 14, 14, [x, y + .3, z]); };
-  swiecznik(0, ZB, 4.3); for (const s of [-1, 1]) { swiecznik(s * 4.2, -8, 4.2, 0); swiecznik(s * 4.2, -14.5, 4.2, 0); } swiatlo(0xffcf90, 16, 14, [0, 4.6, -15.5]); swiatlo(0xffd9a0, 5, 7, [0, 3.2, -2.2]);
+  swiecznik(0, ZB, 4.3); for (const s of [-1, 1]) for (const z of [-8, ZB, -21.4]) swiecznik(s * 4.2, z, 4.2, 0); swiatlo(0xffcf90, 16, 14, [0, 4.6, -23.5]); swiatlo(0xffd9a0, 5, 7, [0, 3.2, -2.2]);
   scena.add(new T.HemisphereLight(0xeaf2fa, 0x7a6248, 1.35)); const sl = new T.DirectionalLight(0xfff3dc, .8); sl.position.set(6, 9, 4); scena.add(sl);
   return { tytul: 'Synagoga', start: { x: 0, y: 1.6, yaw: 0, pit: .04 }, obszar: [[-B, B, -D, 0]], rzut: [-B, B, -D, 0], poziom: () => 0, gdzie: st => 'Synagoga przy Kotlarskiej',
-    tekst: 'Okna i drzwi odtworzono ze zdjęcia ruiny od środka. Księga pamięci Pułtuska mówi o prostej sali bez malowideł, z ławkami, pulpitami i szafą na zwoje Tory. Zdjęcia wyposażenia nie ma, więc kształt sprzętów, bima i babiniec to hipoteza.' };
+    tekst: 'Okna i drzwi odtworzono ze zdjęć ruiny; długość sali (ok. 29 m) oszacowano ze zdjęcia bocznej ściany. Księga pamięci Pułtuska mówi o prostej sali bez malowideł, z ławkami, pulpitami i szafą na zwoje Tory. Zdjęcia wyposażenia nie ma, więc kształt sprzętów, bima i babiniec to hipoteza.' };
 }
