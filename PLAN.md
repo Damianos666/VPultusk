@@ -831,3 +831,8 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Zrobione**: mur od mostu na Podzamczu przez róg przy kaplicy, wzdłuż Słowackiego i Gajkowicza aż do kładki przez Narew (według właściciela: „od Podzamcza mostku do kładki”, zdjęcie mapy). Przerwy na ścieżkach.
 
 **Niepotwierdzone**: strona, którą idzie (zachodnia i południowa granica parku), oraz wygląd na tym odcinku (przyjąłem taki sam mur jak od frontu).
+
+### 2026-12-31 (cd.) — przystań
+**Zrobione** (od 2000 r.): pomosty i zacumowane łodzie w dwóch zatokach pod zamkiem, karta „Przystań nad Narwią”. Plik `miasto/przystan.js`.
+
+**Przykładowe**: układ pomostów i łodzie – nie ma zdjęć z bliska; miejsce według zdjęcia satelitarnego przysłanego przez właściciela. Od kiedy przystań istnieje – niesprawdzone.

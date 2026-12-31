@@ -18,6 +18,8 @@ export const NOWE = [
     'Strona wczytuje się wyraźnie szybciej.',
     'Samochodów jest mniej i wyglądają porządniej.',
     'Przy Domu Polonii stoją mur od ulicy, drewniany płot i żelazna bramka.',
+    'Ogrodzenie biegnie dookoła parku aż do kładki.',
+    'Pod zamkiem jest przystań z pomostami i łodziami.',
     'W średniowiecznym grodzie uważaj: mieszkańcy nie lubią obcych, a ktoś przy bramie ma do Ciebie prośbę.' ] },
 ];
 const zapisz = () => { try { localStorage.setItem('nowe', NOWE[0].id); } catch { /* tryb prywatny */ } };
