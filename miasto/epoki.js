@@ -75,7 +75,7 @@ export const MIEJSCA = {
     t: 'Kamień węgielny położono w 1903 roku, świątynię poświęcono w 1905, a w 1925 rozebrano. Cegła posłużyła do budowy miejskiej rzeźni. Bryłę odtworzono ze zdjęć; wymiary są oszacowane, a barwy przypuszczalne.', r: {} },
   ogrodek: { n: 'Ogródek Jordanowski', p: [-45, -68, 9], kam: [62, 30, -1.05], lata: [1939, 1999],
     t: 'Ogródek po drugiej stronie Kotlarskiej, na wprost synagogi. Płot, drzewa i ławki według zdjęć z lat 60.; ich rozstawienie jest umowne, a granica wzięta z dzisiejszych alejek.', r: {} },
-  gomulicki: { n: 'Alejki i popiersie Gomulickiego', gal: 'stare:gomulicki', p: [-267.1, 34.8, 4], kam: [15, 3.5, 3.3], lata: [1974, 2100],
+  gomulicki: { n: 'Alejki i popiersie Gomulickiego', gal: 'stare:gomulicki', p: [-259.5, 17.9, 4], kam: [15, 3.5, 1.75], lata: [1974, 2100],
     t: 'Aleja nad kanałem nosi imię Wiktora Gomulickiego od 1959 r. Popiersie dłuta Leona Machowskiego ufundowali rzemieślnicy powiatu pułtuskiego; odsłonięto je 19 lipca 1974 r. Gomulicki (1848–1919), poeta i prozaik, chodził do szkoły w Pułtusku i opisał ją we „Wspomnieniach niebieskiego mundurka”. Napis na cokole: „Poeta, prozaik, piewca Warszawy i Pułtuska”.',
     r: { 1979: 'Zdjęcie z powodzi pokazuje popiersie z basztą w tle.', 1995: 'Wygląd alejek w latach 90. nie jest ustalony.', 2026: 'W 2019 r. bulwary zmodernizowano: nowe płyty, róże, ławki i stylowe latarnie.' } },
   nepomucen: { n: 'Św. Jan Nepomucen', gal: 'stare:nepomucen', p: [-235.5, -26.4, 6], kam: [13, 6, 4.05], lata: [2000, 2100],

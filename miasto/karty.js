@@ -6,7 +6,7 @@ export const SKALA = { A: 'dokument, zdjęcie lub wykopaliska', B: 'kilka zgodny
 export const KARTY = {
   mury: {
     os: [['1508 – lata 40. XVI w.', 'budowa muru z bramami i basztami'], ['pocz. XVII w.', 'rozbiórka bramy na Benedyktyńskiej'], ['1597', 'remont'], ['XVIII w.', 'częściowa rozbiórka'], ['1818', 'ostateczna rozbiórka'], ['1960–61', 'rekonstrukcja baszty'], ['1979–80', 'wykopaliska'], ['2020', 'relikty bramy przy Świętojańskiej']],
-    detale: [['A', 'Baszta: miejsce i obrys (OpenStreetMap), forma, nisze i blanki (karta zabytku z 2013 r., zdjęcia)'], ['C', 'Mur graniczny przy baszcie: kierunek i długość (ze zdjęć)'], ['A', 'Cegła, kamienny fundament, wnęki z łukami (wykopaliska 1979–80)'], ['B', 'Przebieg od Benedyktyńskiej przez basztę do bramy głównej'], ['B', 'Grubość 1,4 m i wysokość 6,3 m (odcinek przy zakrystii)'], ['D', 'Odcinek południowy i jego baszta'], ['E', 'Wygląd bramy i zwieńczenie muru'], ['E', 'Położenie mozaiki w jezdni co do metra']],
+    detale: [['A', 'Baszta: miejsce i obrys (OpenStreetMap), forma, nisze i blanki (karta zabytku z 2013 r., zdjęcia)'], ['B', 'Mur kościelny i mury od strony alejek: miejsce według granic działek 142/2 i 140/1 oraz zdjęć'], ['A', 'Cegła, kamienny fundament, wnęki z łukami (wykopaliska 1979–80)'], ['B', 'Przebieg od Benedyktyńskiej przez basztę do bramy głównej'], ['B', 'Grubość 1,4 m i wysokość 6,3 m (odcinek przy zakrystii)'], ['D', 'Odcinek południowy i jego baszta'], ['E', 'Wygląd bramy i zwieńczenie muru'], ['E', 'Położenie mozaiki w jezdni co do metra']],
   },
   wieza: {
     os: [['XV w.', 'czworoboczna dolna część'], ['XV/XVI w.', 'ośmioboczne piętra, ponad 30 m'], ['1782', 'pożar'], ['1964', 'Muzeum Regionalne']],

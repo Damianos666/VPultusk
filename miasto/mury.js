@@ -46,7 +46,10 @@ export function mury(g, H, R) {
     g.cert = .5;
     for (const [c, h] of [[ZAKR, 3.2], [BRAMA, 4.2]]) { const u = [c[0] - BASZTA[0], c[1] - BASZTA[1]], l = Math.hypot(...u), P = d => [BASZTA[0] + u[0] / l * d, BASZTA[1] + u[1] / l * d];
       if (R >= 1960) continue; if (c === ZAKR) przeslo(g, H, P(11), P(3.5), h); else przeslo(g, H, P(3.5), P(11), h); }
-    if (R >= 1960) parkan(g, H, [-240.6, 32.9], [-229.6, 33.2]); // od baszty na wschód, do narożnika sąsiedniego domu: kierunek ze zdjęć M01-M03 i karty
+    if (R >= 1960) { // „mur wytyczający od pd.-wsch. własność kościelną” (karta zabytku): wzdłuż granicy działki 142/2, do narożnika sąsiedniego domu
+      parkan(g, H, { p: [-240.4, 33.3], q: [-228.9, 41.9], ile: 5, W: 2.6, luk: 1.65 }, ['mur_cegla', CEG], ['mur_cegla', CEG]);
+      for (const m of MURY_ALEJEK) parkan(g, H, m, ['tynk', BIEL], ['tynk', BIEL]);
+    }
   }
   baszta(g, H, R);
 }
@@ -133,17 +136,23 @@ function basztaPld(g, H) {
     if (i % 3 === 1) g.panel('mur_cegla', r[0], r[1], Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]) / 2, .18, z + 6.2, z + 7.3, OTW, 0, .03); }
 }
 
-/** Mur graniczny przy baszcie (zdjęcia z 2012 i 2020 r.): od alejek otynkowany, od kościoła ceglany, po obu stronach łukowe wnęki, u góry daszek. */
-function parkan(g, H, p, q) {
+/** Mury od strony alejek, przy baszcie: niski z trzema arkadami i wyższy przed domem (granica działki placu 140/1, zdjęcia z 2020 i 2022 r.). Na nich jest mural. */
+export const MURY_ALEJEK = [{ p: [-241.5, 31.6], q: [-239.9, 25.9], ile: 3, W: 2.75, luk: 1.75 }, { p: [-240, 25.7], q: [-234.5, 17.9], ile: 4, W: 4.1, luk: 1.75 }];
+export const arkada = (m, H) => { const l = Math.hypot(m.q[0] - m.p[0], m.q[1] - m.p[1]); return { l, u: [(m.q[0] - m.p[0]) / l, (m.q[1] - m.p[1]) / l], z: Math.min(H(...m.p), H(...m.q)) - .2, m: l / m.ile, fi: .5, F: .24, B: .1, dol: .35, gora: m.luk + .5 }; };
+
+/** Mur z łukowymi wnękami po obu stronach. prawa, lewa: materiał i kolor lica patrząc od p do q; daszek jednospadowy. */
+function parkan(g, H, mur, prawa, lewa) {
   g.cert = .5;
-  const l = Math.hypot(q[0] - p[0], q[1] - p[1]), u = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], z = Math.min(H(...p), H(...q)) - .2, W = 2.75, ile = Math.round(l / 2.9), m = l / ile, fi = .5, N = 8;
-  const P = (s, d, h) => [p[0] + u[0] * s - u[1] * d, z + h, -(p[1] + u[1] * s + u[0] * d)], luk = (t, s0, s1) => 1.75 + .5 * Math.sin((t - s0) / (s1 - s0) * Math.PI);
-  for (const [st, mat, kol, cien] of [[-1, 'tynk', BIEL, [.8, .78, .74]], [1, 'mur_cegla', CEG, [.84, .78, .75]]]) for (let i = 0; i < ile; i++) {
-    const s0 = i * m + fi / 2, s1 = (i + 1) * m - fi / 2, F = st * .24, B = st * .1, pole = (a, b, h0, h1, d = F, k = kol) => g.poly(mat, st < 0 ? [P(a, d, h0), P(b, d, h0), P(b, d, h1), P(a, d, h1)] : [P(b, d, h0), P(a, d, h0), P(a, d, h1), P(b, d, h1)], null, null, k);
-    pole(i * m, s0, 0, W); pole(s1, (i + 1) * m, 0, W); pole(s0, s1, 0, .35); pole(s0, s1, .35, 2.25, B, cien);
-    g.poly(mat, [P(s0, F, .35), P(s1, F, .35), P(s1, B, .35), P(s0, B, .35)], null, null, kol); for (const s of [s0, s1]) g.poly(mat, [P(s, F, .35), P(s, B, .35), P(s, B, 1.75), P(s, F, 1.75)], null, null, cien);
+  const { p, ile, W } = mur, { l, u, z, m, fi, F: gr, B: gl, dol, gora } = arkada(mur, H), N = 8;
+  const P = (s, d, h) => [p[0] + u[0] * s - u[1] * d, z + h, -(p[1] + u[1] * s + u[0] * d)], luk = (t, s0, s1) => mur.luk + .5 * Math.sin((t - s0) / (s1 - s0) * Math.PI);
+  for (const [st, [mat, kol]] of [[-1, prawa], [1, lewa]]) for (let i = 0; i < ile; i++) {
+    const cegla = mat === 'mur_cegla', cien = kol.map(v => v * (cegla ? .7 : .84)), s0 = i * m + fi / 2, s1 = (i + 1) * m - fi / 2, F = st * gr, B = st * gl, pole = (a, b, h0, h1, d = F, k = kol) => g.poly(mat, st < 0 ? [P(a, d, h0), P(b, d, h0), P(b, d, h1), P(a, d, h1)] : [P(b, d, h0), P(a, d, h0), P(a, d, h1), P(b, d, h1)], null, null, k);
+    if (cegla) for (let k = 0; k < N * 2; k++) { const t = k / (N * 2), e = 1 / (N * 2), a = s0 + (s1 - s0) * t, b = s0 + (s1 - s0) * (t + e) - .02, G = F + st * .02; g.poly(mat, [P(a, G, luk(a, s0, s1)), P(b, G, luk(b, s0, s1)), P(b, G, luk(b, s0, s1) + .24), P(a, G, luk(a, s0, s1) + .24)], null, null, k % 3 ? [1.1, 1, .95] : [.75, .66, .62]); } // łuk z cegieł na rąb
+    pole(i * m, s0, 0, W); pole(s1, (i + 1) * m, 0, W); pole(s0, s1, 0, dol); pole(s0, s1, dol, gora, B, cien);
+    g.poly(mat, [P(s0, F, dol), P(s1, F, dol), P(s1, B, dol), P(s0, B, dol)], null, null, kol); for (const s of [s0, s1]) g.poly(mat, [P(s, F, dol), P(s, B, dol), P(s, B, mur.luk), P(s, F, mur.luk)], null, null, cien);
     for (let k = 0; k < N; k++) { const a = s0 + (s1 - s0) * k / N, b = s0 + (s1 - s0) * (k + 1) / N, ha = luk(a, s0, s1), hb = luk(b, s0, s1); g.poly(mat, st < 0 ? [P(a, F, ha), P(b, F, hb), P(b, F, W), P(a, F, W)] : [P(b, F, hb), P(a, F, ha), P(a, F, W), P(b, F, W)], null, null, kol); g.poly(mat, [P(a, F, ha), P(b, F, hb), P(b, B, hb), P(a, B, ha)], null, null, cien); }
   }
+  for (const s of [0, l]) g.poly(prawa[0], [P(s, -gr, 0), P(s, gr, 0), P(s, gr, W), P(s, -gr, W)], null, null, prawa[1]);
   const D = [[-.36, W - .02], [-.36, W + .06], [.36, W + .3], [.36, W + .2]], kd = [.62, .5, .46]; D.forEach((a, i) => { const b = D[(i + 1) % 4]; g.poly('mur_cegla', [P(0, ...a), P(l, ...a), P(l, ...b), P(0, ...b)], null, null, kd); }); for (const s of [0, l]) g.poly('mur_cegla', D.map(a => P(s, ...a)), null, null, kd); // jednospadowy daszek
 }
 

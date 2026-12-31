@@ -82,3 +82,9 @@ Dodatkowo, gdy potrzebne: `gdzie` (tytuł zależny od miejsca), `przycisk` (`{ o
 1. `python3 -m http.server`, potem np. `index.html?wejdz=kino#2026`, `?wejdz=synagoga#1914`, `?widok=kino#1979`.
 2. W konsoli `__m` daje dostęp do sceny; `__m.gl.info.render` pokazuje liczbę rysowań na klatkę.
 3. Przejść całe wnętrze, sprawdzić ściany i sprzęty, wyjście, lata graniczne i mały ekran (390 × 700). Porównać ze zdjęciem.
+
+## Ustalanie miejsca ze zdjęcia
+
+1. Granica działki z Geoportalu (konektor) przeliczona na model: x = (dł. − 21,0915) · 111320 · cos 52,705°, y = (szer. − 52,705) · 111270.
+2. Na zdjęciu znaleźć 3–4 punkty o znanym miejscu (krawędzie baszty, narożnik płotu, koniec muru), policzyć kamerę metodą najmniejszych kwadratów, a z wysokości obiektu jego odległość.
+3. Sprawdzić widok modelu z policzonej kamery obok zdjęcia. Tak ustalono popiersie Gomulickiego.

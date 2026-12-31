@@ -34,7 +34,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 3. Czy budynek w kształcie podkowy na wschód od portu jest prawdziwy i co to jest.
 4. Ogrodzenie wzdłuż parku: czy strona i wygląd się zgadzają.
 5. Zdjęcia z poziomu ziemi: port i łodzie, mural przy baszcie.
-6. Położenie popiersia Gomulickiego i przedwojennego Nepomucena.
+6. Położenie przedwojennego Nepomucena. (Popiersie Gomulickiego ustalone ze zdjęcia M02, dokładność ok. 2 m.)
 7. Prawa do części zdjęć (powódź, muzeum, portale, archiwa, autorzy nieznani) – niepotwierdzone, a repozytorium jest publiczne.
 8. Czy ceglane pomieszczenie ze zdjęcia muzeum to podziemia pod wieżą ratuszową.
 9. Zamek: na którym skrzydle stoi frontonik ze zdjęcia z 1945 r. i czy to zdjęcie (zamek z dachem) jest sprzed pożaru.
@@ -42,7 +42,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 11. Co stało w środku Ogródka Jordanowskiego.
 12. Powódź 1979: jaki poziom wody pasuje do którego zdjęcia oraz gdzie zrobiono zdjęcia 2, 4, 8, 11, 16–19, 21.
 13. Piwnice: za którym otworem sali w lessie (F) stoi niski ceglany murek z latarnią i ceglany łuk ze zdjęcia muzeum; w której części korytarzy zrobiono zdjęcia 01 i 09.
-14. Mur przy baszcie: czy biegnie na wschód do narożnika sąsiedniego domu i czy mural jest właśnie na nim; dokąd idzie żelazny płot.
+14. Mural „Moja rzeka”: co jest we wnękach zasłoniętych na zdjęciu z malowania; jak daleko na północ idzie żelazny płot przy alei.
 15. Przejrzeć litery A–E i daty w kartach obiektów (nadał je Claude).
 
 Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
@@ -1036,6 +1036,15 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Jak sprawdzić**: „Mury i baszta” w latach 1657, 1806, 1914 i 2026.
 - **Sprawdzone** w przeglądarce: 1657, 1806, 1868, 1914, 1979, 2026, piwnice po przeniesieniu funkcji. **Niesprawdzone**: prawdziwy telefon.
 - **Unreal Engine (pytanie właściciela)**: odpowiedź i uzasadnienie w tabeli w `TECHNOLOGIA.md`.
+
+**Otoczenie baszty według opisów z Dysku (31.12.2026).** Poprawia wcześniejszy wpis: mur nie biegnie na wschód, a popiersie i plac stały w złym miejscu.
+- **Źródła**: karta zabytku („mur wytyczający od pd.-wsch. własność kościelną”, działka 142/2), granice działek 142/2 i 140/1 z Geoportalu, zdjęcia M01–M03, M07, M08, zdjęcie z malowania muralu (pultuszczak.pl, 30.03.2022, odnośnik z opisu alejek na Dysku). Współrzędne modelu: początek 21,0915 E, 52,705 N (`tools/build_data.py`).
+- **Mury**: ceglany kościelny od baszty na północny wschód po granicy działki; osobno dwa tynkowane od strony alejek (niski z 3 arkadami, wyższy przed domem). Między nimi tuje.
+- **Mural**: na tych tynkowanych murach („na podcieniach”): panorama z basztą, wieżą i zamkiem, w arkadach łódź i para w strojach ludowych. Rysunek uproszczony. Treść zasłoniętych wnęk i liczba arkad wyższego muru (4) umowne.
+- **Popiersie i plac**: przesunięte ok. 18 m i ok. 32 m, na działkę 140/1. Policzone ze zdjęcia M02 względem baszty, muru i narożnika płotu; popiersie patrzy na południe. Dokładność ok. 2 m, promień placu przybliżony.
+- **Płot**: na podmurówce, od baszty na zachód i wzdłuż alei po granicy 142/2. Północny koniec umowny.
+- **Jak sprawdzić**: „Alejki i popiersie Gomulickiego” i „Mury i baszta” w 2026, 1995 i 1979.
+- **Sprawdzone** w przeglądarce: 2026 z kilku stron, 1995, 1979, mały ekran. **Niesprawdzone**: prawdziwy telefon; zdjęcia z Commons (serwis ograniczał pobieranie); od kiedy stoją mury przy alejkach (w modelu od 1960).
 
 ## Stan prac na koniec 31.12.2026
 

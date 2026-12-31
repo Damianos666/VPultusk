@@ -22,7 +22,7 @@ const witki = () => maluj(256, 512, x => { for (let i = 0; i < 17; i++) { const 
 const rozane = () => maluj(256, 256, x => { for (let i = 0; i < 330; i++) { const a = los(i, 4) * 6.28, r = Math.sqrt(los(i, 5)) * 112; x.fillStyle = ['#3d5a2a', '#4c6b31', '#2f4a22'][i % 3]; x.beginPath(); x.ellipse(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 13, 8, a, 0, 7); x.fill(); }
   for (let i = 0; i < 60; i++) { const a = los(i, 6) * 6.28, r = Math.sqrt(los(i, 7)) * 100, px = 128 + Math.cos(a) * r, py = 128 + Math.sin(a) * r; x.fillStyle = i % 3 ? '#c4233c' : '#e0445c'; x.beginPath(); x.arc(px, py, 11, 0, 7); x.fill(); x.fillStyle = '#8f1227'; x.beginPath(); x.arc(px, py, 4, 0, 7); x.fill(); } });
 
-/** drzewa: [x, y na mapie, wysokość terenu, wysokość rośliny, 'modrzew' | 'cis' | 'wierzba' | 'roze'] */
+/** drzewa: [x, y na mapie, wysokość terenu, wysokość rośliny, 'modrzew' | 'cis' | 'tuja' | 'wierzba' | 'roze'] */
 export function iglaki(drzewa, gola = false) {
   const pusty = () => ({ P: [], N: [], U: [], C: [], I: [] }), gr = new T.Group(), P = [], N = [], U = [], C = [], I = [], cis = pusty(), wierzby = pusty(), roze = pusty();
   const kora = new T.MeshStandardMaterial({ color: 0x5d4a3b, roughness: 1 });
@@ -45,6 +45,10 @@ export function iglaki(drzewa, gola = false) {
     if (typ === 'wierzba') {
       const pien = new T.Mesh(new T.CylinderGeometry(h * .025, h * .05, h * .6, 9), kora); pien.position.set(x, z + h * .3, -y); pien.castShadow = true; gr.add(pien);
       for (let i = 0; i < 230; i++) { const a = i * 2.4 + los(i, d), t = los(i, d + 1), r = h * .42 * Math.sqrt(t), gora = z + h * (1.02 - .34 * t * t) - los(i, d + 2) * h * .12; plat(wierzby, x + Math.cos(a) * r, gora, -y + Math.sin(a) * r, a + Math.PI / 2 * (i % 2), h * .14, h * (.3 + los(i, d + 3) * .34), h * .03, .75 + los(i, d + 4) * .45); }
+      return;
+    }
+    if (typ === 'tuja') { // wąski stożek od ziemi
+      for (let i = 0; i < 190; i++) { const t = i / 190, r = h * .15 * (1 - t) ** .75 + .05; galaz(cis, x, z + .1 + t * h * .97, -y, i * 2.4 + los(i, d) * .6, r * (.8 + los(i, d + 9) * .4), r * 1.3 + .1, -.9, .7 + los(i, d + 4) * .5); }
       return;
     }
     if (typ === 'cis') { // gęsty, ciemny krzew od samej ziemi
