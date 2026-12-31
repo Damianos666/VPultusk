@@ -13,16 +13,21 @@ export function faktura(ziarno, rozrzut, r0, r1, sila) {
     const fx = x / N * kom, fy = y / N * kom, i = fx | 0, j = fy | 0, a = fx - i, b = fy - j, s = a * a * (3 - 2 * a), t = b * b * (3 - 2 * b), L = (p, q) => los(p % kom, q % kom, kom);
     h[y * N + x] += waga * ((L(i, j) * (1 - s) + L(i + 1, j) * s) * (1 - t) + (L(i, j + 1) * (1 - s) + L(i + 1, j + 1) * s) * t);
   }
+  return mapy(N, N, h, sila, (k, v) => { const g = 255 * (1 - rozrzut * (1 - v)); return [g, g, g]; }, (k, v) => r0 + (r1 - r0) * v);
+}
+
+/** Trzy mapy z tablicy wysokości h (n × m punktów, powtarzalna): barwa(k, h) → [r, g, b], szorstkosc(k, h) → 0–1. */
+export function mapy(n, m, h, sila, barwa, szorstkosc) {
   const tex = (f, srgb) => {
-    const c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), d = x.createImageData(N, N);
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, [R, G, B] = f(i, j, h[k]); d.data.set([R, G, B, 255], k * 4); }
+    const c = document.createElement('canvas'); c.width = n; c.height = m; const x = c.getContext('2d'), d = x.createImageData(n, m);
+    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const k = j * n + i, [R, G, B] = f(i, j, h[k], k), o = k * 4; d.data[o] = R; d.data[o + 1] = G; d.data[o + 2] = B; d.data[o + 3] = 255; }
     x.putImageData(d, 0, 0); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; if (srgb) t.colorSpace = T.SRGBColorSpace; return t;
   };
-  const H = (i, j) => h[((j + N) % N) * N + (i + N) % N];
+  const H = (i, j) => h[((j + m) % m) * n + (i + n) % n];
   return {
-    barwa: tex((i, j, v) => { const g = 255 * (1 - rozrzut * (1 - v)); return [g, g, g]; }, true),
+    barwa: tex((i, j, v, k) => barwa(k, v), true),
     wypukla: tex((i, j) => { const nx = (H(i - 1, j) - H(i + 1, j)) * sila, ny = (H(i, j + 1) - H(i, j - 1)) * sila, l = Math.hypot(nx, ny, 1); return [(nx / l + 1) * 127.5, (ny / l + 1) * 127.5, (1 / l + 1) * 127.5]; }),
-    szorstka: tex((i, j, v) => { const g = 255 * (r0 + (r1 - r0) * v); return [g, g, g]; }),
+    szorstka: tex((i, j, v, k) => { const g = 255 * szorstkosc(k, v); return [g, g, g]; }),
   };
 }
 

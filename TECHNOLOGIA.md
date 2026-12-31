@@ -11,7 +11,7 @@ Pracujemy na wzorcu: jeden obiekt dopracowany, porównanie wyglądu i szybkości
 | Technika | Decyzja | Jak stosujemy |
 |---|---|---|
 | Wzorcowy asset | **Tak** | Zrobiony: biały dom przy Rynku, `miasto/dom.js`. Przeniesione na wnętrze bazyliki, `miasto/kolegiata-materialy.js`. |
-| Mapy PBR (barwa, wypukłości, chropowatość, metaliczność) | **Tak, z bliska** | Funkcja `faktura()` z `miasto/dom.js` liczy mapy w przeglądarce, bez nowych plików. Dla cegły, bruku, drewna, tynku i wnętrz; nie na każdym dalekim domu. |
+| Mapy PBR (barwa, wypukłości, chropowatość, metaliczność) | **Tak, z bliska** | Funkcja `faktura()` z `miasto/dom.js` liczy mapy w przeglądarce, bez nowych plików; `mapy()` robi je z dowolnej tablicy wysokości (cegła, drewno, płótno). Dla cegły, bruku, drewna, tynku i wnętrz; nie na każdym dalekim domu. |
 | Geometria zamiast płaskiego zdjęcia | **Tak** | Wnęki okienne, ramy, gzymsy, balkony w bryle. Wzorcowy dom to ok. 5 tys. trójkątów. |
 | Gęstość 5,12–10,24 px/cm na elewacjach | **Nie** | Jedna elewacja 10 × 8 m to ponad 100 MB pamięci grafiki. Zamiast tego powtarzalna faktura. |
 | Prostsze wersje dalekich obiektów (LOD) | **Może** | Dziś mają je tylko samochody (`auta.js`). Dla domów najpierw zmierzyć, co spowalnia. |
@@ -19,30 +19,31 @@ Pracujemy na wzorcu: jeden obiekt dopracowany, porównanie wyglądu i szybkości
 | WebGPU | **Na razie nie** | Ryzyko na starszych telefonach, zysk niezmierzony. |
 | Latarnie i inne drobne obiekty | **Według zdjęć z Pułtuska** | Bez wymyślonych wzorów. |
 
-Kolejność: najpierw piwnice pod Wzgórzem Abrahama. Kamienic w pierzejach Rynku na razie nie przerabiamy (późniejsza decyzja właściciela).
+Piwnice pod Wzgórzem Abrahama są zrobione w tym standardzie. Kamienic w pierzejach Rynku na razie nie przerabiamy (późniejsza decyzja właściciela).
 Płynność na prawdziwych telefonach nadal niesprawdzona; potrzebna osoba z telefonem: jaki model i gdzie się przycina.
 
 ## Wzorzec wnętrz (od 31.12.2026)
 
-Ustalenie właściciela: tak robimy następne wnętrza, najpierw piwnice pod Wzgórzem Abrahama.
+Ustalenie właściciela: tak robimy następne wnętrza.
 
 **Wzór układu i łączenia siatek: `miasto/sale.js`** (kino „Narew” i synagoga). **Wzór materiałów: `miasto/dom.js` i `miasto/kolegiata-materialy.js`**; `sale.js` ma prostsze materiały, bez map wypukłości i chropowatości.
+**Wzór podziemi i nieregularnych wnętrz: `miasto/piwnice.js`**: rzut z prostych kształtów (`miasto/rzut.js`), nierówne mury, cegła z funkcji `mur()`, wszystko w 7–8 rysowaniach na klatkę.
 
 1. **Bez gotowych modeli 3D.** Kształty powstają w kodzie (three.js: pudła, walce, bryły z obrysu z wyciętymi otworami). Wzorem są zdjęcia i plany z Dysku.
 2. **Tekstury rysowane w kodzie** (canvas): drewno, tynk, kamień łamany, okładzina. Układane w metrach, więc skala wszędzie się zgadza. Bez pobierania plików. W nowych wnętrzach dodać mapy wypukłości i chropowatości z `faktura()`.
 3. **Materiały reagujące na światło** (`MeshStandardMaterial`): każdy ma swój połysk. Lampy, ekran i okna świecą same (`MeshBasicMaterial`).
-4. **Mało lamp**: najwyżej ok. 5–6 punktowych i jedno światło ogólne, bez cieni.
+4. **Mało lamp**: najwyżej ok. 5–6 punktowych i jedno światło ogólne, bez cieni. Gdy opraw jest więcej (piwnice: 19), świeci naraz 5 najbliższych, a światło odbite i zacienienie kątów liczymy raz przy wejściu i zapisujemy w siatce (`aSw`).
 5. **Łączenie siatek**: nieruchome elementy w jedną siatkę na materiał, powtarzalne (fotele) jako kopie (`InstancedMesh`). W sali kina zmierzono 20 rysowań na klatkę.
 6. **Osobny plik**, pobierany dopiero przy wejściu (`import()` w funkcji `wejdz`), zwalniany z pamięci przy wyjściu.
 7. **Pewność**: co jest ze zdjęć, a co jest hipotezą, zapisać w nagłówku pliku, w opisie na ekranie i w `miasto/karty.js`.
 
 Wieża i dzwonnica działają inaczej: wnętrze jest dostawione do sceny miasta, bo przez okna widać prawdziwe miasto (`miasto/wieza.js`, `miasto/dzwonnica.js`).
-Piwnice i dworzec (`miasto/wnetrze.js`) są jeszcze w starej technice: światło zapisane w kolorach, płaskie materiały.
+Poczekalnia dworca (`miasto/wnetrze.js`) jest jeszcze w starej technice: światło zapisane w kolorach, płaskie materiały.
 
 ### Co zwraca moduł wnętrza
 
 `scena`, `kam`, `st` (pozycja: `x`, `y`, `yaw`, `pit`), `ruch(dt, przód, bok, kołysanie)`, `wolne(x, y)`, `plan(canvas)`, `koniec()`, `zamknij()`, `tytul`, `tekst`.
-Dodatkowo, gdy potrzebne: `gdzie` (tytuł zależny od miejsca), `przycisk` (`{ opis, klik }`, np. „Puść film”), `zblizenie`.
+Dodatkowo, gdy potrzebne: `gdzie` (tytuł zależny od miejsca), `przycisk` (`{ opis, klik }`, np. „Puść film”), `zblizenie`, `zdjecieTu()` (numer zdjęcia z galerii dla miejsca, w którym się stoi, albo `null`; pokazuje przycisk „Zdjęcie stąd”).
 
 ### Gdzie podpiąć nowe wnętrze
 

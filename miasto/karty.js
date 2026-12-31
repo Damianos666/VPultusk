@@ -18,7 +18,7 @@ export const KARTY = {
   },
   piwnice: {
     os: [['XVI w.', 'jezuickie magazyny żywności'], ['1996', 'badania i plan korytarzy'], ['dziś', 'trasa zwiedzania po remoncie']],
-    detale: [['A', 'Plan i wysokości korytarzy (badania D. Stabrowskiej)'], ['A', 'Portal od strony parku (zdjęcia z 2025 r.)'], ['B', 'Położenie wejść w terenie (plan nałożony na mapę, kilka metrów)'], ['C', 'Wygląd wyjścia przy amfiteatrze (jak wejście)'], ['D', 'Długość schodów i liczba stopni'], ['A', 'Wejście w latach 1945–1999 (opis z badań 1996 r.)'], ['E', 'Wygląd drzwi i lica przed 1945 r. (brak ikonografii)']],
+    detale: [['A', 'Plan i wysokości korytarzy (badania D. Stabrowskiej)'], ['A', 'Portal od strony parku (zdjęcia z 2025 r.)'], ['B', 'Położenie wejść w terenie (plan nałożony na mapę, kilka metrów)'], ['C', 'Wygląd wyjścia przy amfiteatrze (jak wejście)'], ['A', 'Cegła, less, skrzynia, beczki, worki i nisza (zdjęcia muzeum)'], ['D', 'Długość schodów, liczba stopni, miejsca lamp i części eksponatów'], ['E', 'Zapasy i latarnie w środku do 1939 r. (brak opisów)'], ['A', 'Wejście w latach 1945–1999 (opis z badań 1996 r.)'], ['E', 'Wygląd drzwi i lica przed 1945 r. (brak ikonografii)']],
   },
   amfiteatr: {
     os: [['lata 70.', 'ławki i mur znane ze zdjęcia'], ['dziś', 'zarośnięta ruina']],

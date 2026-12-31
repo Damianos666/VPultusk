@@ -41,13 +41,14 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 10. Które budynki przy Nowym Rynku nie istniały w latach 90.
 11. Co stało w środku Ogródka Jordanowskiego.
 12. Powódź 1979: jaki poziom wody pasuje do którego zdjęcia oraz gdzie zrobiono zdjęcia 2, 4, 8, 11, 16–19, 21.
-13. Przejrzeć litery A–E i daty w kartach obiektów (nadał je Claude).
+13. Piwnice: za którym otworem sali w lessie (F) stoi niski ceglany murek z latarnią i ceglany łuk ze zdjęcia muzeum; w której części korytarzy zrobiono zdjęcia 01 i 09.
+14. Przejrzeć litery A–E i daty w kartach obiektów (nadał je Claude).
 
 Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
 
 ### Do zrobienia
 
-- **Następne: piwnice pod Wzgórzem Abrahama** w tej samej technologii co kino i synagoga (decyzja właściciela; szczegóły w [stanie na koniec dnia](#stan-prac-na-koniec-31122026)).
+- Następne miejsce do wyboru przez właściciela (kolejne atrakcje i zabytki, nie kamienice Rynku).
 - Przegląd na prawdziwych telefonach: płynność, wnętrza, przewodnik, aplikacja z ikony. Prawie nic nie było tam sprawdzane.
 - Karty obiektów dla dzwonnicy, Portu Pułtusk, Ogródka Jordanowskiego, Alejek Gomulickiego i św. Jana Nepomucena.
 - Domek Ogrodnika, schody od parku i alejki parkowe przy zamku.
@@ -1010,24 +1011,32 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Jak sprawdzić**: przeczytać „Stan na dziś” i „Etapy wdrożenia”.
 **Niesprawdzone**: samej strony nie uruchamiano; stan porównano z kodem, a nie z wyglądem.
 
+**Piwnice pod Wzgórzem Abrahama od nowa (31.12.2026, decyzja właściciela).** Nowy plik `miasto/piwnice.js`; wspólny rzut w `miasto/rzut.js`,
+w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy, trasa, wejście ze spaceru i wyjście drugim końcem.
+- **Nowe**: cegła, posadzka, less, drewno i płótno z wypukłościami i chropowatością; nierówne mury; lampy na ścianach (świeci naraz 5 najbliższych z 19);
+  kamienne stopnie, rama, poręcze i krata z widokiem na zewnątrz; skrzynia z koszem, beczki, worki, butelka w niszy i manekin w sutannie według zdjęć muzeum.
+- **Zdjęcia (prośba właściciela)**: przy schodach, skrzyni, beczce z kapustą, niszy i w sali w lessie pojawia się „Zdjęcie stąd”; miejsca to żółte punkty na planie.
+  Zdjęcia 01, 03 i 09 są tylko w galerii pod „Zdjęcia”: 01 i 09 bez znanego miejsca, 03 to ta sama skrzynia co 02.
+- **Lata**: do 1939 r. drewniane drzwi (także w trzecim wejściu), latarnie i zapasy bez etykiet (hipoteza); 1945–1999 puste korytarze, zasypany korytarz B,
+  zamurowane wyjście, zamiast stopni pochylnia. Wcześniej eksponaty stały też w tych latach, a gruz także przed wojną.
+- **Umowne**: miejsca lamp i części eksponatów, kształt sklepienia sali F (wysokość 1,8 m z badań; manekin zmniejszony do ok. 1,5 m, żeby się zmieścił).
+- **Pominięte**: niski murek z latarnią i ceglany łuk z sali F (nie wiadomo, przy którym otworze).
+- **Jak sprawdzić**: `index.html?wejdz=piwnice#2026`, także `#1657`, `#1979`, `#1995`.
+- **Sprawdzone** w przeglądarce bez karty graficznej: automatyczne przejście całej trasy w 1657, 1979, 1995 i 2026 z oboma wyjściami, przyciski zdjęć, ekran 390 × 700, dworzec i bazylika
+  nadal się otwierają; ok. 82–108 tys. trójkątów, 5–8 rysowań na klatkę, przygotowanie ok. 1,7 s (w tym czasie napis „Schodzimy do piwnic…”).
+- **Niesprawdzone**: prawdziwy telefon (płynność i czas wejścia).
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**
 
 **Decyzje właściciela**:
 - Środek kina „Narew” pomijamy: dalej go nie rozbudowujemy. To, co jest, zostaje na stronie; pytania o salę z kolumnami i o wnętrze z 1979 r. są zamknięte.
-- Następne są piwnice pod Wzgórzem Abrahama, w technologii użytej w kinie i synagodze.
+- Piwnice pod Wzgórzem Abrahama: zrobione w nowym standardzie. Następne miejsce wskaże właściciel.
 - Kamienic na Rynku teraz nie przerabiać; robić kolejne atrakcje i zabytki.
 - Gotowe i sprawdzone zmiany zawsze włączać na `main`.
 
-**Piwnice: co zrobić**
-- Jest: `miasto/wnetrze.js`, scena `piwnice`. Rzut, wysokości i poziomy podłogi z badań z 1996 r., płaskie materiały ze światłem zapisanym w kolorach, proste beczki i worki.
-- Zmienić: materiały reagujące na światło, prawdziwe lampy, cegła i less z mapami wypukłości i chropowatości (`faktura()` z `miasto/dom.js`), dokładniejsze wyposażenie według zdjęć.
-- Wzór układu: `miasto/sale.js`; wzór materiałów: `miasto/dom.js` i `miasto/kolegiata-materialy.js`. Opis techniki i asetów w [TECHNOLOGIA.md](TECHNOLOGIA.md). Nieruchome elementy łączone w jedną siatkę na materiał (w sali kina zmierzono 20 rysowań na klatkę), mało lamp punktowych, bez cieni.
-- Zachować: rzut i wysokości, schody, wejście ze spaceru przez portal i wyjście drugim końcem, mały plan, różnice między latami (przed remontem zamurowane wyjście, bez stopni i tabliczki), kolizje.
-- Sprawdzić: przejście całej trasy w 1657, 1979, 1995 i 2026, porównanie ze zdjęciami muzeum, mały ekran.
-
-**Zrobione 31.12, jest na `main`**: kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
+**Zrobione 31.12, jest na `main`**: kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, piwnice pod Wzgórzem Abrahama od nowa, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
 
 **Pytania do właściciela**: lista w rozdziale [Czeka na właściciela](#czeka-na-właściciela).
 

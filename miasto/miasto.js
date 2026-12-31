@@ -720,11 +720,11 @@ function gPokaz(k) {
 function gZamknij() { $('galeria').hidden = true; }
 const GAL = { powodz: ['Powódź 1979', 0], dworzec: ['Dworzec PKS', 0], piwnice: ['Piwnice we wzgórzu', 0], kolegiata: ['Wnętrze kolegiaty', 0], stare: ['Album miasta', 0] }, zbiory = {}; let gKtora = 'powodz';
 // „stare:wieza” = tylko zdjęcia z tego zbioru oznaczone danym miejscem
-async function gOtworz(co) {
+async function gOtworz(co, i) { // i – numer zdjęcia, od którego zacząć
   const [k, f] = co.split(':');
   try { zbiory[k] ||= await fetch(U(`data/${k}.json`)).then(r => r.json()); } catch { return; }
   GAL[gKtora][1] = gNr; gKtora = co; GAL[co] ||= [GAL[k][0], 0];
-  galeria = f ? zbiory[k].filter(z => z.k.includes(f)) : zbiory[k]; $('gNaz').textContent = GAL[co][0]; $('galeria').setAttribute('aria-label', `Zdjęcia: ${GAL[co][0]}`); $('galeria').hidden = false; gPokaz(GAL[co][1]);
+  galeria = f ? zbiory[k].filter(z => z.k.includes(f)) : zbiory[k]; $('gNaz').textContent = GAL[co][0]; $('galeria').setAttribute('aria-label', `Zdjęcia: ${GAL[co][0]}`); $('galeria').hidden = false; const nr = i ? galeria.findIndex(z => z.i === i) : -1; gPokaz(nr < 0 ? GAL[co][1] : nr);
 }
 $('mGal').onclick = () => gOtworz('powodz'); $('mMiej').onclick = () => gOtworz($('mMiej').dataset.k);
 $('gW').onclick = () => gPokaz(gNr - 1); $('gD').onclick = () => gPokaz(gNr + 1); $('gX').onclick = gZamknij;
@@ -773,8 +773,10 @@ const rozm = () => { const w = innerWidth, h = innerHeight; gl.setSize(w, h, fal
 let wn = null, wchodze = false;
 function przedPortalem(nazwa) { const w = WEJSCIA.find(q => q.nazwa === nazwa), a = w.kat * Math.PI / 180; Object.assign(st, { x: w.x + Math.cos(a) * 3, y: w.y + Math.sin(a) * 3, yaw: Math.atan2(-Math.cos(a), Math.sin(a)), pit: 0, cel: null }); st.h = podloga(st.x, st.y); }
 async function wejdz(n, skad) {
-  if (wn || wchodze) return; wchodze = true; const kol = n === 'kolegiata', dzw = n === 'dzwonnica', wrat = n === 'wieza', sal = n === 'kino' || n === 'synagoga'; if (!wpuszcza(n, epoka.rok)) return void (wchodze = false); let m; try { m = await import(kol ? './kolegiata.js' : dzw ? './dzwonnica.js' : wrat ? './wieza.js' : sal ? './sale.js' : './wnetrze.js'); } catch { return; } finally { wchodze = false; } // wnętrza i ich zdjęcia pobierają się dopiero przy wejściu
-  wn = kol ? m.kolegiata(epoka.rok, epoka.powodz ? woda.position.y - H(MIEJSCA.kolegiata.p[0], MIEJSCA.kolegiata.p[1]) : 0) : dzw ? naDzwonnice(m) : wrat ? naWieze(m) : sal ? m.sala(n, epoka.rok, p => U(`foto/${p}`), n === 'kino' && epoka.powodz ? Math.max(0, woda.position.y - H(KINO.x, KINO.y)) : 0) : m.wnetrze(n, skad, epoka.rok); wn.nazwa = n; $('wnF').hidden = dzw || wrat; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = sal ? `stare:${n}` : n; $('wnL').hidden = n !== 'kolegiata' && !wn.przycisk; $('wnL').textContent = wn.przycisk?.opis || 'Z bliska';
+  if (wn || wchodze) return; wchodze = true; const kol = n === 'kolegiata', dzw = n === 'dzwonnica', wrat = n === 'wieza', sal = n === 'kino' || n === 'synagoga'; if (!wpuszcza(n, epoka.rok)) return void (wchodze = false); let m; try { m = await import(kol ? './kolegiata.js' : dzw ? './dzwonnica.js' : wrat ? './wieza.js' : sal ? './sale.js' : n === 'piwnice' ? './piwnice.js' : './wnetrze.js'); } catch { wchodze = false; return; } // wnętrza i ich zdjęcia pobierają się dopiero przy wejściu
+  if (n === 'piwnice') { $('wn').hidden = false; $('wnT').textContent = 'Schodzimy do piwnic…'; $('wnP').hidden = $('wnO').hidden = $('wnF').hidden = $('wnL').hidden = true; await new Promise(r => setTimeout(r, 60)); } // mury liczą się chwilę: najpierw pokazujemy napis
+  wchodze = false;
+  wn = kol ? m.kolegiata(epoka.rok, epoka.powodz ? woda.position.y - H(MIEJSCA.kolegiata.p[0], MIEJSCA.kolegiata.p[1]) : 0) : dzw ? naDzwonnice(m) : wrat ? naWieze(m) : sal ? m.sala(n, epoka.rok, p => U(`foto/${p}`), n === 'kino' && epoka.powodz ? Math.max(0, woda.position.y - H(KINO.x, KINO.y)) : 0) : n === 'piwnice' ? m.piwnice(skad, epoka.rok) : m.wnetrze(n); wn.nazwa = n; $('wnF').hidden = dzw || wrat; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = sal ? `stare:${n}` : n; $('wnL').hidden = n !== 'kolegiata' && !wn.przycisk; $('wnL').textContent = wn.przycisk?.opis || 'Z bliska';
   $('wnP').textContent = DOTYK ? 'Gałką idziesz, palcem się rozglądasz.' : 'WASD lub strzałki: idziesz. Myszą się rozglądasz.'; $('wnP').hidden = false; $('wnO').hidden = false; clearTimeout(wn.czas); const w = wn, chowaj = () => { w.czas = setTimeout(() => { $('wnP').hidden = true; if (DOTYK) $('wnO').hidden = true; }, 7000); };
   if (w.gotowe) { const rada = $('wnP').textContent; $('wnP').textContent = 'Wczytuję malowidła…'; w.gotowe.then(() => { if (wn !== w) return; $('wnP').textContent = rada; chowaj(); }); } else chowaj();
 }
@@ -800,7 +802,7 @@ function naWieze(m) {
 function wyjdz() { if (!wn) return; clearTimeout(wn.czas); wn.zamknij(); wn = null; document.body.classList.remove('wn'); $('wn').hidden = true; kontr.enabled = tryb === 'lot'; $('galka').hidden = true; rusz.x = rusz.y = 0; }
 $('wnX').onclick = wyjdz; $('mWej').onclick = () => wejdz($('mWej').dataset.k); $('wnF').onclick = () => gOtworz($('wnF').dataset.k);
 { const p = $('mKroki'), k = $('dzwiek'), opis = () => { const c = wyciszone(); p.classList.toggle('cicho', c); k.classList.toggle('cicho', c); p.querySelector('span').textContent = c ? 'Dźwięk: wyłączony' : 'Dźwięk: włączony'; k.title = c ? 'Włącz dźwięk' : 'Wycisz dźwięk'; k.setAttribute('aria-label', k.title); }; p.onclick = k.onclick = () => { przelaczKroki(); opis(); }; opis(); }
-$('wnL').onclick = () => { if (wn.przycisk) return wn.przycisk.klik(); wn.blisko = !wn.blisko; wn.kam.aspect = 0; $('wnL').textContent = wn.blisko ? 'Oddal' : wn.zblizenie ? 'Luneta' : 'Z bliska'; }; // lornetka na polichromię
+$('wnL').onclick = () => { if (wn.zdjecieTu) return void (wn.zdj && gOtworz(wn.nazwa, wn.zdj)); if (wn.przycisk) return wn.przycisk.klik(); wn.blisko = !wn.blisko; wn.kam.aspect = 0; $('wnL').textContent = wn.blisko ? 'Oddal' : wn.zblizenie ? 'Luneta' : 'Z bliska'; }; // lornetka na polichromię
 addEventListener('keydown', e => { if (e.code === 'Escape' && $('galeria').hidden) wyjdz(); });
 
 // ---------- pętla ----------
@@ -813,7 +815,8 @@ function klatka(t) {
     if (!$('galeria').hidden) return; const f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x;
     if (wn.kam.aspect !== innerWidth / innerHeight) { wn.kam.aspect = innerWidth / innerHeight; wn.kam.fov = wn.blisko ? wn.zblizenie || 30 : wn.kam.aspect < 1 ? 82 : 68; wn.kam.updateProjectionMatrix(); }
     wn.ruch(dt, f, b, RUCH); kroki(wn.st.x, wn.st.y, { kolegiata: epoka.powodz && woda.position.y > H(MIEJSCA.kolegiata.p[0], MIEJSCA.kolegiata.p[1]) + .1 ? 'woda' : 'kamien', dworzec: 'kamien', piwnice: 'ziemia', dzwonnica: 'drewno', wieza: 'drewno', synagoga: 'drewno' }[wn.nazwa] || 'kamien', wn.nazwa !== 'dzwonnica');
-    if (wn.przycisk) { const o = wn.przycisk.opis; if ($('wnL').textContent !== o) $('wnL').textContent = o; if ($('wnT').textContent !== wn.gdzie) $('wnT').textContent = wn.gdzie; }
+    if (wn.zdjecieTu) { const z = wn.zdjecieTu(); if (z !== wn.zdj) { wn.zdj = z; $('wnL').hidden = !z; $('wnL').textContent = 'Zdjęcie stąd'; } }
+    else if (wn.przycisk) { const o = wn.przycisk.opis; if ($('wnL').textContent !== o) $('wnL').textContent = o; if ($('wnT').textContent !== wn.gdzie) $('wnT').textContent = wn.gdzie; }
     else if (wn.gdzie && $('wnT').textContent !== wn.gdzie) { $('wnT').textContent = wn.gdzie; $('wnL').hidden = !wn.luneta; if (!wn.luneta && wn.blisko) wn.kam.aspect = 0; if (!wn.luneta) wn.blisko = false; $('wnL').textContent = 'Luneta'; }
     const k = wn.koniec(); if (k) { const szedl = tryb === 'spacer'; wyjdz(); if (szedl) przedPortalem(k); return; }
     wn.plan($('wnM')); if (wn.naz) cienie(); gl.render(wn.scena, wn.kam); return;
