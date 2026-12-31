@@ -87,7 +87,7 @@ body.wn > *:not(canvas):not(#wn):not(#galka):not(#galeria):not(script) { display
 #wnM { position: absolute; right: 8px; top: calc(62px + var(--t)); width: 140px; height: 140px; background: rgba(12,16,15,.55); border-radius: 10px; }
 #wnP { align-self: center; padding: 8px 12px; border-radius: 9px; background: rgba(12,16,15,.75); color: #fff; font-size: 14px; }
 #wn footer { display: flex; align-items: flex-end; gap: 10px; }
-#wn footer p[hidden] { display: none; }
+#wn footer p[hidden], #wnL[hidden] { display: none; }
 #wn footer p { max-width: 420px; font-size: 13px; color: #fff; background: rgba(12,16,15,.62); border-radius: 9px; padding: 8px 10px; }
 #galka { z-index: 4; }
 @media (pointer:coarse) { .wn #wn footer p { max-width: calc(100vw - 270px); font-size: 12px; }  }

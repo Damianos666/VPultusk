@@ -3,6 +3,7 @@
 // dworzec – poczekalnia ze zdjęć sprzed zamknięcia; wymiary hali są przybliżone.
 import * as T from './vendor/three.min.js';
 import { h01 } from './bryly.js';
+import { kolegiata } from './kolegiata.js';
 
 const plotno = (w, h, f, powt = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; if (powt) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; return t; };
 const szum = (c, w, h, n, s) => { for (let i = 0; i < n; i++) { c.fillStyle = h01(i, s) < .5 ? 'rgba(0,0,0,.18)' : 'rgba(255,240,220,.14)'; c.fillRect(h01(i, s + 1) * w, h01(i, s + 2) * h, 1 + h01(i, s + 3) * 3, 1 + h01(i, s + 4) * 3); } };
@@ -73,6 +74,7 @@ const SCENY = {
 };
 
 export function wnetrze(nazwa, skad, rok) {
+  if (nazwa === 'kolegiata') return kolegiata(rok);
   const dzis = rok > 2000, zamurowane = rok >= 1945 && !dzis; // przed remontem: bez stopni i tabliczki, a 1945–1999 bez wyjścia
   const S = SCENY[nazwa], prym = S.prym(), scena = new T.Scene(), kam = new T.PerspectiveCamera(70, 1, .05, 80), dw = nazwa === 'dworzec';
   scena.background = new T.Color(S.tlo);

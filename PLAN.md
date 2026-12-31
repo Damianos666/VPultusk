@@ -577,3 +577,18 @@ Kolejność według ważności. Każdy etap po sprawdzeniu trafia do `main`, z w
 **Wymaga Twojej decyzji (w nocy nie robię):** „Pamiętam to miejsce”, dodawanie zdjęć i wspomnień, zgłoszenia
 nieścisłości – strona nie ma serwera; trzeba ustalić, dokąd trafiają wpisy, kto je zatwierdza i na jakich zasadach.
 Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) oraz dźwięki miasta (potrzebne nagrania).
+
+### 2026-12-31 — Kolegiata: wejście do środka, polichromia ze zdjęć
+**Zrobione**
+- Chodzone wnętrze bazyliki (`miasto/kolegiata.js`): nawa i nawy boczne, prezbiterium z apsydą, kaplica biskupa Noskowskiego, chór z organami, ołtarze, ławki, ambona. Układ według rzutu z 1936 r. (Chyczewski), wymiary przybliżone.
+- Polichromia sklepienia i pas wnęk „typu pułtuskiego” wycięte ze zdjęcia z katalogu UKSW (nr 12) i wyprostowane (`foto/kolegiata/sklep.webp`, `pas.webp`). Tarcze z girlandami, apostoł i góra ołtarza też ze zdjęć.
+- Stan zależny od roku: bielone ściany przed 1987, odsłanianie 1987–2000 (tylko prezbiterium), polichromia po 2000; wyposażenie barokowe od 1721.
+- Przycisk „Z bliska” do oglądania malowideł.
+
+**Jak sprawdzić**: rok 2026 → Kolegiata → Wejdź do środka (albo `?wejdz=kolegiata#2026`); spojrzeć w górę i nacisnąć „Z bliska”; porównać z rokiem 1868.
+
+**Niesprawdzone / przybliżone**
+- Nie testowane na prawdziwym telefonie.
+- Pas wnęk po stronie południowej powtarza motywy z północnej; sklepienie dalej niż ok. 20 m jest odbiciem lustrzanym. Koncha w apsydzie jest rysowana, nie ze zdjęcia.
+- Obrazy w ołtarzach to zaślepki.
+- **Prawa do zdjęć UKSW (fot. MW 2019) niepotwierdzone** — przed szerszym udostępnieniem zapytać.

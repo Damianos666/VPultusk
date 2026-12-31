@@ -55,7 +55,7 @@ export const MIEJSCA = {
   wieza: { n: 'Wieża ratuszowa', gal: 'stare:wieza', p: [-1, 69, 38], kam: [48, 8, 1.0],
     t: 'Dolna, czworoboczna część (7,9 × 6,6 m) powstała w XV wieku. Na przełomie XV i XVI wieku dobudowano ośmioboczne piętra i wieża przekroczyła 30 m.',
     r: { 1657: 'Obok stoi renesansowy ratusz.', 1806: 'Wieża jest po pożarze z 1782 roku. Obok stoi ratusz odbudowany w 1728.', 1875: 'Obok stoi stary, coraz bardziej zaniedbany ratusz.', 1939: 'Stary ratusz rozebrano po 1902 roku i postawiono neogotycką remizę. Jej wygląd i dach wieży odtworzono z pocztówek z lat 1915–1936.', 1945: 'Wieża jest uszkodzona, remizę po wojnie rozebrano.', 1979: 'Od 1964 roku mieści się tu Muzeum Regionalne.', 2026: 'Siedziba Muzeum Regionalnego.' } },
-  kolegiata: { n: 'Kolegiata', gal: 'stare:kolegiata', p: [-203, 272, 38], kam: [92, 30, 2.05],
+  kolegiata: { n: 'Kolegiata', gal: 'stare:kolegiata', wejscie: 'kolegiata', lata: [1450, 2100], p: [-203, 272, 38], kam: [92, 30, 2.05],
     t: 'Wzniesiona w połowie XV wieku, przebudowana w duchu renesansu. Sklepienie kolebkowe wykonano w latach 1554–1561. Od 1975 bazylika mniejsza.',
     r: { 1939: 'Kształt dzwonnicy odtworzono ze zdjęcia sprzed 1932 roku.', 1945: 'Na powojennym zdjęciu górne piętro dzwonnicy stoi w rusztowaniach, dlatego w modelu jest zniszczone. Uszkodzeń kościoła nie udało się potwierdzić.' } },
   zamek: { n: 'Zamek biskupów płockich', gal: 'stare:zamek', p: [220, -135, 30], kam: [120, 62, 2.6],

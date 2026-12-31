@@ -554,7 +554,7 @@ const lewy = e => e.pointerType === 'touch' && e.clientX < innerWidth / 2;
   gl.domElement.addEventListener('pointerdown', e => { if ((tryb === 'spacer' || wn) && id === null && lewy(e)) { id = e.pointerId; x0 = e.clientX; y0 = e.clientY; } });
   addEventListener('pointermove', e => { if (e.pointerId !== id) return; let x = (e.clientX - x0) / 46, y = (e.clientY - y0) / 46; const l = Math.hypot(x, y); if (g.hidden && l < .2) return; if (l > 1) { x /= l; y /= l; } g.hidden = false; g.style.transform = `translate(${x0 - 60}px,${y0 - 60}px)`; b.style.transform = `translate(${x * 34}px,${y * 34}px)`; rusz.x = x; rusz.y = y; });
   addEventListener('pointerup', k); addEventListener('pointercancel', k); }
-{ let id = null, px, py; const c = gl.domElement; c.addEventListener('pointerdown', e => { if ((tryb === 'spacer' || wn) && id === null && !lewy(e)) { id = e.pointerId; px = e.clientX; py = e.clientY; } przelot = null; }); addEventListener('pointermove', e => { if (e.pointerId !== id || (tryb !== 'spacer' && !wn)) return; const o = wn ? wn.st : st; if (Math.abs(e.clientX - px) + Math.abs(e.clientY - py) > 4) st.cel = null; o.yaw += (e.clientX - px) * .0042; o.pit = Math.max(-1.2, Math.min(1.35, o.pit + (e.clientY - py) * .0036)); px = e.clientX; py = e.clientY; }); const k = e => { if (e.pointerId === id) id = null; }; addEventListener('pointerup', k); addEventListener('pointercancel', k); }
+{ let id = null, px, py; const c = gl.domElement; c.addEventListener('pointerdown', e => { if ((tryb === 'spacer' || wn) && id === null && !lewy(e)) { id = e.pointerId; px = e.clientX; py = e.clientY; } przelot = null; }); addEventListener('pointermove', e => { if (e.pointerId !== id || (tryb !== 'spacer' && !wn)) return; const o = wn ? wn.st : st; if (Math.abs(e.clientX - px) + Math.abs(e.clientY - py) > 4) st.cel = null; const c = wn?.blisko ? .35 : 1; o.yaw += (e.clientX - px) * .0042 * c; o.pit = Math.max(-1.2, Math.min(1.35, o.pit + (e.clientY - py) * .0036 * c)); px = e.clientX; py = e.clientY; }); const k = e => { if (e.pointerId === id) id = null; }; addEventListener('pointerup', k); addEventListener('pointercancel', k); }
 addEventListener('keydown', e => { KL[e.code] = 1; if (e.code.startsWith('Arrow') && !foto && $('galeria').hidden) e.preventDefault(); }); addEventListener('keyup', e => delete KL[e.code]); addEventListener('blur', () => { for (const k in KL) delete KL[k]; });
 function idz(dt) { if (film) return; let f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x; let l = Math.hypot(f, b); if (l > 1) { f /= l; b /= l; } const v = (KL.ShiftLeft || KL.ShiftRight ? 9 : 4.6) * dt, s = Math.sin(st.yaw), c = Math.cos(st.yaw); let dx = (-s * f + c * b) * v, dy = (c * f + s * b) * v;
   if (l > .02) st.cel = null; else if (st.cel) { const ex = st.cel.x - st.x, ey = st.cel.y - st.y, d = Math.hypot(ex, ey); if (d < .6 || st.cel.stoi > .6) st.cel = null; else { const k = Math.min(d, v) / d; dx = ex * k; dy = ey * k; l = 1; } }
@@ -726,11 +726,12 @@ let wn = null, wchodze = false;
 function przedPortalem(nazwa) { const w = WEJSCIA.find(q => q.nazwa === nazwa), a = w.kat * Math.PI / 180; Object.assign(st, { x: w.x + Math.cos(a) * 3, y: w.y + Math.sin(a) * 3, yaw: Math.atan2(-Math.cos(a), Math.sin(a)), pit: 0, cel: null }); st.h = podloga(st.x, st.y); }
 async function wejdz(n, skad) {
   if (wn || wchodze) return; wchodze = true; let m; try { m = await import('./wnetrze.js'); } catch { return; } finally { wchodze = false; }
-  wn = m.wnetrze(n, skad, epoka.rok); wn.nazwa = n; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n;
+  wn = m.wnetrze(n, skad, epoka.rok); wn.nazwa = n; przelot = null; kontr.enabled = false; document.body.classList.add('wn'); $('wn').hidden = false; $('galka').hidden = true; $('wnT').textContent = wn.tytul; $('wnO').textContent = wn.tekst; $('wnF').dataset.k = n === 'kolegiata' ? 'stare:kolegiata' : n; $('wnL').hidden = n !== 'kolegiata'; $('wnL').textContent = 'Z bliska';
   $('wnP').textContent = DOTYK ? 'Gałką idziesz, palcem się rozglądasz.' : 'WASD lub strzałki: idziesz. Myszą się rozglądasz.'; $('wnP').hidden = false; $('wnO').hidden = false; clearTimeout(wn.czas); wn.czas = setTimeout(() => { $('wnP').hidden = true; if (DOTYK) $('wnO').hidden = true; }, 7000);
 }
 function wyjdz() { if (!wn) return; clearTimeout(wn.czas); wn.zamknij(); wn = null; document.body.classList.remove('wn'); $('wn').hidden = true; kontr.enabled = tryb === 'lot'; $('galka').hidden = true; rusz.x = rusz.y = 0; }
 $('wnX').onclick = wyjdz; $('mWej').onclick = () => wejdz($('mWej').dataset.k); $('wnF').onclick = () => gOtworz($('wnF').dataset.k);
+$('wnL').onclick = () => { wn.blisko = !wn.blisko; wn.kam.aspect = 0; $('wnL').textContent = wn.blisko ? 'Oddal' : 'Z bliska'; }; // lornetka na polichromię
 addEventListener('keydown', e => { if (e.code === 'Escape' && $('galeria').hidden) wyjdz(); });
 
 // ---------- pętla ----------
@@ -741,7 +742,7 @@ function klatka(t) {
   const dt = Math.min(.05, (t - pop) / 1000), surowe = t - pop; pop = t; wsp.uT.value = t / 1000; if (!epoka) return;
   if (wn) {
     if (!$('galeria').hidden) return; const f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x;
-    if (wn.kam.aspect !== innerWidth / innerHeight) { wn.kam.aspect = innerWidth / innerHeight; wn.kam.fov = wn.kam.aspect < 1 ? 82 : 68; wn.kam.updateProjectionMatrix(); }
+    if (wn.kam.aspect !== innerWidth / innerHeight) { wn.kam.aspect = innerWidth / innerHeight; wn.kam.fov = wn.blisko ? 30 : wn.kam.aspect < 1 ? 82 : 68; wn.kam.updateProjectionMatrix(); }
     wn.ruch(dt, f, b, RUCH);
     const k = wn.koniec(); if (k) { const szedl = tryb === 'spacer'; wyjdz(); if (szedl) przedPortalem(k); return; }
     wn.plan($('wnM')); gl.render(wn.scena, wn.kam); return;
@@ -760,7 +761,7 @@ function klatka(t) {
 await ustaw(+location.hash.slice(1) || 2026, true); if (!epoka.widok) widokOg(0); poZaladowaniu = true;
 { const p = $('pomoc'); p.textContent = DOTYK ? 'Jednym palcem przesuwasz, dwoma obracasz i przybliżasz. Dwa stuknięcia: podlot.' : 'Lewy przycisk przesuwa, prawy obraca, kółko przybliża. Dwuklik: podlot.'; p.hidden = false; setTimeout(() => { if (tryb === 'lot') p.hidden = true; }, 6000); }
 if (PAR.get('widok') === 'spacer') przelacz('spacer'); else if (PAR.get('widok')?.startsWith('foto')) otworz(+PAR.get('widok').slice(4) || 0); else if (MIEJSCA[PAR.get('widok')]) { miejsce(PAR.get('widok')); if (przelot) { przelot.ms = 1; } }
-if (PAR.get('wejdz') === 'piwnice' || PAR.get('wejdz') === 'dworzec') wejdz(PAR.get('wejdz'));
+if (['piwnice', 'dworzec', 'kolegiata'].includes(PAR.get('wejdz'))) wejdz(PAR.get('wejdz'));
 addEventListener('hashchange', () => ustaw(+location.hash.slice(1)));
 gl.setAnimationLoop(klatka); klatka(performance.now()); $('start').style.opacity = 0; setTimeout(() => $('start').remove(), 700);
 pokazMiniature(0);
