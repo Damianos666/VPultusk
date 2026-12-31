@@ -9,6 +9,7 @@ import { KARTY, SKALA } from './karty.js';
 import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
 import { rzeka } from './rzeka.js';
 import { obcy } from './obcy.js';
+import { alejki, POPIERSIE } from './alejki.js';
 import { kroki, przelaczKroki, wyciszone } from './kroki.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
@@ -245,7 +246,7 @@ const lisc = (() => { const c = document.createElement('canvas'); c.width = c.he
 const lisM = new T.MeshStandardMaterial({ map: lisc, alphaTest: .42, side: T.DoubleSide, roughness: .8 }), koraM = new T.MeshStandardMaterial({ map: X.wood, color: 0x9a8c7c, roughness: 1 });
 lisM.onBeforeCompile = s => { s.uniforms.uT = wsp.uT; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat ph=instanceMatrix[3].x*.3+position.y;transformed.x+=sin(uT*1.1+ph)*.045*position.y*.25;'); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);'); };
 const drzewa = { l: new T.Group(), z: new T.Group() };
-{ const K = 3, pol = Array.from({ length: K }, () => []); dane.trees.forEach((t, i) => pol[i % K].push(t));
+{ const K = 3, pol = Array.from({ length: K }, () => []); dane.trees.filter(([x, y]) => Math.hypot(x - POPIERSIE[0] + 2, y - POPIERSIE[1]) > 9).forEach((t, i) => pol[i % K].push(t)); // bez drzew przed popiersiem
   const galaz = (P, I, a, b, r0, r1) => { const D = new T.Vector3().subVectors(b, a).normalize(), s = new T.Vector3(D.y, -D.x + .1, D.z * .3).cross(D).normalize(), q = new T.Vector3().crossVectors(D, s), o = P.length / 3; for (const [c, r] of [[a, r0], [b, r1]]) for (let k = 0; k < 4; k++) { const w = k * Math.PI / 2; P.push(c.x + (s.x * Math.cos(w) + q.x * Math.sin(w)) * r, c.y + (s.y * Math.cos(w) + q.y * Math.sin(w)) * r, c.z + (s.z * Math.cos(w) + q.z * Math.sin(w)) * r); } for (let k = 0; k < 4; k++) { const n = (k + 1) % 4; I.push(o + k, o + n, o + 4 + n, o + k, o + 4 + n, o + 4 + k); } };
   pol.forEach((lista, w) => { const P = [], I = [], I2 = [], kon = []; let z = w * 100;
     const ros = (a, dir, len, r, g) => { const b = a.clone().addScaledVector(dir, len); const od = I.length; galaz(P, I, a, b, r, r * .66); if (g >= 2) I2.push(...I.slice(od)); if (g === 0) { kon.push(b); return; } const n = g > 3 ? 4 : 3 - (g < 2 ? 1 : 0); for (let i = 0; i < n; i++) { z++; const an = i / n * 6.283 + h01(z, 1) * 1.6, roz = .42 + h01(z, 2) * .4; const D = new T.Vector3(Math.cos(an) * roz, .85, Math.sin(an) * roz).multiplyScalar(.6).add(dir.clone().multiplyScalar(.62)).normalize(); ros(b, D, len * (.62 + h01(z, 3) * .22), r * .62, g - 1); } };
@@ -287,6 +288,9 @@ const BRYLY = dane.buildings, LM = {}; BRYLY.forEach(b => { b.x = 0; b.yy = 0; c
 const lin = h => { const c = new T.Color('#' + h); const sz = (c.r + c.g + c.b) / 3; return [c.r, c.g, c.b].map(v => Math.min(1.35, (v * .8 + sz * .2) * 1.55)); }, DACH_FOTO = { r: [.72, .7, .7], b: [.4, .5, .56], s: [.34, .5, .68] };
 for (const e of elew) { let m = null, d = 2.5; for (const b of BRYLY) { const q = Math.hypot(b.x - e.x, b.yy - e.y); if (q < d && b.k !== 'lm') { d = q; m = b; } } if (m) m.fo = e; }
 const wiata = b => !b.m && b.p.length === 8 && b.l === 1 && b.x > -115 && b.x < -35 && b.yy > 110 && b.yy < 215 && b.yy > 60 - b.x * 1.05 && Math.abs(b.x * .77 + b.yy * .64 - 48) < 22;
+// Alejki Gomulickiego to deptak nad kanałem, nie ulica (w danych mapy mają szerokość jezdni)
+const ALEJA = dane.roads.find(r => r.n === 'Alejki Wiktora Gomulickiego'); if (ALEJA) Object.assign(ALEJA, { s: 'p', w: 3.5 });
+const przyAlei = (x, y) => { const p = ALEJA?.p; if (!p) return false; for (let i = 0; i + 3 < p.length; i += 2) { const ax = p[i] / 10, ay = p[i + 1] / 10, dx = p[i + 2] / 10 - ax, dy = p[i + 3] / 10 - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(x - ax - dx * t, y - ay - dy * t) < 9) return true; } return false; };
 const doDrogi = (() => { const s = dane.roads.filter(r => r.o).map(r => r.p); return (x, y) => { let m = 99; for (const p of s) for (let i = 0; i + 3 < p.length; i += 2) { const ax = p[i] / 10, ay = p[i + 1] / 10, dx = p[i + 2] / 10 - ax, dy = p[i + 3] / 10 - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); m = Math.min(m, Math.hypot(x - ax - dx * t, y - ay - dy * t)); } return m; }; })();
 const wys2 = L => L.map(c => c.map(v => v ** 1.9)); const PAL = { stare: [[.93, .86, .7], [.96, .94, .88], [.86, .76, .6], [.9, .78, .66], [.82, .82, .76], [.95, .88, .62], [.84, .72, .62]], dzis: [[.98, .88, .6], [.97, .95, .9], [.95, .8, .62], [.86, .9, .8], [.98, .93, .78], [.92, .74, .62], [.84, .88, .92], [.98, .86, .74]], blok: [[.93, .92, .88], [.95, .88, .72], [.86, .9, .9], [.95, .84, .76]] };
 PAL.stare = wys2(PAL.stare); PAL.dzis = wys2(PAL.dzis); PAL.blok = wys2(PAL.blok);
@@ -382,7 +386,7 @@ function rekwizyty(g, e, wid) {
   if (R < 1950 && !e.zima) { const k = kraw.reduce((a, b) => a.L > b.L ? a : b); for (let t = 60, i = 0; t < 330; t += 5.4, i++) for (const d of [17, 23, 29]) { if (h01(i, d) < .55) continue; const [x, y] = k.na(t, d); if (!zajete(x, y, 4)) (R > 1850 && h01(i, d + 7) < .3 ? namiot : kram)(x, y, k.o + (h01(i, d + 1) - .5) * .2, i + d); }
     // tłum w dzień targowy (zdjęcie z 1907 r.), w skupiskach wokół straganów
     for (let i = 0; i < (DOTYK ? 260 : 460); i++) { const t = 58 + h01(i, 11) * 274, d = 13 + h01(i, 12) * 21, [x, y] = k.na(t + (h01(i, 13) - .5) * 2, d); if (h01((t / 16) | 0, 5) < .25 && h01(i, 14) < .8 || zajete(x, y, 1.5)) continue; czlowiek(x, y, i); } }
-  return auta.filter(a => R < 2020 || Math.hypot(a[0] - BRAMA[0], a[1] - BRAMA[1]) > 10); // mozaika w jezdni jest widoczna
+  return auta.filter(a => !przyAlei(a[0], a[1]) && (R < 2020 || Math.hypot(a[0] - BRAMA[0], a[1] - BRAMA[1]) > 10)); // mozaika w jezdni jest widoczna
 }
 const pamiec = {}; let bieg = null;
 // ściana ze zdjęcia: q = [bok, strona atlasu, x, y, szer, wys]; poniżej gruntu ciągnie się ostatni rząd pikseli
@@ -474,7 +478,7 @@ function buduj(e) {
         else g.mur('tynk', prost(c[0], -c[2], .9, r.w, kat), -3, c[1] - .1, { kol: k, od: -9 }); } } }
   const trzciny = grod ? null : rzeka(g, H, e, przeprawy);
   if (syn) wid.push({ p: SYN_OBRYS.flatMap(([x, y]) => [x * 10, y * 10]), x: SYN_OBRYS[0][0], yy: SYN_OBRYS[0][1], z: 's' }); // obrys dla cienia i spaceru
-  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (syn) gr.add(synagoga(H, R)); if (trzciny) gr.add(trzciny); if (grod) gr.add(obcy(H)); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) { const a = auta3d(auta); a.name = 'auta'; gr.add(a); } if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (syn) gr.add(synagoga(H, R)); if (trzciny) gr.add(trzciny); if (grod) gr.add(obcy(H)); if (R >= 1974 && ALEJA) gr.add(alejki(H, R, ALEJA.p)); if (R >= 2020) gr.add(mozaika(H)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka()); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) { const a = auta3d(auta); a.name = 'auta'; gr.add(a); } if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------

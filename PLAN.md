@@ -746,3 +746,14 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Uwaga**: poziom wody we wnętrzu przybliżony (nie mierzono progu ani posadzki).
 
 **Niesprawdzone**: prawdziwy telefon.
+
+### 2026-12-31 (cd.) — Alejki Gomulickiego i popiersie
+**Błąd**: alejki nad kanałem były w modelu ulicą z zaparkowanymi autami, a popiersia nie było.
+
+**Zrobione**: deptak bez aut; od 1974 r. popiersie z cokołem i napisami oraz świerki; od 2019 r. płyty, róże, latarnie, ławki i żelazne ogrodzenie przed basztą; karta miejsca z historią. Plik `miasto/alejki.js`. Źródła: plik z Dysku `00_Historia_i_zrodla.md`, Ciechanowskie Zeszyty Literackie XXI (s. 29–34), zdjęcie M08 (fot. T. Gajewski – tylko jako wzór, nieopublikowane).
+
+**Do potwierdzenia**: położenie popiersia (odczytane z ujęcia M08); rozstawienie latarni i ławek umowne.
+
+**Niezrobione**: arkady (nie wiadomo, przy którym budynku), mural z 2022 r., mostki. Strony pultusk.pl, crrip.pl i powiatpultuski.pl zrywały połączenie, pultusk24.pl odmówiło (403).
+
+**Niesprawdzone**: prawdziwy telefon.
