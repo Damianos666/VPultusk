@@ -608,3 +608,15 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 - Ustawienie ołtarzy i ich przypisanie do miejsc jest przybliżone.
 - **Prawa niepotwierdzone** dla zdjęć w albumie i wycinków: UKSW (fot. MW 2019), gdziebytudalej.pl (ma znak ©), publikacja z 1936 r.
 - Wikimedia Commons ma kategorię „Basilica of the Annunciation in Pułtusk” (zdjęcia na wolnych licencjach) — nie udało się jej pobrać (limit zapytań); spróbować ponownie.
+
+### 2026-12-31 (cd.) — Kolegiata i dzwonnica z zewnątrz
+**Zrobione** (według zdjęć 05, 07, 08 i publikacji z 1936 r. z Dysku)
+- Fasada zachodnia: portal z czerwonymi drzwiami, okno nad nim, pilastry i gzymsy szczytu, duże okno w szczycie, data „A D 1449” (tylko po 2000 r.).
+- Otwarte latarnie z krzyżami na kopułach; wieżyczka nad szczytem w dwóch kondygnacjach z galeryjką.
+- Dzwonnica porównana ze zdjęciem z 1936 r. – zgodna, bez zmian.
+
+**Jak sprawdzić**: obrócić widok na kolegiatę od strony zachodniej.
+
+**Niesprawdzone**: telefon. Od kiedy jest data na szczycie – nie wiadomo.
+
+**Commons**: kategoria dzwonnicy ma 12 zdjęć na licencjach CC (J. Dyr, Januszk57, Bazie, M. Białek, K. Cieślik, Zala i in.); pobranie plików odrzucone kodem 429. Trzeba je ściągnąć ręcznie na Dysk albo spróbować kiedy indziej.

@@ -237,12 +237,32 @@ export function zabytki(g, e, b, H) {
     // transept i zakrystia
     for (const s of [-1, 1]) { const c = P(37, s * 9), q = prost(c[0], c[1], 9, 9, o); g.mur('tynk', q, z, z + 11.5, { typ: OKNO.luk, kom: 5, pietro: 5.6, kol }); g.dwuspad(km, 'tynk', [q[1], q[2], q[3], q[0]], z + 11.5, 3.2, KD, kol); }
     // fasada: ośmioboczne kaplice z kopułami i szczyt z wolutami
-    for (const s of [-1, 1]) { const c = P(3.6, s * 8.6), q = nkat(c[0], c[1], 6, 8, o + Math.PI / 8); g.mur('tynk', q, z, z + 9.4, { typ: OKNO.luk, kom: 4.8, pietro: 9.4, kol }); g.profil('tynk', q, [[1, z + 9], [1.07, z + 9.4], [1.07, z + 9.8]], kol); g.profil('blacha', q, [[1.09, z + 9.7], [1, z + 10.8], [.8, z + 12.2], [.5, z + 13.2], [.2, z + 13.6]], PATYNA); iglica(c[0], c[1], z + 13.4, .95, 5.2); }
+    for (const s of [-1, 1]) { const c = P(3.6, s * 8.6), q = nkat(c[0], c[1], 6, 8, o + Math.PI / 8); g.mur('tynk', q, z, z + 9.4, { typ: OKNO.luk, kom: 4.8, pietro: 9.4, kol }); g.profil('tynk', q, [[1, z + 9], [1.07, z + 9.4], [1.07, z + 9.8]], kol); g.profil('blacha', q, [[1.09, z + 9.7], [1, z + 10.8], [.8, z + 12.2], [.5, z + 13.2], [.2, z + 13.6]], PATYNA);
+      // otwarta latarnia na kopule: słupki, hełm i krzyż
+      const L = k => nkat(c[0], c[1], k, 8, o + Math.PI / 8); g.profil('blacha', L(1), [[1.3, z + 13.2], [1.3, z + 13.7], [.3, z + 13.75]], CIEM);
+      for (const [px, py] of L(1.05)) g.mur('blacha', prost(px, py, .22, .22, o), z + 13.7, z + 15.3, { kol: CIEM });
+      g.profil('blacha', L(1), [[1.3, z + 15.25], [1.3, z + 15.5], [1.05, z + 15.6], [.8, z + 16.2], [.35, z + 16.6], [0, z + 16.8]], PATYNA);
+      g.mur('blacha', prost(c[0], c[1], .1, .1, o), z + 16.7, z + 18.1, { kol: CIEM }); g.mur('blacha', prost(c[0], c[1], .1, .7, o), z + 17.55, z + 17.67, { kol: CIEM }); }
     const w = [[-6.4, 0], [6.4, 0], [6.4, 14.4], [5.6, 15.4], [4.6, 16], [4.2, 17.2], [4.1, 19.6], [0, 22.2], [-4.1, 19.6], [-4.2, 17.2], [-4.6, 16], [-5.6, 15.4], [-6.4, 14.4]], f = (i, d) => { const p = P(d, -w[i][0]); return [p[0], z + w[i][1], -p[1]]; };
     const wf = T.ShapeUtils.triangulateShape(w.map(q => new T.Vector2(q[0], q[1])), []); for (const [a, c, d] of wf) { const t = [a, c, d]; const cr = (w[c][0] - w[a][0]) * (w[d][1] - w[a][1]) - (w[c][1] - w[a][1]) * (w[d][0] - w[a][0]); if (cr < 0) t.reverse(); g.poly('tynk', t.map(i => f(i, 1.2)).reverse().reverse(), t.map(i => [w[i][0], w[i][1]]), null, kol); g.poly('tynk', [...t].reverse().map(i => f(i, 5)), t.map(i => [w[i][0], w[i][1]]), null, kol); }
     w.forEach((_, i) => { const j = (i + 1) % w.length; if (i) g.poly('tynk', [f(i, 1.2), f(i, 5), f(j, 5), f(j, 1.2)], null, null, kol); });
-    { const a = P(1.1, 1.5), c = P(1.1, -1.5); g.sciana('tynk', a, c, z, z + 5, { typ: OKNO.drzwi, kom: 3, pietro: 5, kol }); g.sciana('tynk', a, c, z + 9, z + 13.4, { typ: OKNO.luk, kom: 3, pietro: 4.4, od: z + 9, kol }); }
-    const s = P(8.5, 0); iglica(s[0], s[1], z + 21, 1.7, 15); const s2 = P(40, 0); iglica(s2[0], s2[1], z + 21.2, .8, 5.5);
+    // środkowa część frontu: portal, okno nad nim i podziały szczytu (według zdjęć elewacji zachodniej)
+    { const sc = [P(-3.75, -5.6), P(.9, -5.6), P(.9, 5.6), P(-3.75, 5.6)], A = P(-3.75, 5.6), B = P(-3.75, -5.6), L = 11.2, SZ = [.05, .05, .06], GZ = [1.14, 1.12, 1.05];
+      g.mur('tynk', sc, z, z + 9.4, { kol }); g.profil('tynk', sc, [[1, z + 9], [1.04, z + 9.3], [1.04, z + 9.6]], kol); g.plaski('blacha', sc, z + 9.6, PATYNA);
+      g.panel('tynk', A, B, L / 2, 3.9, z, z + 4.55, GZ, 1.95, .05); g.panel('drewno', A, B, L / 2, 3, z, z + 4.1, [.42, .16, .12], 1.5, .09); g.panel('tynk', A, B, L / 2, .08, z, z + 4, SZ, 0, .11);
+      g.panel('tynk', A, B, L / 2, 2.5, z + 5.5, z + 8.45, GZ, 1.25, .05); g.panel('tynk', A, B, L / 2, 2, z + 5.7, z + 8.2, SZ, 1, .09);
+      for (const t of [.25, 2.9, 8.3, 10.95]) g.panel('tynk', A, B, t, .5, z, z + 9, GZ, 0, .07);
+      const C = P(1.2, 6.4), D = P(1.2, -6.4); // lico szczytu
+      for (const t of [.45, 3.9, 8.9, 12.35]) g.panel('tynk', C, D, t, .6, z + 9.6, z + (t > 1 && t < 12 ? 19.4 : 14.2), GZ, 0, .08);
+      for (const [h, w2] of [[14.3, 12.8], [19.5, 8.2]]) g.panel('tynk', C, D, 6.4, w2, z + h, z + h + .35, GZ, 0, .12);
+      g.panel('tynk', C, D, 6.4, 3.7, z + 10.4, z + 14, GZ, 1.85, .05); g.panel('tynk', C, D, 6.4, 3.1, z + 10.6, z + 13.7, SZ, 1.55, .09);
+      if (R > 2000) { g.panel('tynk', C, D, 6.4, 3.4, z + 16.1, z + 18.1, GZ, 0, .05); (g.napisy ||= []).push([C, D, z + 17.1, 'A D 1449']); } }
+    // wieżyczka nad szczytem: dwie kondygnacje z prześwitami, galeryjka i iglica
+    { const s = P(8.5, 0), N = k => nkat(s[0], s[1], k, 8, o + Math.PI / 8), pietro = (r, h0, h1) => { g.mur('blacha', N(r), z + h0, z + h1, { kol: CIEM }); N(r).forEach((a, i, q) => { const b = q[(i + 1) % 8]; g.panel('tynk', a, b, dist(a, b) / 2, dist(a, b) * .55, z + h0 + .7, z + h1 - .35, [.03, .03, .035], dist(a, b) * .27, .03); }); };
+      pietro(1.6, 19.5, 24.6); g.profil('blacha', N(1), [[1.6, z + 24.6], [2.05, z + 24.8], [2.05, z + 25], [1.2, z + 25.05]], CIEM);
+      for (const [px, py] of N(1.95)) g.mur('blacha', prost(px, py, .09, .09, o), z + 25, z + 25.9, { kol: CIEM }); g.profil('blacha', N(1), [[1.98, z + 25.85], [1.98, z + 25.95]], CIEM);
+      pietro(1.15, 25, 28.6); g.profil('blacha', N(1), [[1.5, z + 28.6], [1.5, z + 28.85], [1.15, z + 29]], CIEM); iglica(s[0], s[1], z + 28.9, 1.2, 8.5); }
+    const s2 = P(40, 0); iglica(s2[0], s2[1], z + 21.2, .8, 5.5);
     // dzwonnica
     const d0 = ring('dzwonnica'), zd = min(d0) - .3, cx = d0.reduce((q, p) => q + p[0], 0) / 4, cy = d0.reduce((q, p) => q + p[1], 0) / 4, d = d0.map(p => [cx + (p[0] - cx) * .85, cy + (p[1] - cy) * .85]), // obrys OSM jest szerszy niż na zdjęciach
       dd = R < 1700 ? KREM : [1, .95, .8], sc = k => d.map(p => [cx + (p[0] - cx) * k, cy + (p[1] - cy) * k]);
