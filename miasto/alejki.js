@@ -2,6 +2,8 @@
 // Ciechanowskie Zeszyty Literackie XXI); położenie popiersia odczytane z ujęcia z basztą w tle – do potwierdzenia.
 import * as T from './vendor/three.min.js';
 import { iglaki } from './iglaki.js';
+import { deptak, lawka } from './deptak.js';
+import { nepomucen, NEPOMUCEN } from './nepomucen.js';
 import { popiersie, blok, piaskowiecT, herby } from './pomnik.js';
 
 export const POPIERSIE = [-267.1, 34.8];
@@ -16,7 +18,7 @@ function tablica(wiersze, w, h, px) { // litery ryte w kamieniu, tło przezroczy
 export function alejki(H, R, aleja) {
   const gr = new T.Group(); gr.name = 'alejki';
   const mat = (color, roughness = .9, metalness = 0) => new T.MeshStandardMaterial({ color, roughness, metalness });
-  const plyty = mat(0xbdb9b0), zelazo = mat(0x1d2022, .6, .4), szklo = mat(0xe8ecdf, .3), drewno = mat(0x7a5433), lisc = mat(0x2f4a2c, 1), roza = mat(0x9c2f3a);
+  const plyty = mat(0xbdb9b0), zelazo = mat(0x1d2022, .6, .4), szklo = mat(0xe8ecdf, .3);
   const dodaj = (geo, m, x, y, z, do_ = gr) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; do_.add(o); return o; };
   const pudlo = (w, h, d, m, y, do_) => dodaj(new T.BoxGeometry(w, h, d), m, 0, y + h / 2, 0, do_);
 
@@ -35,6 +37,15 @@ export function alejki(H, R, aleja) {
   const [px, py] = POPIERSIE, drzewo = (dx, dy, h, typ) => [px + dx, py + dy, H(px + dx, py + dy), h, typ];
   gr.add(iglaki([drzewo(3.5, -4, 11, 'modrzew'), drzewo(5, 3.5, 9.5, 'modrzew'), drzewo(1.5, -7.5, 7.5, 'modrzew'), drzewo(2.6, -2.4, 2.6, 'cis'), drzewo(3.4, -1.2, 1.9, 'cis')], R === 1979));
   if (R < 2019) return gr;
+  gr.add(deptak(H, R), nepomucen(H));
+  { // zieleń: wierzby nad kanałem, róże przy alei i przed Nepomucenem, cisy za figurą i przy popiersiu
+    const R_ = [], r = (x, y, h, typ) => R_.push([x, y, H(x, y), h, typ]), [nx, ny] = NEPOMUCEN;
+    for (const [x, y, h] of [[-269, 3, 8], [-279.5, 19, 9], [-285, 47, 10], [-289.5, 63, 8.5], [-295, 84, 9.5], [-251, -20, 7.5]]) r(x - 1.2, y, h, 'wierzba');
+    for (let i = 0; i < 46; i++) { const a = (i % 23) / 22 * 2.4 - 1.2, d = 2 + (i > 22) * .8, k = Math.atan2(-.77, -.64) + a; r(nx + Math.cos(k) * d, ny + Math.sin(k) * d, .55 + (i % 3) * .12, 'roze'); }
+    for (let y = 45; y < 66; y += .9) r(-278.6 - (y - 26) * .258, y, .6, 'roze');
+    r(nx + 2.4, ny + 1, 2.6, 'cis'); r(nx - .4, ny + 2.7, 2.3, 'cis'); r(nx + 1.3, ny + 2.4, 3, 'cis'); r(POPIERSIE[0] + 2.6, POPIERSIE[1] + 2.6, 2.4, 'cis');
+    gr.add(iglaki(R_));
+  }
   // po modernizacji z 2019 r.: latarnie i ławki po stronie zieleni, róże przy pomniku, żelazne ogrodzenie przed basztą
   let s = 0, n = 0;
   for (let i = 0; i + 3 < aleja.length; i += 2) {
@@ -44,12 +55,10 @@ export function alejki(H, R, aleja) {
       const x = a[0] + u[0] * s + v[0] * 3.6, y = a[1] + u[1] * s + v[1] * 3.6; if (y < -30 || y > 110) continue;
       const z = H(x, y), e = new T.Group(); e.position.set(x, z, -y); e.rotation.y = Math.atan2(-v[0], v[1]); gr.add(e);
       if (n % 2 === 0) { dodaj(new T.CylinderGeometry(.06, .1, 3.3, 8), zelazo, 0, 1.65, 0, e); dodaj(new T.CylinderGeometry(.13, .16, .5, 8), zelazo, 0, .25, 0, e); dodaj(new T.CylinderGeometry(.24, .15, .42, 6), szklo, 0, 3.5, 0, e); dodaj(new T.ConeGeometry(.3, .22, 6), zelazo, 0, 3.82, 0, e); }
-      else { pudlo(1.7, .07, .46, drewno, .42, e); const op = dodaj(new T.BoxGeometry(1.7, .4, .06), drewno, 0, .76, -.24, e); op.rotation.x = -.15; for (const k of [-.72, .72]) dodaj(new T.BoxGeometry(.07, .44, .44), zelazo, k, .22, 0, e); }
+      else if ((y < 25 || y > 45) && Math.hypot(x - NEPOMUCEN[0], y - NEPOMUCEN[1]) > 8) gr.add(lawka(H, x, y, [-v[0], -v[1]])); // przy placu stoją jego własne ławki
     }
     s -= l;
   }
-  for (let i = 0; i < 40; i++) { const k = i / 40 * Math.PI * 2, x = POPIERSIE[0] + Math.cos(k) * (2.5 + (i % 2) * .2), y = POPIERSIE[1] + Math.sin(k) * (2.5 + (i % 2) * .2); if (Math.cos(k) < -.7) continue; const z = H(x, y);
-    dodaj(new T.SphereGeometry(.2, 6, 5), lisc, x, z + .18, -y); dodaj(new T.SphereGeometry(.08, 6, 5), roza, x + .05, z + .38, -y); }
   for (let y = 33; y <= 50; y += .3) { const x = -253.5 + Math.abs(y - 41) * .12, z = H(x, y); dodaj(new T.CylinderGeometry(.022, .022, 1.35, 5), zelazo, x, z + .68, -y);
     if (Math.round((y - 33) / .3) % 6 === 0) for (const h of [.3, 1.2]) dodaj(new T.BoxGeometry(.05, .05, 1.8), zelazo, x, z + h, -y - .9); }
   return gr;

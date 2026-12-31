@@ -788,3 +788,10 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Zrobione**: zamiast stożków modrzewie z gałązkami i igłami oraz cis przy popiersiu (`miasto/iglaki.js`); w roku 1979 (kwiecień) modrzewie są gołe.
 
 **Niesprawdzone**: prawdziwy telefon (płynność).
+
+### 2026-12-31 (cd.) — Alejki dokończone i św. Jan Nepomucen
+**Zrobione**: figura Nepomucena na cokole przed Domem Rzemiosła (od 2000 r.) z kartą i zdjęciami; plac z szachownicą i ławkami, wierzby, róże, schodki do kanału i lilie (od 2019 r.); mural na murze przy baszcie (od 2022 r.). Źródła: foldery na Dysku (zdjęcia z Wikimedia Commons z licencjami, pocztówka MRP w domenie publicznej; M02 i M07 T. Gajewskiego tylko jako wzór).
+
+**Uwaga**: malowidło muralu to ilustracja, układ prawdziwego muralu nie jest znany; miejsce według artykułu („w alejkach, przy baszcie”). Kładek nad kanałem poza mostami nie ustalono. Przedwojennego miejsca Nepomucena nie wstawiono – brak dokładnego położenia.
+
+**Niesprawdzone**: prawdziwy telefon.

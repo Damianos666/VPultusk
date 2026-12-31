@@ -16,9 +16,15 @@ function galazka(gola, kolory) {
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 
-/** drzewa: [x, y na mapie, wysokość terenu, wysokość drzewa, 'modrzew' | 'cis'] */
+function maluj(w, h, rysuj) { const c = document.createElement('canvas'); c.width = w; c.height = h; rysuj(c.getContext('2d')); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }
+const witki = () => maluj(256, 512, x => { for (let i = 0; i < 17; i++) { const px = 10 + i * 14 + los(i, 1) * 12, od = los(i, 8) * 110, dl = 260 + los(i, 2) * 250; x.strokeStyle = '#7d8a45'; x.lineWidth = 2; x.beginPath(); x.moveTo(px, od); x.quadraticCurveTo(px + 14, dl * .5, px + (los(i, 3) - .5) * 20, dl); x.stroke();
+  for (let y = od + 6; y < dl; y += 8) { x.fillStyle = ['#8fa857', '#a2b866', '#789548'][(i + y) % 3]; x.beginPath(); x.ellipse(px + 7 * Math.sin(y / dl * 3.1) + (y % 16 ? 5 : -5), y, 2.6, 9, y % 16 ? -.5 : .5, 0, 7); x.fill(); } } });
+const rozane = () => maluj(256, 256, x => { for (let i = 0; i < 330; i++) { const a = los(i, 4) * 6.28, r = Math.sqrt(los(i, 5)) * 112; x.fillStyle = ['#3d5a2a', '#4c6b31', '#2f4a22'][i % 3]; x.beginPath(); x.ellipse(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 13, 8, a, 0, 7); x.fill(); }
+  for (let i = 0; i < 60; i++) { const a = los(i, 6) * 6.28, r = Math.sqrt(los(i, 7)) * 100, px = 128 + Math.cos(a) * r, py = 128 + Math.sin(a) * r; x.fillStyle = i % 3 ? '#c4233c' : '#e0445c'; x.beginPath(); x.arc(px, py, 11, 0, 7); x.fill(); x.fillStyle = '#8f1227'; x.beginPath(); x.arc(px, py, 4, 0, 7); x.fill(); } });
+
+/** drzewa: [x, y na mapie, wysokość terenu, wysokość rośliny, 'modrzew' | 'cis' | 'wierzba' | 'roze'] */
 export function iglaki(drzewa, gola = false) {
-  const gr = new T.Group(), P = [], N = [], U = [], C = [], I = [], cis = { P: [], N: [], U: [], C: [], I: [] };
+  const pusty = () => ({ P: [], N: [], U: [], C: [], I: [] }), gr = new T.Group(), P = [], N = [], U = [], C = [], I = [], cis = pusty(), wierzby = pusty(), roze = pusty();
   const kora = new T.MeshStandardMaterial({ color: 0x5d4a3b, roughness: 1 });
   const galaz = (M, ox, oy, oz, kat, dl, szer, opad, jasn, pion = 0) => { // pion: przechył płaszczyzny, żeby gałąź była widoczna także z boku // trzy przekroje, żeby gałąź mogła zwisać i unosić koniec
     const cx = Math.cos(kat), cz = Math.sin(kat), k = M.P.length / 3;
@@ -29,7 +35,18 @@ export function iglaki(drzewa, gola = false) {
     }
     for (const j of [0, 2]) M.I.push(k + j, k + j + 1, k + j + 2, k + j + 1, k + j + 3, k + j + 2);
   };
+  const plat = (M, ox, oy, oz, kat, szer, wys, odgiecie, jasn) => { // pionowa płaszczyzna: góra w (ox, oy, oz)
+    const cx = Math.cos(kat), cz = Math.sin(kat), k = M.P.length / 3;
+    for (const s of [-1, 1]) for (const d of [0, 1]) { M.P.push(ox - cz * s * szer / 2 + cx * odgiecie * d, oy - wys * d, oz + cx * s * szer / 2 + cz * odgiecie * d); M.N.push(cx * .5, .85, cz * .5); M.U.push(s < 0 ? 0 : 1, 1 - d); M.C.push(jasn, jasn, jasn); }
+    M.I.push(k, k + 1, k + 2, k + 2, k + 1, k + 3);
+  };
   drzewa.forEach(([x, y, z, h, typ], d) => {
+    if (typ === 'roze') { for (let i = 0; i < 7; i++) plat(roze, x + (los(i, d) - .5) * .5, z + h * (.8 + los(i, d + 1) * .3), -y + (los(i, d + 2) - .5) * .5, i * 1.35, h * 1.1, h, (los(i, d + 3) - .5) * .3, .85 + los(i, d + 4) * .3); return; }
+    if (typ === 'wierzba') {
+      const pien = new T.Mesh(new T.CylinderGeometry(h * .025, h * .05, h * .6, 9), kora); pien.position.set(x, z + h * .3, -y); pien.castShadow = true; gr.add(pien);
+      for (let i = 0; i < 230; i++) { const a = i * 2.4 + los(i, d), t = los(i, d + 1), r = h * .42 * Math.sqrt(t), gora = z + h * (1.02 - .34 * t * t) - los(i, d + 2) * h * .12; plat(wierzby, x + Math.cos(a) * r, gora, -y + Math.sin(a) * r, a + Math.PI / 2 * (i % 2), h * .14, h * (.3 + los(i, d + 3) * .34), h * .03, .75 + los(i, d + 4) * .45); }
+      return;
+    }
     if (typ === 'cis') { // gęsty, ciemny krzew od samej ziemi
       for (let i = 0; i < 150; i++) { const t = i / 150, r = h * .42 * Math.sqrt(1 - t * t * .8); galaz(cis, x, z + .2 + t * h * .85, -y, i * 2.4 + los(i, d) * .6, r * (.7 + los(i, d + 9) * .5), r * .9, -.25, .65 + los(i, d + 4) * .5); }
       return;
@@ -42,12 +59,13 @@ export function iglaki(drzewa, gola = false) {
     }
     for (let i = 0; i < 4; i++) galaz(M, x, z + h * (.95 + i * .012), -y, i * 1.7, h * .055, h * .045, -.5, 1); // czub
   });
-  const siatka = (M, mapa) => {
+  const siatka = (M, mapa, blask = .3) => {
     if (!M.I.length) return;
     const g = new T.BufferGeometry(); for (const [n, a, ile] of [['position', M.P, 3], ['normal', M.N, 3], ['uv', M.U, 2], ['color', M.C, 3]]) g.setAttribute(n, new T.Float32BufferAttribute(a, ile)); g.setIndex(M.I);
-    const o = new T.Mesh(g, new T.MeshStandardMaterial({ map: mapa, alphaTest: .45, side: T.DoubleSide, vertexColors: true, roughness: 1, emissive: 0xffffff, emissiveMap: mapa, emissiveIntensity: .3 })); o.castShadow = o.receiveShadow = true; gr.add(o);
+    const o = new T.Mesh(g, new T.MeshStandardMaterial({ map: mapa, alphaTest: .45, side: T.DoubleSide, vertexColors: true, roughness: 1, emissive: 0xffffff, emissiveMap: mapa, emissiveIntensity: blask })); o.castShadow = o.receiveShadow = true; gr.add(o);
   };
   siatka({ P, N, U, C, I }, galazka(gola, ['#6c8f3e', '#83a54a', '#587a36', '#94b257']));
   siatka(cis, galazka(false, ['#2c4527', '#38552e', '#243a22']));
+  if (wierzby.I.length) siatka(wierzby, witki(), .75); if (roze.I.length) siatka(roze, rozane());
   return gr;
 }
