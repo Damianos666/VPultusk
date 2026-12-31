@@ -34,7 +34,11 @@ export function materialyDomu(material) {
   };
   const tynk = faktura(1, .07, .84, .98, 1.1), kamien = faktura(7, .2, .7, .95, 2.5), metal = faktura(13, .22, .3, .6, 2);
   const szklo = new T.MeshStandardMaterial({ vertexColors: true, color: 0x8899a6, metalness: .9, roughness: .06, envMapIntensity: 1.3, side: T.DoubleSide });
+  // blacha na rąbek: stojące żebra co 60 cm
+  const zebra = (x) => { const c = document.createElement('canvas'); c.width = 256; c.height = 4; const k = c.getContext('2d'); for (let i = 0; i < 256; i++) { const f = (i % 64) / 64; k.fillStyle = x(f); k.fillRect(i, 0, 1, 4); } const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; return t; };
+  const rab = zebra(f => f < .07 ? '#ffffff' : f < .13 ? '#9a9a9a' : '#d8d8d8'), rabN = zebra(f => f < .07 ? 'rgb(48,128,210)' : f < .14 ? 'rgb(208,128,210)' : 'rgb(128,128,255)'); rab.colorSpace = T.SRGBColorSpace;
   return {
+    wz_miedz: material(rab, rabN, 2.4, 1.5, { ds: 1, r: .62, me: .25 }),
     wz_tynk: zrob(tynk, 2.4, 1.02, { sciana: 1, ns: .45 }), wz_stolarka: zrob(metal, 1.2, 1.1, { sciana: 1, ns: .15 }),
     wz_kamien: zrob(kamien, 1.6, 1.15, { sciana: 1, ns: .9 }), wz_metal: zrob(metal, .8, 1.15, { me: .65, ns: .4 }), wz_szklo: szklo,
   };

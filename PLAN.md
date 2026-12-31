@@ -928,3 +928,12 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Przybliżone**: wysokości brył zostały z modelu (na zdjęciach dolny naczółek wydaje się o 1–3 m niżej – do sprawdzenia lepszym zdjęciem); głębokości detali. Na dwóch bokach bez zdjęć zostawiłem bramy.
 
 **Niesprawdzone**: telefon.
+
+### 2026-12-31 (cd.) — bazylika z zewnątrz, jak dziś
+**Zrobione** (tylko 2026): dach z blachy na rąbek w ciemniejszej zieleni, okna z obramieniami i ołowianymi polami (małe łukowe w nawie, okrągłe w nawach bocznych), gzymsy, rury spustowe, ceglany cokół transeptu z tablicą. Plik `miasto/kolegiata-bryla.js`. Wzór: klatki Mapillary `106137985488673`, `162496079695937` (strona południowa).
+
+**Jak sprawdzić**: 2026, bazylika od strony południowej i fasada.
+
+**Przybliżone**: północną i wschodnią stronę przyjąłem przez analogię (nie ma zdjęć); rozstaw i wielkość okien na oko. Sygnaturki zostały, jak były – na zdjęciu mała wieżyczka wygląda na stojącą nad transeptem, do sprawdzenia.
+
+**Niesprawdzone**: telefon.
