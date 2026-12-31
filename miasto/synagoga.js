@@ -1,6 +1,7 @@
 // Synagoga przy ul. Kotlarskiej 14 (1875 – rozebrana ok. 1970), według zdjęć z pierwszej połowy XX w. i z lat 1951–1970.
 // Położenie: adres Kotlarska 14 (działka 223/1), front od ulicy Kotlarskiej (potwierdził właściciel), naprzeciw Ogródek Jordanowski. Wymiary oszacowane ze zdjęć, barwy przypuszczalne.
 import * as T from './vendor/three.min.js';
+import { material, zloz } from './faktury.js';
 
 // środek lica frontu i kierunek wzdłuż ulicy (mapa: x na wschód, y na północ)
 export const SYNAGOGA = { x: -77.7, y: -89.3, u: [.775, -.631], W: 16, D: 22, H: 9 };
@@ -116,14 +117,9 @@ export function synagoga(H, R) {
   for (const [i, j] of [[0, 4], [1, 4], [2, 5], [3, 5], [4, 5]]) zebro(P[i], P[j]);
   for (let t = k0 - 1.2; t > k1; t -= 1.2) for (const s of [-1, 1]) zebro([s * a, ha + .03, t], [0, hk + .03, t]);
 
-  const gr = new T.Group();
-  for (const [kol, lista] of czesci) {
-    const n = lista.reduce((s, g) => s + g.attributes.position.count, 0), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3);
-    let i = 0; for (const g of lista) { pos.set(g.attributes.position.array, i); nor.set(g.attributes.normal.array, i); i += g.attributes.position.array.length; g.dispose(); }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3));
-    const szklo = kol === SZKLO, q = new T.Mesh(g, new T.MeshStandardMaterial({ color: kol, roughness: szklo ? .25 : kol === DACH ? .6 : .93, metalness: kol === DACH ? .3 : 0, side: kol === DACH ? T.DoubleSide : T.FrontSide }));
-    q.castShadow = q.receiveShadow = true; gr.add(q);
-  }
+  const snieg = zniszczona ? .9 : 0, br = { brud: zniszczona ? 1 : .6, snieg };
+  const gr = zloz(czesci, kol => kol === SZKLO ? material('szklo', kol) : kol === DACH || kol === 0x6d7377 ? material('metal', kol, { side: T.DoubleSide, snieg }) : [DRZWI, 0x5c2e22, 0x3c1b14, 0x2a120d, RAMA].includes(kol) ? material('drewno', kol, { wypukle: kol === RAMA ? .3 : .8 })
+    : kol === COKOL ? material('kamien', kol, br) : kol === 0xb59a55 ? material('metal', kol, { metalness: .7 }) : kol === 0x1d1c1a ? material('granit', kol) : material('tynk', kol, { ...br, wypukle: kol === GZYMS ? .5 : 1 }));
   // lokalne +z patrzy na ulicę, +x w prawo dla patrzącego od ulicy
   gr.position.set(X0, z, -Y0); gr.rotation.y = Math.atan2(-N[0], N[1]);
   return gr;

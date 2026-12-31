@@ -27,7 +27,7 @@ Płynność na prawdziwych telefonach nadal niesprawdzona; potrzebna osoba z tel
 
 Ustalenie właściciela: tak robimy następne wnętrza.
 
-**Wzór układu i łączenia siatek: `miasto/sale.js`** (kino „Narew” i synagoga). **Wzór materiałów: `miasto/dom.js` i `miasto/kolegiata-materialy.js`**; `sale.js` ma prostsze materiały, bez map wypukłości i chropowatości.
+**Wzór układu i łączenia siatek: `miasto/sale.js`** (kino „Narew” i synagoga). **Wzór materiałów: `miasto/dom.js` i `miasto/kolegiata-materialy.js`**. W `sale.js` synagoga ma już mapy wypukłości i chropowatości (funkcja `pbr`), kino ma prostsze materiały.
 **Wzór podziemi i nieregularnych wnętrz: `miasto/piwnice.js`**: rzut z prostych kształtów (`miasto/rzut.js`), nierówne mury, cegła z funkcji `mur()` (w `miasto/dom.js`), wszystko w 7–8 rysowaniach na klatkę.
 
 1. **Bez gotowych modeli 3D.** Kształty powstają w kodzie (three.js: pudła, walce, bryły z obrysu z wyciętymi otworami). Wzorem są zdjęcia i plany z Dysku.
@@ -56,6 +56,7 @@ Dodatkowo, gdy potrzebne: `gdzie` (tytuł zależny od miejsca), `przycisk` (`{ o
 
 - **Zwykłe domy**: obrysy z `miasto/data/city.json`, bryły składa `Zbior` z `miasto/bryly.js`, jeden bufor na materiał.
 - **Ważne budynki**: osobny plik z bryłą według zdjęć. Wzory: `kino.js`, `synagoga.js` (całe budynki), `mury.js` (baszta: półokrągłe lico z gładkim cieniowaniem, nisze i szczeliny na wylot, cegła gotycka `mur_cegla`), `ratusz-bryla.js`, `kolegiata-bryla.js` (detale na istniejącej bryle). Okna mają głębokość, ramy i parapety zamiast płaskiego zdjęcia.
+- **Materiały budynków z osobnych plików**: `miasto/faktury.js`. `material(rodzaj, kolor)` daje tynk, kamień, metal, granit, drewno albo szkło z mapami (także zacieki i śnieg), `deski()` liczy drewno ze słojami, a `zloz()` łączy kształty w jedną siatkę na kolor i układa faktury w metrach. Użyte w `synagoga.js` i `kotlarska.js` (pomnik).
 - Obrys budynku zostaje na liście `wid`, żeby działały kolizje w spacerze.
 - Punkt mapy (x, y) to w scenie (x, wysokość, −y); wysokość terenu daje `H(x, y)`.
 - Plik wczytywany od razu dopisać do `modulepreload` w `index.html`.

@@ -4,6 +4,8 @@
 //   prosta sala bez malowideł, pulpity, ławki, stoły i szafa ołtarzowa. Zdjęcia z wyposażeniem nie znaleziono: kształt sprzętów, bima, babiniec i strop są hipotezą.
 import * as T from './vendor/three.min.js';
 import { h01 } from './bryly.js';
+import { faktura } from './dom.js';
+import { deski as deskiF } from './faktury.js';
 
 const plotno = (w, h, f, powt = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; if (powt) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; return t; };
 const plamki = (c, w, h, n, a = .1) => { for (let i = 0; i < n; i++) { c.fillStyle = h01(i, 5) < .5 ? `rgba(0,0,0,${a})` : `rgba(255,245,230,${a})`; c.fillRect(h01(i, 6) * w, h01(i, 7) * h, 1 + h01(i, 8) * 2.5, 1 + h01(i, 9) * 2.5); } };
@@ -142,7 +144,11 @@ function salaKina({ scena, M, S, swieci, siatka, box, stop, kopie, ksztalt, swia
 function salaSynagogi({ scena, M, S, swieci, siatka, box, stop, ksztalt, swiatlo }) {
   const B = 7.45, D = 20.9, WYS = 8.5, BAB = 4.35, GL = 4.4; // pół szerokości, głębokość, wysokość, poziom i głębokość babińca
   scena.background = new T.Color(0x9fb4c4);
-  const tynk = M({ map: gladka('#ddd3bf', .035) }, [.4, .4]), podl = M({ map: deski(['#6b4a2e', '#775436', '#5f4128'], 7) }, [.8, .4]), strop = M({ map: deski(['#a98f6c', '#b39a77', '#9f8562'], 5) }, [.7, .3]), drewno = M({ map: deski(['#5a3a22', '#644127', '#51331d'], 5), roughness: .65 }, [1.1, .7]), ciemne = M({ color: 0x3a2415, roughness: .6 }), mosiadz = M({ color: 0xc89b45, metalness: .65, roughness: .35 }), zaslona = M({ color: 0x6b1b2b, roughness: 1 }), kamien = M({ color: 0x9a8f7c }), papier = M({ color: 0xeee6d2 }), plomien = swieci({ color: 0xffdf9a });
+  // materiały z mapami barwy, wypukłości i chropowatości; mosiądz i lakierowane drewno odbijają uproszczone wnętrze
+  const env = S(plotno(256, 128, c => { const g = c.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#8a7250'); g.addColorStop(.42, '#e6dcc6'); g.addColorStop(.62, '#8b7658'); g.addColorStop(1, '#2c1f15'); c.fillStyle = g; c.fillRect(0, 0, 256, 128); c.fillStyle = '#fff'; for (let i = 0; i < 8; i++) c.fillRect(10 + i * 32, 34, 8, 24); })); env.mapping = T.EquirectangularReflectionMapping;
+  const pbr = (f, rep, o) => { for (const t of Object.values(f)) { S(t); t.repeat.set(...rep); } const { ns = 1, ...r } = o; return M({ map: f.barwa, normalMap: f.wypukla, normalScale: new T.Vector2(ns, ns), roughnessMap: f.szorstka, roughness: 1, envMap: env, envMapIntensity: .35, ...r }); };
+  const tynk = pbr(faktura(1, .1, .86, .98, 1.5), [.42, .42], { color: 0xe6dcc8, envMapIntensity: .15, ns: .8 }), podl = pbr(deskiF([[126, 88, 56], [140, 100, 64], [112, 77, 48]], 6, 2), [.8, .5], { envMapIntensity: .5 }), strop = pbr(deskiF([[196, 168, 128], [206, 179, 139], [184, 155, 116]], 5, 9), [.7, .35], { envMapIntensity: .1 }), drewno = pbr(deskiF([[110, 72, 44], [116, 77, 47]], 2, 5, 1.6, 0), [1.1, .8], { roughness: .75, envMapIntensity: .6 }),
+    ciemne = pbr(deskiF([[78, 50, 31], [70, 44, 27]], 2, 7, 1.4, 0), [1.4, .9], { roughness: .7, envMapIntensity: .6 }), mosiadz = M({ color: 0xc89b45, metalness: .9, roughness: .28, envMap: env, envMapIntensity: 1 }), zaslona = pbr(faktura(17, .3, .9, 1, 2), [3, 3], { color: 0x7a2032, envMapIntensity: .1 }), kamien = pbr(faktura(7, .3, .5, .85, 2.4), [.7, .7], { color: 0xb3a792 }), papier = M({ color: 0xeee6d2 }), plomien = swieci({ color: 0xffdf9a });
   const niebo = swieci({ map: S(plotno(64, 256, c => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#bcd3e6'); g.addColorStop(1, '#eef2ee'); c.fillStyle = g; c.fillRect(0, 0, 64, 256); }, false)) });
   box(-B, B, -.2, 0, -D, 0, podl); box(-B, B, WYS, WYS + .1, -D, 0, strop); for (let z = -2; z > -D; z -= 2.6) box(-B, B, WYS - .24, WYS, z - .13, z + .13, drewno);
   const luk = (a, w, y0, y1) => { const r = w / 2, p = new T.Path(); p.moveTo(a - r, y0); p.lineTo(a + r, y0); p.lineTo(a + r, y1 - r); p.absarc(a, y1 - r, r, 0, Math.PI, false); p.lineTo(a - r, y0); return p; }, prost = (a, w, y0, y1) => { const p = new T.Path(); p.moveTo(a - w / 2, y0); p.lineTo(a + w / 2, y0); p.lineTo(a + w / 2, y1); p.lineTo(a - w / 2, y1); p.closePath(); return p; };

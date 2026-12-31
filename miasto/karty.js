@@ -32,6 +32,10 @@ export const KARTY = {
     os: [['1875', 'budowa'], ['II wojna światowa', 'zniszczona'], ['ok. 1970', 'rozbiórka']],
     detale: [['A', 'Front i okna (zdjęcia)'], ['A', 'Układ okien i drzwi od środka (zdjęcie ruiny zimą)'], ['B', 'Prosta sala bez malowideł; ławki, pulpity, stoły i szafa na zwoje (Księga pamięci Pułtuska)'], ['C', 'Babiniec nad wejściem (ślad stropu na zdjęciu ruiny)'], ['C', 'Bima pośrodku sali (jak w podobnych synagogach)'], ['D', 'Wymiary, strop i barwy'], ['E', 'Kształt sprzętów i świeczników']],
   },
+  pomnikzyd: {
+    os: [['1939', 'wypędzenie Żydów z Pułtuska'], ['2004', 'odsłonięcie pomnika']],
+    detale: [['A', 'Kształt tablic i napisy (zdjęcie pultusk.pl)'], ['A', 'Wygląd ogrodzenia (panorama z 2014 r.)'], ['B', 'Miejsce, policzone z panoramy (ok. 3 m)'], ['D', 'Wymiary, tył ogrodzenia i zieleń']],
+  },
   dworzec: {
     os: [['1973', 'otwarcie'], ['później', 'przebudowa na sklepy']],
     detale: [['A', 'Skośny dach, przeszklenie, płytki i napis (zdjęcia)'], ['D', 'Wymiary i układ poczekalni'], ['D', 'Które sąsiednie budynki stały w latach 90.']],
