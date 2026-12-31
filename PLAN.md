@@ -855,3 +855,10 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 
 ### 2026-12-31 (cd.) — przycisk „Co nowego”
 **Zrobione**: powracający widzą na głównym ekranie złoty przycisk z prezentem i liczbą nowości zamiast samoczynnego okna; znika po otwarciu listy, potem lista jest w menu. Poprawiono błąd: rzeczy dopisane tego samego dnia nie pokazywały się tym, którzy listę już widzieli (teraz nowe `id`: 2026-12-31b).
+
+### 2026-12-31 (cd.) — aplikacja na telefon (PWA) i dolny pasek
+**Zrobione**: `manifest.webmanifest`, ikony (`ikony/`), pozycja menu „Zainstaluj jak aplikację” (Android i komputer: okno systemowe; iPhone: instrukcja), widok bez pasków przeglądarki. Dolne przyciski podnoszą się o tyle, ile zasłania pasek Safari (`miasto/ekran.js`, zmienna `--nad`).
+
+**Sprawdzić na iPhonie**: czy oś lat jest cała nad paskiem Safari; „Udostępnij” → „Do ekranu początkowego”; otwarcie z ikony. Na prawdziwym telefonie niesprawdzone.
+
+**Uwaga**: iPhone trzyma dane aplikacji osobno, więc po dodaniu do ekranu przewodnik pokaże się jeszcze raz.

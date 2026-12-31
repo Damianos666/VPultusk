@@ -11,6 +11,7 @@ import { rzeka } from './rzeka.js';
 import { obcy } from './obcy.js';
 import { progiWylewu } from './wylew.js';
 import { naKortach } from './przystan.js';
+import { pilnujDolu, instalacja } from './ekran.js';
 import { auta3d } from './auta.js';
 import { alejki, POPIERSIE } from './alejki.js';
 import { naMoscieZamku, murMostu, naScenie, naPlocie } from './zamek.js';
@@ -746,6 +747,7 @@ $('szukaj').oninput = listaMiejsc;
 $('lEpoki').append(...EPOKI.map(e => przycisk(`${e.n || e.rok} · ${e.tytul}`, () => ustaw(e.rok))));
 for (const b of $('menuL').querySelectorAll('[data-rok]')) b.onclick = async () => { menu(false); await ustaw(+b.dataset.rok); if (b.dataset.wejdz) wejdz(b.dataset.wejdz); };
 for (const id of ['tLot', 'tSpacer', 'tFoto']) $(id).addEventListener('click', () => menu(false));
+pilnujDolu(); instalacja($('mInst'), () => menu(false));
 if (!document.documentElement.requestFullscreen) { $('pelny').hidden = $('mPelny').hidden = true; document.body.classList.add('bezPelnego'); }
 $('widok').onclick = () => przelacz(tryb === 'lot' ? 'spacer' : 'lot');
 $('pelny').onclick = $('mPelny').onclick = () => { menu(false); document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); };
@@ -840,7 +842,7 @@ async function wTle() {
     await Promise.all([location.origin + location.pathname, ...performance.getEntriesByType('resource').map(r => r.name).filter(n => n.startsWith(location.origin))].map(async u => { if (!await c.match(u.split('?')[0])) await c.add(u).catch(() => {}); }));
   } catch { /* bez pamięci podręcznej strona działa jak dotąd */ }
   await wczytajUlice(); await dograjFasady();
-  for (const f of [...Object.keys(NIEBA).filter(n => n !== 'noc').flatMap(n => [`sky/${n}.webp`, `sky/${n}.hdr`]), ...zdjecia.map(z => `foto/${z.i}.jpg`)]) await fetch(U(f)).then(r => r.blob()).catch(() => {});
+  for (const f of ['nakladka.js', 'nowe.js', ...Object.keys(NIEBA).filter(n => n !== 'noc').flatMap(n => [`sky/${n}.webp`, `sky/${n}.hdr`]), ...zdjecia.map(z => `foto/${z.i}.jpg`)]) await fetch(U(f)).then(r => r.blob()).catch(() => {});
   for (;;) {
     await czekaj(1500); if (document.hidden || foto || performance.now() - ruch < 4000) continue;
     // na telefonie tylko dwie sąsiednie epoki, żeby nie zapchać pamięci

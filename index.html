@@ -9,6 +9,11 @@
   <title>Wirtualny Pułtusk: od XIII wieku do dziś</title>
 <meta name="description" content="Spacer po trójwymiarowym Pułtusku w dziesięciu momentach historii, od pierwszej osady do dziś." />
 <meta name="theme-color" content="#14201f" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Pułtusk 3D" />
 <link rel="preload" href="miasto/fonts/sofia-sans-extra-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="miasto/miasto.css" />
   <!-- wszystko, czego kod i tak zażąda: pobierane równolegle zamiast po kolei -->
@@ -30,6 +35,7 @@
   <link rel="modulepreload" href="miasto/osada.js" />
   <link rel="modulepreload" href="miasto/wylew.js" />
   <link rel="modulepreload" href="miasto/auta.js" />
+  <link rel="modulepreload" href="miasto/ekran.js" />
   <link rel="modulepreload" href="miasto/alejki.js" />
   <link rel="modulepreload" href="miasto/iglaki.js" />
   <link rel="modulepreload" href="miasto/deptak.js" />
@@ -81,6 +87,7 @@
       <p class="uwaga">Obrysy budynków © autorzy <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Część elewacji odtworzono ze zdjęć Mapillary (CC BY-SA 4.0). Autorów zdjęć archiwalnych podajemy przy zdjęciach.</p></details>
     <button id="mPewne"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5M7.800 10.600l2 2 3.500-3.800"/></svg>Wiarygodność rekonstrukcji</button>
     <button id="mKroki"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h4l5-4.500v14l-5-4.500H4Z"/><path class="on" d="M16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16.500 9.500 5 5m0-5-5 5"/></svg><span>Dźwięk</span></button>
+    <button id="mInst" hidden><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 7v7M9 11.500l3 3 3-3M10.500 18.500h3"/></svg>Zainstaluj jak aplikację</button>
     <button id="mPelny"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Pełny ekran</button>
     <button id="mStart"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 4l8 7.500M6 10v10h12V10M10 20v-5.500h4V20"/></svg>Widok startowy</button>
   </aside>

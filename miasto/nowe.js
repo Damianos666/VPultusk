@@ -1,7 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2026-12-31b', data: 'Najnowsze, 31 grudnia 2026', lista: [
+  { id: '2026-12-31c', data: 'Najnowsze, 31 grudnia 2026', lista: [
+    'Pułtusk możesz dodać do ekranu telefonu jak aplikację: menu, „Zainstaluj jak aplikację”.',
+    'Oś lat nie chowa się już pod paskiem przeglądarki na iPhonie.' ] },
+  { id: '2026-12-31b', data: '31 grudnia 2026', lista: [
     'Osada z XIII w. nałożona na dzisiejszy zamek: menu albo karta zamku, z suwakiem.',
     'Wykop pod Rynkiem przeniesiony bliżej dawnej fontanny.',
     'Port Pułtusk pod zamkiem: łodzie, pawilon i korty według zdjęcia satelitarnego.' ] },

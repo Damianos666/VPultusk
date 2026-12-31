@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Pułtusk – Powrót do przeszłości",
+  "short_name": "Pułtusk 3D",
+  "description": "Spacer po trójwymiarowym Pułtusku, od pierwszej osady do dziś.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14201f",
+  "theme_color": "#14201f",
+  "categories": ["education", "travel"],
+  "icons": [
+    { "src": "ikony/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikony/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikony/maska-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Średniowieczny gród", "url": "./#1300" },
+    { "name": "Powódź 1979", "url": "./#1979" }
+  ]
+}
