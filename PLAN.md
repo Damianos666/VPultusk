@@ -659,3 +659,10 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 **Pomiar** (przeglądarka bez karty graficznej, ekran telefonu, spacer, średnia z 4 kierunków): 2026: 1,33 → 0,73 mln trójkątów na klatkę, cienie 1,16 → 0,61 mln; 1914: 0,32 → 0,27 mln. Wywołań rysowania więcej (2026: 99 → 158).
 
 **Niesprawdzone**: liczba klatek na prawdziwym telefonie.
+
+### 2026-12-31 (cd.) — Krzyżyk na karcie, powitanie i przewodnik
+**Zrobione**: karta zamyka się krzyżykiem (zamiast „Zwiń”), zostaje mała plakietka z nazwą. Przy pierwszej wizycie powitanie o mieście i 7 kroków z podświetlaniem przycisków; można pominąć krzyżykiem. Powrót: menu → „O mieście i jak korzystać”.
+
+**Jak sprawdzić**: otworzyć stronę w oknie prywatnym.
+
+**Niesprawdzone**: prawdziwy telefon. Tekst o mieście do akceptacji właściciela. Stan: na gałęzi roboczej, jeszcze nie w `main`.

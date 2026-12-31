@@ -718,7 +718,7 @@ function naSrodek(plynnie) { const os = $('os'), b = os.querySelector('.on'); if
 $('os').addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { $('os').scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 addEventListener('resize', () => naSrodek(false));
 const etyk = Object.entries(MIEJSCA).map(([k, m]) => { const b = document.createElement('button'); b.className = 'et'; b.textContent = m.n + ' ›'; b.onclick = () => miejsce(k); $('etykiety').append(b); return { b, k, v: new T.Vector3(m.p[0], H(m.p[0], m.p[1]) + m.p[2], -m.p[1]) }; });
-$('tLot').onclick = () => tryb === 'lot' ? widokOg() : przelacz('lot'); $('tSpacer').onclick = () => tryb !== 'spacer' && przelacz('spacer'); $('opisX').onclick = () => zwin(!$('opis').classList.contains('zwin'));
+$('tLot').onclick = () => tryb === 'lot' ? widokOg() : przelacz('lot'); $('tSpacer').onclick = () => tryb !== 'spacer' && przelacz('spacer'); $('opisX').onclick = () => zwin(!$('opis').classList.contains('zwin')); $('opisZ').onclick = () => { zamknijKarte(); zwin(true); };
 function menu(o) { $('menuL').hidden = $('menuT').hidden = !o; $('menu').setAttribute('aria-expanded', o); if (!o) return; $('zrL').replaceChildren(...[...$('linki').children].map(a => a.cloneNode(true))); listaMiejsc(); $('tLot').classList.toggle('on', tryb === 'lot'); $('tSpacer').classList.toggle('on', tryb === 'spacer'); }
 $('menu').onclick = () => menu($('menuL').hidden); $('menuX').onclick = $('menuT').onclick = () => menu(false);
 const przycisk = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => { menu(false); f(); }; return b; };
@@ -800,6 +800,9 @@ if (PAR.get('widok') === 'spacer') przelacz('spacer'); else if (PAR.get('widok')
 if (['piwnice', 'dworzec', 'kolegiata', 'dzwonnica'].includes(PAR.get('wejdz'))) wejdz(PAR.get('wejdz'));
 addEventListener('hashchange', () => ustaw(+location.hash.slice(1)));
 gl.setAnimationLoop(klatka); klatka(performance.now()); $('start').style.opacity = 0; setTimeout(() => $('start').remove(), 700);
+const powitanie = () => import('./intro.js').then(m => m.intro());
+$('mIntro').onclick = () => { menu(false); if (tryb === 'spacer') przelacz('lot'); powitanie(); };
+{ let byl = false; try { byl = !!localStorage.getItem('intro'); } catch { /* tryb prywatny */ } if (!byl && !['widok', 'wejdz', 'foto'].some(k => PAR.has(k))) setTimeout(powitanie, 900); }
 pokazMiniature(0);
 
 // ---------- dogrywanie w tle ----------

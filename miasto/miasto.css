@@ -190,3 +190,21 @@ body.bezOpisu #opis { display: none; }
 #opis.zwin #opisX { display: flex; align-items: baseline; gap: 8px; } #opis.zwin #opisX h2 { font-size: 16px; } #opis.zwin #mPod { font-size: 13px; }
 body.sp > header h1 { transform: scale(.75); transform-origin: left center; } body.sp > header .logo { transform: scale(.75); } body.sp > header h1 small { display: none; }
 @media (max-height: 500px) { body > header { padding-bottom: 14px; } .osm { left: auto; right: 80px; bottom: auto; top: 6px; } #kompas { top: calc(74px + var(--t)); } #pelny { top: calc(130px + var(--t)); } #opis { width: 320px; } #skok { width: 70px; height: 48px; } .tresc { max-height: calc(100vh - var(--dock) - 150px); } }
+/* krzyżyk na karcie */
+#opisZ { position: absolute; top: -14px; right: -6px; width: 36px; height: 36px; border-radius: 50%; background: var(--dok); color: #fff; font-size: 16px; box-shadow: 0 2px 8px #0008; }
+#opis.zwin #opisZ { display: none; }
+#opis:not(.zwin) #opisX small::before { content: none; }
+/* powitanie i przewodnik */
+#intro { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(8,14,13,.66); padding: 14px; }
+#intro.cel { background: none; }
+#iR { position: fixed; border: 2px solid var(--zloto); border-radius: 14px; box-shadow: 0 0 0 200vmax rgba(8,14,13,.66); pointer-events: none; }
+#intro section { position: relative; width: min(420px, 100%); max-height: 100%; overflow: auto; background: var(--krem); color: var(--tusz); border-radius: 16px; padding: 18px 16px 12px; box-shadow: 0 8px 30px #000a; }
+#intro.cel section { position: fixed; left: 50%; transform: translateX(-50%); width: min(420px, calc(100vw - 28px)); max-height: 60vh; }
+#intro h2 { font: 400 23px/1.2 var(--serif); padding-right: 34px; }
+#intro p { margin-top: 8px; font-size: 15px; }
+#intro nav { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+#intro nav small { margin-right: auto; opacity: .6; }
+#intro nav button { padding: 9px 16px; border-radius: 9px; font-weight: 600; background: rgba(0,0,0,.1); }
+#intro #iD { background: var(--cegla); color: #fff; }
+#iX { position: absolute; top: 6px; right: 8px; width: 36px; height: 36px; font-size: 17px; }
+body.intro #pomoc { display: none !important; }
