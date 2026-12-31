@@ -6,6 +6,50 @@ Propozycja rozszerzenia obecnej osi 1657–2026. Aktualne funkcje opisuje [READM
 
 Dziennik wykonanych prac i etapy wdrożenia są na [końcu pliku](#etapy-wdrożenia).
 
+## Stan na dziś
+
+Stan na 31.12.2026. **Nowy wątek zaczynać od tego rozdziału**, szczegóły są w [dzienniku](#dziennik-prac). Po większej pracy zaktualizować.
+Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi” w dzienniku są nieaktualne.
+
+### Co jest zrobione
+
+| Obszar | Co działa |
+|---|---|
+| Lata | Oś od XIII w. do dziś, m.in. meteoryt 1868 (scena filmowa), pożar 1875, powódź 1979, lata 90. |
+| Osada XIII w. | Chaty, ulice, wał i most; „Co jest pewne?”; nałożenie na dzisiejszy zamek z suwakiem |
+| Rynek | Ratusz z wieżą, targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie |
+| Kolegiata i dzwonnica | Wnętrze z polichromią, amboną i ołtarzami, album zdjęć, wejście na dzwonnicę |
+| Zamek i okolica | Dom Polonii z frontonem i mostem, ogrodzenie parku, amfiteatr, scena, Port Pułtusk, korty |
+| Inne miejsca | Cerkiew, synagoga, Ogródek Jordanowski, mur obronny z reliktami w jezdni, piwnice pod Wzgórzem Abrahama, dworzec PKS, Dom Rzemiosła, św. Jan Nepomucen, Alejki Gomulickiego z popiersiem i muralem |
+| Powódź 1979 | Suwak: Narew wylewa z koryta po terenie; woda także w kolegiacie; galeria zdjęć |
+| Zdjęcia | „Wtedy / Dziś” pod tym samym kadrem, album miasta, zdjęcia w kartach miejsc |
+| Aplikacja | Spacer i widok z góry, przewodnik podczas ładowania, „Co nowego”, dźwięk, karty obiektów, instalacja na telefonie (PWA), działanie bez sieci po wcześniejszym wczytaniu |
+| Szybkość | Start w teście skrócony z ok. 17 s do ok. 5,4 s (emulowany telefon, nie prawdziwy) |
+
+### Czeka na właściciela
+
+1. **iPhone**: czy po ostatniej poprawce widać cały pasek z latami. Jeśli nie: zrzut okienka „Zainstaluj jak aplikację” (na dole wymiary i „ramka: tak/nie”).
+2. Po której stronie dawnej fontanny był wykop: od ratusza czy od zamku.
+3. Czy budynek w kształcie podkowy na wschód od portu jest prawdziwy i co to jest.
+4. Ogrodzenie wzdłuż parku: czy strona i wygląd się zgadzają.
+5. Zdjęcia z poziomu ziemi: port i łodzie, mural przy baszcie.
+6. Położenie popiersia Gomulickiego i przedwojennego Nepomucena.
+7. Prawa do części zdjęć (powódź, muzeum, portale, archiwa, autorzy nieznani) – niepotwierdzone, a repozytorium jest publiczne.
+
+### Do zrobienia
+
+- Przegląd na prawdziwych telefonach: płynność, wnętrza, przewodnik, aplikacja z ikony. Prawie nic nie było tam sprawdzane.
+- Domek Ogrodnika, schody od parku i alejki parkowe przy zamku.
+- Osada do oceny muzealnej: datowanie poziomu, wymiary chat z sieniami (potrzebne materiały z muzeum).
+- Kolejne moduły 01–17 z planu poniżej, potem AR.
+
+### Zasady pracy
+
+- Gotowe i sprawdzone zmiany wypychać na stronę bez pytania, potem powiedzieć, co weszło.
+- Nie zgadywać położenia obiektów – pytać właściciela. Modele robić do zdjęć.
+- Po każdej pracy wpis w dzienniku: co zrobiono, jak sprawdzić, czego nie sprawdzono.
+- Po większej zmianie nowy wpis z nowym `id` w `miasto/nowe.js`; nowy moduł dopisać do listy `modulepreload` w `index.html`.
+
 ## Pięć docelowych trybów
 
 | Tryb | Pierwszy test |
