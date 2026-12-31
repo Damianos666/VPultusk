@@ -908,3 +908,14 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Uwaga**: iPhone trzyma dane aplikacji osobno, więc po dodaniu do ekranu przewodnik pokaże się jeszcze raz.
 
 **Poprawka po zgłoszeniu właściciela**: pasek na iPhonie był nadal ucięty, bo pomiar wyszedł zero. Teraz w przeglądarce na iPhonie dolne przyciski mają stały zapas co najmniej 44 px, a w okienku „Zainstaluj jak aplikację” na dole są wymiary ekranu i informacja, czy strona działa w ramce domeny (`swiderskidamian.pl`). Ramka uniemożliwiłaby też instalację jako aplikacji. Przyczyna nieustalona.
+
+### 2026-12-31 (cd.) — wzorcowy dom przy Rynku
+**Zrobione** (tylko 2026; na gałęzi `claude/vigilant-goldberg-dnkl6m`, jeszcze nie na stronie): biały dom z balkonem (obrys nr 324), dwie sfotografowane ściany zbudowane w bryle: wnęki okienne z szybami odbijającymi niebo, ramy i szprosy, opaski i parapety, gzymsy, boniowany ryzalit, cokół, schody, rura spustowa, balkon z kutą balustradą. Tynk, kamień i metal mają mapy barwy, wypukłości i chropowatości liczone w przeglądarce (bez nowych plików). Szyldy, tablice i baner to nadal wycinki zdjęcia. Plik `miasto/dom.js`.
+
+**Koszt**: około 5 tys. trójkątów na ten dom.
+
+**Jak sprawdzić**: 2026, spacer przy Rynku, biały narożny dom z balkonem.
+
+**Przybliżone**: głębokości (wnęki, ryzalit, gzymsy, balkon), wzór balustrady, liczba stopni. Łuk przy lewej krawędzi frontu i boczne schody z poręczami ze zdjęcia pominięte. Szczyt i dach bez zmian.
+
+**Niesprawdzone**: prawdziwy telefon i płynność na nim (tylko emulacja). Przed przeniesieniem na inne domy ocena właściciela.

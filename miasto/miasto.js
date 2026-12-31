@@ -1,4 +1,5 @@
 import * as T from './vendor/three.min.js';
+import { domWzorcowy, materialyDomu, DOM_WZORCOWY } from './dom.js';
 import { EPOKI, MIEJSCA, ZRODLA } from './epoki.js';
 import { synagoga, wSynagodze, OBRYS as SYN_OBRYS } from './synagoga.js';
 import { mury, wMurze, mozaika, BRAMA } from './mury.js';
@@ -148,6 +149,7 @@ if(vW.z>-.5) totalEmissiveRadiance+=vec3(1.,.52,.18)*gSz*uNoc*step(.62,fract(sin
   return m;
 }
 const MAT = {
+  ...materialyDomu(material),
   tynk: material(X.plaster, X.plasterN, 3.2, 1.75, { sciana: 1, ds: 1, ns: .7 }), cegla: material(X.brick, X.brickN, 1.9, 1.85, { sciana: 1, ds: 1 }), drewno: material(X.wood, X.woodN, 2.2, 1.7, { sciana: 1, ds: 1 }),
   dach: material(X.roof, X.roofN, 2.9, 1.25, { r: .85 }), gont: material(X.shingle, null, 2.6, 1.0), blacha: material(X.plaster, null, 2, 1.7, { r: .55, me: .25, ds: 1 }), papa: material(X.asphalt, X.asphaltN, 4, 1.7), plotno: material(X.plaster, X.plasterN, 1.4, 1.6, { ds: 1 }), gruz: material(X.rubble, null, 2.4, 1.0, { zar: 1, r: 1 }),
 };
@@ -432,7 +434,7 @@ function buduj(e) {
       if (dr && e.ogien) g.ruina('drewno', r, z, od + 1.6, { ziarno: s * 90, min: .05, typ: -1, kol: [.16, .14, .13], gruz: [.35, .3, .28], kopiec: .9 });
       else g.ruina(mat, r, z, hh, { ziarno: s * 90, min: .12, typ, pietro: ph, kom: sciany.kom, kol: kol.map(k => k * sad), gruz: e.ogien ? [.42, .36, .33] : [.8, .72, .66], od }); continue; }
     if (b.k === 'hall' && R > 1990 && !ft_) { g.mur(mat, r, z, hh, { ...sciany, typ: -1, kol: h01(s, 8) < .5 ? [.82, .85, .87] : kol }); g.sciana(mat, r[0], r[1], z, z + .01, {}); }
-    else r.forEach((a, i) => { const ff = ft_ && ft_.s.find(q => q[0] === i); if (ff) { scianaFoto(g, a, r[(i + 1) % r.length], z, hh, ff); return; } g.sciana(mat, a, r[(i + 1) % r.length], z, hh, { ...sciany, drzwi: i === 0 || i === 2 ? Math.floor(h01(s * 77, i) * Math.max(1, Math.round(L / sciany.kom))) : -1, parter: b.z === 'i' && stary && lv > 1 && !dr && R > 1850 && h01(s * 19, i) < (zF ? .22 : .45) ? OKNO.sklep : typ }); });
+    else r.forEach((a, i) => { const ff = ft_ && ft_.s.find(q => q[0] === i); if (ff && ft_ === fasady.b[DOM_WZORCOWY]) { if (i === 0) domWzorcowy(g, r, H((a[0] + r[1][0]) / 2, (a[1] + r[1][1]) / 2), z, hh, { s: ft_.s, atlas: fasady.s[ff[1]] }); return; } if (ff) { scianaFoto(g, a, r[(i + 1) % r.length], z, hh, ff); return; } g.sciana(mat, a, r[(i + 1) % r.length], z, hh, { ...sciany, drzwi: i === 0 || i === 2 ? Math.floor(h01(s * 77, i) * Math.max(1, Math.round(L / sciany.kom))) : -1, parter: b.z === 'i' && stary && lv > 1 && !dr && R > 1850 && h01(s * 19, i) < (zF ? .22 : .45) ? OKNO.sklep : typ }); });
     if (stary && !dr && !ft_ && b.v && r.length === 4) { const q = k => { const cx = (r[0][0] + r[2][0]) / 2, cy = (r[0][1] + r[2][1]) / 2; return r.map(([x, y]) => { const l = Math.hypot(x - cx, y - cy); return [cx + (x - cx) * (1 + k / l), cy + (y - cy) * (1 + k / l)]; }); }, B = kol.map(v => Math.min(1, v * .5 + .5)), A = q(.12), C = q(.26); g.mur('tynk', A, hh - .55, hh - .28, { kol: B, od: hh - 9 }); g.mur('tynk', C, hh - .28, hh - .02, { kol: B, od: hh - 9 }); r.forEach((_, i) => { const j = (i + 1) % 4, P = (z, k, h) => [z[k][0], h, -z[k][1]]; g.poly('tynk', [P(C, j, hh - .28), P(C, i, hh - .28), P(A, i, hh - .28), P(A, j, hh - .28)], null, null, B); g.poly('tynk', [P(A, j, hh - .55), P(A, i, hh - .55), P(r, i, hh - .55), P(r, j, hh - .55)], null, null, B); }); if (lv > 1) { const D = q(.07); g.mur('tynk', D, od + ph - .08, od + ph + .12, { kol: B, od: hh - 9 }); } }
     const pw = R > 1880 && R < 1950 && !dr, bl = pw && h01(s * 41, 6) < .45, dm = dr ? 'gont' : bl ? 'blacha' : 'dach', dk = pw ? (bl ? [[.25, .25, .245], [.18, .185, .19], [.24, .2, .17]][(s * 7 | 0) % 3] : [[.27, .32, .36], [.21, .26, .3], [.33, .37, .39]][(s * 5 | 0) % 3]) : zF ? DACH_FOTO[fo.d] : dr ? [.52, .5, .48] : R < 2000 && b.k === 'house' && s > .5 ? [.6, .58, .56] : DACHY[((s * 5) | 0) % 5];
     if (rz) { domRzemiosla(g, [r[1], r[2]], [r[2], r[3]], sr, hh); wid.napisy = [[r[1], r[2], sr + 7.5]]; }
