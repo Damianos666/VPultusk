@@ -1,9 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2026-12-31k', data: 'Najnowsze, 31 grudnia 2026', lista: [
+  { id: '2026-12-31l', data: 'Najnowsze, 31 grudnia 2026', lista: [
     'Pomnik Pamięci Społeczności Żydowskiej przy Kotlarskiej: granitowe tablice z napisami po polsku i hebrajsku oraz kute ogrodzenie. Wybierz rok 2026.',
-    'Przy pomniku i synagodze stuknij „Zobacz zdjęcia”: doszły zdjęcia i dwa rysunki z Księgi pamięci Pułtuska.',
+    'Przy pomniku i synagodze stuknij „Zobacz zdjęcia”: doszły zdjęcia i rysunki i mapa z Księgi pamięci Pułtuska.',
+    'Przy synagodze w 1939 roku przeczytasz, co stało obok: dom gminy, bejt midrasz, mykwa i szkoła.',
     'Synagoga ma nowe materiały: tynk, kamień i drewno z widoczną fakturą, z zewnątrz i w środku.' ] },
   { id: '2026-12-31i', data: '31 grudnia 2026', lista: [
     'Mural „Moja rzeka” jest na swoim miejscu: na murach z arkadami przy baszcie. Wzór wzięty ze zdjęcia z malowania.',

@@ -44,8 +44,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 13. Piwnice: za którym otworem sali w lessie (F) stoi niski ceglany murek z latarnią i ceglany łuk ze zdjęcia muzeum; w której części korytarzy zrobiono zdjęcia 01 i 09.
 14. Mural „Moja rzeka”: co jest we wnękach zasłoniętych na zdjęciu z malowania; jak daleko na północ idzie żelazny płot przy alei.
 15. Przejrzeć litery A–E i daty w kartach obiektów (nadał je Claude).
-16. Synagoga: czy przesunąć ją o ok. 9 m wzdłuż Kotlarskiej, od al. Polonii. Dopiero wtedy zmieści się dom gminy między nią a narożną kamienicą z 1897 r. (szczegóły na końcu dziennika).
-17. Synagoga: czy wydłużyć ją z 22 do ok. 30 m i ułożyć okna boczne w dwie grupy po trzy, jak na zdjęciu z ok. 1960 r.
+16. Synagoga: czy wydłużyć ją z 22 do ok. 30 m i ułożyć okna boczne w dwie grupy po trzy, jak na zdjęciu z ok. 1960 r.
 
 Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
 
@@ -1054,7 +1053,7 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Pomnik Pamięci Społeczności Żydowskiej** (`miasto/kotlarska.js`, od 2004 r.): tablice, gwiazda i napisy ze zdjęcia pultusk.pl, kute ogrodzenie z panoramy z 2014 r. Miejsce policzone z tej panoramy względem wieży ratuszowej i zamku (ok. 3 m). Wymiary, tył ogrodzenia i jałowce przybliżone. Duże drzewo z mapy przesunięte za pomnik, jak na panoramie.
 - **Pomyłka w opisie na Dysku**: „zyd-cmentarz-teren-panorama-shabbatgoy.jpg” pokazuje ten pomnik, nie cmentarz.
 - **Synagoga**: tylko technologia, bo właściciel przypomniał, że sama synagoga jest już zrobiona. Kształt bez zmian; nowe materiały z wypukłościami i chropowatością (`miasto/faktury.js`), z zewnątrz i w środku; w 1945 śnieg na dachu. Drzewa Ogródka w 1945 bez liści.
-- **Dom gminy obok synagogi: niezrobiony, czeka na decyzję.** Zdjęcie z lat 50. (658993214) pokazuje go po prawej, między synagogą a kamienicą na rogu al. Polonii (z 1897 r.): ok. 13 m frontu, na piętrze trzy okna, na parterze dwa, gzyms równo z synagogą, kalenica wzdłuż ulicy, kominy. W modelu jest tam tylko ok. 4 m. Według rysunku z Księgi pamięci mieścił salę modlitwy kobiet, pokój gminy i noclegownię; przed 1923 r. stał tam płot.
+- **Dom gminy obok synagogi: niezrobiony** (później: zostaje tylko w opisie). Zdjęcie z lat 50. (658993214) pokazuje go po prawej, między synagogą a kamienicą na rogu al. Polonii (z 1897 r.): ok. 13 m frontu, na piętrze trzy okna, na parterze dwa, gzyms równo z synagogą, kalenica wzdłuż ulicy, kominy. W modelu jest tam tylko ok. 4 m. Według rysunku z Księgi pamięci mieścił salę modlitwy kobiet, pokój gminy i noclegownię; przed 1923 r. stał tam płot.
 - **Do sprawdzenia**: rysunki podają na synagodze daty 1864 i 1924, w modelu budowa w 1875 r.
 - **Jak sprawdzić**: `index.html?widok=pomnikzyd#2026`, `?widok=synagoga#1939`, `?wejdz=synagoga#1914`.
 - **Sprawdzone** w przeglądarce: pomnik 2026, synagoga 1939 i 1945, wnętrze 1914 i 1939 (13 rysowań na klatkę). **Niesprawdzone**: prawdziwy telefon.
@@ -1064,6 +1063,11 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Prawa** do tych zdjęć niepotwierdzone; autor lub źródło jest w podpisie.
 - **Jak sprawdzić**: `index.html?widok=pomnikzyd#2026` i `?widok=synagoga#1939`, przycisk „Zobacz zdjęcia”.
 - **Sprawdzone** w przeglądarce, także 390 × 700. **Niesprawdzone**: prawdziwy telefon.
+
+**Synagoga zostaje na miejscu (31.12.2026, decyzja właściciela).** Zamyka pytanie o przesunięcie o 9 m; nie wracać do niego bez nowego źródła.
+- **Powód**: źródło mówi, że stała w miejscu dzisiejszych numerów 12 i 14, a w modelu stoi na działce numeru 14. Mapa M. Srebro potwierdza kolejność od al. Polonii: narożnik (1), synagoga (2), mykwa (4), za nimi bejt midrasz (3); nie ma skali.
+- **Zrobione**: dom gminy, bejt midrasz, mykwa i szkoła przy Kotlarskiej 4 opisane w tekście synagogi (1939), bez brył. Mapa dodana do zdjęć synagogi (11 pozycji).
+- **Jak sprawdzić**: `index.html?widok=synagoga#1939`. **Sprawdzone** w przeglądarce na 390 × 700. **Niesprawdzone**: prawdziwy telefon.
 
 ## Stan prac na koniec 31.12.2026
 
