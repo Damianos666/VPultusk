@@ -34,6 +34,7 @@ np. `python3 -m http.server`, potem `http://localhost:8000/index.html`.
 
 ### Pliki
 
+- `TECHNOLOGIA.md`: jak budujemy wnętrza i budynki oraz lista asetów.
 - `miasto/epoki.js`: teksty, lata, źródła, ustawienia epok. Tu dodaje się nowy rok.
 - `miasto/bryly.js`: geometria i zabytki; `miasto/miasto.js`: scena, sterowanie, interfejs.
 - `miasto/dzwonnica-bryla.js`: dzwonnica z zewnątrz w 2026 r.

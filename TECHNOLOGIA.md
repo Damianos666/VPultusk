@@ -1,0 +1,63 @@
+# Technologia i asety
+
+Z czego i jak zbudowany jest model. Nowe miejsca robić tym samym sposobem. Gdy technika się zmieni albo dojdzie nowy zasób, poprawić ten plik.
+Co jest zrobione i co dalej: [PLAN.md](PLAN.md). Szczegóły o źródłach: [README.md](README.md).
+
+## Wzorzec wnętrz (od 31.12.2026)
+
+Ustalenie właściciela: tak robimy następne wnętrza, najpierw piwnice pod Wzgórzem Abrahama.
+
+**Wzór do naśladowania: `miasto/sale.js`** (kino „Narew” i synagoga).
+
+1. **Bez gotowych modeli 3D.** Kształty powstają w kodzie (three.js: pudła, walce, bryły z obrysu z wyciętymi otworami). Wzorem są zdjęcia i plany z Dysku.
+2. **Tekstury rysowane w kodzie** (canvas): drewno, tynk, kamień łamany, okładzina. Układane w metrach, więc skala wszędzie się zgadza. Bez pobierania plików.
+3. **Materiały reagujące na światło** (`MeshStandardMaterial`): każdy ma swój połysk. Lampy, ekran i okna świecą same (`MeshBasicMaterial`).
+4. **Mało lamp**: najwyżej ok. 5–6 punktowych i jedno światło ogólne, bez cieni.
+5. **Łączenie siatek**: nieruchome elementy w jedną siatkę na materiał, powtarzalne (fotele) jako kopie (`InstancedMesh`). W sali kina zmierzono 20 rysowań na klatkę.
+6. **Osobny plik**, pobierany dopiero przy wejściu (`import()` w funkcji `wejdz`), zwalniany z pamięci przy wyjściu.
+7. **Pewność**: co jest ze zdjęć, a co jest hipotezą, zapisać w nagłówku pliku, w opisie na ekranie i w `miasto/karty.js`.
+
+Wieża i dzwonnica działają inaczej: wnętrze jest dostawione do sceny miasta, bo przez okna widać prawdziwe miasto (`miasto/wieza.js`, `miasto/dzwonnica.js`).
+Piwnice i dworzec (`miasto/wnetrze.js`) są jeszcze w starej technice: światło zapisane w kolorach, płaskie materiały.
+
+### Co zwraca moduł wnętrza
+
+`scena`, `kam`, `st` (pozycja: `x`, `y`, `yaw`, `pit`), `ruch(dt, przód, bok, kołysanie)`, `wolne(x, y)`, `plan(canvas)`, `koniec()`, `zamknij()`, `tytul`, `tekst`.
+Dodatkowo, gdy potrzebne: `gdzie` (tytuł zależny od miejsca), `przycisk` (`{ opis, klik }`, np. „Puść film”), `zblizenie`.
+
+### Gdzie podpiąć nowe wnętrze
+
+- `miasto/miasto.js`: `wejdz` (wybór pliku), `wpuszcza` (w których latach można wejść), lista `?wejdz=`, odgłos kroków.
+- `miasto/epoki.js`: miejsce w `MIEJSCA` z polem `wejscie`.
+- `miasto/karty.js` (daty i pewność), `miasto/nowe.js` (wpis „Co nowego”), `PLAN.md` (dziennik).
+
+## Budynki z zewnątrz
+
+- **Zwykłe domy**: obrysy z `miasto/data/city.json`, bryły składa `Zbior` z `miasto/bryly.js`, jeden bufor na materiał.
+- **Ważne budynki**: osobny plik z bryłą według zdjęć. Wzory: `kino.js`, `synagoga.js` (całe budynki), `ratusz-bryla.js`, `kolegiata-bryla.js` (detale na istniejącej bryle). Okna mają głębokość, ramy i parapety zamiast płaskiego zdjęcia.
+- Obrys budynku zostaje na liście `wid`, żeby działały kolizje w spacerze.
+- Punkt mapy (x, y) to w scenie (x, wysokość, −y); wysokość terenu daje `H(x, y)`.
+- Plik wczytywany od razu dopisać do `modulepreload` w `index.html`.
+
+## Asety w repozytorium
+
+| Co | Gdzie | Skąd i prawa |
+|---|---|---|
+| Silnik 3D three.js | `miasto/vendor/` | MIT |
+| Tekstury: asfalt, cegła, bruk, ziemia, trawa, tynk, dachówka, gruz, gont, śnieg, drewno | `miasto/tex/*_d.webp` (barwa), `*_n.webp` (wypukłości) | Poly Haven, CC0 |
+| Nieba: lato, zima, pożar | `miasto/sky/` | Poly Haven, CC0 |
+| Elewacje domów z 2026 r. | `miasto/tex/fasady*.jpg` (`m` = telefon), `data/fasady.json` | zdjęcia Mapillary, CC BY-SA 4.0 |
+| Kula ognia 1868 | `miasto/tex/bolid.jpg` | własne, `narzedzia/bolid_blender.py` |
+| Obrysy domów, ulice, drzewa | `miasto/data/city.json` | OpenStreetMap, ODbL |
+| Rzeźba terenu | `miasto/data/terrain.bin` | pomiar GUGiK, tło Terrain Tiles |
+| Zdjęcia historyczne | `miasto/foto/`, opisy w `miasto/data/*.json` | różne; część praw niepotwierdzona |
+| Czcionka Sofia Sans | `miasto/fonts/` | OFL |
+| Dźwięki | brak plików, liczone w kodzie (`kroki.js`, `meteoryt.js`) | własne |
+
+**Materiały z Dysku Google** (zdjęcia, plany, opisy) są wzorem do modelowania. Do repozytorium, które jest publiczne, trafiają tylko celowo, z zapisanym źródłem i stanem praw.
+
+## Sprawdzanie
+
+1. `python3 -m http.server`, potem np. `index.html?wejdz=kino#2026`, `?wejdz=synagoga#1914`, `?widok=kino#1979`.
+2. W konsoli `__m` daje dostęp do sceny; `__m.gl.info.render` pokazuje liczbę rysowań na klatkę.
+3. Przejść całe wnętrze, sprawdzić ściany i sprzęty, wyjście, lata graniczne i mały ekran (390 × 700). Porównać ze zdjęciem.
