@@ -776,7 +776,7 @@ function naDzwonnice(m) {
 }
 function wyjdz() { if (!wn) return; clearTimeout(wn.czas); wn.zamknij(); wn = null; document.body.classList.remove('wn'); $('wn').hidden = true; kontr.enabled = tryb === 'lot'; $('galka').hidden = true; rusz.x = rusz.y = 0; }
 $('wnX').onclick = wyjdz; $('mWej').onclick = () => wejdz($('mWej').dataset.k); $('wnF').onclick = () => gOtworz($('wnF').dataset.k);
-{ const p = $('mKroki'), opis = () => { p.classList.toggle('cicho', wyciszone()); p.querySelector('span').textContent = wyciszone() ? 'Dźwięk kroków: wyłączony' : 'Dźwięk kroków: włączony'; }; p.onclick = () => { przelaczKroki(); opis(); }; opis(); }
+{ const p = $('mKroki'), k = $('dzwiek'), opis = () => { const c = wyciszone(); p.classList.toggle('cicho', c); k.classList.toggle('cicho', c); p.querySelector('span').textContent = c ? 'Dźwięk kroków: wyłączony' : 'Dźwięk kroków: włączony'; k.title = c ? 'Włącz kroki' : 'Wycisz kroki'; k.setAttribute('aria-label', k.title); }; p.onclick = k.onclick = () => { przelaczKroki(); opis(); }; opis(); }
 $('wnL').onclick = () => { wn.blisko = !wn.blisko; wn.kam.aspect = 0; $('wnL').textContent = wn.blisko ? 'Oddal' : 'Z bliska'; }; // lornetka na polichromię
 addEventListener('keydown', e => { if (e.code === 'Escape' && $('galeria').hidden) wyjdz(); });
 

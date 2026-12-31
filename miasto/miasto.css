@@ -78,7 +78,7 @@ body.wykop .et, body.wykop #skok { display: none !important; }
 #gal, #miej, #wej { display: flex; margin-top: 10px; }
 #wej[hidden] { display: none; }
 #wej button { padding: 9px 14px; border-radius: 9px; background: #e0653f; color: #fff; font-weight: 600; font-size: 15px; }
-body.wn > *:not(canvas):not(#wn):not(#galka):not(#galeria):not(script) { display: none !important; }
+body.wn > *:not(canvas):not(#wn):not(#galka):not(#galeria):not(#dzwiek):not(script) { display: none !important; }
 #wn { position: fixed; inset: 0; pointer-events: none; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; padding: calc(10px + var(--t)) 12px calc(12px + var(--b)); }
 #wn[hidden] { display: none; }
 #wn header { position: static; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-shadow: 0 1px 4px #000; color: #fff; }
@@ -222,3 +222,10 @@ body.intro #pomoc { display: none !important; }
 @media (max-height: 500px) { #widok { top: calc(178px + var(--t)); } }
 .fo #widok, .kino #widok, body.wykop #widok, body.wn #widok { display: none; }
 #legenda { right: 72px; }
+/* wyciszenie kroków: tylko tam, gdzie je słychać (spacer i wnętrza) */
+#dzwiek { display: none; position: fixed; z-index: 4; right: 18px; top: calc(170px + var(--t)); width: 44px; height: 44px; border-radius: 50%; background: var(--dok); border: 1.5px solid var(--zloto); color: var(--zloto); box-shadow: 0 3px 12px #0006; place-items: center; }
+#dzwiek svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#dzwiek .off, #dzwiek.cicho .on { display: none; } #dzwiek.cicho .off { display: inline; }
+.sp #dzwiek, body.wn #dzwiek { display: grid; } body.wn #dzwiek { right: auto; left: 12px; top: calc(62px + var(--t)); }
+.bezPelnego.sp #dzwiek { top: calc(122px + var(--t)); }
+.fo #dzwiek, .kino #dzwiek, body.wykop #dzwiek, body.intro #dzwiek { display: none; }

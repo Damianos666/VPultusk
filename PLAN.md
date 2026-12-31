@@ -734,3 +734,8 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Jak sprawdzić**: odświeżyć stronę i spojrzeć na kartę.
 
 **Niesprawdzone**: wygląd w Safari i po dodaniu do ekranu głównego.
+
+### 2026-12-31 (cd.) — Wyciszanie kroków
+**Zrobione**: okrągły przycisk głośnika w spacerze (pod przyciskiem widoku) i we wnętrzach (z lewej u góry). Ustawienie pamięta przeglądarka.
+
+**Niesprawdzone**: prawdziwy telefon.

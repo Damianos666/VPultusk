@@ -7,6 +7,7 @@ export const NOWE = [
     'Narew z trzcinami i łodziami, mosty z poręczami.',
     'Przewodnik po aplikacji i nowe ikonki w menu.',
     'Przycisk pod pełnym ekranem przełącza spacer i widok z góry.',
+    'W spacerze i we wnętrzach jest przycisk wyciszający kroki.',
     'W średniowiecznym grodzie uważaj: mieszkańcy nie lubią obcych, a ktoś przy bramie ma do Ciebie prośbę.' ] },
 ];
 const zapisz = () => { try { localStorage.setItem('nowe', NOWE[0].id); } catch { /* tryb prywatny */ } };
