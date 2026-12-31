@@ -7,6 +7,7 @@ import { amfiteatr, naAmfiteatrze } from './amfiteatr.js';
 import { portale, wPortalu, przyPortalu, uWejscia, WEJSCIA } from './portale.js';
 import { KARTY, SKALA } from './karty.js';
 import { dworzec, DWORZEC, naPlacu, PLAC, wDworcu } from './dworzec.js';
+import { kroki, przelaczKroki, wyciszone } from './kroki.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
 import { osada, wOsadzie, OSADA } from './osada.js';
 import { wykop, DOL, DOL_GLSL, uniformDolu } from './wykop.js';
@@ -574,7 +575,7 @@ function idz(dt) { if (film) return; let f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (
   if (st.cel) st.cel.stoi = Math.hypot(st.x - px, st.y - py) < v * .2 ? st.cel.stoi + dt : 0; // ściana na drodze: zatrzymaj się
   const w = epoka.rok >= 1600 && uWejscia(st.x, st.y, epoka.rok); // podejście pod portal: schodzimy do piwnic
   if (w && !wn) { przedPortalem(w.nazwa); wejdz('piwnice', w.nazwa); } // po wyjściu stoimy przed wejściem, tyłem do niego
-  let z = podloga(st.x, st.y); if (H(st.x, st.y) < 2.2 && naMoscie(st.x, st.y)) z = Math.max(z, 1.9 + 1.72); st.h += (z - st.h) * Math.min(1, dt * 9); st.krok = (st.krok || 0) + l * dt * 7.5; kam.position.set(st.x, st.h + (RUCH ? Math.sin(st.krok) * .022 : 0), -st.y); const cp = Math.cos(st.pit); kam.lookAt(st.x - Math.sin(st.yaw) * cp, st.h + Math.sin(st.pit), -(st.y + Math.cos(st.yaw) * cp)); }
+  let z = podloga(st.x, st.y); if (H(st.x, st.y) < 2.2 && naMoscie(st.x, st.y)) z = Math.max(z, 1.9 + 1.72); st.h += (z - st.h) * Math.min(1, dt * 9); st.krok = (st.krok || 0) + l * dt * 7.5; if (!w) kroki(st.x, st.y, epoka.powodz && H(st.x, st.y) < woda.position.y ? 'woda' : epoka.zima ? 'snieg' : epoka.rok < 1400 ? 'ziemia' : 'bruk'); kam.position.set(st.x, st.h + (RUCH ? Math.sin(st.krok) * .022 : 0), -st.y); const cp = Math.cos(st.pit); kam.lookAt(st.x - Math.sin(st.yaw) * cp, st.h + Math.sin(st.pit), -(st.y + Math.cos(st.yaw) * cp)); }
 
 // ---------- stare zdjęcia w tym samym kadrze co model ----------
 const skok = $('skok');
@@ -753,6 +754,7 @@ function naDzwonnice(m) {
 }
 function wyjdz() { if (!wn) return; clearTimeout(wn.czas); wn.zamknij(); wn = null; document.body.classList.remove('wn'); $('wn').hidden = true; kontr.enabled = tryb === 'lot'; $('galka').hidden = true; rusz.x = rusz.y = 0; }
 $('wnX').onclick = wyjdz; $('mWej').onclick = () => wejdz($('mWej').dataset.k); $('wnF').onclick = () => gOtworz($('wnF').dataset.k);
+{ const p = $('mKroki'), opis = () => p.textContent = wyciszone() ? '🔇 Dźwięk kroków: wyłączony' : '🔊 Dźwięk kroków: włączony'; p.onclick = () => { przelaczKroki(); opis(); }; opis(); }
 $('wnL').onclick = () => { wn.blisko = !wn.blisko; wn.kam.aspect = 0; $('wnL').textContent = wn.blisko ? 'Oddal' : 'Z bliska'; }; // lornetka na polichromię
 addEventListener('keydown', e => { if (e.code === 'Escape' && $('galeria').hidden) wyjdz(); });
 
@@ -765,7 +767,7 @@ function klatka(t) {
   if (wn) {
     if (!$('galeria').hidden) return; const f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0) - rusz.y, b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0) + rusz.x;
     if (wn.kam.aspect !== innerWidth / innerHeight) { wn.kam.aspect = innerWidth / innerHeight; wn.kam.fov = wn.blisko ? 30 : wn.kam.aspect < 1 ? 82 : 68; wn.kam.updateProjectionMatrix(); }
-    wn.ruch(dt, f, b, RUCH);
+    wn.ruch(dt, f, b, RUCH); kroki(wn.st.x, wn.st.y, { kolegiata: 'kamien', dworzec: 'kamien', piwnice: 'ziemia', dzwonnica: 'drewno' }[wn.nazwa] || 'kamien', wn.nazwa !== 'dzwonnica');
     const k = wn.koniec(); if (k) { const szedl = tryb === 'spacer'; wyjdz(); if (szedl) przedPortalem(k); return; }
     wn.plan($('wnM')); if (wn.naz) cienie(); gl.render(wn.scena, wn.kam); return;
   }

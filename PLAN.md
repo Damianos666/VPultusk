@@ -645,3 +645,10 @@ Także „Wspieraj projekt”, autorzy i partnerzy (potrzebne dane od Ciebie) or
 **Niesprawdzone**: prawdziwy telefon. Układ i liczba dzwonów, wymiary izby i barierki są poglądowe. W oknach pominięto żaluzje, żeby było widać miasto.
 
 **Prawa do zdjęć**: zdjęcia wnętrza z pultusk24.pl służyły tylko za wzór, nie są na stronie.
+
+### 2026-12-31 (cd.) — Odgłos kroków
+**Zrobione**: kroki liczone w przeglądarce (bez plików), inne na bruku, śniegu, w wodzie, na deskach dzwonnicy, kamieniu kolegiaty i ziemi piwnic; we wnętrzach z pogłosem. Wyłącznik w menu (pamiętany na urządzeniu).
+
+**Jak sprawdzić**: „Spacer po mieście” albo wejście do wnętrza i ruch.
+
+**Niesprawdzone**: brzmienie na słuch i prawdziwy telefon (iPhone może wyciszać dźwięk przełącznikiem z boku).
