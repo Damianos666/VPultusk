@@ -757,3 +757,10 @@ Właściciel zgłosił chwilowy zanik obrazu przy ruszaniu i zatrzymaniu. Przycz
 **Niezrobione**: arkady (nie wiadomo, przy którym budynku), mural z 2022 r., mostki. Strony pultusk.pl, crrip.pl i powiatpultuski.pl zrywały połączenie, pultusk24.pl odmówiło (403).
 
 **Niesprawdzone**: prawdziwy telefon.
+
+### 2026-12-31 (cd.) — Popiersie i cokół od nowa
+**Zrobione**: `miasto/pomnik.js` – rzeźbiona głowa z włosami i wąsami, płaszcz z klapami i fularem, patyna na brązie; fazowany cokół z fakturą piaskowca, fryz z trzema herbami, ryte napisy. Wzór: zdjęcia z Ciechanowskich Zeszytów Literackich i M08 (nieopublikowane).
+
+**Uwaga**: to rzeźba na wzór zdjęć, nie skan – podobieństwo przybliżone, herby uproszczone. Lepszy efekt dałby skan telefonem (Scaniverse/Polycam, plik GLB).
+
+**Niesprawdzone**: prawdziwy telefon.
