@@ -55,7 +55,7 @@ function zbior() {
 
 // dachówka esówka: 8 rzędów pionowych wałków i 5 poziomych zakładek na kafel 1,76 × 1,75 m
 let dachM = null;
-function dachowka() {
+export function dachowka() {
   if (dachM) return dachM;
   const N = 256, h = new Float32Array(N * N), kol = 8, rz = 5;
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) h[y * N + x] = .55 * Math.sin((x * kol / N % 1) * Math.PI) + .45 * (y * rz / N % 1);

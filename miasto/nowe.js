@@ -1,7 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2027-01-01d', data: 'Najnowsze, 1 stycznia 2027', lista: [
+  { id: '2027-01-01e', data: 'Najnowsze, 1 stycznia 2027', lista: [
+    'Dawny kościół ewangelicki, dziś Archiwum, od nowa: ceglane ściany, biały szczyt nad wejściem, prezbiterium ze skarpami i dachówka. Stuknij „Archiwum – dawny kościół ewangelicki”.',
+    'Okna i drzwi kościołów mają teraz prawdziwą głębię.' ] },
+  { id: '2027-01-01d', data: '1 stycznia 2027', lista: [
     'Kościół św. Piotra i Pawła od nowa, jak dziś: wysoka nawa z oknami, niższe nawy boczne, fasada ze szczytem i okrągłym oknem, dwie niskie wieże i szary dach.',
     'Przy św. Józefie doszły okna w prezbiterium. Oba kościoły mają nowe zdjęcia pod „Zobacz zdjęcia”.' ] },
   { id: '2027-01-01c', data: '1 stycznia 2027', lista: [

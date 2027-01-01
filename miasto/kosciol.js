@@ -90,13 +90,13 @@ export function warsztat(O, U, V, z, { TYNK, COKOL, SZKLO = 'szklo|#2a2c34', RAM
   const krzyz = (p, w = 1) => { const u = new T.Vector3(U[0] * .3 + V[0], 0, -(U[1] * .3 + V[1])).normalize().multiplyScalar(.28 * w); pret(p, p.clone().add(new T.Vector3(0, w, 0)), .035, ZELAZO); const q = p.clone().add(new T.Vector3(0, .65 * w, 0)); pret(q.clone().sub(u), q.clone().add(u), .03, ZELAZO); };
 
   /** Składa wszystko w grupę; `pokrycie` – materiał dachu. */
-  const zbuduj = (nazwa, pokrycie, brud = .22) => {
+  const zbuduj = (nazwa, pokrycie, brud = .22, wlasne = {}) => {
     for (const l of lica) {
       const V2 = p => new T.Vector2(p[0], p[1]), kontur = [[l.x0, l.h0], [l.x1, l.h0], [l.x1, l.h1], [l.x0, l.h1]].map(V2), otwory = l.otwory.map(o => { const w = o.map(V2); if (!T.ShapeUtils.isClockWise(w)) w.reverse(); return w; });
       const pkt = [kontur, ...otwory].flat();
       for (const f of T.ShapeUtils.triangulateShape(kontur, otwory)) dodaj(l.k, f.map(i => l.S(pkt[i].x, pkt[i].y, 0)));
     }
-    const gr = zloz(czesci, k => { const [rodzaj, kol] = k.split('|'); return material(rodzaj, new T.Color(kol), { brud: rodzaj === 'tynk' ? brud : 0, wypukle: rodzaj === 'tynk' ? .3 : 1, side: T.DoubleSide, shadowSide: T.BackSide }); });
+    const gr = zloz(czesci, k => { const [rodzaj, kol] = k.split('|'); return wlasne[rodzaj] || material(rodzaj, new T.Color(kol), { brud: rodzaj === 'tynk' ? brud : 0, wypukle: rodzaj === 'tynk' ? .3 : 1, side: T.DoubleSide, shadowSide: T.BackSide }); });
     const g = new T.BufferGeometry().setFromPoints(dach); g.setAttribute('uv', new T.Float32BufferAttribute(duv, 2)); g.computeVertexNormals();
     const d = new T.Mesh(g, pokrycie); d.castShadow = d.receiveShadow = true; gr.add(d);
     gr.name = nazwa;

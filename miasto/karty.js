@@ -68,6 +68,10 @@ export const KARTY = {
     os: [['XVII w.', 'kościół poreformacki'], ['zabory', 'więzienie w dawnym klasztorze']],
     detale: [['B', 'Czas budowy i funkcje'], ['A', 'Bryła, szczyt i dachy z zewnątrz, jak dziś (zdjęcia z 2026 r.)'], ['C', 'Wysokości i rozstaw okien, oszacowane ze zdjęć'], ['D', 'Ściana od strony klasztoru i wygląd przed 2000 r.']],
   },
+  archiwum: {
+    os: [['dawniej', 'kościół NMP, potem ewangelicki'], ['dziś', 'oddział Archiwum Państwowego']],
+    detale: [['A', 'Front, szczyt i prezbiterium, jak dziś (zdjęcia z 2026 r.)'], ['C', 'Wysokości i rozstaw okien, oszacowane ze zdjęć'], ['D', 'Bok południowy (przez analogię), daty budowy i wygląd przed 2000 r.']],
+  },
   dzwonnica: {
     os: [['koniec XVIII w.', 'klasycystyczna dzwonnica'], ['1958', 'powódź: na dzwonnicy jest znak poziomu wody'], ['2019', 'remont, metalowe schody']],
     detale: [['A', 'Bryła z zewnątrz (zdjęcia dawne i z ostatnich lat)'], ['A', 'Napis „A 1957 D” na dzwonie'], ['D', 'Układ i liczba dzwonów, wymiary izby i barierki'], ['D', 'Niewidoczne na zdjęciach strony wieży']],

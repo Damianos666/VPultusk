@@ -100,6 +100,8 @@ export const MIEJSCA = {
     t: 'Przeszklona hala ze skośnym dachem, neonem „Pułtusk” i ścianą z ceramicznych płytek, za nią peron i plac z ośmioma stanowiskami. Wejdź do hali, a schodami na końcu po prawej do dyspozytorni z widokiem na perony. Budynek otwarto w 1973 roku, stoi do dziś przy Nowym Rynku, przebudowany na sklepy.', r: { 1979: 'Zadaszenia stanowisk jak na zdjęciu z 1974 roku. Nie wiadomo, czy płytki były już wtedy na ścianach.', 1995: 'Front według kolorowego zdjęcia z lat 90. Wiaty i układ stanowisk według zdjęć zrobionych po zamknięciu dworca w 2017 roku.' }, gal: 'dworzec', wejscie: 'dworzec' },
   pergola: { n: 'Poczekalnia pod pergolą', gal: 'dworzec', p: [-329, -484, 4], zdj: 'dworzec/12', kam: [22, 7, 1.95], lata: [1990, 1999],
     t: 'Na autobus czekało się też na dworze: między kamiennymi filarami, na żółtych ławkach, pod dachem z belek obrośniętym pnączami. Pergola zaczynała się przy skrzydle dworca i skręcała łukiem do placu ze stanowiskami. Wygląd według zdjęcia, miejsce policzone ze zdjęcia z lotu ptaka z dokładnością do około metra.', r: {} },
+  archiwum: { n: 'Archiwum – dawny kościół ewangelicki', gal: 'stare:archiwum', p: [-151, -443, 18], kam: [48, 16, -1.8],
+    t: 'Ceglany kościół, dawniej pod wezwaniem Najświętszej Maryi Panny, później ewangelicki. Dziś mieści się w nim oddział Archiwum Państwowego.', r: {} },
   jozef: { n: 'Kościół św. Józefa', gal: 'stare:jozef', p: [-303, -210, 22], kam: [65, 20, .8],
     t: 'Poreformacki kościół z XVII wieku. W dawnym klasztorze w czasie zaborów było więzienie.', r: {} },
 };

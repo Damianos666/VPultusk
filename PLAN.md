@@ -29,10 +29,11 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 
 ### Kościoły (od 1.01.2027)
 
-Św. Józef oraz św. Piotr i Paweł w 2026 r. mają nowe bryły według zdjęć. W kolejce: św. Krzyż, dawny kościół przy archiwum. Wnętrz jeszcze nie ma.
+Św. Józef oraz św. Piotr i Paweł w 2026 r. mają nowe bryły według zdjęć. Dawny kościół ewangelicki (Archiwum) też. Św. Krzyż leży poza terenem modelu i czeka na decyzję. Wnętrz jeszcze nie ma.
 
 ### Czeka na właściciela
 
+0. **Św. Krzyż** stoi ok. 770 m na północ poza terenem modelu: powiększyć mapę czy zrobić go jako osobne miejsce?
 1. **iPhone**: czy po ostatniej poprawce widać cały pasek z latami. Jeśli nie: zrzut okienka „Zainstaluj jak aplikację” (na dole wymiary i „ramka: tak/nie”).
 2. Po której stronie dawnej fontanny był wykop: od ratusza czy od zamku.
 3. Czy budynek w kształcie podkowy na wschód od portu jest prawdziwy i co to jest.
@@ -1205,6 +1206,15 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Jak sprawdzić**: `index.html?widok=piotr#2026` i `?widok=jozef#2026`, spojrzeć na okna pod kątem; w spacerze podejść do ścian.
 
 **Nie sprawdzone**: płynność na telefonie; porównanie ze zdjęciami z tego samego miejsca co aparat.
+
+### Dawny kościół ewangelicki (Archiwum) jak dziś (1.01.2027)
+**Zrobione** (tylko 2026): bryła w `miasto/archiwum.js` według zdjęć z Dysku: cegła, biały cokół i gzymsy, pobielany szczyt, portal, prezbiterium ze skarpami, dachówka. Nowe miejsce z kartą i trzema zdjęciami (tablica rejestracyjna rozmyta). Dwóch zdjęć ze znakami wodnymi cudzych stron (Antek w podróży, Mazovia Warsaw) nie dodano do repozytorium.
+
+**Jak sprawdzić**: `index.html?widok=archiwum#2026`, obejść dookoła.
+
+**Nie sprawdzone / przybliżone**: wysokości z oceny zdjęć; bok południowy przez analogię; litery „ARCHIWUM” jako ciemne kwadraty; bez muru, krzewów i bruku wokół; telefon.
+
+**Św. Krzyż – wstrzymany**: stoi na cmentarzu ok. 770 m na północ od krawędzi terenu modelu (52.71746, 21.08629; model sięga do y = 620 m, kościół jest na y ≈ 1386 m). Potrzebna decyzja właściciela: powiększyć teren albo pokazać go jako osobne miejsce.
 
 ## Stan prac na koniec 31.12.2026
 
