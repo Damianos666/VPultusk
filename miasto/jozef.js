@@ -8,6 +8,10 @@ import { warsztat, blacha } from './kosciol.js';
 // układ kościoła: s – wzdłuż osi od frontu (na wschód), t – w bok od ściany klasztornej (na północ)
 const O = [-322.2, -211.8], U = [.9524, -.3048], V = [.3048, .9524];
 
+/** Obrysy brył dla spaceru (obrys z mapy jest miejscami węższy): kruchta z nawą, boczna kaplica ze skarpami, prezbiterium, postument figury. */
+export const OBRYSY = [[[0, 0], [24.7, 0], [24.7, 13], [0, 13]], [[10.6, 12.6], [20.1, 12.6], [20.1, 22.1], [10.6, 22.1]], [[24.7, 1], [31.4, 1], [37.2, 3.8], [37.1, 8.9], [32.3, 11.6], [24.7, 11.5]], [[7.5, 13.5], [8.9, 13.5], [8.9, 14.9], [7.5, 14.9]]]
+  .map(o => o.map(([s, t]) => [O[0] + U[0] * s + V[0] * t, O[1] + U[1] * s + V[1] * t]));
+
 let dachM = null;
 export function jozef(H) {
   const XY = (s, t) => [O[0] + U[0] * s + V[0] * t, O[1] + U[1] * s + V[1] * t];
@@ -30,7 +34,7 @@ export function jozef(H) {
   { // front i tył nawy
     const F = sciana([S0, W], [S0, 0]); mur(F, Hn);
     okulus(F, -.2, 8.9, 1.05, .6, true);
-    const E = sciana([S1, 0], [S1, W]); E.pas(TYNK, -W / 2, W / 2, dol, Hn, -.35, 0);
+    const E = sciana([S1, 0], [S1, W]); E.lico(TYNK, -W / 2, W / 2, dol, Hn);
     E.plyta(TYNK, [[-W / 2, Hn], [W / 2, Hn], [0, Rn - .05]], -.35, 0);
     E.pas(BIEL, -W / 2, W / 2, Hn - .25, Hn, 0, .2);
     E.pas(SZKLO, W / 2 - 2.6, W / 2 - 2.1, 10, 10.6, 0, .02);
@@ -56,18 +60,19 @@ export function jozef(H) {
     };
     const gzyms = (x, h) => { F.pas(BIEL, -x, x, h, h + .16, -.4, .22); F.pas(BIEL, -x - .1, x + .1, h + .16, h + .3, -.45, .32); };
     // kondygnacja 1: fryz z cokolikami
-    F.pas(TYNK, -4.9, 4.9, h0, h0 + 1.5, -.35, 0);
+    F.lico(TYNK, -4.9, 4.9, h0, h0 + 1.5);
     for (const x of [-4.3, -2.45, -.75, .75, 2.45, 4.3]) pilaster(x, h0 + .05, h0 + 1.45, .14);
     for (const s of [-1, 1]) { splyw(s, 6.35, 4.9, h0, h0 + 1.5); woluta(C + s * 5.9, h0 + .42, .42, s); }
     gzyms(5, h0 + 1.5);
     // kondygnacja 2: okno i blendy
-    F.pas(TYNK, -3.75, 3.75, h0 + 1.8, h0 + 4.1, -.35, 0);
+    F.lico(TYNK, -3.75, 3.75, h0 + 1.8, h0 + 4.1);
     for (const x of [-3.5, -2.1, -.75, .75, 2.1, 3.5]) pilaster(x, h0 + 1.85, h0 + 4.05);
     for (const x of [-1.42, 1.42]) wneka(x, h0 + 2, h0 + 3.35, .4);
     for (const x of [-2.8, 2.8]) wneka(x, h0 + 2, h0 + 2.8, .35);
-    F.plyta(BIEL, zLukiem(0, h0 + 2.2, h0 + 3.25, .45, .08), 0, .03); F.plyta(SZKLO, zLukiem(0, h0 + 2.2, h0 + 3.25, .42), 0, .05);
-    for (const x of [-.14, .14]) F.pas(RAMA, x - .02, x + .02, h0 + 2.2, h0 + 3.6, .05, .08);
-    for (const h of [2.55, 2.9, 3.25]) F.pas(RAMA, -.42, .42, h0 + h, h0 + h + .04, .05, .08);
+    const g = F.wneka(zLukiem(0, h0 + 2.2, h0 + 3.25, .45, .08), .25) ? .25 : 0;
+    F.plyta(BIEL, zLukiem(0, h0 + 2.2, h0 + 3.25, .45, .08), -g, .02 - g); F.plyta(SZKLO, zLukiem(0, h0 + 2.2, h0 + 3.25, .42), -g, .04 - g);
+    for (const x of [-.14, .14]) F.pas(RAMA, x - .02, x + .02, h0 + 2.2, h0 + 3.6, .04 - g, .08 - g);
+    for (const h of [2.55, 2.9, 3.25]) F.pas(RAMA, -.42, .42, h0 + h, h0 + h + .04, .04 - g, .08 - g);
     opaska(F, BIEL, 0, h0 + 3.2, h0 + 3.3, .6, .1, .12);
     for (const s of [-1, 1]) { splyw(s, 4.5, 3.75, h0 + 1.8, h0 + 4.1); woluta(C + s * 4.1, h0 + 3.5, .36, s); pinakiel(C + s * 4.65, h0 + 1.8); }
     gzyms(3.9, h0 + 4.1);
@@ -90,11 +95,11 @@ export function jozef(H) {
     // małe drzwi (otwarte) i duże wrota z jednym skrzydłem w jodełkę
     for (const [t, w, hs, wrota] of [[10.2, 1.5, 2.25, false], [5.4, 2.6, 2.4, true]]) {
       const x = X(t), r = w / 2, p = gora(x, hs, r, 0, wrota ? r * .8 : .3); p.splice(0, 2, [x - r, 0], [x + r, 0], [x + r, hs]); p.push([x - r, hs]);
-      F.plyta('drewno|#221813', p, 0, .02);
+      F.wneka(p, .3, 'drewno|#221813');
       if (wrota) {
-        F.plyta(DREWNO, [[x, 0], [x + r - .05, 0], [x + r - .05, hs], [x + r * .7, hs + r * .55], [x, hs + r * .78]], 0, .07);
-        for (let h = .1; h < 2.5; h += .28) for (const s of [-1, 1]) pret(F.S(x + r / 2, h + .35, .08), F.S(x + r / 2 + s * (r / 2 - .08), h, .08), .018, CIEMNE, 4);
-      } else F.pas(DREWNO, x - r + .05, x - r + .5, 0, hs, 0, .08);
+        F.plyta(DREWNO, [[x, 0], [x + r - .05, 0], [x + r - .05, hs], [x + r * .7, hs + r * .55], [x, hs + r * .78]], -.3, -.22);
+        for (let h = .1; h < 2.5; h += .28) for (const s of [-1, 1]) pret(F.S(x + r / 2, h + .35, -.21), F.S(x + r / 2 + s * (r / 2 - .08), h, -.21), .018, CIEMNE, 4);
+      } else F.pas(DREWNO, x - r + .05, x - r + .5, 0, hs, -.3, -.2);
       F.pas('kamien|#9a948a', x - r - .2, x + r + .2, dol, .06, 0, .5);
     }
     okulus(F, X(10.2), 2.95, .4, .24, true); okulus(F, X(.9), 2.9, .4, .24, true);

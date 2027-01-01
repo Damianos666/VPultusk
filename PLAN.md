@@ -1199,6 +1199,13 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 
 **Dalej**: św. Krzyż (współrzędne w `sw-krzyz-lokalizacja.md` na Dysku) i dawny kościół ewangelicki przy archiwum.
 
+### Kościoły: poprawki po sprawdzeniu z technologią (1.01.2027)
+**Zrobione**: okna, drzwi, blendy i okrągłe okienka św. Józefa oraz św. Piotra i Pawła są teraz wycięte w murze (ościeża 0,25–0,4 m). Pieszy nie wchodzi już w ściany (dodane obrysy brył). Trójkątów: Józef ok. 11 tys., Piotr i Paweł ok. 19 tys.
+
+**Jak sprawdzić**: `index.html?widok=piotr#2026` i `?widok=jozef#2026`, spojrzeć na okna pod kątem; w spacerze podejść do ścian.
+
+**Nie sprawdzone**: płynność na telefonie; porównanie ze zdjęciami z tego samego miejsca co aparat.
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**

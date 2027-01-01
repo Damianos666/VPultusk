@@ -18,7 +18,7 @@ export function blacha([r, g, b], a = .65, w = .65) {
 /** Warsztat jednego kościoła: początek O i osie U (wzdłuż), V (w bok) na mapie, z – poziom ziemi. */
 export function warsztat(O, U, V, z, { TYNK, COKOL, SZKLO = 'szklo|#2a2c34', RAMA = 'metal|#5a3526', RYNNA = 'metal|#6a2e2a', ZELAZO = 'metal|#2a2725' }) {
   const XY = (s, t) => [O[0] + U[0] * s + V[0] * t, O[1] + U[1] * s + V[1] * t];
-  const czesci = new Map(), dach = [], duv = [];
+  const czesci = new Map(), dach = [], duv = [], lica = []; // lica murów: triangulowane na końcu, z wyciętymi otworami
   const dol = -.5;
   const P = (s, t, h) => { const [x, y] = XY(s, t); return new T.Vector3(x, z + h, -y); };
   const dodaj = (k, pkt) => { // wielokąt wypukły
@@ -42,7 +42,21 @@ export function warsztat(O, U, V, z, { TYNK, COKOL, SZKLO = 'szklo|#2a2c34', RAM
       pkt.forEach((p, i) => { const q = pkt[(i + 1) % pkt.length]; dodaj(k, [S(p[0], p[1], e0), S(q[0], q[1], e0), S(q[0], q[1], e1), S(p[0], p[1], e1)]); });
     };
     const pas = (k, x0, x1, h0, h1, e0, e1) => plyta(k, [[x0, h0], [x1, h0], [x1, h1], [x0, h1]], e0, e1);
-    return { S, plyta, pas, L };
+    const moje = [];
+    /** Lico muru (prostokąt w płaszczyźnie ściany), w którym `wneka` może wyciąć otwory. */
+    const lico = (k, x0, x1, h0, h1) => { const l = { k, S, x0, x1, h0, h1, otwory: [] }; moje.push(l); lica.push(l); };
+    /** Prawdziwa wnęka w licu: wycięty otwór i ościeża o głębokości `g`, w kolorze muru. */
+    const wneka = (pkt, g, dno) => {
+      const mx = pkt.reduce((s, p) => s + p[0], 0) / pkt.length, mh = pkt.reduce((s, p) => s + p[1], 0) / pkt.length;
+      const l = moje.find(l => mx > l.x0 && mx < l.x1 && mh > l.h0 && mh < l.h1);
+      if (!l) return false;
+      const w = pkt.map(([x, h]) => [Math.max(l.x0 + .01, Math.min(l.x1 - .01, x)), Math.max(l.h0 + .01, Math.min(l.h1 - .01, h))]);
+      l.otwory.push(w);
+      w.forEach((p, i) => { const q = w[(i + 1) % w.length]; dodaj(l.k, [S(p[0], p[1], -g), S(q[0], q[1], -g), S(q[0], q[1], 0), S(p[0], p[1], 0)]); });
+      dodaj(dno || l.k, w.map(p => S(p[0], p[1], -g)));
+      return true;
+    };
+    return { S, plyta, pas, lico, wneka, L };
   };
 
   const gora = (x, h, r, o = 0, wys = r) => [[x - r - o, h], [x + r + o, h], ...Array.from({ length: 9 }, (_, i) => { const q = (i + 1) / 10 * Math.PI; return [x + Math.cos(q) * (r + o), h + Math.sin(q) * (wys + o)]; })];
@@ -53,21 +67,21 @@ export function warsztat(O, U, V, z, { TYNK, COKOL, SZKLO = 'szklo|#2a2c34', RAM
     for (const s of [-1, 1]) F.pas(k, x + s * r - (s < 0 ? gr : 0), x + s * r + (s > 0 ? gr : 0), h0, hs, 0, e);
     for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI, b = (i + 1) / 10 * Math.PI, q = (k2, rr) => [x + Math.cos(k2) * rr, hs + Math.sin(k2) * rr]; F.plyta(k, [q(a, r), q(a, r + gr), q(b, r + gr), q(b, r)], 0, e); }
   };
-  /** Okno we wnęce: opaska wnęki, biała rama, szyby w brązowych szprosach, parapet. */
+  /** Okno osadzone w murze: otwór z ościeżami, w głębi biała rama, szyby i szprosy, opaska i parapet na licu. */
   const okno = (F, x, h0, hs, w = 1.4) => {
-    const r = w / 2;
-    opaska(F, TYNK, x, h0 - .15, hs, r + .35, .28, .14);
-    F.plyta(BIEL, zLukiem(x, h0, hs, r, .11), 0, .03); F.plyta(SZKLO, zLukiem(x, h0, hs, r), 0, .05);
-    for (const q of [-r + .04, -r / 3, r / 3, r - .04]) F.pas(RAMA, x + q - .025, x + q + .025, h0, hs + Math.sqrt(Math.max(0, r * r - q * q)), .05, .08);
-    for (let h = h0; h < hs + .01; h += (hs - h0) / Math.max(2, Math.round((hs - h0) / .55))) F.pas(RAMA, x - r, x + r, h - .025, h + .025, .05, .085);
-    F.pas('metal|#4c4744', x - r - .35, x + r + .35, h0 - .3, h0 - .16, 0, .34);
+    const r = w / 2, g = F.wneka(zLukiem(x, h0, hs, r, .16), .32) ? .32 : 0;
+    opaska(F, TYNK, x, h0 - .16, hs, r + .16, .2, .07);
+    F.plyta(BIEL, zLukiem(x, h0, hs, r, .14), -g, .02 - g); F.plyta(SZKLO, zLukiem(x, h0, hs, r), -g, .04 - g);
+    for (const q of [-r + .04, -r / 3, r / 3, r - .04]) F.pas(RAMA, x + q - .025, x + q + .025, h0, hs + Math.sqrt(Math.max(0, r * r - q * q)), .04 - g, .08 - g);
+    for (let h = h0; h < hs + .01; h += (hs - h0) / Math.max(2, Math.round((hs - h0) / .55))) F.pas(RAMA, x - r, x + r, h - .025, h + .025, .04 - g, .09 - g);
+    F.pas('metal|#4c4744', x - r - .3, x + r + .3, h0 - .3, h0 - .16, -g, .24);
   };
   const owal = (x, h, rx, ry) => Array.from({ length: 20 }, (_, i) => [x + Math.cos(i / 20 * 6.2832) * rx, h + Math.sin(i / 20 * 6.2832) * ry]);
   const okulus = (F, x, h, rx, ry, szklo) => { F.plyta(BIEL, owal(x, h, rx + .14, ry + .14), 0, .06); F.plyta(szklo ? SZKLO : BIEL, owal(x, h, rx, ry), 0, .08); if (szklo) for (const q of [-.5, 0, .5]) { F.pas(RAMA, x + q * rx - .02, x + q * rx + .02, h - ry * .8, h + ry * .8, .08, .1); F.pas(RAMA, x - rx * .8, x + rx * .8, h + q * ry - .02, h + q * ry + .02, .08, .1); } };
   /** Mur z cokołem, gzymsem i lizenami (`piony` – ich x). */
   const mur = (F, hg, piony = [], o = {}) => {
     const h = F.L / 2;
-    F.pas(TYNK, -h, h, dol, hg, -.35, 0);
+    F.lico(TYNK, -h, h, dol, hg);
     F.pas(COKOL, -h - .06, h + .06, dol, .7, 0, .07);
     if (!o.bezGzymsu) { F.pas(BIEL, -h - .05, h + .05, hg - 1, hg - .86, 0, .1); F.pas(BIEL, -h - .12, h + .12, hg - .45, hg - .2, 0, .2); F.pas(BIEL, -h - .22, h + .22, hg - .2, hg, 0, .34); }
     for (const x of piony) { const x0 = Math.max(-h, x - .35), x1 = Math.min(h, x + .35); F.pas(TYNK, x0, x1, .7, hg - 1, 0, .13); F.pas(COKOL, x0 - .06, x1 + .06, dol, .95, 0, .18); }
@@ -77,6 +91,11 @@ export function warsztat(O, U, V, z, { TYNK, COKOL, SZKLO = 'szklo|#2a2c34', RAM
 
   /** Składa wszystko w grupę; `pokrycie` – materiał dachu. */
   const zbuduj = (nazwa, pokrycie, brud = .22) => {
+    for (const l of lica) {
+      const V2 = p => new T.Vector2(p[0], p[1]), kontur = [[l.x0, l.h0], [l.x1, l.h0], [l.x1, l.h1], [l.x0, l.h1]].map(V2), otwory = l.otwory.map(o => { const w = o.map(V2); if (!T.ShapeUtils.isClockWise(w)) w.reverse(); return w; });
+      const pkt = [kontur, ...otwory].flat();
+      for (const f of T.ShapeUtils.triangulateShape(kontur, otwory)) dodaj(l.k, f.map(i => l.S(pkt[i].x, pkt[i].y, 0)));
+    }
     const gr = zloz(czesci, k => { const [rodzaj, kol] = k.split('|'); return material(rodzaj, new T.Color(kol), { brud: rodzaj === 'tynk' ? brud : 0, wypukle: rodzaj === 'tynk' ? .3 : 1, side: T.DoubleSide, shadowSide: T.BackSide }); });
     const g = new T.BufferGeometry().setFromPoints(dach); g.setAttribute('uv', new T.Float32BufferAttribute(duv, 2)); g.computeVertexNormals();
     const d = new T.Mesh(g, pokrycie); d.castShadow = d.receiveShadow = true; gr.add(d);
