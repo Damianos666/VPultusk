@@ -29,7 +29,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 
 ### Kościoły (od 1.01.2027)
 
-Św. Józef w 2026 r. ma nową bryłę według zdjęć. W kolejce: św. Piotr i Paweł, św. Krzyż, dawny kościół przy archiwum.
+Św. Józef oraz św. Piotr i Paweł w 2026 r. mają nowe bryły według zdjęć. W kolejce: św. Krzyż, dawny kościół przy archiwum. Wnętrz jeszcze nie ma.
 
 ### Czeka na właściciela
 
@@ -1189,6 +1189,15 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Nie sprawdzone / przybliżone**: wysokości z oceny zdjęć; ściana od klasztoru przez analogię; telefon. Bez krzyża z figurami i złotego Chrystusa na dziedzińcu (dokładne miejsce nieustalone) i bez wnętrza. Autor i prawa nowych zdjęć niepotwierdzone. Lata przed 2026 pokazują starą, prostą bryłę.
 
 **Dalej (kościoły)**: św. Piotr i Paweł (fasada i ołtarz na zdjęciach z 2017 r.), kościół św. Krzyża na cmentarzu i zbór/archiwum (zdjęcia są w tym samym folderze).
+
+### Kościół św. Piotra i Pawła jak dziś (1.01.2027)
+**Zrobione** (tylko 2026): bryła w `miasto/piotr.js` według fasady z 2017 r. i dwóch zdjęć boków: bazylika, okna w niszach i okrągłe okienka, fasada ze szczytem, dwie wieże z daszkami, dach z szarej blachy, niski łącznik od tyłu. Wspólne narzędzia obu kościołów w `miasto/kosciol.js`. Św. Józef: okna w apsydzie według nowego zdjęcia. Zdjęcia: pięć przy Piotrze i Pawle, dwa nowe przy Józefie.
+
+**Jak sprawdzić**: `index.html?widok=piotr#2026`, obejść dookoła; `?widok=jozef#2026`.
+
+**Nie sprawdzone / przybliżone**: wysokości z oceny zdjęć; północ i tył częściowo przez analogię; telefon. Bez figury Matki Boskiej, krzyża i tui przed wejściem, bez wnętrza. Prawa nowych zdjęć niepotwierdzone.
+
+**Dalej**: św. Krzyż (współrzędne w `sw-krzyz-lokalizacja.md` na Dysku) i dawny kościół ewangelicki przy archiwum.
 
 ## Stan prac na koniec 31.12.2026
 

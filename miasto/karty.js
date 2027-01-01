@@ -62,7 +62,7 @@ export const KARTY = {
   },
   piotr: {
     os: [['1646', 'budowa po pożarze'], ['1718', 'konsekracja'], ['1875', 'pożar, odbudowa do 1880 r.'], ['1944', 'uszkodzony; wież nie odbudowano']],
-    detale: [['B', 'Daty budowy, pożarów i odbudowy']],
+    detale: [['B', 'Daty budowy, pożarów i odbudowy'], ['A', 'Bryła z zewnątrz, jak dziś (fasada i boki ze zdjęć)'], ['C', 'Wysokości i rozstaw okien, oszacowane ze zdjęć'], ['D', 'Północna ściana i tył (przez analogię), wygląd przed 2000 r.']],
   },
   jozef: {
     os: [['XVII w.', 'kościół poreformacki'], ['zabory', 'więzienie w dawnym klasztorze']],

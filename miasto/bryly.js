@@ -327,7 +327,7 @@ export function zabytki(g, e, b, H) {
     if (R === 1945) g.ruina('cegla', r, z, z + 6.5, { ziarno: 8, min: .06, typ: OKNO.luk, pietro: 6, kom: 4 });
     else if (R < 1979) { g.mur('cegla', r, z, z + 7, { typ: OKNO.luk, kom: 4, pietro: 7, kol: [1.05, .98, .94] }); g.dachF('dach', b.kaplica.v, b.kaplica.f, z + 7, DACH, 1.5); iglica(138.5, -71.8, z + 11.6, .8, 5); }
   }
-  { // św. Piotra i Pawła
+  if (R <= 2000) { // św. Piotra i Pawła (od 2026: własna bryła w piotr.js)
     const r = ring('piotr'), z = min(r) - .3, kol = [1, .9, .72], rui = R === 1945 || R === 1875, dwie = R === 1806 || R === 1914 || R === 1939 || rui, A = [-205.6, 100.7], B = [-211, 123.4];
     if (rui) g.ruina('tynk', r, z, z + 14, { ziarno: 13, min: .6, typ: OKNO.luk, pietro: 12, kom: 5, kol: [.68, .6, .5] }); else { g.mur('tynk', r, z, z + (R === 1657 ? 8 : 13), { typ: OKNO.luk, kom: 5, pietro: 12, kol }); if (R !== 1657) g.dachF('dach', b.piotr.v, b.piotr.f, z + 13, DACH, 1); }
     for (const c of [lerp(A, B, .16), lerp(A, B, .84)]) { const q = prost(c[0] - 2.6, c[1] - .6, 6.2, 6.2, .24);

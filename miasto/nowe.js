@@ -1,7 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2027-01-01c', data: 'Najnowsze, 1 stycznia 2027', lista: [
+  { id: '2027-01-01d', data: 'Najnowsze, 1 stycznia 2027', lista: [
+    'Kościół św. Piotra i Pawła od nowa, jak dziś: wysoka nawa z oknami, niższe nawy boczne, fasada ze szczytem i okrągłym oknem, dwie niskie wieże i szary dach.',
+    'Przy św. Józefie doszły okna w prezbiterium. Oba kościoły mają nowe zdjęcia pod „Zobacz zdjęcia”.' ] },
+  { id: '2027-01-01c', data: '1 stycznia 2027', lista: [
     'Kościół św. Józefa od nowa, jak dziś (rok 2026): schodkowy szczyt z wolutami i pinaklami, kruchta z drzwiami, boczna kaplica ze skarpami, czerwona blacha i wieżyczka z sygnaturką. W „Zobacz zdjęcia” jest pięć nowych zdjęć.' ] },
   { id: '2027-01-01b', data: '1 stycznia 2027', lista: [
     'Kaplica św. Marii Magdaleny od nowa, według zdjęć: okrągła nawa, duże okno z kratą, apsyda z okrągłym okienkiem, dachówka i miedziana latarnia.',
