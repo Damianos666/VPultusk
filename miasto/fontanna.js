@@ -1,4 +1,4 @@
-// Fontanny na Rynku i ławeczka Krzysztofa Klenczona. Jeszcze niepodpięte: czekają na dokładne miejsca.
+// Fontanny na Rynku i ławeczka Krzysztofa Klenczona (obie fontanny w tym samym miejscu). Jeszcze niepodpięte.
 // Stara (lata 70.): foto/fontanna.jpg i foto/fontanna-dzieci.jpg. Nowa (posadzkowa): zdjęcie z pultuszczak.pl, 2023.
 // Wymiary są szacunkiem ze zdjęć. Ławeczka: tylko ogólny układ (siedząca postać z gitarą), bez zdjęcia wzorcowego.
 import * as T from './vendor/three.min.js';
@@ -42,17 +42,77 @@ export function fontannaNowa() {
   return gr;
 }
 
-// Grająca ławeczka (2017). Nagrań Klenczona nie dodajemy: są chronione prawem autorskim.
+// Grająca ławeczka (2017). Wzór: dwa zdjęcia z przodu (2019, 2020) i jedno z daleka z Dysku właściciela; wymiary z proporcji
+// na zdjęciach, rzeźba uproszczona. Przód ławki to +z. Nagrań Klenczona nie dodajemy: są chronione prawem autorskim.
 export function laweczka() {
-  const gr = new T.Group(), braz = mat(0x4d4234, .45, .7), drewno = mat(0x6b4526, .7), kamien = mat(0x77777a);
-  const walek = (a, b, r, m = braz) => { const va = new T.Vector3(...a), vb = new T.Vector3(...b), o = siatka(gr, new T.CapsuleGeometry(r, va.distanceTo(vb), 4, 10), m); o.position.copy(va).add(vb).multiplyScalar(.5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), vb.sub(va).normalize()); };
-  siatka(gr, new T.BoxGeometry(2.2, .07, .55), drewno, 0, .46); siatka(gr, new T.BoxGeometry(2.2, .42, .06), drewno, 0, .8, -.27);
-  for (const s of [-.95, .95]) siatka(gr, new T.BoxGeometry(.12, .43, .55), kamien, s, .215);
-  for (const s of [-.13, .13]) { walek([-.4 + s, .6, -.05], [-.4 + s * 1.2, .58, .38], .085); walek([-.4 + s * 1.2, .55, .4], [-.4 + s * 1.3, .08, .44], .07); }
-  walek([-.4, .65, -.08], [-.4, 1.08, -.1], .18);
-  siatka(gr, new T.SphereGeometry(.125, 16, 12), braz, -.4, 1.43, -.06);
-  for (const s of [-1, 1]) { walek([-.4 + s * .23, 1.1, -.08], [-.4 + s * .32, .85, .05], .055); walek([-.4 + s * .32, .85, .05], [-.4 + s * .16, .84 + (s > 0 ? .1 : 0), .19], .045); }
-  siatka(gr, new T.SphereGeometry(.2, 20, 12), braz, -.47, .8, .19).scale.set(1, .85, .35);
-  walek([-.35, .86, .21], [.15, 1.08, .17], .028);
+  const gr = new T.Group();
+  const plamy = (tlo, kolory, n, r) => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = tlo; x.fillRect(0, 0, 256, 256); for (let i = 0; i < n; i++) { x.fillStyle = kolory[i % kolory.length]; x.globalAlpha = .35; x.beginPath(); x.arc(los(i) * 256, los(i + n) * 256, r * (.3 + los(i + 2 * n)), 0, 7); x.fill(); } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; return t; };
+  const patyna = plamy('#63655e', ['#494b44', '#7d8077', '#575950', '#6f726a'], 350, 22);
+  const braz = new T.MeshStandardMaterial({ map: patyna, bumpMap: patyna, bumpScale: .8, roughness: .48, metalness: .55, side: T.DoubleSide }), ciemny = mat(0x34352f, .5, .6), drewno = mat(0x4a2c1c, .55), beton = new T.MeshStandardMaterial({ map: plamy('#d8d2c2', ['#c4bdab', '#e6e1d3'], 500, 6), roughness: .95 });
+  const V = p => new T.Vector3(...p);
+
+  // ławka: biały cokół ze skośnymi końcami i wnęką, deski po obu stronach postaci, tabliczki z imieniem i nazwiskiem
+  const prof = new T.Shape([[-.93, 0], [-1.08, .47], [1.08, .47], [.96, 0], [.8, 0], [.8, .29], [-.68, .29], [-.72, 0]].map(p => new T.Vector2(...p)));
+  siatka(gr, new T.ExtrudeGeometry(prof, { depth: .46, bevelEnabled: true, bevelSize: .012, bevelThickness: .012, bevelSegments: 2 }), beton, 0, 0, -.23);
+  siatka(gr, new T.BoxGeometry(1.5, .29, .2), beton, .06, .145, -.1);
+  for (const [od, dol] of [[-1.1, -.09], [.5, 1.11]]) for (let i = 0; i < 5; i++) siatka(gr, new T.BoxGeometry(dol - od, .055, .094), drewno, (od + dol) / 2, .505, -.205 + i * .103);
+  const tabliczka = (tekst, x, w) => { const c = document.createElement('canvas'); c.width = 512; c.height = 80; const k = c.getContext('2d'); k.fillStyle = '#77796f'; k.fillRect(0, 0, 512, 80); k.strokeStyle = '#3c3d37'; k.lineWidth = 8; k.strokeRect(4, 4, 504, 72); k.font = '700 52px sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillStyle = '#2c2d28'; k.fillText(tekst, 258, 44, 480); k.fillStyle = '#d5d6cc'; k.fillText(tekst, 255, 41, 480); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; siatka(gr, new T.PlaneGeometry(w, w * 80 / 512), new T.MeshStandardMaterial({ map: t, roughness: .5, metalness: .4 }), x, .375, .246); };
+  tabliczka('KRZYSZTOF', -.56, .66); tabliczka('KLENCZON', .78, .46);
+  siatka(gr, new T.BoxGeometry(.09, .13, .06), beton, .84, .22, .25);
+
+  // miękka bryła wzdłuż łamanej: w każdym punkcie [x, y, z, promień]; `fale` to fałdy ubrania
+  const rura = (pkt, m = braz, fale = .025, splaszcz = 1) => {
+    const krzywa = new T.CatmullRomCurve3(pkt.map(p => V(p.slice(0, 3)))), N = 40, K = 18, ramki = krzywa.computeFrenetFrames(N), poz = [], uv = [], ind = [];
+    for (let i = 0; i <= N; i++) { const t = i / N, s = t * (pkt.length - 1), j = Math.min(pkt.length - 2, s | 0), r0 = pkt[j][3] + (pkt[j + 1][3] - pkt[j][3]) * (s - j); const srodek = krzywa.getPoint(t), kon = Math.min(1, Math.min(t, 1 - t) * 12), r = r0 * (.55 + .45 * Math.sqrt(kon));
+      for (let k = 0; k <= K; k++) { const a = k / K * Math.PI * 2, f = 1 + fale * Math.sin(a * 3 + t * 23) * Math.sin(t * 17 + a), v = ramki.normals[i].clone().multiplyScalar(Math.cos(a)).addScaledVector(ramki.binormals[i], Math.sin(a)).multiplyScalar(r * f); v.z *= splaszcz; v.add(srodek); poz.push(v.x, v.y, v.z); uv.push(k / K, t * .7); } }
+    for (let i = 0; i < N; i++) for (let k = 0; k < K; k++) { const a = i * (K + 1) + k, b = a + K + 1; ind.push(a, a + 1, b, b, a + 1, b + 1); }
+    for (const [i, odwr] of [[0, false], [N, true]]) { const c = krzywa.getPoint(i / N), s = poz.length / 3; poz.push(c.x, c.y, c.z); uv.push(0, 0); for (let k = 0; k < K; k++) { const a = i * (K + 1) + k; odwr ? ind.push(s, a + 1, a) : ind.push(s, a, a + 1); } }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(poz, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(ind); g.computeVertexNormals(); return siatka(gr, g, m);
+  };
+  const kula = (p, sx, sy = sx, sz = sx, m = braz) => { const o = siatka(gr, new T.SphereGeometry(1, 20, 14), m, ...p); o.scale.set(sx, sy, sz); return o; };
+
+  // nogi: lewa stoi na ziemi, prawa założona na nią (kostka na kolanie)
+  rura([[.13, .66, -.04, .13], [.3, .66, .17, .11], [.48, .63, .36, .095]]);
+  rura([[.48, .63, .36, .095], [.39, .45, .43, .082], [.3, .28, .47, .07], [.27, .18, .48, .072]]);
+  rura([[.27, .25, .48, .08], [.26, .11, .49, .074], [.35, .065, .55, .07], [.47, .045, .6, .052]], braz, .02);
+  kula([.36, .022, .54], .13, .022, .08, ciemny);
+  rura([[-.04, .68, -.05, .135], [-.09, .8, .18, .115], [-.03, .87, .38, .098]]);
+  rura([[-.03, .87, .38, .098], [.22, .82, .45, .084], [.48, .74, .47, .066], [.62, .72, .47, .068]]);
+  rura([[.57, .72, .47, .078], [.72, .7, .47, .075], [.83, .72, .48, .064], [.91, .73, .48, .045]], braz, .02);
+  // tułów i marynarka
+  rura([[.04, .62, -.06, .17], [.05, .82, -.08, .165], [.09, 1.04, -.07, .22], [.12, 1.22, -.06, .25], [.14, 1.37, -.05, .15]], braz, .025, .68);
+  rura([[-.25, 1.27, -.05, .085], [-.05, 1.34, -.06, .11], [.15, 1.36, -.05, .11], [.36, 1.28, -.05, .085]], braz, .03, .8);
+  for (const s of [-1, 1]) { rura([[.15 + s * .06, 1.4, .07, .02], [.13 + s * .085, 1.28, .115, .032], [.1 + s * .015, 1.06, .095, .008]], braz, 0, .8); rura([[.04 + s * .13, .8, -.02, .07], [.05 + s * .16, .66, .03, .05]]); }
+  // ręce: prawa uderza w struny, lewa trzyma gryf
+  rura([[-.25, 1.29, -.05, .092], [-.35, 1.17, -.01, .078], [-.4, 1.06, .07, .07]]);
+  rura([[-.4, 1.07, .07, .07], [-.32, 1.04, .17, .056], [-.23, 1.015, .25, .04]]);
+  rura([[.35, 1.28, -.05, .09], [.41, 1.1, -.01, .072], [.4, .91, .07, .064]]);
+  rura([[.4, .91, .07, .064], [.43, .99, .16, .05], [.44, 1.06, .2, .036]]);
+  const dlon = (p, ku, ile) => { kula(p, .05, .04, .035); for (let i = 0; i < ile; i++) { const o = (i - (ile - 1) / 2) * .024; rura([[p[0] + o, p[1] + .005, p[2] + .015, .013], [p[0] + o + ku[0] * .6, p[1] + ku[1] * .6, p[2] + ku[2] + .012, .012], [p[0] + o + ku[0], p[1] + ku[1], p[2] + ku[2] * .5, .01]], braz, 0); } };
+  dlon([-.2, 1.015, .265], [.035, -.075, .015], 4); dlon([.44, 1.08, .21], [-.025, .07, .03], 4);
+  // gitara: pudło z wcięciem, mostek, gałki, gryf z progami i główką z kluczami
+  const pudlo = new T.Shape(); pudlo.moveTo(-.25, .02); pudlo.bezierCurveTo(-.27, .2, -.08, .22, -.02, .12); pudlo.bezierCurveTo(.02, .08, .05, .09, .07, .14); pudlo.bezierCurveTo(.15, .17, .2, .12, .17, .06); pudlo.bezierCurveTo(.12, .04, .11, -.01, .16, -.05); pudlo.bezierCurveTo(.19, -.14, .03, -.16, -.03, -.11); pudlo.bezierCurveTo(-.08, -.19, -.25, -.17, -.25, .02);
+  const gitara = new T.Group(); gitara.position.set(-.23, .95, .17); gitara.rotation.z = .25; gr.add(gitara);
+  const czesc = (g, m, x, y, z, rz = 0) => { const o = siatka(gitara, g, m, x, y, z); o.rotation.z = rz; return o; };
+  czesc(new T.ExtrudeGeometry(pudlo, { depth: .055, bevelEnabled: true, bevelSize: .012, bevelThickness: .012, bevelSegments: 2, curveSegments: 20 }), braz, 0, 0, 0);
+  czesc(new T.BoxGeometry(.72, .058, .03), ciemny, .5, .03, .066);
+  for (let i = 0; i < 15; i++) czesc(new T.BoxGeometry(.006, .058, .006), braz, .2 + i * .042 - i * i * .0004, .03, .083);
+  czesc(new T.BoxGeometry(.15, .085, .028), braz, .92, .035, .064, .06);
+  for (let i = 0; i < 3; i++) for (const s of [-1, 1]) czesc(new T.SphereGeometry(.014, 8, 6), braz, .875 + i * .045, .035 + s * .057 + i * .002, .064);
+  for (const x of [-.13, -.04, .06]) czesc(new T.BoxGeometry(.025, .085, .012), ciemny, x, .025, .07);
+  for (const [x, y] of [[-.17, -.08], [-.11, -.1], [-.12, -.045], [-.06, -.065]]) czesc(new T.CylinderGeometry(.016, .016, .018, 10), ciemny, x, y, .074).rotation.x = Math.PI / 2;
+  for (let i = 0; i < 6; i++) czesc(new T.BoxGeometry(1.06, .0022, .0022), mat(0xc9cabf, .3, .8), .36, .01 + i * .008, .088);
+  rura([[-.46, .89, .19, .012], [-.3, 1.22, .13, .012], [.0, 1.37, .03, .012]], ciemny, 0); // pasek
+  // szyja i głowa zwrócona w lewo od siebie; włosy do karku z grzywką
+  rura([[.15, 1.35, -.03, .065], [.17, 1.48, -.01, .056]], braz, 0);
+  const glowa = new T.Group(); glowa.position.set(.19, 1.57, .005); glowa.rotation.y = .65; glowa.rotation.x = .06; gr.add(glowa);
+  const g = (p, sx, sy, sz, m = braz) => { const o = siatka(glowa, new T.SphereGeometry(1, 20, 14), m, ...p); o.scale.set(sx, sy, sz); return o; };
+  g([0, 0, 0], .093, .122, .1); g([0, -.055, .025], .065, .06, .07); g([0, -.09, .07], .028, .022, .022);
+  siatka(glowa, new T.ConeGeometry(.018, .07, 8), braz, 0, -.005, .11).rotation.x = -.25;
+  for (const s of [-1, 1]) { g([s * .035, .02, .09], .018, .008, .008, ciemny); g([s * .036, .037, .09], .032, .009, .016); g([s * .095, -.005, 0], .012, .028, .018); }
+  g([0, -.052, .095], .03, .007, .008, ciemny);
+  const wlosy = siatka(glowa, new T.SphereGeometry(1, 40, 28, 0, Math.PI * 2, 0, Math.PI * .75), new T.MeshStandardMaterial({ map: patyna, roughness: .6, metalness: .5, side: T.DoubleSide }), 0, .012, -.018);
+  { const p = wlosy.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const a = Math.atan2(x, z), pasma = 1 + .06 * Math.sin(a * 22 + y * 6); if (z > .35 && y < .5) { z = .35 - (z - .35) * .4; } p.setXYZ(i, x * .118 * pasma, y * .143, z * .122 * pasma); } wlosy.geometry.computeVertexNormals(); }
+  for (let i = 0; i < 9; i++) { const u = (i - 4) / 4; rura([[u * .03 + .02, .128, .04, .016], [u * .07, .085, .105 - u * u * .025, .017], [u * .095 - .012, .05 - Math.abs(u) * .025, .098 - u * u * .03, .006]], braz, 0); glowa.add(gr.children.at(-1)); }
   return gr;
 }

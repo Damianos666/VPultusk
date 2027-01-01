@@ -1142,6 +1142,13 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Nie sprawdzono**: wyglądu w przeglądarce. Ławeczka bez zdjęcia wzorcowego. Brak dokładnych miejsc (Geoportal zrywał połączenie).
 - **Dalej**: od właściciela miejsca na mapie i zdjęcia pomnika; potem podpięcie, karty i „Zobacz zdjęcia”.
 
+### Ławeczka Klenczona dokładniej (1.01.2027)
+
+- **Zrobiono**: ławeczka w `miasto/fontanna.js` od nowa według zdjęć z folderu „Fontanna” na Dysku (ustawienie nóg, gitara, marynarka, włosy, ławka z napisami). Z notatek na Dysku: obie fontanny stały w tym samym miejscu.
+- **Sprawdzono**: osobny render modelu obok zdjęcia. Na stronie jeszcze nic się nie zmieniło.
+- **Nie sprawdzono**: wyglądu w mieście i na telefonie; tył figury jest domyślny.
+- **Dalej**: ustawić fontanny i ławeczkę na mapie, karty, „Co nowego”, „Zobacz zdjęcia” (prawa do zdjęć ławeczki należą do autorów stron i Wikimedia – sprawdzić przed dodaniem).
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**
