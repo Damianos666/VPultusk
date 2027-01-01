@@ -1,7 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2027-01-01i', data: 'Najnowsze, 1 stycznia 2027', lista: [
+  { id: '2027-01-01j', data: 'Najnowsze, 1 stycznia 2027', lista: [
+    'Kładka do Popław jak na zdjęciach: filary z platformami w nurcie, jasna balustrada i latarnie. Stuknij „Kładka do Popław”.',
+    'Most Benedyktyński dostał czarną balustradę i własną kartę ze zdjęciami.' ] },
+  { id: '2027-01-01i', data: '1 stycznia 2027', lista: [
     'Most Świętojański jak dziś: czarna balustrada z szarymi słupkami i betonowe podpory. Stuknij „Most Świętojański”, są tam też stare pocztówki.' ] },
   { id: '2027-01-01h', data: '1 stycznia 2027', lista: [
     'Dawny szpital przy 3 Maja z narożną basztą, jak dziś. Stuknij „Dawny szpital i baszta”.' ] },

@@ -26,7 +26,7 @@ import { alejki, POPIERSIE } from './alejki.js';
 import { fontannaRynek, wFontannie } from './fontanna.js';
 import { zamekNowy } from './zamek-dzis.js';
 import { szpital, toSzpital, OBRYSY as OBRYS_S } from './szpital.js';
-import { mostSwietojanski } from './mosty.js';
+import { mostSwietojanski, kladkaPoplawy, naKladce } from './mosty.js';
 import { naMoscieZamku, murMostu, naScenie, naPlocie } from './zamek.js';
 import { kroki, przelaczKroki, wyciszone } from './kroki.js';
 import { niebieNocne, bolid, mapaSpadku, kadrFilmu, dzwiek, CZAS, NAPISY } from './meteoryt.js';
@@ -478,6 +478,8 @@ function buduj(e) {
       for (let i = 0; i < M; i++) { const a = i / M, b = (i + 1) / M, la = luk(a), lb = luk(b), Z = (t, s, h) => { const p = P(t, s, 0); return [p[0], h, p[2]]; }; g.poly('papa', [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, [.9, .9, .88]); g.poly('tynk', [Z(a, -w, la), Z(b, -w, lb), P(b, -w, .15), P(a, -w, .15)], null, null, kam2); g.poly('tynk', [Z(b, w, lb), Z(a, w, la), P(a, w, .15), P(b, w, .15)], null, null, kam2); g.poly('tynk', [Z(a, w, la), Z(b, w, lb), Z(b, -w, lb), Z(a, -w, la)], null, null, [.6, .57, .52]);
         for (const s of [-w + .1, w - .1]) { const c = P(a, s, 0), e = P(b, s, 0); if (i % 2 === 0) g.mur('blacha', prost(c[0], -c[2], .07, .07), c[1], c[1] + 1.05, { kol: [.2, .21, .21] }); for (const q of [.55, 1]) for (const f of [1, -1]) { const v = [[c[0], c[1] + q, c[2]], [e[0], e[1] + q, e[2]], [e[0], e[1] + q + .06, e[2]], [c[0], c[1] + q + .06, c[2]]]; g.poly('blacha', f > 0 ? v : v.reverse(), null, null, [.2, .21, .21]); } } }
       continue; }
+    if (r.n === 'Aleksandra Gajkowicza' && dl > 100) { kladkaPoplawy(g, H); continue; }
+    if (r.n === 'Most Benedyktyński' && R > 2000) { mostSwietojanski(g, P, w, Math.atan2(u[1], u[0]), dl, false); continue; }
     if (r.n === 'Most Świętojański' && R > 2000) { mostSwietojanski(g, P, w, Math.atan2(u[1], u[0]), dl); continue; }
     const kat = Math.atan2(u[1], u[0]), stal = dw ? k : [.34, .36, .37], mb = dw ? 'drewno' : 'blacha', listwa = (a, b, s, h0, h1, m, kl) => { const v = [P(a, s, h0), P(b, s, h0), P(b, s, h1), P(a, s, h1)]; g.poly(m, v, [[0, 9], [8, 9], [8, 9 + h1 - h0], [0, 9 + h1 - h0]], null, kl); if (m === 'blacha') g.poly(m, [...v].reverse(), null, null, kl); };
     for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; g.poly(mt, [P(a, -w, 0), P(b, -w, 0), P(b, w, 0), P(a, w, 0)], null, null, k);
@@ -607,7 +609,7 @@ function ustawWode(stan) {
   for (const id of ['woda0', 'woda1', 'woda2']) { const [we, wy] = [$(id).querySelector('input'), $(id).querySelector('output')]; we.min = 0; we.max = (model + .6).toFixed(2); we.value = v; wy.textContent = opis; }
 }
 for (const id of ['woda0', 'woda1', 'woda2']) $(id).querySelector('input').oninput = e => ustawWode(+e.target.value);
-const podloga = (x, y) => Math.max(H(x, y), epoka?.rok >= 1989 ? naMoscieZamku(H, x, y) ?? -9 : -9, epoka?.powodz && zalane(x, y, woda.position.y) ? woda.position.y - .55 : -9) + 1.72;
+const podloga = (x, y) => Math.max(H(x, y), epoka?.rok >= 1989 ? naMoscieZamku(H, x, y) ?? -9 : -9, epoka?.rok >= 2015 ? naKladce(H, x, y) ?? -9 : -9, epoka?.powodz && zalane(x, y, woda.position.y) ? woda.position.y - .55 : -9) + 1.72;
 const naMoscie = (x, y) => dane.roads.some(r => { if (!r.b) return false; for (let i = 0; i + 3 < r.p.length; i += 2) { const ax = r.p[i] / 10, ay = r.p[i + 1] / 10, dx = r.p[i + 2] / 10 - ax, dy = r.p[i + 3] / 10 - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(x - ax - dx * t, y - ay - dy * t) < r.w / 2 + 1) return true; } return false; });
 const wolne = (x, y) => !wFontannie(epoka.rok, x, y) && !(epoka.rok >= 1989 && murMostu(x, y)) && !(epoka.rok >= 2000 && naPlocie(x, y)) && x > x0 + 20 && x < X1 - 20 && y > y0 + 20 && y < Y1 - 20 && !kolizja(x, y) && !(epoka.rok >= 1970 && epoka.rok < 2000 && (wDworcu(x, y) || (epoka.rok >= 1990 && wPergoli(x, y)))) && !(epoka.rok >= 1600 && wPortalu(x, y, epoka.rok)) && (epoka.powodz || H(x, y) > .35 || naMoscie(x, y));
 // najbliższe miejsce, na którym da się stanąć; jeśli pod środkiem widoku stoi budynek, to kawałek od niego, żeby nie patrzeć nosem w ścianę

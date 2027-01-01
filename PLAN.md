@@ -20,7 +20,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 | Rynek | Ratusz z wieżą (wejście do środka, lunety), targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie; fontanny i ławeczka Klenczona; kaplica św. Marii Magdaleny z murem i bramką |
 | Kolegiata i dzwonnica | Wnętrze z polichromią, amboną i ołtarzami, album zdjęć, wejście na dzwonnicę |
 | Zamek i okolica | Dom Polonii od nowa (2026): krużganek, wieża zegarowa, okna z głębią, dachówka, lukarny; most z wieżyczkami, ogrodzenie parku, scena, Port Pułtusk, korty |
-| Mosty | Most Świętojański: dawny łuk i dzisiejsza balustrada z podporami (`mosty.js`), karta ze zdjęciami; pozostałe mosty ogólne |
+| Mosty | Most Świętojański: dawny łuk i dzisiejsza balustrada z podporami; Kładka do Popław (od 2015); balustrada Mostu Benedyktyńskiego (`mosty.js`); karty ze zdjęciami. Reszta mostów ogólna |
 | Szpital | Dawny szpital przy 3 Maja z narożną basztą (2026) |
 | Mapa | Od 1.01.2027 sięga na północ do cmentarza parafialnego (y = 1580 m) |
 | Kino „Narew” i synagoga | Kino: fasada (dziś i 1979), foyer i sala, film ze starych zdjęć, woda w 1979; synagoga: wnętrze 1875–1939 |
@@ -1271,6 +1271,14 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Przybliżone**: wymiary i rozstaw słupków ze zdjęć na oko; filar w środku przęsła.
 **Niezrobione**: rury pod mostem i tablice z nazwą (nie ustalono strony), kładki boczne i pozostałe mosty; Most Senatorski czeka na odpowiedź.
 **Sprawdzone**: lata 1939 i 2026 bez błędów w przeglądarce. **Niesprawdzone**: prawdziwy telefon; prawa do zdjęć z pultusk.pl i muzeum niepotwierdzone.
+
+### Kładka do Popław i Most Benedyktyński (1.01.2027)
+**Zrobione**: kładka (od 2015) – filary z platformami w wodzie, dźwigar grubszy nad filarami, jasna balustrada, latarnie, wyższy pomost, po którym się chodzi; Benedyktyński (po 2000) – czarna balustrada. Karty, miejsca na liście, zdjęcia.
+**Jak sprawdzić**: 2026, „Kładka do Popław” i „Most Benedyktyński”; przejść kładkę w spacerze.
+**Przybliżone**: liczba filarów (8), wysokości, strona latarni. Benedyktyński według zdjęcia z 2020 r., przed rozbudową.
+**Niezrobione**: dawny drewniany most i „bujany” most (miejsce tylko z opisu zbioru), most drogowy DK61, Most Zakochanych (brak zdjęć), Senatorski, kładki boczne.
+**Uwaga**: plik na Dysku `most-drogowy-narew-2017-qkiel.jpg` pokazuje kładkę do Popław, nie most drogowy.
+**Sprawdzone**: 2026 i 2015 bez błędów w przeglądarce. **Niesprawdzone**: przejście kładki pieszo, prawdziwy telefon; licencje zdjęć.
 
 ## Stan prac na koniec 1.01.2027
 

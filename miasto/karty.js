@@ -104,6 +104,14 @@ export const KARTY = {
     os: [['przed I wojną', 'murowany most z jednym łukiem (pocztówki)'], ['2020', 'remont mostu'], ['2025', 'zdjęcie z tablicą z nazwą']],
     detale: [['A', 'Balustrada i słupki (zdjęcia 2020, 2025)'], ['C', 'Łuk dawnego mostu (pocztówki)'], ['D', 'Wymiary i podpory']],
   },
+  mostben: {
+    os: [['1945', 'okolica mostu zniszczona'], ['2024', 'rozpoczęta rozbudowa']],
+    detale: [['B', 'Balustrada (zdjęcie 2020)'], ['D', 'Wygląd po rozbudowie i dawny wygląd mostu']],
+  },
+  kladka: {
+    os: [['1968', 'most wiszący na Popławy'], ['2011', 'zamknięcie starego mostu'], ['2015', 'nowa kładka']],
+    detale: [['A', 'Filary, dźwigar i balustrada (zdjęcia)'], ['C', 'Liczba filarów i wysokości'], ['D', 'Wygląd mostu wiszącego (nie odtworzony)']],
+  },
   nepomucen: {
     os: [['II wojna światowa', 'przedwojenna figura zniszczona'], ['2000', 'pomnik przywrócony jako wotum']],
     detale: [['A', 'Figura i cokół (zdjęcia)'], ['A', 'Przed wojną po drugiej stronie kanału (pocztówka)'], ['D', 'Dokładne dawne miejsce (nie wstawione)']],
