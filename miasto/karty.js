@@ -72,6 +72,10 @@ export const KARTY = {
     os: [['dawniej', 'kościół NMP, potem ewangelicki'], ['dziś', 'oddział Archiwum Państwowego']],
     detale: [['A', 'Front, szczyt i prezbiterium, jak dziś (zdjęcia z 2026 r.)'], ['C', 'Wysokości i rozstaw okien, oszacowane ze zdjęć'], ['D', 'Bok południowy (przez analogię), daty budowy i wygląd przed 2000 r.']],
   },
+  krzyz: {
+    os: [['1531', 'data nad wejściem']],
+    detale: [['A', 'Obrys (mapa), front i południowe ramię, jak dziś (zdjęcia z 2026 r.)'], ['C', 'Wysokości i rozstaw okien, oszacowane ze zdjęć'], ['D', 'Strona północna (przez analogię), nagrobki (umowne), wygląd przed 2000 r.']],
+  },
   dzwonnica: {
     os: [['koniec XVIII w.', 'klasycystyczna dzwonnica'], ['1958', 'powódź: na dzwonnicy jest znak poziomu wody'], ['2019', 'remont, metalowe schody']],
     detale: [['A', 'Bryła z zewnątrz (zdjęcia dawne i z ostatnich lat)'], ['A', 'Napis „A 1957 D” na dzwonie'], ['D', 'Układ i liczba dzwonów, wymiary izby i barierki'], ['D', 'Niewidoczne na zdjęciach strony wieży']],

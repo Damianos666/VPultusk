@@ -16,7 +16,7 @@ export const OBRYSY = [[[-.3, -.2], [S1, -.2], [S1, W + .2], [-.3, W + .2]], APS
 
 // cegła w wątku gotyckim (wozówka, główka), kafel 1,68 × 1,32 m
 let cegM = null;
-function cegla() {
+export function cegla() {
   if (cegM) return cegM;
   const N = 336, M = 264, h = new Float32Array(N * M), id = new Int32Array(N * M);
   for (let y = 0; y < M; y++) { const rz = y / 22 | 0, przes = rz % 2 * 42; for (let x = 0; x < N; x++) {

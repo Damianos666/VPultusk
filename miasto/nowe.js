@@ -1,7 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2027-01-01e', data: 'Najnowsze, 1 stycznia 2027', lista: [
+  { id: '2027-01-01f', data: 'Najnowsze, 1 stycznia 2027', lista: [
+    'Mapa sięga teraz dalej na północ: jest cmentarz parafialny z ulicami i domami po drodze.',
+    'Na cmentarzu stoi kościół św. Krzyża. Stuknij „Kościół św. Krzyża”.' ] },
+  { id: '2027-01-01e', data: '1 stycznia 2027', lista: [
     'Dawny kościół ewangelicki, dziś Archiwum, od nowa: ceglane ściany, biały szczyt nad wejściem, prezbiterium ze skarpami i dachówka. Stuknij „Archiwum – dawny kościół ewangelicki”.',
     'Okna i drzwi kościołów mają teraz prawdziwą głębię.' ] },
   { id: '2027-01-01d', data: '1 stycznia 2027', lista: [

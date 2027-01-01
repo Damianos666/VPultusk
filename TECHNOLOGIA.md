@@ -87,6 +87,7 @@ Ustalenie właściciela (31.12.2026): **przy każdym nowym lub przerabianym miej
 | Elewacje domów z 2026 r. | `miasto/tex/fasady*.jpg` (`m` = telefon), `data/fasady.json` | zdjęcia Mapillary, CC BY-SA 4.0 |
 | Kula ognia 1868 | `miasto/tex/bolid.jpg` | własne, `narzedzia/bolid_blender.py` |
 | Obrysy domów, ulice, drzewa | `miasto/data/city.json` | OpenStreetMap, ODbL |
+| Pas na północ (cmentarz) | `tools/dolacz_polnoc.py` | OpenStreetMap i NMT GUGiK; dopisuje bez zmiany reszty |
 | Rzeźba terenu | `miasto/data/terrain.bin` | pomiar GUGiK, tło Terrain Tiles |
 | Zdjęcia historyczne | `miasto/foto/`, opisy w `miasto/data/*.json` | różne; część praw niepotwierdzona |
 | Czcionka Sofia Sans | `miasto/fonts/` | OFL |

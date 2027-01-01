@@ -7,6 +7,7 @@ import { kaplica } from './kaplica.js';
 import { jozef, OBRYSY as OBRYS_J } from './jozef.js';
 import { piotr, OBRYSY as OBRYS_P } from './piotr.js';
 import { archiwum, OBRYSY as OBRYS_A } from './archiwum.js';
+import { krzyzKosciol, cmentarz, OBRYSY as OBRYS_K } from './krzyz.js';
 import { mury, materialyMurow, wMurze, mozaika, BRAMA } from './mury.js';
 import { pomnikZydowski } from './kotlarska.js';
 import { ogrodek, wOgrodku, OBWOD, DRZEWA as DRZ_OGR } from './ogrodek.js';
@@ -193,7 +194,7 @@ function dograjFasady() {
 const cienM = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide });
 
 // ---------- grunt ----------
-const SK = DOTYK ? 1.25 : 2, mask = document.createElement('canvas'), cien = document.createElement('canvas');
+const SK = Math.min(DOTYK ? 1.25 : 2, gl.capabilities.maxTextureSize / Math.max(X1 - x0, Y1 - y0)), mask = document.createElement('canvas'), cien = document.createElement('canvas');
 mask.width = (X1 - x0) * SK; mask.height = (Y1 - y0) * SK; cien.width = (X1 - x0) / 1.5; cien.height = (Y1 - y0) / 1.5;
 const maskT = new T.CanvasTexture(mask), cienT = new T.CanvasTexture(cien); maskT.anisotropy = 8;
 const linia = (c, p) => { c.beginPath(); for (let i = 0; i < p.length; i += 2) c[i ? 'lineTo' : 'moveTo'](p[i] / 10 - x0, Y1 - p[i + 1] / 10); };
@@ -481,8 +482,8 @@ function buduj(e) {
         else g.mur('tynk', prost(c[0], -c[2], .9, r.w, kat), -3, c[1] - .1, { kol: k, od: -9 }); } } }
   const trzciny = grod ? null : rzeka(g, H, e, przeprawy);
   if (syn) wid.push({ p: SYN_OBRYS.flatMap(([x, y]) => [x * 10, y * 10]), x: SYN_OBRYS[0][0], yy: SYN_OBRYS[0][1], z: 's' }); // obrys dla cienia i spaceru
-  if (R > 2000) for (const o of [...OBRYS_J, ...OBRYS_P, ...OBRYS_A]) wid.push({ p: o.flatMap(([x, y]) => [x * 10, y * 10]), x: o[0][0], yy: o[0][1], z: 's' }); // kościoły szersze niż obrys z mapy
-  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (g.wieza) { const w = g.wieza.siatki(MAT); w.name = 'wieza'; gr.add(w); } if (g.dachRemizy) { const d = g.dachRemizy.siatki(MAT); d.name = 'dachRemizy'; gr.add(d); } if (syn) gr.add(synagoga(H, R)); if (R >= 2004) gr.add(pomnikZydowski(H)); if (R >= 1970) gr.add(kino(H, R)); if (R >= 1979) gr.add(kaplica(H, R)); if (R > 2000) gr.add(jozef(H), piotr(H), archiwum(H)); if (trzciny) gr.add(trzciny); if (grod) gr.add(obcy(H)); if (R >= 1974 && ALEJA) gr.add(alejki(H, R, ALEJA.p)); if (R >= 2020) gr.add(mozaika(H)); if (R >= 1970) gr.add(fontannaRynek(H, R)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka(R === 1945)); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) { const a = auta3d(auta, H); a.name = 'auta'; gr.add(a); } if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
+  if (R > 2000) for (const o of [...OBRYS_J, ...OBRYS_P, ...OBRYS_A, ...OBRYS_K]) wid.push({ p: o.flatMap(([x, y]) => [x * 10, y * 10]), x: o[0][0], yy: o[0][1], z: 's' }); // kościoły szersze niż obrys z mapy
+  const gr = g.siatki(MAT), wiezaDzw = g.dzw?.siatki(MAT); if (wiezaDzw) { wiezaDzw.name = 'dzwonnica'; gr.add(wiezaDzw); } if (g.wieza) { const w = g.wieza.siatki(MAT); w.name = 'wieza'; gr.add(w); } if (g.dachRemizy) { const d = g.dachRemizy.siatki(MAT); d.name = 'dachRemizy'; gr.add(d); } if (syn) gr.add(synagoga(H, R)); if (R >= 2004) gr.add(pomnikZydowski(H)); if (R >= 1970) gr.add(kino(H, R)); if (R >= 1979) gr.add(kaplica(H, R)); if (R > 2000) gr.add(jozef(H), piotr(H), archiwum(H), krzyzKosciol(H), cmentarz(H, dane)); if (trzciny) gr.add(trzciny); if (grod) gr.add(obcy(H)); if (R >= 1974 && ALEJA) gr.add(alejki(H, R, ALEJA.p)); if (R >= 2020) gr.add(mozaika(H)); if (R >= 1970) gr.add(fontannaRynek(H, R)); if (wOgrodku(R)) gr.add(ogrodek(H), drzewaOgrodka(R === 1945)); if (R >= 1970) gr.add(amfiteatr(H, R > 2000)); if (R >= 1600) gr.add(portale(H, R)); if (R >= 1970 && R < 2000) gr.add(dworzec(H, R)); for (const [a, b, h, t = 'DOM RZEMIOSŁA'] of [...wid.napisy || [], ...g.napisy || []]) gr.add(napisNaScianie(a, b, h, t)); if (auta?.length) { const a = auta3d(auta, H); a.name = 'auta'; gr.add(a); } if (e.rok > 2000 && ulica.kw.length) gr.add(krawezniki(), oznakowanie()); else if (e.rok === 1995 && ulica.kw.length) gr.add(krawezniki()); else if (e.chodnik && ulica.kw.length) gr.add(krawezniki((q, zn) => zn && naRynku(q[0], q[1]))); if (R > 2000 || R === 1939 || R === 1914) gr.add(szpaler(R < 2000)); gr.traverse(o => { if (o.isMesh) o.customDepthMaterial = undefined; }); return { zdjecia: !!fasady, gr, wid };
 }
 
 // ---------- stan i zmiana roku ----------
@@ -578,7 +579,7 @@ function naZiemi(cx, cy) {
   return null;
 }
 // cel kamery zostaje nad miastem, żeby nie dało się odlecieć w puste pole
-const OBSZAR = { x0: -750, x1: 650, z0: -650, z1: 500 }, popr = new T.Vector3();
+const OBSZAR = { x0: -750, x1: 650, z0: -1520, z1: 500 }, popr = new T.Vector3();
 function wObszarze() { const t = kontr.target; popr.set(T.MathUtils.clamp(t.x, OBSZAR.x0, OBSZAR.x1) - t.x, 0, T.MathUtils.clamp(t.z, OBSZAR.z0, OBSZAR.z1) - t.z); if (popr.x || popr.z) { t.add(popr); kam.position.add(popr); } }
 function klawiszeLotu(dt) {
   if (!$('galeria').hidden) return; const f = (KL.KeyW || KL.ArrowUp ? 1 : 0) - (KL.KeyS || KL.ArrowDown ? 1 : 0), b = (KL.KeyD || KL.ArrowRight ? 1 : 0) - (KL.KeyA || KL.ArrowLeft ? 1 : 0); if (!f && !b) return;

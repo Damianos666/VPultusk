@@ -335,6 +335,7 @@ export function zabytki(g, e, b, H) {
     if (!rui && R !== 1657) { const m = mid(A, B), q = prost(m[0] + .4, m[1], 1.2, 14, .24), F = (t, h) => { const p = [m[0] + 1 + Math.sin(-.24) * t * -1 * -1, m[1] + Math.cos(.24) * t]; return [p[0], z + h, -p[1]]; }; g.mur('tynk', q, z, z + 14, { typ: OKNO.luk, kom: 4.6, pietro: 7, kol }); g.dwuspad('dach', 'tynk', [q[1], q[2], q[3], q[0]].map(p => p), z + 14, 1.2, DACH, kol, .2); }
   }
   { const r = ring('jozef'), z = min(r) - .3; if (R >= 1700 && R <= 2000) { g.mur('tynk', r, z, z + 10, { typ: OKNO.luk, kom: 5, pietro: 9, kol: BIEL }); g.dachF('dach', b.jozef.v, b.jozef.f, z + 10, DACH, 1.15); iglica(-309, -209, z + 15.5, .9, 6); } }
+  if (R >= 1600 && R <= 2000) { const r = ring('krzyz'), z = min(r) - .3; g.mur('tynk', r, z, z + 8, { typ: OKNO.luk, kom: 5, pietro: 8, kol: BIEL }); g.dachF('dach', b.krzyz.v, b.krzyz.f, z + 8, DACH, 1.35); }
   if (R <= 2000) { const r = ring('nmp'), z = min(r) - .3; g.mur('cegla', r, z, z + 8.5, { typ: OKNO.luk, kom: 4.5, pietro: 8, kol: CEG }); g.dachF('dach', b.nmp.v, b.nmp.f, z + 8.5, DACH, 1.35); }
 }
 /** Dom Rzemiosła (szczyt z datą 1948): arkady w parterze, z frontu i od Świętojańskiej, według zdjęć z 1979 r. i dzisiejszych. */

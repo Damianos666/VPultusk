@@ -29,11 +29,11 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 
 ### Kościoły (od 1.01.2027)
 
-Św. Józef oraz św. Piotr i Paweł w 2026 r. mają nowe bryły według zdjęć. Dawny kościół ewangelicki (Archiwum) też. Św. Krzyż leży poza terenem modelu i czeka na decyzję. Wnętrz jeszcze nie ma.
+Św. Józef oraz św. Piotr i Paweł w 2026 r. mają nowe bryły według zdjęć. Dawny kościół ewangelicki (Archiwum) też. Św. Krzyż też: mapa sięga teraz na północ do y = 1580 m (cmentarz). Wnętrz jeszcze nie ma.
 
 ### Czeka na właściciela
 
-0. **Św. Krzyż** stoi ok. 770 m na północ poza terenem modelu: powiększyć mapę czy zrobić go jako osobne miejsce?
+0. **Dzwonnica św. Krzyża**: czy to mały kwadratowy budynek ok. 25 m na południowy zachód od wejścia do kościoła? Jeśli nie, gdzie stoi?
 1. **iPhone**: czy po ostatniej poprawce widać cały pasek z latami. Jeśli nie: zrzut okienka „Zainstaluj jak aplikację” (na dole wymiary i „ramka: tak/nie”).
 2. Po której stronie dawnej fontanny był wykop: od ratusza czy od zamku.
 3. Czy budynek w kształcie podkowy na wschód od portu jest prawdziwy i co to jest.
@@ -1215,6 +1215,13 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Nie sprawdzone / przybliżone**: wysokości z oceny zdjęć; bok południowy przez analogię; litery „ARCHIWUM” jako ciemne kwadraty; bez muru, krzewów i bruku wokół; telefon.
 
 **Św. Krzyż – wstrzymany**: stoi na cmentarzu ok. 770 m na północ od krawędzi terenu modelu (52.71746, 21.08629; model sięga do y = 620 m, kościół jest na y ≈ 1386 m). Potrzebna decyzja właściciela: powiększyć teren albo pokazać go jako osobne miejsce.
+
+### Mapa na północ i kościół św. Krzyża (1.01.2027)
+**Zrobione**: właściciel wybrał powiększenie mapy. `tools/dolacz_polnoc.py` dopisał pas y 620–1580 m (teren z NMT GUGiK, domy, ulice, cmentarze i drzewa z OpenStreetMap); starych danych nie zmienia. Kościół w `miasto/krzyz.js` (tylko 2026; 1600–2000 prosta bryła): obrys z mapy, front ze szczytem, skarpy, dachówka. Nagrobki umowne na cmentarzach. Karta i pięć zdjęć.
+
+**Jak sprawdzić**: `index.html?widok=krzyz#2026`; przejść od miasta na północ ulicą Kościuszki.
+
+**Nie sprawdzone / przybliżone**: telefon i płynność (więcej danych do wczytania); wysokości z oceny zdjęć; północ kościoła przez analogię; domy w nowym pasie mają lata budowy przyjęte umownie; bez muru i bramy cmentarza; dzwonnica nie wstawiona (nie wiadomo, gdzie stoi). `tools/build_data.py` uruchomiony od nowa usunąłby nowy pas.
 
 ## Stan prac na koniec 31.12.2026
 

@@ -102,6 +102,8 @@ export const MIEJSCA = {
     t: 'Na autobus czekało się też na dworze: między kamiennymi filarami, na żółtych ławkach, pod dachem z belek obrośniętym pnączami. Pergola zaczynała się przy skrzydle dworca i skręcała łukiem do placu ze stanowiskami. Wygląd według zdjęcia, miejsce policzone ze zdjęcia z lotu ptaka z dokładnością do około metra.', r: {} },
   archiwum: { n: 'Archiwum – dawny kościół ewangelicki', gal: 'stare:archiwum', p: [-151, -443, 18], kam: [48, 16, -1.8],
     t: 'Ceglany kościół, dawniej pod wezwaniem Najświętszej Maryi Panny, później ewangelicki. Dziś mieści się w nim oddział Archiwum Państwowego.', r: {} },
+  krzyz: { n: 'Kościół św. Krzyża', gal: 'stare:krzyz', p: [-352, 1390, 14], kam: [55, 18, -1.75],
+    t: 'Kościół na cmentarzu parafialnym przy ulicy Kościuszki. Nad wejściem widnieje data 1531. Ma kształt krzyża, czerwony dach z dachówki i ozdobny szczyt z figurą.', r: {} },
   jozef: { n: 'Kościół św. Józefa', gal: 'stare:jozef', p: [-303, -210, 22], kam: [65, 20, .8],
     t: 'Poreformacki kościół z XVII wieku. W dawnym klasztorze w czasie zaborów było więzienie.', r: {} },
 };
