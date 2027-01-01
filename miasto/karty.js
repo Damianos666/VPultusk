@@ -74,7 +74,7 @@ export const KARTY = {
   },
   krzyz: {
     os: [['1531', 'data nad wejściem']],
-    detale: [['A', 'Obrys (mapa), front i południowe ramię, jak dziś (zdjęcia z 2026 r.)'], ['C', 'Wysokości i rozstaw okien, oszacowane ze zdjęć'], ['D', 'Strona północna (przez analogię), nagrobki (umowne), wygląd przed 2000 r.']],
+    detale: [['A', 'Obrys (mapa), front i południowe ramię, jak dziś (zdjęcia z 2026 r.)'], ['C', 'Wysokości i rozstaw okien, oszacowane ze zdjęć'], ['D', 'Strona północna (przez analogię), nagrobki (umowne), wygląd przed 2000 r.'], ['C', 'Miejsce dzwonnicy: ze zdjęcia i obrysu na mapie']],
   },
   dzwonnica: {
     os: [['koniec XVIII w.', 'klasycystyczna dzwonnica'], ['1958', 'powódź: na dzwonnicy jest znak poziomu wody'], ['2019', 'remont, metalowe schody']],

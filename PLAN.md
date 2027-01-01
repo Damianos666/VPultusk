@@ -33,7 +33,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 
 ### Czeka na właściciela
 
-0. **Dzwonnica św. Krzyża**: czy to mały kwadratowy budynek ok. 25 m na południowy zachód od wejścia do kościoła? Jeśli nie, gdzie stoi?
+0. **Dzwonnica św. Krzyża**: potwierdzić, że stoi w dobrym miejscu.
 1. **iPhone**: czy po ostatniej poprawce widać cały pasek z latami. Jeśli nie: zrzut okienka „Zainstaluj jak aplikację” (na dole wymiary i „ramka: tak/nie”).
 2. Po której stronie dawnej fontanny był wykop: od ratusza czy od zamku.
 3. Czy budynek w kształcie podkowy na wschód od portu jest prawdziwy i co to jest.
@@ -1222,6 +1222,11 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Jak sprawdzić**: `index.html?widok=krzyz#2026`; przejść od miasta na północ ulicą Kościuszki.
 
 **Nie sprawdzone / przybliżone**: telefon i płynność (więcej danych do wczytania); wysokości z oceny zdjęć; północ kościoła przez analogię; domy w nowym pasie mają lata budowy przyjęte umownie; bez muru i bramy cmentarza; dzwonnica nie wstawiona (nie wiadomo, gdzie stoi). `tools/build_data.py` uruchomiony od nowa usunąłby nowy pas.
+
+### Dzwonnica św. Krzyża (1.01.2027)
+**Zrobione**: po nowych zdjęciach z Dysku dzwonnica stoi na kwadratowym obrysie 6×6 m ok. 25 m na południowy zachód od wejścia (`dzwonnicaKrzyza` w `miasto/krzyz.js`); zwykły domek w tym miejscu znika w 2026.
+**Jak sprawdzić**: `index.html?widok=krzyz#2026`.
+**Nie sprawdzone**: miejsce wynika ze zdjęcia z 2018 r. i mapy, bez potwierdzenia właściciela ani zdjęcia lotniczego (Geoportal nie odpowiadał); która ściana ma ślepe drzwi; telefon. Zdjęć Google Street View nie dodano do repozytorium (cudze prawa).
 
 ## Stan prac na koniec 31.12.2026
 

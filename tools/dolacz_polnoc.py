@@ -95,6 +95,8 @@ for wid, (nd, t) in ways.items():
     if rect > .86 and w < 20 and kind == 'house': emit(ring, wid, t, 'o', yr, lv, kind, 'gable')
     elif kind in ('block', 'hall'): emit(ring, wid, t, 'o', yr, lv, kind, 'flat')
     else: emit(ring, wid, t, 'o', yr, lv, kind, 'hip')
+for b in B:
+    if b['p'][:2] == [-3659, 13580]: b['dzw'] = 1  # dzwonnica św. Krzyża: od 2026 własna bryła
 d['buildings'] += B
 
 # ---------- ulice, cmentarz, drzewa ----------

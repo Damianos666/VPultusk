@@ -34,7 +34,40 @@ const SKARPY = [
   [[-0.4, 10.1], [-1.0, 10.6], [-1.5, 9.9], [-1.0, 9.5], 5.6],
 ];
 const plotno = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
-export const OBRYSY = [MURY, [S4, ...ZAKRYSTIA.slice(1), CSE], ...SKARPY.map(s => s.slice(0, 4))].map(o => o.map(naMape));
+// dzwonnica: kwadrat z mapy ok. 25 m na południowy zachód od wejścia
+const DZW = [[-19.9, -32], [-13.9, -32], [-14.1, -25.8], [-20, -25.9]];
+export const OBRYSY = [MURY, [S4, ...ZAKRYSTIA.slice(1), CSE], ...SKARPY.map(s => s.slice(0, 4)), DZW].map(o => o.map(naMape));
+
+/** Dzwonnica: kwadratowa, z pilastrami w narożach, oknami z żaluzjami i hełmem z latarnią (zdjęcia 2018 i 2026). */
+export function dzwonnicaKrzyza(H) {
+  const z = Math.min(...DZW.map(p => H(...naMape(p))));
+  const TYNK = 'tynk|#dfd2b6', BIEL = 'tynk|#f4f0e4', CIEMNY = 'metal|#3b3c40', DREWNO = 'drewno|#3a2018';
+  const { P, dodaj, geo, pret, sciana, zLukiem, opaska, rynna, krzyz, zbuduj } = warsztat(O, [1, 0], [0, 1], z, { TYNK, COKOL: TYNK, RYNNA: 'metal|#5c6358' });
+  const HG = 9;
+  for (let i = 0; i < 4; i++) {
+    const f = sciana(DZW[i], DZW[(i + 1) % 4]), h = f.L / 2;
+    f.lico(TYNK, -h, h, -.5, HG); f.pas(TYNK, -h - .08, h + .08, -.5, .9, 0, .1);
+    for (const s of [-1, 1]) { f.pas(TYNK, s * h - (s > 0 ? .75 : 0), s * h + (s < 0 ? .75 : 0), .9, HG - .5, 0, .14); f.pas(BIEL, s * (h - .38) - .48, s * (h - .38) + .48, .9, 1.25, 0, .2); f.pas(BIEL, s * (h - .38) - .48, s * (h - .38) + .48, HG - 1.4, HG - 1.05, 0, .22); }
+    for (const y of [4.3, 4.55]) f.pas(BIEL, -h - .05, h + .05, y, y + .09, 0, .17);
+    f.pas(BIEL, -h - .16, h + .16, HG - .95, HG - .8, 0, .2); f.pas(BIEL, -h - .2, h + .2, HG - .35, HG - .15, 0, .3); f.pas(BIEL, -h - .3, h + .3, HG - .15, HG, 0, .42);
+    const g = f.wneka(zLukiem(0, 5.9, 6.9, .85), .25) ? .25 : 0;
+    f.plyta(DREWNO, zLukiem(0, 5.9, 6.9, .85), -g, .02 - g);
+    for (let y = 6; y < 7.55; y += .17) { const w = y < 6.9 ? .82 : Math.sqrt(Math.max(0, .82 ** 2 - (y - 6.9) ** 2)); f.pas(DREWNO, -w, w, y, y + .08, .02 - g, .09 - g); }
+    opaska(f, BIEL, 0, 5.9, 6.9, .85, .16, .08); f.pas(BIEL, -1.25, 1.25, 5.55, 5.88, 0, .2);
+    if (i === 0) { f.pas(BIEL, -.95, .95, 2.75, 2.88, 0, .04); f.pas(TYNK, -.95, -.6, 0, 2.75, 0, .06); f.pas(TYNK, .6, .95, 0, 2.75, 0, .06); f.pas(TYNK, -.65, .65, 3.25, 3.95, 0, .05); }
+    if (i === 3) rynna(f, -h + .2, HG);
+  }
+  // dach namiotowy, ośmioboczna latarnia i hełm z blachy
+  const [x, y] = [-16.98, -28.9], okap = [[-20.5, -32.5], [-13.4, -32.5], [-13.6, -25.3], [-20.5, -25.4]];
+  for (let i = 0; i < 4; i++) dodaj(CIEMNY, [P(...okap[i], HG + .02), P(...okap[(i + 1) % 4], HG + .02), P(x, y, HG + 1.5)]);
+  const srodek = P(x, y, 0);
+  const bryla = (pkt) => geo(CIEMNY, new T.LatheGeometry(pkt.map(([r, h]) => new T.Vector2(r, h)), 8).toNonIndexed().translate(srodek.x, srodek.y, srodek.z));
+  bryla([[1.05, HG + .7], [1.05, HG + 2.6], [1.28, HG + 2.65], [1.28, HG + 2.82], [.85, HG + 3], [1.1, HG + 3.4], [.95, HG + 3.85], [.45, HG + 4.2], [.35, HG + 4.4], [.48, HG + 4.45], [.42, HG + 4.95], [.55, HG + 5.05], [.5, HG + 5.25], [.2, HG + 5.45], [.28, HG + 5.7], [.08, HG + 5.95], [0, HG + 6]]);
+  for (let i = 0; i < 8; i++) { const a = (i + .5) * Math.PI / 4, q = r => P(x + Math.sin(a) * r, y - Math.cos(a) * r, HG + 1.95); pret(q(.9), q(1.02), .3, 'metal|#191a1d', 10); }
+  krzyz(P(x, y, HG + 5.9), .9);
+  const gr = zbuduj('dzwonnicaKrzyza', dachowka(), .14); gr.children.pop(); // bez połaci z dachówki
+  return gr;
+}
 
 export function krzyzKosciol(H) {
   const z = Math.min(...MURY.map(p => H(...naMape(p))));

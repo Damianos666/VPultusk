@@ -3,7 +3,7 @@
 export const NOWE = [
   { id: '2027-01-01f', data: 'Najnowsze, 1 stycznia 2027', lista: [
     'Mapa sięga teraz dalej na północ: jest cmentarz parafialny z ulicami i domami po drodze.',
-    'Na cmentarzu stoi kościół św. Krzyża. Stuknij „Kościół św. Krzyża”.' ] },
+    'Na cmentarzu stoi kościół św. Krzyża z dzwonnicą. Stuknij „Kościół św. Krzyża”.' ] },
   { id: '2027-01-01e', data: '1 stycznia 2027', lista: [
     'Dawny kościół ewangelicki, dziś Archiwum, od nowa: ceglane ściany, biały szczyt nad wejściem, prezbiterium ze skarpami i dachówka. Stuknij „Archiwum – dawny kościół ewangelicki”.',
     'Okna i drzwi kościołów mają teraz prawdziwą głębię.' ] },
