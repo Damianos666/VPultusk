@@ -1233,6 +1233,14 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Pomiar** (przeglądarka testowa 390×700, te same ustawienia kamery, przed powiększeniem mapy → po; rysowania / tys. trójkątów): Rynek z południa 155/838 → 247/981; widok na północ 119/733 → 133/818; ulica 129/847 → 169/960; cała mapa 497/1265 → 589/1436. Dane mapy po kompresji ok. +220 KB.
 **Odstępstwa od `TECHNOLOGIA.md`**: nagrobki to wymyślony wzór (nie ze zdjęć); miejsce dzwonnicy ocenione na oko, bez liczenia kamery ze zdjęcia; kościoły porównane ze zdjęciami tylko na oko; prawdziwy telefon niesprawdzony.
 
+### Dom Polonii od nowa (1.01.2027)
+**Zrobione** (po 2000 r.): nowy `miasto/zamek-dzis.js` zamiast `zamek-bryla.js` – okna we wnękach, ślepe łuki, krużganek z ostrołukowymi arkadami i loggią od dziedzińca (skrzydło zachodnie), wieża ośmioboczna z zegarami, wspornikami i flagą, dachówka na połaciach, lukarny i kominy, brama w ryzalicie. Siedem zdjęć z Wikimedia Commons w „Zobacz zdjęcia” (tablice rejestracyjne zamazane).
+**Jak sprawdzić**: 2026, „Zamek biskupów płockich”; obejść od bramy, dziedzińca i skarpy.
+**Przybliżone**: wysokości, rozstaw okien, lukarn i kominów na oko; liczba boków wieży i tarcz zegara ze zdjęć bez pomiaru.
+**Niezrobione**: armaty, klomb i bruk na dziedzińcu, wykusz z hełmem przy skrzydle zachodnim, przypory od południa, szczyt narożny; park, Kasztel, wnętrza.
+**Szybkość** (390×700, ta sama kamera, przed → po): widok zamku 660/1232 tys. → 667/1240 tys. (rysowania / trójkąty), Rynek bez zmian; ładowanie bez różnicy. Lata 1995, 1979, 1939, 1657 i 2026 bez błędów.
+**Niesprawdzone**: prawdziwy telefon; porównanie z tego samego punktu co zdjęcie.
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**

@@ -54,7 +54,7 @@ export const KARTY = {
   },
   zamek: {
     os: [['średniowiecze', 'siedziba biskupów płockich'], ['1806', 'lazaret wojskowy'], ['1945', 'spłonął'], ['1976–1989', 'odbudowa na Dom Polonii']],
-    detale: [['A', 'Dzisiejsza wieża jako współczesna dobudowa'], ['D', 'Wygląd wieży w 1657 r.']],
+    detale: [['A', 'Dzisiejsza wieża jako współczesna dobudowa; krużganek, lukarny i brama (zdjęcia z lat 2008–2026)'], ['C', 'Wysokości, rozstaw okien, kominów i lukarn'], ['D', 'Wygląd wieży w 1657 r.']],
   },
   kaplica: {
     os: [['1538', 'konsekracja'], ['1944', 'zniszczona'], ['1946–1951', 'rekonstrukcja']],

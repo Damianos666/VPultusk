@@ -45,8 +45,8 @@ export function fronton(g, H, zg, dzis) {
   g.cert = 1;
   const T_ = dzis ? 'wz_tynk' : 'tynk', BIEL_ = dzis ? [.84, .83, .77] : BIEL, BEZ_ = dzis ? [.7, .66, .55] : BEZ;
   const Y = -99.75, a = [228.2, Y], b = [214.8, Y], L = 13.4, m = L / 2, dol = Math.min(H(215, Y), H(228, Y)) - .4;
-  g.mur(T_, prostokat(214.8, 228.2, -100.7, Y), dol, zg + 8, { kol: BEZ_ });
-  for (let h = .55; h < 7.4; h += .55) g.panel(T_, a, b, m, L - .1, zg + h, zg + h + .05, [.84, .76, .58], 0, .012); // boniowanie
+  if (!dzis) g.mur(T_, prostokat(214.8, 228.2, -100.7, Y), dol, zg + 8, { kol: BEZ_ });
+  for (let h = .55; !dzis && h < 7.4; h += .55) g.panel(T_, a, b, m, L - .1, zg + h, zg + h + .05, [.84, .76, .58], 0, .012); // boniowanie
   if (!dzis) { g.panel(T_, a, b, m, 3.1, zg, zg + 3.45, BIEL_, 1.45, .03); g.panel('drewno', a, b, m, 2.5, zg, zg + 3.15, DREWNO, 1.2, .05); g.panel('drewno', a, b, m, .06, zg, zg + 3.1, CIEM, 0, .07); }
   g.panel(T_, a, b, m, .95, zg + 3.65, zg + 4.45, [.72, .72, .7], .2, .05); // kartusz z orłem
   for (const t of dzis ? [] : [m - 4.3, m, m + 4.3]) {
