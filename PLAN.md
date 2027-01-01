@@ -1246,6 +1246,7 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Jak sprawdzić**: 2026, „Dawny szpital i baszta”.
 **Przybliżone**: wysokości, rozstaw okien, miejsce i średnica baszty (z obrysu na mapie i zdjęć, bez pomiaru); boki i tył przez analogię.
 **Niezrobione**: różowy murek, ceglana przybudówka obok baszty, łukowe wejście do baszty od zachodu; wygląd sprzed 2000 r. (zostaje zwykła bryła, i to dopiero od 1960 r.).
+**Sprawdzenie z `TECHNOLOGIA.md`** (dorobione po pytaniu właściciela): ściany – żaden punkt bryły nie wystaje ponad 0,6 m poza obrys do przejścia; karta na 390×700 działa; widok na szpital 390×700, przed → po: 120 → 134 rysowań, 660 → 674 tys. trójkątów. Ze zdjęciami porównany tylko na oko (bez liczenia kamery).
 **Niesprawdzone**: prawdziwy telefon.
 
 ## Stan prac na koniec 31.12.2026
