@@ -100,6 +100,10 @@ export const KARTY = {
     os: [['1974', 'kamienna fontanna na zdjęciach'], ['2007', 'nowa fontanna ze światłami i strumieniami'], ['2017', 'ławeczka Klenczona'], ['2022', 'modernizacja: fontanna posadzkowa z pokazami']],
     detale: [['A', 'Kamienny basen i kopiec (zdjęcia z lat 70.)'], ['A', 'Róża wiatrów i ławeczka (zdjęcia)'], ['B', 'Miejsce fontanny (wskazał właściciel strony)'], ['D', 'Ustawienie ławeczki i ław'], ['D', 'Wymiary i rozstawienie dysz'], ['E', 'Podobieństwo rzeźby: to nie skan']],
   },
+  mostsw: {
+    os: [['przed I wojną', 'murowany most z jednym łukiem (pocztówki)'], ['2020', 'remont mostu'], ['2025', 'zdjęcie z tablicą z nazwą']],
+    detale: [['A', 'Balustrada i słupki (zdjęcia 2020, 2025)'], ['C', 'Łuk dawnego mostu (pocztówki)'], ['D', 'Wymiary i podpory']],
+  },
   nepomucen: {
     os: [['II wojna światowa', 'przedwojenna figura zniszczona'], ['2000', 'pomnik przywrócony jako wotum']],
     detale: [['A', 'Figura i cokół (zdjęcia)'], ['A', 'Przed wojną po drugiej stronie kanału (pocztówka)'], ['D', 'Dokładne dawne miejsce (nie wstawione)']],

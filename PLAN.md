@@ -20,6 +20,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 | Rynek | Ratusz z wieżą (wejście do środka, lunety), targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie; fontanny i ławeczka Klenczona; kaplica św. Marii Magdaleny z murem i bramką |
 | Kolegiata i dzwonnica | Wnętrze z polichromią, amboną i ołtarzami, album zdjęć, wejście na dzwonnicę |
 | Zamek i okolica | Dom Polonii od nowa (2026): krużganek, wieża zegarowa, okna z głębią, dachówka, lukarny; most z wieżyczkami, ogrodzenie parku, scena, Port Pułtusk, korty |
+| Mosty | Most Świętojański: dawny łuk i dzisiejsza balustrada z podporami (`mosty.js`), karta ze zdjęciami; pozostałe mosty ogólne |
 | Szpital | Dawny szpital przy 3 Maja z narożną basztą (2026) |
 | Mapa | Od 1.01.2027 sięga na północ do cmentarza parafialnego (y = 1580 m) |
 | Kino „Narew” i synagoga | Kino: fasada (dziś i 1979), foyer i sala, film ze starych zdjęć, woda w 1979; synagoga: wnętrze 1875–1939 |
@@ -61,6 +62,7 @@ Wysokości i rozstaw okien są oszacowane ze zdjęć; porównanie ze zdjęciami 
 12. Powódź 1979: jaki poziom wody pasuje do którego zdjęcia oraz gdzie zrobiono zdjęcia 2, 4, 8, 11, 16–19, 21.
 13. Piwnice: za którym otworem sali w lessie (F) stoi niski ceglany murek z latarnią i ceglany łuk ze zdjęcia muzeum; w której części korytarzy zrobiono zdjęcia 01 i 09.
 14. Mural „Moja rzeka”: co jest we wnękach zasłoniętych na zdjęciu z malowania; jak daleko na północ idzie żelazny płot przy alei.
+15a. **Most Senatorski**: który to most na mapie i czy zdjęcia Street View z 2017 (bruk, kremowe murki, okrągła ceglana baszta) naprawdę go pokazują.
 15. Przejrzeć litery A–E i daty w kartach obiektów (nadał je Claude).
 
 Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
@@ -1263,6 +1265,13 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Sprawdzenie z `TECHNOLOGIA.md`** (dorobione po pytaniu właściciela): ściany – żaden punkt bryły nie wystaje ponad 0,6 m poza obrys do przejścia; karta na 390×700 działa; widok na szpital 390×700, przed → po: 120 → 134 rysowań, 660 → 674 tys. trójkątów. Ze zdjęciami porównany tylko na oko (bez liczenia kamery).
 **Niesprawdzone**: prawdziwy telefon.
 
+### Most Świętojański (1.01.2027)
+**Zrobione** (po 2000 r.): `miasto/mosty.js` – czarna balustrada z prętów, szare słupki, betonowe podpory; karta, miejsce na liście, zdjęcia (2020, 2025, trzy pocztówki i dwa wcześniejsze z fotopolska).
+**Jak sprawdzić**: 2026, „Most Świętojański”, „Zobacz zdjęcia”.
+**Przybliżone**: wymiary i rozstaw słupków ze zdjęć na oko; filar w środku przęsła.
+**Niezrobione**: rury pod mostem i tablice z nazwą (nie ustalono strony), kładki boczne i pozostałe mosty; Most Senatorski czeka na odpowiedź.
+**Sprawdzone**: lata 1939 i 2026 bez błędów w przeglądarce. **Niesprawdzone**: prawdziwy telefon; prawa do zdjęć z pultusk.pl i muzeum niepotwierdzone.
+
 ## Stan prac na koniec 1.01.2027
 
 **Od tego zacząć następną pracę.** Aktualny obraz jest w [Stan na dziś](#stan-na-dziś).
@@ -1274,7 +1283,7 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 
 **Zrobione 1.01, jest na `main`**: fontanny i ławeczka Klenczona, kaplica św. Marii Magdaleny z bramką, kościoły św. Józefa, św. Piotra i Pawła, Archiwum, św. Krzyża z dzwonnicą; mapa dalej na północ; Dom Polonii od nowa; szpital z basztą. Szczegóły we wpisach wyżej.
 
-**Następne**: Most Senatorski, jeśli właściciel nie wskaże czego innego.
+**Następne**: pozostałe mosty; Most Senatorski po wskazaniu go przez właściciela.
 
 **Później**: klasztor przy św. Józefie, droga zboża ok. 1570 r.
 
