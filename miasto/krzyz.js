@@ -189,16 +189,20 @@ export function cmentarz(H, dane) {
   }
   const plyta = new T.BoxGeometry(2.1, .34, 1).translate(0, .12, 0), tablica = new T.BoxGeometry(.16, .8, .95).translate(-.98, .55, 0);
   const pion = new T.BoxGeometry(.09, .75, .09).translate(-.98, 1.3, 0), ramie = new T.BoxGeometry(.09, .09, .42).translate(-.98, 1.43, 0);
+  const zlacz = czesci => { const g = new T.BufferGeometry(), l = czesci.map(c => c.toNonIndexed()); for (const n of ['position', 'normal']) g.setAttribute(n, new T.Float32BufferAttribute(l.flatMap(c => Array.from(c.attributes[n].array)), 3)); return g; };
+  const bez = zlacz([plyta, tablica]), z = zlacz([plyta, tablica, pion, ramie]);
   const mat = new T.MeshStandardMaterial({ roughness: .55 }), KOL = ['#8f8b84', '#5d5a57', '#2c2a2b', '#a39b90', '#6e4a42', '#b9b4aa'].map(c => new T.Color(c));
   const M = new T.Matrix4();
-  for (const lista of kafle.values()) {
-    const czesci = [[plyta, lista], [tablica, lista], [pion, lista.filter(g => g[2] > .45)], [ramie, lista.filter(g => g[2] > .45)]];
-    for (const [geo, L] of czesci) {
+  for (const lista of kafle.values()) { // kafel 80 m: dwie siatki; z daleka nagrobki znikają (tanio dla telefonu)
+    const cx = lista.reduce((s, g) => s + g[0], 0) / lista.length, cy = lista.reduce((s, g) => s + g[1], 0) / lista.length, ch = H(cx, cy);
+    const blisko = new T.Group(), lod = new T.LOD(); lod.position.set(cx, ch, -cy); lod.addLevel(blisko, 0); lod.addLevel(new T.Group(), 450);
+    for (const [geo, L] of [[bez, lista.filter(g => g[2] <= .45)], [z, lista.filter(g => g[2] > .45)]]) {
       if (!L.length) continue;
       const m = new T.InstancedMesh(geo, mat, L.length);
-      L.forEach(([x, y, l], i) => { M.makeRotationY((h01(x | 0, y | 0) - .5) * .08).setPosition(x, H(x, y), -y); m.setMatrixAt(i, M); m.setColorAt(i, KOL[(l * 997 | 0) % KOL.length]); });
-      m.receiveShadow = true; m.computeBoundingSphere?.(); gr.add(m);
+      L.forEach(([x, y, l], i) => { M.makeRotationY((h01(x | 0, y | 0) - .5) * .08).setPosition(x - cx, H(x, y) - ch, cy - y); m.setMatrixAt(i, M); m.setColorAt(i, KOL[(l * 997 | 0) % KOL.length]); });
+      m.receiveShadow = true; m.computeBoundingSphere?.(); blisko.add(m);
     }
+    gr.add(lod);
   }
   return gr;
 }

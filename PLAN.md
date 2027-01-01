@@ -1228,6 +1228,11 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Jak sprawdzić**: `index.html?widok=krzyz#2026`.
 **Nie sprawdzone**: miejsce wynika ze zdjęcia z 2018 r. i mapy, bez potwierdzenia właściciela ani zdjęcia lotniczego (Geoportal nie odpowiadał); która ściana ma ślepe drzwi; telefon. Zdjęć Google Street View nie dodano do repozytorium (cudze prawa).
 
+### Sprawdzenie z technologią i szybkość (1.01.2027)
+**Zrobione**: nagrobki złączone w dwie siatki na kafel i ukrywane z daleka; drzew w nowym pasie 400 zamiast 1100.
+**Pomiar** (przeglądarka testowa 390×700, te same ustawienia kamery, przed powiększeniem mapy → po; rysowania / tys. trójkątów): Rynek z południa 155/838 → 247/981; widok na północ 119/733 → 133/818; ulica 129/847 → 169/960; cała mapa 497/1265 → 589/1436. Dane mapy po kompresji ok. +220 KB.
+**Odstępstwa od `TECHNOLOGIA.md`**: nagrobki to wymyślony wzór (nie ze zdjęć); miejsce dzwonnicy ocenione na oko, bez liczenia kamery ze zdjęcia; kościoły porównane ze zdjęciami tylko na oko; prawdziwy telefon niesprawdzony.
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**

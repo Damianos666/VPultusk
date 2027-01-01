@@ -14,7 +14,7 @@ Pracujemy na wzorcu: jeden obiekt dopracowany, porównanie wyglądu i szybkości
 | Mapy PBR (barwa, wypukłości, chropowatość, metaliczność) | **Tak, z bliska** | Funkcja `faktura()` z `miasto/dom.js` liczy mapy w przeglądarce, bez nowych plików; `mapy()` robi je z dowolnej tablicy wysokości (cegła, drewno, płótno). Dla cegły, bruku, drewna, tynku i wnętrz; nie na każdym dalekim domu. |
 | Geometria zamiast płaskiego zdjęcia | **Tak** | Wnęki okienne, ramy, gzymsy, balkony w bryle. Wzorcowy dom to ok. 5 tys. trójkątów. |
 | Gęstość 5,12–10,24 px/cm na elewacjach | **Nie** | Jedna elewacja 10 × 8 m to ponad 100 MB pamięci grafiki. Zamiast tego powtarzalna faktura. |
-| Prostsze wersje dalekich obiektów (LOD) | **Może** | Dziś mają je tylko samochody (`auta.js`). Dla domów najpierw zmierzyć, co spowalnia. |
+| Prostsze wersje dalekich obiektów (LOD) | **Może** | Dziś mają je samochody (`auta.js`) i nagrobki (`krzyz.js`: kafle 80 m, znikają powyżej 450 m). Dla domów najpierw zmierzyć, co spowalnia. |
 | Clustered deferred, visibility buffer | **Nie** | Za duża przebudowa; mamy mało świateł. |
 | Unreal Engine | **Nie do tej strony** | Strona ma działać z linku na telefonie. Unreal wymaga osobnego programu albo płatnego serwera przesyłającego obraz. Ewentualnie osobno: film lub stanowisko w muzeum. |
 | WebGPU | **Na razie nie** | Ryzyko na starszych telefonach, zysk niezmierzony. |

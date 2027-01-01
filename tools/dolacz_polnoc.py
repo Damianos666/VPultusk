@@ -119,7 +119,7 @@ wood = unary_union([Polygon(pts(nd)).buffer(0) for nd, t in ways.values() if (t.
 kosc = Point(-349, 1390).buffer(35)
 trees = [(*nodes[i], .85 + .4 * h01(i)) for i, t in ntags.items() if t.get('natural') == 'tree' and x0 < nodes[i][0] < X1 and STARY < nodes[i][1] < Y1]
 nt = len(trees); rng = np.random.default_rng(11)
-while len(trees) < nt + 1100:
+while len(trees) < nt + 400:
     x, y = rng.uniform(x0, X1), rng.uniform(STARY, Y1); q = Point(x, y)
     if rng.random() > (.9 if wood.contains(q) else .25 if cmu.contains(q) else .09): continue
     if wat.contains(q) or rd.contains(q) or blk.contains(q) or kosc.contains(q): continue
