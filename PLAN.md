@@ -1241,6 +1241,13 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Szybkość** (390×700, ta sama kamera, przed → po): widok zamku 660/1232 tys. → 667/1240 tys. (rysowania / trójkąty), Rynek bez zmian; ładowanie bez różnicy. Lata 1995, 1979, 1939, 1657 i 2026 bez błędów.
 **Niesprawdzone**: prawdziwy telefon; porównanie z tego samego punktu co zdjęcie.
 
+### Dawny szpital przy 3 Maja z basztą (1.01.2027)
+**Zrobione** (po 2000 r.): `miasto/szpital.js` – różowa elewacja z ryzalitem, datą „1876.”, łukowymi oknami i tympanonem, plansze w oknach parteru, dach z blachy, białe kominy, narożna baszta (ceglany spód, biały ośmiobok, dachówka, iglica). Karta, miejsce na liście i trzy zdjęcia (ludzie i tablice zamazani).
+**Jak sprawdzić**: 2026, „Dawny szpital i baszta”.
+**Przybliżone**: wysokości, rozstaw okien, miejsce i średnica baszty (z obrysu na mapie i zdjęć, bez pomiaru); boki i tył przez analogię.
+**Niezrobione**: różowy murek, ceglana przybudówka obok baszty, łukowe wejście do baszty od zachodu; wygląd sprzed 2000 r. (zostaje zwykła bryła, i to dopiero od 1960 r.).
+**Niesprawdzone**: prawdziwy telefon.
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**

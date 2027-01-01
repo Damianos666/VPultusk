@@ -104,6 +104,8 @@ export const MIEJSCA = {
     t: 'Ceglany kościół, dawniej pod wezwaniem Najświętszej Maryi Panny, później ewangelicki. Dziś mieści się w nim oddział Archiwum Państwowego.', r: {} },
   krzyz: { n: 'Kościół św. Krzyża', gal: 'stare:krzyz', p: [-352, 1390, 14], kam: [55, 18, -1.75],
     t: 'Kościół na cmentarzu parafialnym przy ulicy Kościuszki. Nad wejściem widnieje data 1531. Ma kształt krzyża, czerwony dach z dachówki i ozdobny szczyt z figurą.', r: {} },
+  szpital: { n: 'Dawny szpital i baszta (3 Maja)', gal: 'stare:szpital', p: [-318, -95, 20], kam: [62, 16, .5],
+    t: 'Szpital od XVI wieku, od 1727 do 1980 roku prowadzony przez siostry szarytki. Data 1876 nad wejściem to odbudowa po wielkim pożarze. Okrągła baszta na rogu to dawna strażnica przed murami.', r: {} },
   jozef: { n: 'Kościół św. Józefa', gal: 'stare:jozef', p: [-303, -210, 22], kam: [65, 20, .8],
     t: 'Poreformacki kościół z XVII wieku. W dawnym klasztorze w czasie zaborów było więzienie.', r: {} },
 };

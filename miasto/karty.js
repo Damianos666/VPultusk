@@ -72,6 +72,10 @@ export const KARTY = {
     os: [['dawniej', 'kościół NMP, potem ewangelicki'], ['dziś', 'oddział Archiwum Państwowego']],
     detale: [['A', 'Front, szczyt i prezbiterium, jak dziś (zdjęcia z 2026 r.)'], ['C', 'Wysokości i rozstaw okien, oszacowane ze zdjęć'], ['D', 'Bok południowy (przez analogię), daty budowy i wygląd przed 2000 r.']],
   },
+  szpital: {
+    os: [['XVI w.', 'szpital i narożna baszta'], ['1727', 'opiekę przejmują szarytki'], ['1875', 'wielki pożar'], ['1876', 'odbudowa'], ['1980', 'koniec posługi szarytek']],
+    detale: [['A', 'Obrys (mapa), front i baszta, jak dziś (zdjęcia z lat 2012–2025)'], ['B', 'Daty z publicznych opisów zabytku'], ['C', 'Wysokości, rozstaw okien i kominów'], ['D', 'Tył i boki (przez analogię), wygląd przed 2000 r.']],
+  },
   krzyz: {
     os: [['1531', 'data nad wejściem']],
     detale: [['A', 'Obrys (mapa), front i południowe ramię, jak dziś (zdjęcia z 2026 r.)'], ['C', 'Wysokości i rozstaw okien, oszacowane ze zdjęć'], ['D', 'Strona północna (przez analogię), nagrobki (umowne), wygląd przed 2000 r.'], ['C', 'Miejsce dzwonnicy: ze zdjęcia i obrysu na mapie']],
