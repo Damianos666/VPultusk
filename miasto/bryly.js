@@ -4,7 +4,7 @@ import { przystan } from './przystan.js';
 import { dzwonnicaDzis } from './dzwonnica-bryla.js';
 import { kolegiataDzis, KOL_BIEL, KOL_GZYMS, MIEDZ } from './kolegiata-bryla.js';
 import { ratuszDzis, wiezaDzis } from './ratusz-bryla.js';
-import { zamekDzis, frontonDzis, kaplicaDzis, ZAMEK_KREM } from './zamek-bryla.js';
+import { zamekDzis, frontonDzis, ZAMEK_KREM } from './zamek-bryla.js';
 import { fronton, mostZamkowy, ozdobyWiezyczki, scena, ogrodzenie } from './zamek.js';
 export const h01 = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 export const OKNO = { brak: -1, stare: 0, drzwi: 1, nowe: 2, sklep: 3, luk: 4, male: 5, szczelina: 6, palac: 7 };
@@ -322,10 +322,10 @@ export function zabytki(g, e, b, H) {
     for (const m of ['bramna1', 'bramna2']) { const q = ring(m), zz = min(q) - .5, c = q.reduce((s, p) => [s[0] + p[0] / q.length, s[1] + p[1] / q.length], [0, 0]), k = nkat(c[0], c[1], 1.9, 14); if (spal) g.ruina('cegla', k, zz, zz + 8, { ziarno: 5, min: .4, typ: -1 }); else { g.mur('cegla', k, zz, zz + 8, {}); g.profil('dach', k, [[1.18, zz + 7.8], [0, zz + 11.6]], DACH); if (R >= 1989) ozdobyWiezyczki(g, k, zz); } }
     if (R >= 1989) { fronton(g, H, zg, R > 2000); mostZamkowy(g, H, R > 2000); if (R > 2000) frontonDzis(g, H, zg); } if (R >= 2000) { scena(g, H); ogrodzenie(g, H); przystan(g, H); }
   }
-  { // kaplica św. Marii Magdaleny
+  { // kaplica św. Marii Magdaleny (po odbudowie, od 1979: własna bryła w kaplica.js)
     const r = ring('kaplica'), z = min(r) - .3;
-    if (R > 2000) kaplicaDzis(g, r, b.kaplica.v, b.kaplica.f, z, DACH); else if (R === 1945) g.ruina('cegla', r, z, z + 6.5, { ziarno: 8, min: .06, typ: OKNO.luk, pietro: 6, kom: 4 });
-    else { g.mur('cegla', r, z, z + 7, { typ: OKNO.luk, kom: 4, pietro: 7, kol: [1.05, .98, .94] }); g.dachF('dach', b.kaplica.v, b.kaplica.f, z + 7, DACH, 1.5); iglica(138.5, -71.8, z + 11.6, .8, 5); }
+    if (R === 1945) g.ruina('cegla', r, z, z + 6.5, { ziarno: 8, min: .06, typ: OKNO.luk, pietro: 6, kom: 4 });
+    else if (R < 1979) { g.mur('cegla', r, z, z + 7, { typ: OKNO.luk, kom: 4, pietro: 7, kol: [1.05, .98, .94] }); g.dachF('dach', b.kaplica.v, b.kaplica.f, z + 7, DACH, 1.5); iglica(138.5, -71.8, z + 11.6, .8, 5); }
   }
   { // św. Piotra i Pawła
     const r = ring('piotr'), z = min(r) - .3, kol = [1, .9, .72], rui = R === 1945 || R === 1875, dwie = R === 1806 || R === 1914 || R === 1939 || rui, A = [-205.6, 100.7], B = [-211, 123.4];

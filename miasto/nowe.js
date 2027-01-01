@@ -1,7 +1,10 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2027-01-01a', data: 'Najnowsze, 1 stycznia 2027', lista: [
+  { id: '2027-01-01b', data: 'Najnowsze, 1 stycznia 2027', lista: [
+    'Kaplica św. Marii Magdaleny od nowa, według zdjęć: okrągła nawa, duże okno z kratą, apsyda z okrągłym okienkiem, dachówka i miedziana latarnia.',
+    'Nowe wejście: wysoki mur i bramka z daszkiem na wprost okna. Przez otwartą kratę można wejść. „Zobacz zdjęcia” pokazuje, jak to wygląda naprawdę.' ] },
+  { id: '2027-01-01a', data: '1 stycznia 2027', lista: [
     'Na Rynku jest fontanna: w latach 70.–90. kamienna, dziś posadzkowa z różą wiatrów. Przy niej ławeczka Krzysztofa Klenczona. Stuknij „Fontanna i ławeczka Klenczona”.' ] },
   { id: '2026-12-31t', data: '31 grudnia 2026', lista: [
     'W hali dworca tablica odjazdów i toalety stoją teraz po lewej zaraz przy wejściu.' ] },

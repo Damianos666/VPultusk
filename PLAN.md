@@ -17,7 +17,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 |---|---|
 | Lata | Oś od XIII w. do dziś, m.in. meteoryt 1868 (scena filmowa), pożar 1875, powódź 1979, lata 90. |
 | Osada XIII w. | Chaty, ulice, wał i most; „Co jest pewne?”; nałożenie na dzisiejszy zamek z suwakiem |
-| Rynek | Ratusz z wieżą (wejście do środka, lunety), targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie; fontanny i ławeczka Klenczona |
+| Rynek | Ratusz z wieżą (wejście do środka, lunety), targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie; fontanny i ławeczka Klenczona; kaplica św. Marii Magdaleny z murem i bramką |
 | Kolegiata i dzwonnica | Wnętrze z polichromią, amboną i ołtarzami, album zdjęć, wejście na dzwonnicę |
 | Zamek i okolica | Dom Polonii z frontonem i mostem, ogrodzenie parku, scena, Port Pułtusk, korty |
 | Kino „Narew” i synagoga | Kino: fasada (dziś i 1979), foyer i sala, film ze starych zdjęć, woda w 1979; synagoga: wnętrze 1875–1939 |
@@ -1168,6 +1168,14 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Zrobiono** według drugiego zrzutu właściciela: mur stoi na skraju ukośnej alejki od strony kaplicy, od ulicy do ulicy, z jedną przerwą (wejście do kaplicy). Usunięte przekreślone odcinki od strony Rynku przy skwerze.
 - **Jak sprawdzić**: `index.html?widok=fontanna#2026`, widok z góry.
 - **Nie sprawdzono**: spaceru i telefonu.
+
+### Kaplica św. Marii Magdaleny i wejście (1.01.2027)
+
+- **Zrobiono** według folderu „Magdalenka” na Dysku: kaplica od nowa w `miasto/kaplica.js` (od 1979 r.): okrągła nawa z pasami i pilastrami, duże okno z kratą, apsyda z okulusem, przedsionek, dach z dachówki, miedziana latarnia. Od 2000 r. wysoki mur i bramka z daszkiem zamiast 10-metrowej przerwy; przez otwartą kratę można wejść. Sześć zdjęć w „Zobacz zdjęcia”, karta, „Co nowego”. Wokół kaplicy trawa zamiast bruku.
+- **Sprawdzono**: widoki w przeglądarce (2026, 1979, 1945), przejście przez bramkę w spacerze, album na małym ekranie.
+- **Nie sprawdzono**: prawdziwego telefonu, płynności.
+- **Przybliżone**: wymiary i pilastry na oko; tył od parku przez analogię; bramka ustawiona na wprost dużego okna, w murze wskazanym wcześniej przez właściciela. Latarni i tablicy przy murze nie dodano.
+- **Do właściciela**: wnętrza nie ma (brak zdjęć). W folderze „Fontanna” jest zdjęcie z NAC z nieotynkowaną kaplicą – z którego roku?
 
 ## Stan prac na koniec 31.12.2026
 

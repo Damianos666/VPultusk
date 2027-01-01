@@ -58,7 +58,7 @@ export const KARTY = {
   },
   kaplica: {
     os: [['1538', 'konsekracja'], ['1944', 'zniszczona'], ['1946–1951', 'rekonstrukcja']],
-    detale: [['B', 'Daty konsekracji, zniszczenia i rekonstrukcji']],
+    detale: [['B', 'Daty konsekracji, zniszczenia i rekonstrukcji'], ['A', 'Bryła od Rynku, mur i bramka (zdjęcia z lat 2008–2026)'], ['C', 'Wymiary, rozstaw pilastrów i tył od strony parku'], ['D', 'Wygląd wnętrza i kaplicy sprzed 1944 r.']],
   },
   piotr: {
     os: [['1646', 'budowa po pożarze'], ['1718', 'konsekracja'], ['1875', 'pożar, odbudowa do 1880 r.'], ['1944', 'uszkodzony; wież nie odbudowano']],
