@@ -8,7 +8,7 @@ Dziennik wykonanych prac i etapy wdrożenia są na [końcu pliku](#etapy-wdroże
 
 ## Stan na dziś
 
-Stan na 31.12.2026. **Nowy wątek zaczynać od tego rozdziału**, szczegóły są w [dzienniku](#dziennik-prac). Po większej pracy zaktualizować.
+Stan na 1.01.2027. **Nowy wątek zaczynać od tego rozdziału**, szczegóły są w [dzienniku](#dziennik-prac). Po większej pracy zaktualizować.
 Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi” w dzienniku są nieaktualne.
 
 ### Co jest zrobione
@@ -19,7 +19,9 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 | Osada XIII w. | Chaty, ulice, wał i most; „Co jest pewne?”; nałożenie na dzisiejszy zamek z suwakiem |
 | Rynek | Ratusz z wieżą (wejście do środka, lunety), targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie; fontanny i ławeczka Klenczona; kaplica św. Marii Magdaleny z murem i bramką |
 | Kolegiata i dzwonnica | Wnętrze z polichromią, amboną i ołtarzami, album zdjęć, wejście na dzwonnicę |
-| Zamek i okolica | Dom Polonii z frontonem i mostem, ogrodzenie parku, scena, Port Pułtusk, korty |
+| Zamek i okolica | Dom Polonii od nowa (2026): krużganek, wieża zegarowa, okna z głębią, dachówka, lukarny; most z wieżyczkami, ogrodzenie parku, scena, Port Pułtusk, korty |
+| Szpital | Dawny szpital przy 3 Maja z narożną basztą (2026) |
+| Mapa | Od 1.01.2027 sięga na północ do cmentarza parafialnego (y = 1580 m) |
 | Kino „Narew” i synagoga | Kino: fasada (dziś i 1979), foyer i sala, film ze starych zdjęć, woda w 1979; synagoga: wnętrze 1875–1939 |
 | Inne miejsca | Cerkiew, amfiteatr przy Wzgórzu Abrahama, Ogródek Jordanowski, mur obronny z reliktami w jezdni, piwnice pod Wzgórzem Abrahama, dworzec PKS z pergolą, Dom Rzemiosła, św. Jan Nepomucen, Alejki Gomulickiego z popiersiem i muralem, Pomnik Pamięci Społeczności Żydowskiej |
 | Powódź 1979 | Suwak: Narew wylewa z koryta po terenie; woda także w kolegiacie; galeria zdjęć |
@@ -27,13 +29,22 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 | Aplikacja | Spacer i widok z góry, przewodnik podczas ładowania, „Co nowego”, dźwięk, karty obiektów, instalacja na telefonie (PWA), działanie bez sieci po wcześniejszym wczytaniu |
 | Szybkość | Start w teście skrócony z ok. 17 s do ok. 5,4 s (emulowany telefon, nie prawdziwy) |
 
-### Kościoły (od 1.01.2027)
+### Nowe bryły od 1.01.2027 (rok 2026, z przyciskiem „Zobacz zdjęcia”)
 
-Św. Józef oraz św. Piotr i Paweł w 2026 r. mają nowe bryły według zdjęć. Dawny kościół ewangelicki (Archiwum) też. Św. Krzyż też: mapa sięga teraz na północ do y = 1580 m (cmentarz). Wnętrz jeszcze nie ma.
+| Miejsce | Plik | Czego brak lub co przybliżone |
+|---|---|---|
+| Św. Józef, św. Piotr i Paweł | `jozef.js`, `piotr.js` | wnętrza |
+| Archiwum (dawny kościół ewangelicki) | `archiwum.js` | bok południowy przez analogię, wnętrze |
+| Św. Krzyż z dzwonnicą i cmentarzem | `krzyz.js` | nagrobki umowne (niezgodne z `TECHNOLOGIA.md`), miejsce dzwonnicy do potwierdzenia |
+| Dom Polonii | `zamek-dzis.js` | armaty, klomb i bruk na dziedzińcu, wykusz z hełmem, przypory od południa, szczyt narożny, park, Kasztel, wnętrza |
+| Szpital z basztą | `szpital.js` | różowy murek, ceglana przybudówka, wejście do baszty od zachodu; tył i boki przez analogię |
+
+Wysokości i rozstaw okien są oszacowane ze zdjęć; porównanie ze zdjęciami tylko na oko.
 
 ### Czeka na właściciela
 
 0. **Dzwonnica św. Krzyża**: potwierdzić, że stoi w dobrym miejscu.
+0a. **Św. Krzyż**: zdjęcia nagrobków z cmentarza parafialnego albo decyzja, żeby je usunąć.
 1. **iPhone**: czy po ostatniej poprawce widać cały pasek z latami. Jeśli nie: zrzut okienka „Zainstaluj jak aplikację” (na dole wymiary i „ramka: tak/nie”).
 2. Po której stronie dawnej fontanny był wykop: od ratusza czy od zamku.
 3. Czy budynek w kształcie podkowy na wschód od portu jest prawdziwy i co to jest.
@@ -54,9 +65,10 @@ Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
 
 ### Do zrobienia
 
-- Następne miejsce do wyboru przez właściciela (kolejne atrakcje i zabytki, nie kamienice Rynku).
+- Czekają zdjęcia na Dysku: **Most Senatorski** (proponowany następny), mosty i kanały, aleja Gomulickiego, więzienie z muralami, cmentarz rosyjski. Kolejne atrakcje i zabytki, nie kamienice Rynku.
+- Lista braków na Dysku: `brakujace-zabytki-pultusk.md` (jeszcze nieprzejrzana).
 - Przegląd na prawdziwych telefonach: płynność, wnętrza, przewodnik, aplikacja z ikony. Prawie nic nie było tam sprawdzane.
-- Domek Ogrodnika, schody od parku i alejki parkowe przy zamku.
+- Domek Ogrodnika, schody od parku i alejki parkowe przy zamku (zdjęcia są na Dysku).
 - Osada do oceny muzealnej: datowanie poziomu, wymiary chat z sieniami (potrzebne materiały z muzeum).
 - Kolejne moduły 01–17 z planu poniżej, potem AR.
 
@@ -1249,35 +1261,36 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Sprawdzenie z `TECHNOLOGIA.md`** (dorobione po pytaniu właściciela): ściany – żaden punkt bryły nie wystaje ponad 0,6 m poza obrys do przejścia; karta na 390×700 działa; widok na szpital 390×700, przed → po: 120 → 134 rysowań, 660 → 674 tys. trójkątów. Ze zdjęciami porównany tylko na oko (bez liczenia kamery).
 **Niesprawdzone**: prawdziwy telefon.
 
-## Stan prac na koniec 31.12.2026
+## Stan prac na koniec 1.01.2027
 
-**Od tego zacząć następną pracę.**
+**Od tego zacząć następną pracę.** Aktualny obraz jest w [Stan na dziś](#stan-na-dziś).
 
 **Decyzje właściciela**:
-- Środek kina „Narew” pomijamy: dalej go nie rozbudowujemy. To, co jest, zostaje na stronie; pytania o salę z kolumnami i o wnętrze z 1979 r. są zamknięte.
-- Piwnice pod Wzgórzem Abrahama: zrobione w nowym standardzie. Następne miejsce wskaże właściciel.
+- Środek kina „Narew” pomijamy: dalej go nie rozbudowujemy.
 - Kamienic na Rynku teraz nie przerabiać; robić kolejne atrakcje i zabytki.
 - Gotowe i sprawdzone zmiany zawsze włączać na `main`, bez nowych gałęzi.
 
-**Zrobione 31.12, jest na `main`**: link do obiektu i roku w pasku przeglądarki, dworzec PKS w latach 90. od nowa (z zewnątrz, hala, dyspozytornia i poczekalnia pod pergolą), kino „Narew” (z zewnątrz i w środku), synagoga od środka, wieża ratuszowa od środka, piwnice pod Wzgórzem Abrahama od nowa, lepsze bryły w 2026 r. (dom nr 324, dzwonnica, bazylika, Dom Polonii z kaplicą, ratusz). Szczegóły we wpisach wyżej.
+**Zrobione 1.01, jest na `main`**: kościoły św. Józefa, św. Piotra i Pawła, Archiwum, św. Krzyża z dzwonnicą; mapa dalej na północ; Dom Polonii od nowa; szpital z basztą. Szczegóły we wpisach wyżej.
 
-**Pytania do właściciela**: lista w rozdziale [Czeka na właściciela](#czeka-na-właściciela).
+**Następne**: Most Senatorski, jeśli właściciel nie wskaże czego innego.
 
 **Później**: klasztor przy św. Józefie, droga zboża ok. 1570 r.
 
 ### Pozostałe sprawy
 
-**Nie sprawdzone**: płynność na prawdziwym telefonie (najpierw bazylika w środku) i strona po wdrożeniu.
+**Nie sprawdzone**: płynność na prawdziwym telefonie (najpierw bazylika w środku i cmentarz) i strona po wdrożeniu.
 
 **Potrzebne zdjęcia (dzisiejsze)**:
-1. Zamek: front, skrzydła od parku, dziedziniec, wieża, kaplica.
-2. Bazylika od północy i od wschodu.
-3. Ambona i ołtarze w bazylice na wprost.
-4. Dzwonnica z dwóch pozostałych stron.
-5. Ratusz z boków oraz wieża od północy i wschodu.
+1. Bazylika od północy i od wschodu.
+2. Ambona i ołtarze w bazylice na wprost.
+3. Dzwonnica przy bazylice z dwóch pozostałych stron.
+4. Ratusz z boków oraz wieża od północy i wschodu.
+5. Szpital od tyłu i od dziedzińca.
+6. Nagrobki na cmentarzu parafialnym.
+7. Kasztel (hotel na podzamczu) i oranżeria przy zamku.
 
-**Zrobione przez analogię, do poprawienia po zdjęciach**: północ i wschód bazyliki, boki i tył zamku, boki ratusza, niewidoczne strony wieży i dzwonnicy.
+**Zrobione przez analogię, do poprawienia po zdjęciach**: północ i wschód bazyliki, boki ratusza, niewidoczne strony wieży i dzwonnicy, tył i boki szpitala.
 
-**Pominięte, do dodania później**: podjazd z barierką przy ratuszu, maszt z flagą, okna dachowe ratusza, lukarny i ceglane fragmenty na zamku.
+**Pominięte, do dodania później**: podjazd z barierką przy ratuszu, maszt z flagą i okna dachowe ratusza.
 
 **Jak sprawdzać lokalnie**: `python3 -m http.server`, strona `index.html#2026`; w konsoli `__m` daje dostęp do kamery (`kam`, `kontr`) i wysokości terenu (`H`). Współrzędne: punkt mapy (x, y) to w świecie (x, wysokość, −y).
