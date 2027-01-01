@@ -33,6 +33,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 
 | Miejsce | Plik | Czego brak lub co przybliżone |
 |---|---|---|
+| Kaplica św. Marii Magdaleny z murem i bramką (bryła od 1979 r., mur od 2000 r.) | `kaplica.js` | wnętrze (brak zdjęć), tył od parku przez analogię, latarnie i tablica przy murze |
 | Św. Józef, św. Piotr i Paweł | `jozef.js`, `piotr.js` | wnętrza |
 | Archiwum (dawny kościół ewangelicki) | `archiwum.js` | bok południowy przez analogię, wnętrze |
 | Św. Krzyż z dzwonnicą i cmentarzem | `krzyz.js` | nagrobki umowne (niezgodne z `TECHNOLOGIA.md`), miejsce dzwonnicy do potwierdzenia |
@@ -45,6 +46,7 @@ Wysokości i rozstaw okien są oszacowane ze zdjęć; porównanie ze zdjęciami 
 
 0. **Dzwonnica św. Krzyża**: potwierdzić, że stoi w dobrym miejscu.
 0a. **Św. Krzyż**: zdjęcia nagrobków z cmentarza parafialnego albo decyzja, żeby je usunąć.
+0b. **Kaplica**: czy bramka stoi w dobrym miejscu; z którego roku jest zdjęcie NAC z nieotynkowaną kaplicą (folder „Fontanna”); zdjęcia wnętrza i sprzed 1944 r.
 1. **iPhone**: czy po ostatniej poprawce widać cały pasek z latami. Jeśli nie: zrzut okienka „Zainstaluj jak aplikację” (na dole wymiary i „ramka: tak/nie”).
 2. Po której stronie dawnej fontanny był wykop: od ratusza czy od zamku.
 3. Czy budynek w kształcie podkowy na wschód od portu jest prawdziwy i co to jest.
@@ -1270,7 +1272,7 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - Kamienic na Rynku teraz nie przerabiać; robić kolejne atrakcje i zabytki.
 - Gotowe i sprawdzone zmiany zawsze włączać na `main`, bez nowych gałęzi.
 
-**Zrobione 1.01, jest na `main`**: kościoły św. Józefa, św. Piotra i Pawła, Archiwum, św. Krzyża z dzwonnicą; mapa dalej na północ; Dom Polonii od nowa; szpital z basztą. Szczegóły we wpisach wyżej.
+**Zrobione 1.01, jest na `main`**: fontanny i ławeczka Klenczona, kaplica św. Marii Magdaleny z bramką, kościoły św. Józefa, św. Piotra i Pawła, Archiwum, św. Krzyża z dzwonnicą; mapa dalej na północ; Dom Polonii od nowa; szpital z basztą. Szczegóły we wpisach wyżej.
 
 **Następne**: Most Senatorski, jeśli właściciel nie wskaże czego innego.
 
