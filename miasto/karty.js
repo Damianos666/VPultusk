@@ -66,7 +66,7 @@ export const KARTY = {
   },
   jozef: {
     os: [['XVII w.', 'kościół poreformacki'], ['zabory', 'więzienie w dawnym klasztorze']],
-    detale: [['B', 'Czas budowy i funkcje']],
+    detale: [['B', 'Czas budowy i funkcje'], ['A', 'Bryła, szczyt i dachy z zewnątrz, jak dziś (zdjęcia z 2026 r.)'], ['C', 'Wysokości i rozstaw okien, oszacowane ze zdjęć'], ['D', 'Ściana od strony klasztoru i wygląd przed 2000 r.']],
   },
   dzwonnica: {
     os: [['koniec XVIII w.', 'klasycystyczna dzwonnica'], ['1958', 'powódź: na dzwonnicy jest znak poziomu wody'], ['2019', 'remont, metalowe schody']],

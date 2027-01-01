@@ -27,6 +27,10 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 | Aplikacja | Spacer i widok z góry, przewodnik podczas ładowania, „Co nowego”, dźwięk, karty obiektów, instalacja na telefonie (PWA), działanie bez sieci po wcześniejszym wczytaniu |
 | Szybkość | Start w teście skrócony z ok. 17 s do ok. 5,4 s (emulowany telefon, nie prawdziwy) |
 
+### Kościoły (od 1.01.2027)
+
+Św. Józef w 2026 r. ma nową bryłę według zdjęć. W kolejce: św. Piotr i Paweł, św. Krzyż, dawny kościół przy archiwum.
+
 ### Czeka na właściciela
 
 1. **iPhone**: czy po ostatniej poprawce widać cały pasek z latami. Jeśli nie: zrzut okienka „Zainstaluj jak aplikację” (na dole wymiary i „ramka: tak/nie”).
@@ -1176,6 +1180,15 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Nie sprawdzono**: prawdziwego telefonu, płynności.
 - **Przybliżone**: wymiary i pilastry na oko; tył od parku przez analogię; bramka ustawiona na wprost dużego okna, w murze wskazanym wcześniej przez właściciela. Latarni i tablicy przy murze nie dodano.
 - **Do właściciela**: wnętrza nie ma (brak zdjęć). W folderze „Fontanna” jest zdjęcie z NAC z nieotynkowaną kaplicą – z którego roku?
+
+### Kościół św. Józefa jak dziś (1.01.2027)
+**Zrobione** (tylko 2026): nowa bryła w `miasto/jozef.js` według czterech zdjęć z Dysku (folder „Kościoły”): szczyt z wolutami, pinaklami i blendami, kruchta z dwojgiem drzwi, prezbiterium z apsydą, boczna kaplica ze skarpami, dachy z czerwonej blachy, sygnaturka, figura św. Józefa. Pięć zdjęć w „Zobacz zdjęcia” (osoby na ławce rozmyte).
+
+**Jak sprawdzić**: `index.html?widok=jozef#2026`, obejść kościół dookoła; porównać ze zdjęciami.
+
+**Nie sprawdzone / przybliżone**: wysokości z oceny zdjęć; ściana od klasztoru przez analogię; telefon. Bez krzyża z figurami i złotego Chrystusa na dziedzińcu (dokładne miejsce nieustalone) i bez wnętrza. Autor i prawa nowych zdjęć niepotwierdzone. Lata przed 2026 pokazują starą, prostą bryłę.
+
+**Dalej (kościoły)**: św. Piotr i Paweł (fasada i ołtarz na zdjęciach z 2017 r.), kościół św. Krzyża na cmentarzu i zbór/archiwum (zdjęcia są w tym samym folderze).
 
 ## Stan prac na koniec 31.12.2026
 
