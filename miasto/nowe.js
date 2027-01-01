@@ -1,7 +1,9 @@
 // „Co nowego”: powracający widzą przycisk z prezentem, dopóki nie otworzą listy. Po większej zmianie dopisz wpis NA POCZĄTKU
 // z nowym `id` (kilka tego samego dnia: „2026-12-31b”, „2026-12-31c”); dopisanie do starego `id` nikomu się nie pokaże.
 export const NOWE = [
-  { id: '2026-12-31t', data: 'Najnowsze, 31 grudnia 2026', lista: [
+  { id: '2027-01-01a', data: 'Najnowsze, 1 stycznia 2027', lista: [
+    'Na Rynku jest fontanna: w latach 70.–90. kamienna, dziś posadzkowa z różą wiatrów. Przy niej ławeczka Krzysztofa Klenczona. Stuknij „Fontanna i ławeczka Klenczona”.' ] },
+  { id: '2026-12-31t', data: '31 grudnia 2026', lista: [
     'W hali dworca tablica odjazdów i toalety stoją teraz po lewej zaraz przy wejściu.' ] },
   { id: '2026-12-31s', data: '31 grudnia 2026', lista: [
     '„Zobacz zdjęcia” jest teraz także przy osadzie, dzwonnicy, Porcie Pułtusk, cerkwi, Ogródku Jordanowskim i amfiteatrze.',

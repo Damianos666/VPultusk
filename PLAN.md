@@ -17,7 +17,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 |---|---|
 | Lata | Oś od XIII w. do dziś, m.in. meteoryt 1868 (scena filmowa), pożar 1875, powódź 1979, lata 90. |
 | Osada XIII w. | Chaty, ulice, wał i most; „Co jest pewne?”; nałożenie na dzisiejszy zamek z suwakiem |
-| Rynek | Ratusz z wieżą (wejście do środka, lunety), targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie |
+| Rynek | Ratusz z wieżą (wejście do środka, lunety), targ, stragany 1979, chodnik (1979 i lata 90.), „Zajrzyj pod Rynek” przy dawnej fontannie; fontanny i ławeczka Klenczona |
 | Kolegiata i dzwonnica | Wnętrze z polichromią, amboną i ołtarzami, album zdjęć, wejście na dzwonnicę |
 | Zamek i okolica | Dom Polonii z frontonem i mostem, ogrodzenie parku, scena, Port Pułtusk, korty |
 | Kino „Narew” i synagoga | Kino: fasada (dziś i 1979), foyer i sala, film ze starych zdjęć, woda w 1979; synagoga: wnętrze 1875–1939 |
@@ -1148,6 +1148,13 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Sprawdzono**: osobny render modelu obok zdjęcia. Na stronie jeszcze nic się nie zmieniło.
 - **Nie sprawdzono**: wyglądu w mieście i na telefonie; tył figury jest domyślny.
 - **Dalej**: ustawić fontanny i ławeczkę na mapie, karty, „Co nowego”, „Zobacz zdjęcia” (prawa do zdjęć ławeczki należą do autorów stron i Wikimedia – sprawdzić przed dodaniem).
+
+### Fontanny i ławeczka Klenczona na stronie (1.01.2027)
+
+- **Zrobiono**: kamienna fontanna (lata 70.–2006), posadzkowa z różą wiatrów (od 2007), ławeczka (od 2017), dwie długie ławy, karta, „Co nowego”, zdjęcia. Miejsce (x 94, y −47) policzone ze zdjęć Mapillary z 2020 r., dokładność kilka metrów. Usunięty kawałek płotu parku, który przecinał skwer.
+- **Jak sprawdzić**: `index.html?widok=fontanna#2026` i `#1979`.
+- **Nie sprawdzono**: telefonu, spaceru wokół fontanny, animacji dysz. Wygląd w latach 90. przyjęty jak w latach 70.
+- **Do właściciela**: czy miejsce się zgadza; którędy naprawdę idzie kremowy mur przy kaplicy; własne zdjęcie ławeczki i nowej fontanny do „Zobacz zdjęcia” (cudzych z Dysku nie dodano: prawa). Stare zdjęcia „Wtedy/Dziś” przy fontannie mogą wymagać przesunięcia aparatu (fontanna stoi teraz ok. 20 m od miejsca, które z nich wynikało).
 
 ## Stan prac na koniec 31.12.2026
 

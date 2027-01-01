@@ -1,4 +1,5 @@
-// Fontanny na Rynku i ławeczka Krzysztofa Klenczona (obie fontanny w tym samym miejscu). Jeszcze niepodpięte.
+// Fontanny na Rynku i ławeczka Krzysztofa Klenczona (obie fontanny w tym samym miejscu).
+// Miejsce policzone ze zdjęć Mapillary z 2020 r. (dokładność kilka metrów). Lata: stara 1970–2006, nowa od 2007, ławeczka od 2017.
 // Stara (lata 70.): foto/fontanna.jpg i foto/fontanna-dzieci.jpg. Nowa (posadzkowa): zdjęcie z pultuszczak.pl, 2023.
 // Wymiary są szacunkiem ze zdjęć. Ławeczka: tylko ogólny układ (siedząca postać z gitarą), bez zdjęcia wzorcowego.
 import * as T from './vendor/three.min.js';
@@ -114,5 +115,27 @@ export function laweczka() {
   const wlosy = siatka(glowa, new T.SphereGeometry(1, 40, 28, 0, Math.PI * 2, 0, Math.PI * .75), new T.MeshStandardMaterial({ map: patyna, roughness: .6, metalness: .5, side: T.DoubleSide }), 0, .012, -.018);
   { const p = wlosy.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const a = Math.atan2(x, z), pasma = 1 + .06 * Math.sin(a * 22 + y * 6); if (z > .35 && y < .5) { z = .35 - (z - .35) * .4; } p.setXYZ(i, x * .118 * pasma, y * .143, z * .122 * pasma); } wlosy.geometry.computeVertexNormals(); }
   for (let i = 0; i < 9; i++) { const u = (i - 4) / 4; rura([[u * .03 + .02, .128, .04, .016], [u * .07, .085, .105 - u * u * .025, .017], [u * .095 - .012, .05 - Math.abs(u) * .025, .098 - u * u * .03, .006]], braz, 0); glowa.add(gr.children.at(-1)); }
+  return gr;
+}
+
+export const FONTANNA = [94, -47];
+const LAWECZKA = [101, -46.5], LAWY = [[100, -42], [101, -52]];
+// czego nie da się przejść: basen starej fontanny albo ławeczka i długie ławy
+export const wFontannie = (R, x, y) => R >= 1970 && (R < 2007 ? Math.hypot(x - FONTANNA[0], y - FONTANNA[1]) < 6 : LAWY.some(([a, b]) => Math.hypot(x - a, y - b) < 1.4) || R >= 2017 && Math.hypot(x - LAWECZKA[0], y - LAWECZKA[1]) < 1.2);
+
+export function fontannaRynek(H, R) {
+  const gr = new T.Group(), [X, Y] = FONTANNA, h = (x, y) => H(x, y);
+  const wstaw = (o, x, y, z) => { o.position.set(x, z ?? h(x, y), -y); o.rotation.y = Math.atan2(X - x, y - Y); gr.add(o); return o; };
+  const gora = Math.max(...[0, 1, 2, 3, 4, 5, 6, 7].map(i => h(X + Math.cos(i * .785) * 5.5, Y + Math.sin(i * .785) * 5.5)));
+  if (R < 2007) {
+    const f = wstaw(fontannaStara(), X, Y, gora - .05), w = woda(), kropla = new T.SphereGeometry(.035, 5, 4), N = 420, k = new T.InstancedMesh(kropla, w, N), M = new T.Matrix4();
+    // woda ze zdjęć: pióropusz na szczycie kopca i łuki z obrzeża do środka
+    for (let i = 0; i < N; i++) { const t = los(i + 7), a = i < 180 ? los(i) * 6.283 : (i % 10) / 10 * 6.283; let r, y; if (i < 180) { r = t * 1.6 * (.4 + los(i + 3)); y = 2.05 + 3.2 * t - 3.6 * t * t; } else { r = 5.1 - 2.2 * t; y = .75 + 3.6 * t * (1 - t) + .1 * t; } M.makeTranslation(Math.cos(a) * r, y, Math.sin(a) * r); k.setMatrixAt(i, M); }
+    f.add(k);
+  } else {
+    const f = wstaw(fontannaNowa(), X, Y, gora); f.name = 'fontanna';
+    for (const [x, y] of LAWY) { const l = new T.Group(); siatka(l, new T.BoxGeometry(4.2, .45, .8), mat(0x8c8c8e), 0, .225); siatka(l, new T.BoxGeometry(4.25, .07, .85), mat(0x4a2c1c, .6), 0, .49); wstaw(l, x, y); }
+    if (R >= 2017) wstaw(laweczka(), ...LAWECZKA);
+  }
   return gr;
 }

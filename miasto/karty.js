@@ -84,6 +84,10 @@ export const KARTY = {
     os: [['1959', 'aleja dostaje imię Gomulickiego'], ['1974', 'odsłonięcie popiersia'], ['2019', 'modernizacja bulwarów']],
     detale: [['A', 'Popiersie, cokół i napisy (zdjęcia)'], ['B', 'Miejsce popiersia (ze zdjęcia, ok. 2 m)'], ['D', 'Rozstawienie latarni i ławek'], ['E', 'Podobieństwo rzeźby i herbów: to nie skan']],
   },
+  fontanna: {
+    os: [['1974', 'kamienna fontanna na zdjęciach'], ['2007', 'nowa fontanna ze światłami i strumieniami'], ['2017', 'ławeczka Klenczona'], ['2022', 'modernizacja: fontanna posadzkowa z pokazami']],
+    detale: [['A', 'Kamienny basen i kopiec (zdjęcia z lat 70.)'], ['A', 'Róża wiatrów i ławeczka (zdjęcia)'], ['B', 'Miejsce (ze zdjęć, kilka metrów)'], ['D', 'Wymiary i rozstawienie dysz'], ['E', 'Podobieństwo rzeźby: to nie skan']],
+  },
   nepomucen: {
     os: [['II wojna światowa', 'przedwojenna figura zniszczona'], ['2000', 'pomnik przywrócony jako wotum']],
     detale: [['A', 'Figura i cokół (zdjęcia)'], ['A', 'Przed wojną po drugiej stronie kanału (pocztówka)'], ['D', 'Dokładne dawne miejsce (nie wstawione)']],
