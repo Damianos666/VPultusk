@@ -86,7 +86,7 @@ export const KARTY = {
   },
   fontanna: {
     os: [['1974', 'kamienna fontanna na zdjęciach'], ['2007', 'nowa fontanna ze światłami i strumieniami'], ['2017', 'ławeczka Klenczona'], ['2022', 'modernizacja: fontanna posadzkowa z pokazami']],
-    detale: [['A', 'Kamienny basen i kopiec (zdjęcia z lat 70.)'], ['A', 'Róża wiatrów i ławeczka (zdjęcia)'], ['B', 'Miejsce (ze zdjęć, kilka metrów)'], ['D', 'Wymiary i rozstawienie dysz'], ['E', 'Podobieństwo rzeźby: to nie skan']],
+    detale: [['A', 'Kamienny basen i kopiec (zdjęcia z lat 70.)'], ['A', 'Róża wiatrów i ławeczka (zdjęcia)'], ['B', 'Miejsce fontanny (wskazał właściciel strony)'], ['D', 'Ustawienie ławeczki i ław'], ['D', 'Wymiary i rozstawienie dysz'], ['E', 'Podobieństwo rzeźby: to nie skan']],
   },
   nepomucen: {
     os: [['II wojna światowa', 'przedwojenna figura zniszczona'], ['2000', 'pomnik przywrócony jako wotum']],

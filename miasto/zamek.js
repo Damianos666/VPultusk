@@ -95,7 +95,8 @@ const MUR = [[[219.6, -62.3], [215, -60.4], [187.2, -60.2]], [[182.8, -60.2], [1
 // dalej dookoła parku zamkowego: od strony Słowackiego i Gajkowicza do kładki (przebieg podany przez właściciela; przerwy tam, gdzie mapa ma ścieżki)
 const PARK = [[[136, -51], [114.8, -39.6]],
   [[112.3, -38.3], [108, -36], [104, -39.5]], // dalej skwer z fontanną jest otwarty (zdjęcia z 2020 r.)
-  [[85, -59.5], [78, -69], [79.7, -78.9]],
+  // wzdłuż alejki od strony kaplicy (przebieg narysowany przez właściciela); za północnym końcem zostaje wejście do kaplicy
+  [[109.1, -64.2], [105, -67.2], [94.9, -73.3], [83, -80.6]],
   [[80.2, -81.6], [91.2, -143.9]],
   [[91.7, -146.6], [93.5, -157], [107.5, -222], [109, -237], [144, -251.5], [253, -302.5]]];
 const PLOT = [[[216.2, -92.6], [208, -98], [199.5, -105.5]], [[227.3, -92.6], [236, -97], [245.5, -106]]];

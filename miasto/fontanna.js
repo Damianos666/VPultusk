@@ -1,5 +1,5 @@
 // Fontanny na Rynku i ławeczka Krzysztofa Klenczona (obie fontanny w tym samym miejscu).
-// Miejsce policzone ze zdjęć Mapillary z 2020 r. (dokładność kilka metrów). Lata: stara 1970–2006, nowa od 2007, ławeczka od 2017.
+// Miejsce: środek okrągłej alejki, wskazany przez właściciela; ławeczka i ławy ustawione wokół umownie. Lata: stara 1970–2006, nowa od 2007, ławeczka od 2017.
 // Stara (lata 70.): foto/fontanna.jpg i foto/fontanna-dzieci.jpg. Nowa (posadzkowa): zdjęcie z pultuszczak.pl, 2023.
 // Wymiary są szacunkiem ze zdjęć. Ławeczka: tylko ogólny układ (siedząca postać z gitarą), bez zdjęcia wzorcowego.
 import * as T from './vendor/three.min.js';
@@ -118,8 +118,8 @@ export function laweczka() {
   return gr;
 }
 
-export const FONTANNA = [94, -47];
-const LAWECZKA = [101, -46.5], LAWY = [[100, -42], [101, -52]];
+export const FONTANNA = [109, -50.9]; // środek okrągłej alejki (wskazanie właściciela)
+const LAWECZKA = [116, -53], LAWY = [[115, -45.8], [113.6, -56.8]];
 // czego nie da się przejść: basen starej fontanny albo ławeczka i długie ławy
 export const wFontannie = (R, x, y) => R >= 1970 && (R < 2007 ? Math.hypot(x - FONTANNA[0], y - FONTANNA[1]) < 6 : LAWY.some(([a, b]) => Math.hypot(x - a, y - b) < 1.4) || R >= 2017 && Math.hypot(x - LAWECZKA[0], y - LAWECZKA[1]) < 1.2);
 

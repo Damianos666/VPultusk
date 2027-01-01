@@ -1156,6 +1156,13 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Nie sprawdzono**: telefonu, spaceru wokół fontanny, animacji dysz. Wygląd w latach 90. przyjęty jak w latach 70.
 - **Do właściciela**: czy miejsce się zgadza; którędy naprawdę idzie kremowy mur przy kaplicy; własne zdjęcie ławeczki i nowej fontanny do „Zobacz zdjęcia” (cudzych z Dysku nie dodano: prawa). Stare zdjęcia „Wtedy/Dziś” przy fontannie mogą wymagać przesunięcia aparatu (fontanna stoi teraz ok. 20 m od miejsca, które z nich wynikało).
 
+### Fontanna do okrągłej alejki, mur wzdłuż (1.01.2027)
+
+- **Zrobiono** według zrzutu właściciela: fontanna (obie epoki) w środku okrągłej alejki (x 109, y −50,9); mur od kaplicy idzie wzdłuż ukośnej alejki, od (83, −80,6) do (109, −64), dalej w stronę kaplicy zostaje otwarte wejście. Ławeczka i ławy przesunięte razem z fontanną (ustawienie umowne). Dwa zdjęcia „Wtedy / Dziś” przy fontannie dostały nowe miejsce aparatu – po przesunięciu pasują kierunkiem.
+- **Jak sprawdzić**: `index.html?widok=fontanna#2026`.
+- **Nie sprawdzono**: spaceru i telefonu.
+- **Do właściciela**: czy wejście do kaplicy ma być aż tak szerokie; gdzie dokładnie stoi ławeczka; czy wykop „Zajrzyj pod Rynek” przesunąć bliżej fontanny (został w starym miejscu, ok. 30 m od niej).
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**
