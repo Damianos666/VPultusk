@@ -32,7 +32,7 @@ Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi
 1. **iPhone**: czy po ostatniej poprawce widać cały pasek z latami. Jeśli nie: zrzut okienka „Zainstaluj jak aplikację” (na dole wymiary i „ramka: tak/nie”).
 2. Po której stronie dawnej fontanny był wykop: od ratusza czy od zamku.
 3. Czy budynek w kształcie podkowy na wschód od portu jest prawdziwy i co to jest.
-4. Ogrodzenie wzdłuż parku: czy strona i wygląd się zgadzają.
+4. Ogrodzenie wzdłuż parku: odcinek przy fontannie i kaplicy poprawiony według zrzutów (1.01.2027); czy reszta i wygląd się zgadzają.
 5. Zdjęcia z poziomu ziemi: port i łodzie, mural przy baszcie.
 6. Położenie przedwojennego Nepomucena. (Popiersie Gomulickiego ustalone ze zdjęcia M02, dokładność ok. 2 m.)
 7. Prawa do części zdjęć (powódź, muzeum, portale, archiwa, autorzy nieznani) – niepotwierdzone, a repozytorium jest publiczne.
@@ -1162,6 +1162,12 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - **Jak sprawdzić**: `index.html?widok=fontanna#2026`.
 - **Nie sprawdzono**: spaceru i telefonu.
 - **Do właściciela**: czy wejście do kaplicy ma być aż tak szerokie; gdzie dokładnie stoi ławeczka; czy wykop „Zajrzyj pod Rynek” przesunąć bliżej fontanny (został w starym miejscu, ok. 30 m od niej).
+
+### Mur przy kaplicy poprawiony (1.01.2027)
+
+- **Zrobiono** według drugiego zrzutu właściciela: mur stoi na skraju ukośnej alejki od strony kaplicy, od ulicy do ulicy, z jedną przerwą (wejście do kaplicy). Usunięte przekreślone odcinki od strony Rynku przy skwerze.
+- **Jak sprawdzić**: `index.html?widok=fontanna#2026`, widok z góry.
+- **Nie sprawdzono**: spaceru i telefonu.
 
 ## Stan prac na koniec 31.12.2026
 

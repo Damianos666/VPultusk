@@ -91,12 +91,11 @@ export function scena(g, H) {
 export const naScenie = (x, y) => x > 199 && x < 229 && y > -95 && y < -60; // razem z mostem
 
 // ogrodzenia od frontu (zdjęcia DP11, DP14, DP15, DP48 z lat 2008–2015); przebieg przybliżony
-const MUR = [[[219.6, -62.3], [215, -60.4], [187.2, -60.2]], [[182.8, -60.2], [166, -60], [150, -57.5], [136, -51]], [[224.1, -62.3], [231, -62.3]]]; // przerwa przy x=185: furta nad ścieżką
-// dalej dookoła parku zamkowego: od strony Słowackiego i Gajkowicza do kładki (przebieg podany przez właściciela; przerwy tam, gdzie mapa ma ścieżki)
-const PARK = [[[136, -51], [114.8, -39.6]],
-  [[112.3, -38.3], [108, -36], [104, -39.5]], // dalej skwer z fontanną jest otwarty (zdjęcia z 2020 r.)
-  // wzdłuż alejki od strony kaplicy (przebieg narysowany przez właściciela); za północnym końcem zostaje wejście do kaplicy
-  [[109.1, -64.2], [105, -67.2], [94.9, -73.3], [83, -80.6]],
+const MUR = [[[219.6, -62.3], [215, -60.4], [187.2, -60.2]], [[182.8, -60.2], [166, -60], [150, -57.5], [142.6, -54.1]], [[224.1, -62.3], [231, -62.3]]]; // przerwa przy x=185: furta nad ścieżką
+// Skraj ukośnej alejki od strony kaplicy (przebieg narysowany przez właściciela): jedyna przerwa to wejście do kaplicy (x 120,6–129,7).
+// Od skweru z fontanną w stronę ulicy Rynek muru nie ma. Dalej dookoła parku: Słowackiego i Gajkowicza do kładki (przerwy tam, gdzie mapa ma ścieżki).
+const PARK = [[[142.6, -54.1], [129.7, -59.4]],
+  [[120.6, -63.5], [83.3, -81]],
   [[80.2, -81.6], [91.2, -143.9]],
   [[91.7, -146.6], [93.5, -157], [107.5, -222], [109, -237], [144, -251.5], [253, -302.5]]];
 const PLOT = [[[216.2, -92.6], [208, -98], [199.5, -105.5]], [[227.3, -92.6], [236, -97], [245.5, -106]]];
@@ -118,7 +117,7 @@ const po = ([a, b], krok, f) => { const n = Math.max(1, Math.round(Math.hypot(b[
 export function ogrodzenie(g, H) {
   g.cert = .5;
   for (const s of odcinki([...MUR, ...PARK])) po(s, 2.5, (a, b) => { przeslo(g, H, 'tynk', a, b, .18, -.3, 1.15, [.92, .88, .76]); przeslo(g, H, 'dach', a, b, .26, 1.15, 1.3, [.72, .34, .24]); });
-  for (const p of [[219.6, -62.3], [224.1, -62.3], [231, -62.3], [187.2, -60.2], [182.8, -60.2], [166, -60], [150, -57.5], [136, -51], ...PARK.flatMap(l => [l[0], l.at(-1)]).slice(1)]) { slup(g, H, p, .36, 1.75, 'tynk', [.95, .9, .78]); czapka(g, H, p, .48, 1.75); }
+  for (const p of [[219.6, -62.3], [224.1, -62.3], [231, -62.3], [187.2, -60.2], [182.8, -60.2], [166, -60], [150, -57.5], ...PARK.flatMap(l => [l[0], l.at(-1)])]) { slup(g, H, p, .36, 1.75, 'tynk', [.95, .9, .78]); czapka(g, H, p, .48, 1.75); }
   for (let x = 183.3; x < 187; x += .28) przeslo(g, H, 'blacha', [x, -60.2], [x + .06, -60.2], .03, .1, 1.35, CIEM); // furta
   for (const h of [.25, 1.15]) przeslo(g, H, 'blacha', [183.2, -60.2], [186.8, -60.2], .03, h, h + .06, CIEM);
   for (const s of odcinki(PLOT)) po(s, 1.3, (a, b) => { // drewniana krata
