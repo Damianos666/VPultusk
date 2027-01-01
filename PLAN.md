@@ -1135,6 +1135,13 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 
 **Niesprawdzone**: prawdziwy telefon.
 
+### Fontanny i Klenczon: przygotowanie (1.01.2027)
+
+- **Zrobiono**: `miasto/fontanna.js` z bryłami starej fontanny (lata 70.), nowej posadzkowej i ławeczki Klenczona. Plik nie jest podpięty, na stronie nic się nie zmieniło.
+- **Sprawdzono**: tylko składnię (`node --check`).
+- **Nie sprawdzono**: wyglądu w przeglądarce. Ławeczka bez zdjęcia wzorcowego. Brak dokładnych miejsc (Geoportal zrywał połączenie).
+- **Dalej**: od właściciela miejsca na mapie i zdjęcia pomnika; potem podpięcie, karty i „Zobacz zdjęcia”.
+
 ## Stan prac na koniec 31.12.2026
 
 **Od tego zacząć następną pracę.**
