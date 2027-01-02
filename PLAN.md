@@ -8,7 +8,7 @@ Dziennik wykonanych prac i etapy wdrożenia są na [końcu pliku](#etapy-wdroże
 
 ## Stan na dziś
 
-Stan na 1.01.2027. **Nowy wątek zaczynać od tego rozdziału**, szczegóły są w [dzienniku](#dziennik-prac). Po większej pracy zaktualizować.
+Stan na 2.01.2027. **Nowy wątek zaczynać od tego rozdziału**, szczegóły są w [dzienniku](#dziennik-prac). Po większej pracy zaktualizować.
 Wszystko poniżej jest na stronie (`main`); starsze dopiski „tylko na gałęzi” w dzienniku są nieaktualne.
 
 ### Co jest zrobione
@@ -63,13 +63,15 @@ Wysokości i rozstaw okien są oszacowane ze zdjęć; porównanie ze zdjęciami 
 13. Piwnice: za którym otworem sali w lessie (F) stoi niski ceglany murek z latarnią i ceglany łuk ze zdjęcia muzeum; w której części korytarzy zrobiono zdjęcia 01 i 09.
 14. Mural „Moja rzeka”: co jest we wnękach zasłoniętych na zdjęciu z malowania; jak daleko na północ idzie żelazny płot przy alei.
 15a. **Most Senatorski**: który to most na mapie i czy zdjęcia Street View z 2017 (bruk, kremowe murki, okrągła ceglana baszta) naprawdę go pokazują.
+15b. **Most Zakochanych**: zdjęcia.
+15c. Czy dawny drewniany most na Narwi (pocztówka MRPHA0017) i most „bujany” stały tam, gdzie dziś kładka do Popław.
 15. Przejrzeć litery A–E i daty w kartach obiektów (nadał je Claude).
 
 Lista potrzebnych zdjęć jest w [pozostałych sprawach](#pozostałe-sprawy).
 
 ### Do zrobienia
 
-- Czekają zdjęcia na Dysku: **Most Senatorski** (proponowany następny), mosty i kanały, aleja Gomulickiego, więzienie z muralami, cmentarz rosyjski. Kolejne atrakcje i zabytki, nie kamienice Rynku.
+- Mosty: Świętojański, Benedyktyński i kładka do Popław zrobione; reszta czeka na odpowiedzi (15a–15c). Czekają też zdjęcia na Dysku: kanały, aleja Gomulickiego, więzienie z muralami, cmentarz rosyjski. Kolejne atrakcje i zabytki, nie kamienice Rynku.
 - Lista braków na Dysku: `brakujace-zabytki-pultusk.md` (jeszcze nieprzejrzana).
 - Przegląd na prawdziwych telefonach: płynność, wnętrza, przewodnik, aplikacja z ikony. Prawie nic nie było tam sprawdzane.
 - Domek Ogrodnika, schody od parku i alejki parkowe przy zamku (zdjęcia są na Dysku).
@@ -1280,7 +1282,7 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 **Uwaga**: plik na Dysku `most-drogowy-narew-2017-qkiel.jpg` pokazuje kładkę do Popław, nie most drogowy.
 **Sprawdzone**: 2026 i 2015 bez błędów w przeglądarce. **Niesprawdzone**: przejście kładki pieszo, prawdziwy telefon; licencje zdjęć.
 
-## Stan prac na koniec 1.01.2027
+## Stan prac na koniec 2.01.2027
 
 **Od tego zacząć następną pracę.** Aktualny obraz jest w [Stan na dziś](#stan-na-dziś).
 
@@ -1288,10 +1290,11 @@ w `miasto/wnetrze.js` został sam dworzec. Bez zmian: rzut, wysokości, poziomy,
 - Środek kina „Narew” pomijamy: dalej go nie rozbudowujemy.
 - Kamienic na Rynku teraz nie przerabiać; robić kolejne atrakcje i zabytki.
 - Gotowe i sprawdzone zmiany zawsze włączać na `main`, bez nowych gałęzi.
+- Robić mosty.
 
-**Zrobione 1.01, jest na `main`**: fontanny i ławeczka Klenczona, kaplica św. Marii Magdaleny z bramką, kościoły św. Józefa, św. Piotra i Pawła, Archiwum, św. Krzyża z dzwonnicą; mapa dalej na północ; Dom Polonii od nowa; szpital z basztą. Szczegóły we wpisach wyżej.
+**Ostatnio zrobione, jest na `main`**: Most Świętojański, Most Benedyktyński, kładka do Popław (`miasto/mosty.js`), każdy z kartą i zdjęciami. Nie sprawdzono przejścia pieszo po kładce ani prawdziwego telefonu. Szczegóły we wpisach wyżej.
 
-**Następne**: pozostałe mosty; Most Senatorski po wskazaniu go przez właściciela.
+**Następne**: pozostałe mosty po odpowiedziach właściciela (pytania 15a–15c), potem kanały.
 
 **Później**: klasztor przy św. Józefie, droga zboża ok. 1570 r.
 
